@@ -1,12 +1,12 @@
 # 东方三维战略地图｜完整图文提示词
 
-> 将下列各模块的文字与对应图片共同作为设计输入。仅参考公开作品中的通用地貌、比例、美术及信息表达规律，原创地图布局、建筑与模型；忽略截图中的界面、文字和人物。
+> 将下列各模块的文字与对应图片共同作为设计输入。**模型读取要求：** 读取本文件时，应逐模块加载 Markdown 图片所指向的 `references/` 本地图片文件，作为视觉输入与文字联合分析；不能仅解析图片路径或替代文字。仅参考公开作品中的通用地貌、比例、美术及信息表达规律，原创地图布局、建筑与模型；忽略截图中的界面、文字和人物。
 
 ## 全局目标
 
 构建一幅以东汉末年、三国时代中国为历史背景的高品质原创三维开放式战略地图。地图应具有东方历史战争史诗的厚重感，将真实自然地理、精致微缩沙盘、传统中国山水美学与现代三维游戏环境渲染相结合，呈现一个辽阔、鲜活、富有地域差异与古代文明痕迹的世界。
 
-![整体地图参考](https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A169%2Ccw%3A933%2Cch%3A525%2Cq%3A80%2Cw%3A933/oTEw2GNqT3u8Giaog8jgb.jpg)
+![整体地图参考](references/01-overview.jpg)
 
 *高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次。 [原始来源](https://www.pcgamer.com/new-total-war-three-kingdoms-trailer-debuts-campaign-map/)*
 
@@ -18,11 +18,11 @@
 
 **参考图**
 
-![高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次](https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A169%2Ccw%3A933%2Cch%3A525%2Cq%3A80%2Cw%3A933/oTEw2GNqT3u8Giaog8jgb.jpg)
+![高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次](references/01-overview.jpg)
 
 *高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次。 [原始来源](https://www.pcgamer.com/new-total-war-three-kingdoms-trailer-debuts-campaign-map/)*
 
-![层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视](https://game.info.intel.com/hubfs/05.%2021%20GAP%20Total%20War%20Email/Total%20War%20article/Slide/campaign_map_summer_02.png)
+![层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视](references/02-mountain-ranges.jpg)
 
 *层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视。 [原始来源](https://game.info.intel.com/gaming-access/total-war-three-kingdoms-faithfully-recreates-an-epic-era-in-chinese-history)*
 
@@ -34,11 +34,11 @@
 
 **参考图**
 
-![汉中山谷；观察山脉屏障、谷地通道及沿谷聚落](https://static.actugaming.net/media/2019/01/total-war-three-kingdoms-preview2-illu.jpg)
+![汉中山谷；观察山脉屏障、谷地通道及沿谷聚落](references/03-hanzhong-valley.jpg)
 
 *汉中山谷；观察山脉屏障、谷地通道及沿谷聚落。 [原始来源](https://www.actugaming.net/apercu-total-war-three-kingdoms-des-premiers-pas-tres-convaincants-dans-le-mode-campagne-186555/)*
 
-![层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视](https://game.info.intel.com/hubfs/05.%2021%20GAP%20Total%20War%20Email/Total%20War%20article/Slide/campaign_map_summer_02.png)
+![层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视](references/02-mountain-ranges.jpg)
 
 *层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视。 [原始来源](https://game.info.intel.com/gaming-access/total-war-three-kingdoms-faithfully-recreates-an-epic-era-in-chinese-history)*
 
@@ -50,11 +50,11 @@
 
 **参考图**
 
-![橙红落叶林、裸岩、草坡与道路；观察群落疏密、材质过渡与秋季色彩](https://cdn.sega.co.uk/mhc-tw/public/styles/3840/public/content/post/image/TW_TECH_16x9_0.jpg.webp?itok=j7Sk0qKJ)
+![橙红落叶林、裸岩、草坡与道路；观察群落疏密、材质过渡与秋季色彩](references/04-autumn-terrain.webp)
 
 *橙红落叶林、裸岩、草坡与道路；观察群落疏密、材质过渡与秋季色彩。 [原始来源](https://www.totalwar.com/news/three-kingdoms-tech-effects-and-system-specs)*
 
-![春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布](https://image.9game.cn/2019/6/5/82514254.jpg)
+![春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布](references/05-hengshan-forest.jpg)
 
 *春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布。 [原始来源](https://www.9game.cn/news/3204194.html)*
 
@@ -68,11 +68,11 @@
 
 **参考图**
 
-![春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布](https://image.9game.cn/2019/6/5/82514254.jpg)
+![春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布](references/05-hengshan-forest.jpg)
 
 *春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布。 [原始来源](https://www.9game.cn/news/3204194.html)*
 
-![橙红落叶林、裸岩、草坡与道路；观察群落疏密、材质过渡与秋季色彩](https://cdn.sega.co.uk/mhc-tw/public/styles/3840/public/content/post/image/TW_TECH_16x9_0.jpg.webp?itok=j7Sk0qKJ)
+![橙红落叶林、裸岩、草坡与道路；观察群落疏密、材质过渡与秋季色彩](references/04-autumn-terrain.webp)
 
 *橙红落叶林、裸岩、草坡与道路；观察群落疏密、材质过渡与秋季色彩。 [原始来源](https://www.totalwar.com/news/three-kingdoms-tech-effects-and-system-specs)*
 
@@ -86,11 +86,11 @@
 
 **参考图**
 
-![沿河蜿蜒的道路与连续水系；观察河岸、水面反射、道路和地形的关系](https://static.actugaming.net/media/2018/08/TW_Three_Kingdoms-carte-campagne.jpg)
+![沿河蜿蜒的道路与连续水系；观察河岸、水面反射、道路和地形的关系](references/06-river-and-road.jpg)
 
 *沿河蜿蜒的道路与连续水系；观察河岸、水面反射、道路和地形的关系。 [原始来源](https://www.actugaming.net/total-war-three-kingdoms-devoile-sa-carte-de-campagne-dans-un-nouveau-trailer-159090/)*
 
-![弯曲海岸线、浅近海水体和山地森林的过渡](https://gfn.ru/media/images/screenshot-total-war-three-kin-37cb9d4f.original.jpg)
+![弯曲海岸线、浅近海水体和山地森林的过渡](references/07-coastline.jpg)
 
 *弯曲海岸线、浅近海水体和山地森林的过渡。 [原始来源](https://gfn.ru/en/games/total-war-three-kingdoms/)*
 
@@ -104,11 +104,11 @@
 
 **参考图**
 
-![零陵地区实机画面；观察沿山谷布置的水稻田、田间道路与聚落](https://media.criticalhit.net/2019/05/20190520071508_1_thumb.jpg)
+![零陵地区实机画面；观察沿山谷布置的水稻田、田间道路与聚落](references/08-lingling-rice-fields.jpg)
 
 *零陵地区实机画面；观察沿山谷布置的水稻田、田间道路与聚落。 [原始来源](https://www.criticalhit.net/review/total-war-three-kingdoms-review/)*
 
-![高角度战役画面；观察田块、农耕平地及道路构成的空间分区](https://www.gamingonlinux.com/uploads/articles/article_media/19145269971558615928gol1.jpg)
+![高角度战役画面；观察田块、农耕平地及道路构成的空间分区](references/09-farmland.jpg)
 
 *高角度战役画面；观察田块、农耕平地及道路构成的空间分区。 [原始来源](https://www.gamingonlinux.com/2019/05/total-war-three-kingdoms-is-out-and-it-comes-with-same-day-linux-support/)*
 
@@ -122,11 +122,11 @@
 
 **参考图**
 
-![峰林、河流和城墙建筑群；观察城池的微缩比例和地形适应关系](https://gaming-cdn.com/images/products/4685/screenshot/total-war-three-kingdoms-yellow-turban-rebellion-pc-spiel-steam-europe-wallpaper-5.jpg?v=1738062963)
+![峰林、河流和城墙建筑群；观察城池的微缩比例和地形适应关系](references/10-walled-city.jpg)
 
 *峰林、河流和城墙建筑群；观察城池的微缩比例和地形适应关系。 [原始来源](https://www.instant-gaming.com/de/4685-kaufen-total-war-three-kingdoms-yellow-turban-rebellion-pc-spiel-steam-europe/)*
 
-![秋季城镇实机画面；观察城池外部轮廓、城门及连接周边道路](https://img.3dmgame.com/uploads/images/xiaz/20190704/1562218978_181682.jpg)
+![秋季城镇实机画面；观察城池外部轮廓、城门及连接周边道路](references/11-autumn-settlement.jpg)
 
 *秋季城镇实机画面；观察城池外部轮廓、城门及连接周边道路。 [原始来源](https://www.3dmgame.com/gl/3780395.html)*
 
@@ -140,11 +140,11 @@
 
 **参考图**
 
-![沿河蜿蜒的道路与连续水系；观察河岸、水面反射、道路和地形的关系](https://static.actugaming.net/media/2018/08/TW_Three_Kingdoms-carte-campagne.jpg)
+![沿河蜿蜒的道路与连续水系；观察河岸、水面反射、道路和地形的关系](references/06-river-and-road.jpg)
 
 *沿河蜿蜒的道路与连续水系；观察河岸、水面反射、道路和地形的关系。 [原始来源](https://www.actugaming.net/total-war-three-kingdoms-devoile-sa-carte-de-campagne-dans-un-nouveau-trailer-159090/)*
 
-![汉中山谷；观察山脉屏障、谷地通道及沿谷聚落](https://static.actugaming.net/media/2019/01/total-war-three-kingdoms-preview2-illu.jpg)
+![汉中山谷；观察山脉屏障、谷地通道及沿谷聚落](references/03-hanzhong-valley.jpg)
 
 *汉中山谷；观察山脉屏障、谷地通道及沿谷聚落。 [原始来源](https://www.actugaming.net/apercu-total-war-three-kingdoms-des-premiers-pas-tres-convaincants-dans-le-mode-campagne-186555/)*
 
@@ -156,23 +156,23 @@
 
 **参考图**
 
-![洛阳一带河谷与聚落；观察平缓地势、河流、道路和人类开发空间](https://cdn.mos.cms.futurecdn.net/Mn5NJQsf3g4MB9sa7xo3z4.jpg)
+![洛阳一带河谷与聚落；观察平缓地势、河流、道路和人类开发空间](references/12-central-plains.jpg)
 
 *洛阳一带河谷与聚落；观察平缓地势、河流、道路和人类开发空间。 [原始来源](https://www.pcgamer.com/total-war-three-kingdoms-mandate-of-heaven-is-a-brief-prelude-with-a-massive-impact/)*
 
-![汉中山谷；观察山脉屏障、谷地通道及沿谷聚落](https://static.actugaming.net/media/2019/01/total-war-three-kingdoms-preview2-illu.jpg)
+![汉中山谷；观察山脉屏障、谷地通道及沿谷聚落](references/03-hanzhong-valley.jpg)
 
 *汉中山谷；观察山脉屏障、谷地通道及沿谷聚落。 [原始来源](https://www.actugaming.net/apercu-total-war-three-kingdoms-des-premiers-pas-tres-convaincants-dans-le-mode-campagne-186555/)*
 
-![春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布](https://image.9game.cn/2019/6/5/82514254.jpg)
+![春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布](references/05-hengshan-forest.jpg)
 
 *春季衡山地貌；观察山地树木、裸露岩壁、草地与河谷的自然分布。 [原始来源](https://www.9game.cn/news/3204194.html)*
 
-![弯曲海岸线、浅近海水体和山地森林的过渡](https://gfn.ru/media/images/screenshot-total-war-three-kin-37cb9d4f.original.jpg)
+![弯曲海岸线、浅近海水体和山地森林的过渡](references/07-coastline.jpg)
 
 *弯曲海岸线、浅近海水体和山地森林的过渡。 [原始来源](https://gfn.ru/en/games/total-war-three-kingdoms/)*
 
-![冬季战役地图；观察积雪、冷色空气、暗色植被和裸露地表](https://i.kinja-img.com/gawker-media/image/upload/s--55fS4IN1--/c_scale%2Cfl_progressive%2Cq_80%2Cw_800/ro6hkfl7zswrrgbgiyvc.jpg)
+![冬季战役地图；观察积雪、冷色空气、暗色植被和裸露地表](references/13-winter-landscape.jpg)
 
 *冬季战役地图；观察积雪、冷色空气、暗色植被和裸露地表。 [原始来源](https://www.techspot.com/review/1854-total-war-three-kingdoms/)*
 
@@ -188,19 +188,19 @@
 
 **参考图**
 
-![春季：新绿植被与岩壁、溪谷的颜色关系](https://image.9game.cn/2019/6/5/82514254.jpg)
+![春季：新绿植被与岩壁、溪谷的颜色关系](references/05-hengshan-forest.jpg)
 
 *春季：新绿植被与岩壁、溪谷的颜色关系。 [原始来源](https://www.9game.cn/news/3204194.html)*
 
-![夏季：深绿色植被及山区水系](https://www.fakaheda.eu/images/product_medias/5713-total-war-three-kingdoms-2.jpg)
+![夏季：深绿色植被及山区水系](references/14-summer-landscape.jpg)
 
 *夏季：深绿色植被及山区水系。 [原始来源](https://www.fakaheda.eu/nabidka-her/total-war-three-kingdoms-royal-edition)*
 
-![秋季：橙红树冠、金黄草地与道路](https://cdn.sega.co.uk/mhc-tw/public/styles/3840/public/content/post/image/TW_TECH_16x9_0.jpg.webp?itok=j7Sk0qKJ)
+![秋季：橙红树冠、金黄草地与道路](references/04-autumn-terrain.webp)
 
 *秋季：橙红树冠、金黄草地与道路。 [原始来源](https://www.totalwar.com/news/three-kingdoms-tech-effects-and-system-specs)*
 
-![冬季：低温环境、局部积雪与暗色林地](https://i.kinja-img.com/gawker-media/image/upload/s--55fS4IN1--/c_scale%2Cfl_progressive%2Cq_80%2Cw_800/ro6hkfl7zswrrgbgiyvc.jpg)
+![冬季：低温环境、局部积雪与暗色林地](references/13-winter-landscape.jpg)
 
 *冬季：低温环境、局部积雪与暗色林地。 [原始来源](https://www.techspot.com/review/1854-total-war-three-kingdoms/)*
 
@@ -214,15 +214,15 @@
 
 **参考图**
 
-![层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视](https://game.info.intel.com/hubfs/05.%2021%20GAP%20Total%20War%20Email/Total%20War%20article/Slide/campaign_map_summer_02.png)
+![层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视](references/02-mountain-ranges.jpg)
 
 *层叠山脉、切割峡谷及纵深；观察山体结构、太阳光和空气透视。 [原始来源](https://game.info.intel.com/gaming-access/total-war-three-kingdoms-faithfully-recreates-an-epic-era-in-chinese-history)*
 
-![秋色山谷与淡化的远山；观察中国山水意境、色彩与大气层次](https://game.info.intel.com/hubfs/05.%2021%20GAP%20Total%20War%20Email/Total%20War%20article/Slide/Campaign_map_ChineseStyle2_Autumn.jpg)
+![秋色山谷与淡化的远山；观察中国山水意境、色彩与大气层次](references/15-landscape-lighting.jpg)
 
 *秋色山谷与淡化的远山；观察中国山水意境、色彩与大气层次。 [原始来源](https://game.info.intel.com/gaming-access/total-war-three-kingdoms-faithfully-recreates-an-epic-era-in-chinese-history)*
 
-![官方战役画面中的黄昏光照、河谷、城镇与战略视角](https://cdn.uc.assets.prezly.com/a219e055-c0fd-49a0-b34c-b098a93c8adf/2532585e5e60d34e9c96.71029236-LuBu_Campaign_Start_1.jpg)
+![官方战役画面中的黄昏光照、河谷、城镇与战略视角](references/16-dusk-campaign.jpg)
 
 *官方战役画面中的黄昏光照、河谷、城镇与战略视角。 [原始来源](https://sega.prezly.com/a-world-betrayed-announced-for-total-war-three-kingdoms)*
 
@@ -234,15 +234,15 @@
 
 **参考图**
 
-![高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次](https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A169%2Ccw%3A933%2Cch%3A525%2Cq%3A80%2Cw%3A933/oTEw2GNqT3u8Giaog8jgb.jpg)
+![高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次](references/01-overview.jpg)
 
 *高空斜俯视下连续的山脉、平原、水系和海岸；观察宏观尺度与空间层次。 [原始来源](https://www.pcgamer.com/new-total-war-three-kingdoms-trailer-debuts-campaign-map/)*
 
-![峰林、河流和城墙建筑群；观察城池的微缩比例和地形适应关系](https://gaming-cdn.com/images/products/4685/screenshot/total-war-three-kingdoms-yellow-turban-rebellion-pc-spiel-steam-europe-wallpaper-5.jpg?v=1738062963)
+![峰林、河流和城墙建筑群；观察城池的微缩比例和地形适应关系](references/10-walled-city.jpg)
 
 *峰林、河流和城墙建筑群；观察城池的微缩比例和地形适应关系。 [原始来源](https://www.instant-gaming.com/de/4685-kaufen-total-war-three-kingdoms-yellow-turban-rebellion-pc-spiel-steam-europe/)*
 
-![官方战役画面中的黄昏光照、河谷、城镇与战略视角](https://cdn.uc.assets.prezly.com/a219e055-c0fd-49a0-b34c-b098a93c8adf/2532585e5e60d34e9c96.71029236-LuBu_Campaign_Start_1.jpg)
+![官方战役画面中的黄昏光照、河谷、城镇与战略视角](references/16-dusk-campaign.jpg)
 
 *官方战役画面中的黄昏光照、河谷、城镇与战略视角。 [原始来源](https://sega.prezly.com/a-world-betrayed-announced-for-total-war-three-kingdoms)*
 
@@ -252,4 +252,4 @@
 
 **反向提示词：** 低多边形卡通风格，塑料玩具质感，机械排列的树木，重复圆锥形山峰，均匀绿色地表，随机分布的地貌，无逻辑断裂河流，违反地势的水系，规则网格农田，过度饱和，现代柏油公路，现代城市，西式中世纪城堡，日本式城堡，悬浮建筑，比例失衡的宫殿，方格地块，六边形地块，平面纸质地图，卫星照片，夸张奇幻造型，过度景深模糊，浓雾遮挡地形，过度锐化，游戏操作界面，水印，文字标签，现有游戏地图布局的直接复刻。
 
-> 图片为原站外链（权利归原作者），非仓库内的可复用游戏资产。如预览失败，打开图片下方的原始来源。
+> 16 张图片均随仓库存储，无需访问外站。来源、分辨率与存档状态见 [图片来源清单](references/SOURCES.md)。图片权利归原权利人，仅作视觉研究参考，不作为可复用游戏资产。

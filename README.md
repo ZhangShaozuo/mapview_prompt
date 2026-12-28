@@ -4,17 +4,19 @@
 >
 > **核心结论：** 以连续三维地形承载自然地理逻辑，以经过适度艺术化压缩的微缩景观表达宏观世界，以具有东方山水意境的美术表现兼顾自然感、沉浸感和战略可读性。
 
+**完整图文提示词：** [PROMPT.md](PROMPT.md)（图片已随仓库存储）。
+
 ## 1. 战略地图的整体观感
 
-![大范围俯视，山脉、水系与海岸](https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A169%2Ccw%3A933%2Cch%3A525%2Cq%3A80%2Cw%3A933/oTEw2GNqT3u8Giaog8jgb.jpg)
+![大范围俯视，山脉、水系与海岸](references/01-overview.jpg)
 
 *图 1：大范围地形俯视。自然山脉、水系、平原与海岸线形成连续地理结构。来源：[PC Gamer 官方引擎预告片报道](https://www.pcgamer.com/new-total-war-three-kingdoms-trailer-debuts-campaign-map/)。*
 
-![秋季山林与山谷](https://cdn.sega.co.uk/mhc-tw/public/styles/3840/public/content/post/image/TW_TECH_16x9_0.jpg.webp?itok=j7Sk0qKJ)
+![秋季山林与山谷](references/04-autumn-terrain.webp)
 
 *图 2：秋季山林。岩壁、森林、道路和河道具有明显的空间层次，远处地貌逐渐融入大气。来源：[Total War 官方图形技术介绍](https://www.totalwar.com/news/three-kingdoms-tech-effects-and-system-specs)。*
 
-![群山与远景光照](https://game.info.intel.com/hubfs/05.%2021%20GAP%20Total%20War%20Email/Total%20War%20article/Slide/campaign_map_summer_02.png)
+![群山与远景光照](references/02-mountain-ranges.jpg)
 
 *图 3：层叠山脉与峡谷，暖色太阳光及远景空气透视强化空间纵深。来源：[Intel 游戏技术介绍](https://game.info.intel.com/gaming-access/total-war-three-kingdoms-faithfully-recreates-an-epic-era-in-chinese-history)。*
 
@@ -42,7 +44,7 @@
 
 ### 3.1 中原平原与大河
 
-![中原河谷与聚落实机画面](https://cdn.mos.cms.futurecdn.net/Mn5NJQsf3g4MB9sa7xo3z4.jpg)
+![中原河谷与聚落实机画面](references/12-central-plains.jpg)
 
 *图 4：洛阳附近的战役地图截图。宽阔河道、低缓地势、农田、城池和道路形成可识别的区域结构。来源：[PC Gamer](https://www.pcgamer.com/total-war-three-kingdoms-mandate-of-heaven-is-a-brief-prelude-with-a-massive-impact/)。*
 
@@ -53,7 +55,7 @@
 
 ### 3.2 巴蜀山地、峡谷与关隘
 
-![汉中山谷与聚落](https://static.actugaming.net/media/2019/01/total-war-three-kingdoms-preview2-illu.jpg)
+![汉中山谷与聚落](references/03-hanzhong-valley.jpg)
 
 *图 5：汉中区域实机画面。山脉、河谷、森林与聚落紧密关联。来源：[ActuGaming 战役模式预览](https://www.actugaming.net/apercu-total-war-three-kingdoms-des-premiers-pas-tres-convaincants-dans-le-mode-campagne-186555/)。*
 
@@ -64,7 +66,7 @@
 
 ### 3.3 南方湿润地貌与古代城池
 
-![峰林、古代城池和蜿蜒河道](https://gaming-cdn.com/images/products/4685/screenshot/total-war-three-kingdoms-yellow-turban-rebellion-pc-spiel-steam-europe-wallpaper-5.jpg?v=1738062963)
+![峰林、古代城池和蜿蜒河道](references/10-walled-city.jpg)
 
 *图 6：峰林之间的微缩聚落。城墙、建筑群、道路和河流在同一视角下均可辨识。来源：[Yellow Turban Rebellion 宣传截图](https://www.instant-gaming.com/de/4685-kaufen-total-war-three-kingdoms-yellow-turban-rebellion-pc-spiel-steam-europe/)。*
 
@@ -75,7 +77,7 @@
 
 ### 3.4 海岸与水系
 
-![海岸线、森林与山地](https://gfn.ru/media/images/screenshot-total-war-three-kin-37cb9d4f.original.jpg)
+![海岸线、森林与山地](references/07-coastline.jpg)
 
 *图 7：海岸区域宣传截图。弯曲海岸、陆地高低变化及植被自然过渡。来源：[GeForce NOW 游戏页面](https://gfn.ru/en/games/total-war-three-kingdoms/)。*
 
@@ -85,7 +87,7 @@
 
 ### 3.5 季节变化
 
-![冬季战役地图](https://i.kinja-img.com/gawker-media/image/upload/s--55fS4IN1--/c_scale%2Cfl_progressive%2Cq_80%2Cw_800/ro6hkfl7zswrrgbgiyvc.jpg)
+![冬季战役地图](references/13-winter-landscape.jpg)
 
 *图 8：冬季北方地区战役地图。寒冷色调、积雪与深色林地形成季节差异。来源：[TechSpot 游戏评测](https://www.techspot.com/review/1854-total-war-three-kingdoms/)。*
 
@@ -97,7 +99,7 @@
 
 ### 3.6 光照、空气透视与战略视角
 
-![黄昏河谷实机画面](https://cdn.uc.assets.prezly.com/a219e055-c0fd-49a0-b34c-b098a93c8adf/2532585e5e60d34e9c96.71029236-LuBu_Campaign_Start_1.jpg)
+![黄昏河谷实机画面](references/16-dusk-campaign.jpg)
 
 *图 9：河谷、城镇及行军单位在暖色光照下形成远近层次。来源：[SEGA《A World Betrayed》官方新闻稿](https://sega.prezly.com/a-world-betrayed-announced-for-total-war-three-kingdoms)。*
 
@@ -190,4 +192,4 @@ Creative Assembly 的官方 ArtStation 作品集明确标注：Greg Smith 负责
 
 ## 8. 说明与版权
 
-本文为公开作品的视觉分析与原创设计提示词，并非原游戏官方建模参数、引擎规格或资产清单。参考图片采用来源站点的外链嵌入，不将商业游戏原图重新上传至本仓库；版权所有权归原权利人。每幅图均附来源入口，若外链因来源站策略变化而无法预览，可打开相应原始页面。官方 ArtStation 页面和个人美术作品集不代表素材可自由商用或直接复用。
+本文为公开作品的视觉分析与原创设计提示词，并非原游戏官方建模参数、引擎规格或资产清单。参考图片以仓库内文件方式展示，版权归原权利人。仅供美术研究与视觉参考，不表示授权将图片作为游戏资产复用。来源及存档状态见 [图片来源清单](references/SOURCES.md)。官方 ArtStation 页面和个人美术作品集不代表素材可自由商用或直接复用。
