@@ -1,0 +1,141 @@
+# 《江山行》历史地理选景册
+
+这份选景册与 [总设计指令](PROMPT.md) 和 [V3 场景指引](V3.md) 配合使用。表中每个名字都要有自己的空间表现。同行地点可以分镜、跨年或相互对照，不表示它们同年存在、彼此相邻，或军队按书写顺序经过。**一行里画好一座城，不能替同行的其他地点交卷。**
+
+## 怎样确定哪些地方必须入图
+
+以陈寿《三国志》六十五卷为主，逐卷纳入改变战局、决定政权存续或迁都、承载重要人物经历、解释民生与交通的地点。包括山、水、原、泽、津、仓、营、城、郡、关、谷道和海路。裴松之注引来的异文、后世地理名称分开登记。仅有籍贯或封号的条目先保留索引，若另有重要事件则升级。域外地区按史载往来保留海岸、通道和方向，不把争议目的地钉死在现代坐标上。
+
+**完成一地的条件**是能从原文找到事件，从历史地理资料判断方位，从无字画面读出地势或人事，最后有同一地点的区域图、识别镜头和出处可查。以下是首批必做目录，仍需逐卷补遗。卷次是查证入口，名称含古今异写、文献简称和少数人群活动区。地形和道具是创作要求，不能据此断言出土过对应实物。
+
+每次扩展都在本册末尾登记「卷次与传名｜原文地名及别称｜年代及事件｜点、线或范围｜相邻水陆关系｜定位依据与分歧｜独有画面｜对应成图｜核验状态」。同地异名合并检索，同名异地独立登记，郡域和治所分开。逐卷登记已覆盖、待补、暂不入图及理由。争议地点保留在地图的相应区域。找不到精确遗址也要交代其历史作用。
+
+## 一　从关中越秦岭，向西争陇右，向南入蜀
+
+| 地点 | 现场要能读出的关系 | 查证卷次 |
+|---|---|---|
+| 长安、渭水、武功、五丈原 | 从关中宽阔河谷望向南部山口。原上驻军能俯瞰河滩，原下耕作者与居民共用田地，远方狭谷是漫长补给线的一端。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[3](https://zh.wikisource.org/wiki/三國志/卷03)、[9](https://zh.wikisource.org/wiki/三國志/卷09)、[35](https://zh.wikisource.org/wiki/三國志/卷35) |
+| 北原、卤城、木门、上邽 | 北原与五丈原隔渭对读。另取 231 年，从卤城退路渐入狭地，转弯后才看见可能居高临下的位置。木门战事正文与注引细节分列。 | [17](https://zh.wikisource.org/wiki/三國志/卷17)、[26](https://zh.wikisource.org/wiki/三國志/卷26)、[35](https://zh.wikisource.org/wiki/三國志/卷35) |
+| 陈仓、散关、武都、下辩（下辨）、河池 | 从渭滨转入西侧山道，辨认城防和谷口的关系。山道分段进入不同流域，切勿把各节点串成一条直路。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[9](https://zh.wikisource.org/wiki/三國志/卷09)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[35](https://zh.wikisource.org/wiki/三國志/卷35) |
+| 褒中、褒口、石门、斜谷、箕谷、骆谷、子午谷 | 先分辨几条南北通道，再分别做河谷折返、越岭和狭口。箕谷的牵制行动与祁山主力分镜。石门据 [汉台区地理资料](https://www.htq.gov.cn/hzshtqzf/zjht/lswh/201607/2ea52170cfa2137d702a25c8df08ba7c.shtml)另核。 | [9](https://zh.wikisource.org/wiki/三國志/卷09)、[28](https://zh.wikisource.org/wiki/三國志/卷28)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[36](https://zh.wikisource.org/wiki/三國志/卷36)、[40](https://zh.wikisource.org/wiki/三國志/卷40)、[43](https://zh.wikisource.org/wiki/三國志/卷43) |
+| 汉中、南郑、阳平关、定军山、沔水 | 把河谷平地留给集结与耕作。沿刘备南渡沔水、移营山前的视线，看清高地怎样改变与夏侯渊军的相对位置。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[9](https://zh.wikisource.org/wiki/三國志/卷09)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[36](https://zh.wikisource.org/wiki/三國志/卷36)、[37](https://zh.wikisource.org/wiki/三國志/卷37) |
+| 汉城、乐城、兴势、阳安口、关城 | 244 年突出山前堵截与后方增援的时间差。263 年另画围城、越过据点与取得储粮，保留两次防御选择的区别。 | [28](https://zh.wikisource.org/wiki/三國志/卷28)、[33](https://zh.wikisource.org/wiki/三國志/卷33)、[43](https://zh.wikisource.org/wiki/三國志/卷43)、[44](https://zh.wikisource.org/wiki/三國志/卷44) |
+| 祁山、西县、上邽、冀城、天水、南安、安定 | 把祁山前线与响应的三个郡域分开。上邽和冀城画出城门开闭影响人员去向，避免把一郡缩成一城。 | [17](https://zh.wikisource.org/wiki/三國志/卷17)、[25](https://zh.wikisource.org/wiki/三國志/卷25)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[44](https://zh.wikisource.org/wiki/三國志/卷44) |
+| 街亭、略阳 | 沿关中通往陇右的不同谷口看援军方向，再落到南山、低地城址和汲水路。略阳相关定位另核，避免与今陕西略阳县混用。 | [17](https://zh.wikisource.org/wiki/三國志/卷17)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[43](https://zh.wikisource.org/wiki/三國志/卷43) |
+| 陇西、狄道、洮水、段谷、沓中、阴平、桥头 | 河岸渡越、围城待援、谷地屯田和退途被截分年表达。桥头在画面中承担争夺归路的功能。 | [22](https://zh.wikisource.org/wiki/三國志/卷22)、[28](https://zh.wikisource.org/wiki/三國志/卷28)、[33](https://zh.wikisource.org/wiki/三國志/卷33)、[44](https://zh.wikisource.org/wiki/三國志/卷44) |
+| 凉州、武威、金城、西平、河西、敦煌、西域 | 绿洲之间保留长距离的干地，水源决定耕作范围。通往域外的道路渐入荒漠，沿线聚落不按固定间距排列。 | [15](https://zh.wikisource.org/wiki/三國志/卷15)、[16](https://zh.wikisource.org/wiki/三國志/卷16)、[18](https://zh.wikisource.org/wiki/三國志/卷18)、[27](https://zh.wikisource.org/wiki/三國志/卷27)、[30](https://zh.wikisource.org/wiki/三國志/卷30) |
+| 白水、白水关、葭萌、汉寿、剑阁、梓潼 | 同一沿线按年代核对旧名，白水关沿线馆舍须注明注引。先见水陆转接，再见山脊封路，过险后缓坡渐开。蜀地汉寿与武陵汉寿分列。 | [28](https://zh.wikisource.org/wiki/三國志/卷28)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[41](https://zh.wikisource.org/wiki/三國志/卷41)、[44](https://zh.wikisource.org/wiki/三國志/卷44) |
+| 江由（江油）、涪、绵竹、雒、成都、郪县 | 从阴平方向翻出险路，视野突然放开到聚落、田地和能展开军阵的通道。江由保留原文写法，雒用蜀地语境。切至郪县，以解除武装的军队收束姜维一线。 | [28](https://zh.wikisource.org/wiki/三國志/卷28)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[33](https://zh.wikisource.org/wiki/三國志/卷33)、[35](https://zh.wikisource.org/wiki/三國志/卷35) |
+| 绵竹、雒城、成都 | 另取刘备入蜀年代。雒城的久攻与成都外围的田渠、仓运形成反差，以围城营垒呈现时间推移。 | [31](https://zh.wikisource.org/wiki/三國志/卷31)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[37](https://zh.wikisource.org/wiki/三國志/卷37) |
+| 阆中、巴西、宕渠、瓦口、江州、巴郡 | 阆中以沿江集结辨识，宕渠用狭道前后不能相救表现张飞与张郃之战，江州用两江交会与转运辨识。 | [17](https://zh.wikisource.org/wiki/三國志/卷17)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[36](https://zh.wikisource.org/wiki/三國志/卷36)、[39](https://zh.wikisource.org/wiki/三國志/卷39)、[41](https://zh.wikisource.org/wiki/三國志/卷41) |
+| 西城、上庸、房陵、魏兴、新城 | 沿汉水支谷辨认山地诸城的相互依赖，展示求援距离和转运困难。行政名称按年代核，不排成同级城镇。 | [3](https://zh.wikisource.org/wiki/三國志/卷03)、[9](https://zh.wikisource.org/wiki/三國志/卷09)、[40](https://zh.wikisource.org/wiki/三國志/卷40)、[45](https://zh.wikisource.org/wiki/三國志/卷45) |
+
+## 二　从洛阳到河北，战场背后有粮道与迁徙
+
+| 地点 | 现场要能读出的关系 | 查证卷次 |
+|---|---|---|
+| 洛阳、雒阳、孟津、河阳、成皋、荥阳、汴水 | 同城分迁都前后、曹魏重建等时期。黄河渡口、北面高地、东面出入的陆路分别入景，避免把后世洛阳城套入。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[3](https://zh.wikisource.org/wiki/三國志/卷03)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[12](https://zh.wikisource.org/wiki/三國志/卷12)、[31](https://zh.wikisource.org/wiki/三國志/卷31)、[46](https://zh.wikisource.org/wiki/三國志/卷46) |
+| 高平陵、洛水浮桥、武库 | 车驾出城之后改从城内看武库与桥头。先看仪仗远去，回望时只剩一处过水通道被守住，表现 249 年政变中的内外分隔。 | [4](https://zh.wikisource.org/wiki/三國志/卷04)、[9](https://zh.wikisource.org/wiki/三國志/卷09)、[28](https://zh.wikisource.org/wiki/三國志/卷28) |
+| 阳人、鲁阳、岘山 | 前两地表现讨董时前线与后方供粮的距离，岘山另拍临襄阳山林中视线突然受阻。 | [6](https://zh.wikisource.org/wiki/三國志/卷06)、[46](https://zh.wikisource.org/wiki/三國志/卷46) |
+| 函谷关、弘农、陕、华阴、潼关、蒲坂津、河东 | 沿河山夹峙的关道压缩队列，再拉远看渡河绕行。区分不同时期的函谷关。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[10](https://zh.wikisource.org/wiki/三國志/卷10)、[18](https://zh.wikisource.org/wiki/三國志/卷18) |
+| 长安、郿、安邑、曹阳、许、许昌 | 分镜表现郿地积储、天子东归沿途的困顿、许地的朝廷与郊外屯田。许与许昌按时代切换。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[2](https://zh.wikisource.org/wiki/三國志/卷02)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[10](https://zh.wikisource.org/wiki/三國志/卷10)、[16](https://zh.wikisource.org/wiki/三國志/卷16) |
+| 酸枣、陈留、封丘、濮阳、鄄城、范、东阿、定陶 | 从联军聚集的营地看到后来兖州争夺，三处支点分置，留下田地与堤路之间的回旋空间。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[7](https://zh.wikisource.org/wiki/三國志/卷07)、[10](https://zh.wikisource.org/wiki/三國志/卷10)、[14](https://zh.wikisource.org/wiki/三國志/卷14)、[18](https://zh.wikisource.org/wiki/三國志/卷18) |
+| 黎阳、白马、延津、官渡、乌巢、故市、阳武 | 渡口有船和坡岸，官渡有相持工事，储粮另在后方，夜行小队路线与日间车辙形成反差。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[10](https://zh.wikisource.org/wiki/三國志/卷10)、[17](https://zh.wikisource.org/wiki/三國志/卷17) |
+| 邺、漳水、铜爵台（铜雀台）、仓亭、邯郸、西门豹祠 | 低地引水围城与后来营建台榭分年表现。漳水古道另核，台榭不得提前进入袁绍时代。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[10](https://zh.wikisource.org/wiki/三國志/卷10)、[12](https://zh.wikisource.org/wiki/三國志/卷12)、[19](https://zh.wikisource.org/wiki/三國志/卷19) |
+| 冀州、界桥、易京、易水、南皮、中山、常山、勃海（渤海郡） | 平野突出骑兵活动余地。易京用多重防线和隔绝感辨识。渤海郡与海面分开。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[11](https://zh.wikisource.org/wiki/三國志/卷11)、[12](https://zh.wikisource.org/wiki/三國志/卷12) |
+| 并州、晋阳、壶关、上党、太原、平阳、西河 | 从盆地观察山口如何控制出入，沿谷地安置坞聚与耕地，留出向河东延展的道路。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[13](https://zh.wikisource.org/wiki/三國志/卷13)、[23](https://zh.wikisource.org/wiki/三國志/卷23) |
+| 幽州、蓟、涿郡、涿县、范阳、广阳、右北平 | 郡县层级可分，涿地以乡里道路、住户和集市进入刘备早年经历，北行后聚落逐渐稀疏。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[24](https://zh.wikisource.org/wiki/三國志/卷24)、[30](https://zh.wikisource.org/wiki/三國志/卷30)、[32](https://zh.wikisource.org/wiki/三國志/卷32) |
+| 无终、卢龙塞、白狼山、柳城、辽西、乌丸 | 雨季低道积水，另一路从塞口穿越山地。山前突然展开的视野解释遭遇，族名用活动范围表达。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[11](https://zh.wikisource.org/wiki/三國志/卷11)、[14](https://zh.wikisource.org/wiki/三國志/卷14)、[17](https://zh.wikisource.org/wiki/三國志/卷17)、[30](https://zh.wikisource.org/wiki/三國志/卷30) |
+| 辽东、襄平、辽水、辽隧、玄菟、乐浪、带方、丸都 | 沿河看围城受涨水影响，再用山城、郡治和渡海出发地分清东北各类据点。 | [3](https://zh.wikisource.org/wiki/三國志/卷03)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[28](https://zh.wikisource.org/wiki/三國志/卷28)、[30](https://zh.wikisource.org/wiki/三國志/卷30) |
+| 青州、平原、北海、剧、都昌、东莱、临菑（临淄）、琅邪 | 画出受围城邑与求援路的关系，滨海地区保留舟行、避乱与内陆农耕的交界。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[11](https://zh.wikisource.org/wiki/三國志/卷11)、[19](https://zh.wikisource.org/wiki/三國志/卷19)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[49](https://zh.wikisource.org/wiki/三國志/卷49) |
+| 徐州、彭城、下邳、白门楼、小沛、郯、广陵、淮阴、泗水、沂水 | 下邳要看到水道、城根和积水扩散，彭城与小沛分别承接陆路，广陵临江面向江南。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[7](https://zh.wikisource.org/wiki/三國志/卷07)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[14](https://zh.wikisource.org/wiki/三國志/卷14)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[34](https://zh.wikisource.org/wiki/三國志/卷34)、[52](https://zh.wikisource.org/wiki/三國志/卷52) |
+| 谯、汝南、颍川、阳翟、颍阴、汝阳、汝阴、陈、寿春 | 家乡、士人往来、宗室封地与屯田分开选景。封国按所属范围与年份表达，不凭封号增建宫殿。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[5](https://zh.wikisource.org/wiki/三國志/卷05)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[10](https://zh.wikisource.org/wiki/三國志/卷10)、[19](https://zh.wikisource.org/wiki/三國志/卷19)、[20](https://zh.wikisource.org/wiki/三國志/卷20)、[23](https://zh.wikisource.org/wiki/三國志/卷23)、[29](https://zh.wikisource.org/wiki/三國志/卷29) |
+| 钜鹿、广宗、长社、宛、南阳 | 黄巾起事范围按战区分镜。长社火攻与草野的关系须补查《后汉书·皇甫嵩传》。宛城画出盆地中道路汇合及城外营区。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[6](https://zh.wikisource.org/wiki/三國志/卷06)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[13](https://zh.wikisource.org/wiki/三國志/卷13)、[18](https://zh.wikisource.org/wiki/三國志/卷18)、[46](https://zh.wikisource.org/wiki/三國志/卷46) |
+
+## 三　荆襄与长江，水面会改变陆地上的胜负
+
+| 地点 | 现场要能读出的关系 | 查证卷次 |
+|---|---|---|
+| 南阳、宛城、淯水、博望、叶、新野 | 城外营地怎样渡水撤退、狭路如何限制追兵分镜呈现。博望依据先主传和李典传，不把小说情节搬入。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[8](https://zh.wikisource.org/wiki/三國志/卷08)、[18](https://zh.wikisource.org/wiki/三國志/卷18)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[35](https://zh.wikisource.org/wiki/三國志/卷35) |
+| 襄阳、樊城、汉水、樊北、偃城 | 先画隔水对城，再画 219 年水涨后高地变岛、舟师抵城、增援者寻找仍能通行的陆路。 | [9](https://zh.wikisource.org/wiki/三國志/卷09)、[17](https://zh.wikisource.org/wiki/三國志/卷17)、[18](https://zh.wikisource.org/wiki/三國志/卷18)、[36](https://zh.wikisource.org/wiki/三國志/卷36) |
+| 隆中、南阳、襄阳 | 茅庐周边先有能养人的耕地与进城道路。分别核对郡名与注引地望，不用后建祠庙替代居住地。 | [35](https://zh.wikisource.org/wiki/三國志/卷35)、[37](https://zh.wikisource.org/wiki/三國志/卷37) |
+| 当阳、长坂、汉津、夏口、江陵 | 人群、辎重和轻骑有不同的通行速度。桥水阻隔、通向渡口的去路与江陵储备分别表现。 | [32](https://zh.wikisource.org/wiki/三國志/卷32)、[36](https://zh.wikisource.org/wiki/三國志/卷36)、[54](https://zh.wikisource.org/wiki/三國志/卷54) |
+| 江夏、沙羡、沔口、樊口、鄂、武昌 | 从支流出大江时视野放开。用船队停靠与补给说明会师条件，孙吴武昌据时代核为鄂地，不照搬今天武汉市武昌区。 | [32](https://zh.wikisource.org/wiki/三國志/卷32)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[55](https://zh.wikisource.org/wiki/三國志/卷55) |
+| 赤壁、乌林、华容、巴丘 | 以两岸、退路与舟陆转换为中心。先给风向、停泊密度、岸边营地，再看撤离困难。不同记载和战址说法分列，华容泥泞情节标注引书。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[55](https://zh.wikisource.org/wiki/三國志/卷55) |
+| 江陵、公安、油江口、南郡、陆口、寻阳 | 江陵画出仓储与内河交通，公安突出隔江驻军，陆口和寻阳揭示下游警戒方向。按年代查别称和迁移。 | [32](https://zh.wikisource.org/wiki/三國志/卷32)、[36](https://zh.wikisource.org/wiki/三國志/卷36)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[55](https://zh.wikisource.org/wiki/三國志/卷55) |
+| 麦城、临沮、章乡、夹石 | 低地孤城外有西走小径，谷口几处出口逐渐收紧。区分关羽出走、被截、遇害等记载与具体地点争议。 | [36](https://zh.wikisource.org/wiki/三國志/卷36)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[55](https://zh.wikisource.org/wiki/三國志/卷55) |
+| 秭归、巫、夷陵、夷道、猇亭、马鞍山、白帝、永安 | 顺江看夹岸台地段段分隔营地，再逆向看退路。山间林木、狭岸、舟陆失联应在起火前看清。 | [32](https://zh.wikisource.org/wiki/三國志/卷32)、[43](https://zh.wikisource.org/wiki/三國志/卷43)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[58](https://zh.wikisource.org/wiki/三國志/卷58) |
+| 西陵、江陵、乐乡、建平、当阳 | 分开表现陆抗救西陵时对上游、堰水与江陵方向的权衡，以及晋军顺江东下时沿江防守的纵深。 | [48](https://zh.wikisource.org/wiki/三國志/卷48)、[58](https://zh.wikisource.org/wiki/三國志/卷58)、[61](https://zh.wikisource.org/wiki/三國志/卷61)、[65](https://zh.wikisource.org/wiki/三國志/卷65) |
+| 长沙、临湘、武陵、零陵、桂阳、益阳、湘水、巴陵 | 从湖汊转换到南部河谷，湘水两岸的对峙能看出渡口和水陆营地的距离。湖岸随时期复核。 | [22](https://zh.wikisource.org/wiki/三國志/卷22)、[32](https://zh.wikisource.org/wiki/三國志/卷32)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[55](https://zh.wikisource.org/wiki/三國志/卷55) |
+| 武陵汉寿、五溪、临沅 | 支流向山地分散，村落随坡地与水源出现。解释地方往来和动员距离，避免把整个地区画成无人密林。 | [32](https://zh.wikisource.org/wiki/三國志/卷32)、[39](https://zh.wikisource.org/wiki/三國志/卷39)、[40](https://zh.wikisource.org/wiki/三國志/卷40)、[43](https://zh.wikisource.org/wiki/三國志/卷43)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[56](https://zh.wikisource.org/wiki/三國志/卷56)、[58](https://zh.wikisource.org/wiki/三國志/卷58)、[61](https://zh.wikisource.org/wiki/三國志/卷61) |
+
+## 四　江淮与江东，城、堤、港和水军各有轮廓
+
+| 地点 | 现场要能读出的关系 | 查证卷次 |
+|---|---|---|
+| 合肥、逍遥津、津桥、合肥新城、巢湖 | 215 年由城前空地退到窄桥，追兵逼近时桥南与桥北不能相互支援。满宠迁新城另选年份，远离船只可到之处。 | [17](https://zh.wikisource.org/wiki/三國志/卷17)、[18](https://zh.wikisource.org/wiki/三國志/卷18)、[26](https://zh.wikisource.org/wiki/三國志/卷26)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[55](https://zh.wikisource.org/wiki/三國志/卷55) |
+| 濡须口、濡须坞、东关、东兴、东兴堤 | 江湖之间看水口、堤、两端城垒与可登陆处。冬季场景保留坡泥和风雪，勿把整个长江画成冰封。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[48](https://zh.wikisource.org/wiki/三國志/卷48)、[55](https://zh.wikisource.org/wiki/三國志/卷55)、[56](https://zh.wikisource.org/wiki/三國志/卷56)、[64](https://zh.wikisource.org/wiki/三國志/卷64) |
+| 寿春、芍陂、淮水、项、乐嘉、丘头 | 城外灌溉、水运、围垒和援军通道互相制约。淮南三次军事变局分开复原，不共用同一围城。 | [4](https://zh.wikisource.org/wiki/三國志/卷04)、[15](https://zh.wikisource.org/wiki/三國志/卷15)、[26](https://zh.wikisource.org/wiki/三國志/卷26)、[28](https://zh.wikisource.org/wiki/三國志/卷28)、[64](https://zh.wikisource.org/wiki/三國志/卷64) |
+| 广陵、江都、淮阴、泗口、洞口、徐陵 | 不同水位影响舟行与横渡，渡口对岸留出集结余地。洞口等确址先考证，切勿由现代同名县直接定位。 | [2](https://zh.wikisource.org/wiki/三國志/卷02)、[9](https://zh.wikisource.org/wiki/三國志/卷09)、[14](https://zh.wikisource.org/wiki/三國志/卷14)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[52](https://zh.wikisource.org/wiki/三國志/卷52)、[55](https://zh.wikisource.org/wiki/三國志/卷55)、[56](https://zh.wikisource.org/wiki/三國志/卷56) |
+| 石亭、夹石、皖口 | 周鲂诱敌后，回看深入陆地的魏军为何担心归路被截。此处夹石与关羽退路的夹石不能合并。 | [9](https://zh.wikisource.org/wiki/三國志/卷09)、[26](https://zh.wikisource.org/wiki/三國志/卷26)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[60](https://zh.wikisource.org/wiki/三國志/卷60) |
+| 庐江、皖城、舒、居巢、寻阳、柴桑、皖口 | 以雨水、沿河突进、粮储和江面船队表现取皖与水陆转运。舒地的宅第、粮仓另讲周瑜和鲁肃。 | [47](https://zh.wikisource.org/wiki/三國志/卷47)、[54](https://zh.wikisource.org/wiki/三國志/卷54)、[55](https://zh.wikisource.org/wiki/三國志/卷55)、[56](https://zh.wikisource.org/wiki/三國志/卷56) |
+| 牛渚、石头、秣陵、建业、横江、当利 | 江岸岩矶、渡船靠泊、入城水口与都城腹地分层。孙策渡江与孙权建都分年，建业不用明城墙。 | [46](https://zh.wikisource.org/wiki/三國志/卷46)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[49](https://zh.wikisource.org/wiki/三國志/卷49)、[53](https://zh.wikisource.org/wiki/三國志/卷53)、[60](https://zh.wikisource.org/wiki/三國志/卷60) |
+| 丹徒、曲阿、吴、吴郡、阳羡、毗陵、无锡 | 沿江据点转入内河平野，舟行进出聚落，湖田间的路桥渐密。郡与县同名时区分范围。 | [46](https://zh.wikisource.org/wiki/三國志/卷46)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[49](https://zh.wikisource.org/wiki/三國志/卷49)、[51](https://zh.wikisource.org/wiki/三國志/卷51)、[52](https://zh.wikisource.org/wiki/三國志/卷52)、[56](https://zh.wikisource.org/wiki/三國志/卷56) |
+| 会稽、山阴、固陵、钱唐、富春、余姚、上虞、临海 | 钱唐江两岸的渡运、山阴城外水网、向东入海的山口各占一镜。钱唐保留时代写法。 | [13](https://zh.wikisource.org/wiki/三國志/卷13)、[46](https://zh.wikisource.org/wiki/三國志/卷46)、[50](https://zh.wikisource.org/wiki/三國志/卷50)、[51](https://zh.wikisource.org/wiki/三國志/卷51)、[57](https://zh.wikisource.org/wiki/三國志/卷57)、[63](https://zh.wikisource.org/wiki/三國志/卷63) |
+| 丹杨、歙、黟、山越、新都、建安、会稽南部 | 山道尽头看见可耕谷地和聚居点，表现隔岭往来困难。山越按史料中的人群活动范围处理。 | [47](https://zh.wikisource.org/wiki/三國志/卷47)、[48](https://zh.wikisource.org/wiki/三國志/卷48)、[58](https://zh.wikisource.org/wiki/三國志/卷58)、[60](https://zh.wikisource.org/wiki/三國志/卷60)、[64](https://zh.wikisource.org/wiki/三國志/卷64) |
+| 豫章、南昌、鄱阳、彭泽、海昏、庐陵、临川 | 从江边水口深入支流腹地，汛期低地漫水。分别核准湖盆古岸线和郡县设立年代。 | [46](https://zh.wikisource.org/wiki/三國志/卷46)、[47](https://zh.wikisource.org/wiki/三國志/卷47)、[49](https://zh.wikisource.org/wiki/三國志/卷49)、[57](https://zh.wikisource.org/wiki/三國志/卷57)、[60](https://zh.wikisource.org/wiki/三國志/卷60) |
+| 建业、石头、牛渚、江陵 | 吴末沿江分段布防，远景来舟与近景开城分镜。别把多个年份的防具、营寨和残骸永久叠放。 | [48](https://zh.wikisource.org/wiki/三國志/卷48)、[58](https://zh.wikisource.org/wiki/三國志/卷58)、[65](https://zh.wikisource.org/wiki/三國志/卷65) |
+
+## 五　南中、交州与海上交往也属于这幅地图
+
+| 地点 | 现场要能读出的关系 | 查证卷次 |
+|---|---|---|
+| 越巂、安上、卑水、旄牛、台登、定莋、泸水 | 高差、渡口与暑湿共同制约南行。以旄牛旧道和绕行安上的差别表现重通道路的意义。沿河有居民、粮源与地方往来。泸水渡点有疑时呈现河段。 | [33](https://zh.wikisource.org/wiki/三國志/卷33)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[41](https://zh.wikisource.org/wiki/三國志/卷41)、[43](https://zh.wikisource.org/wiki/三國志/卷43) |
+| 益州郡、建宁、滇池、味县、永昌、云南、牂牁 | 先读盆地农田，再读相隔的山岭。辨认郡名变迁、地方势力与远距离传递消息的困难，避免以现代省界着色。 | [33](https://zh.wikisource.org/wiki/三國志/卷33)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[41](https://zh.wikisource.org/wiki/三國志/卷41)、[43](https://zh.wikisource.org/wiki/三國志/卷43)、[45](https://zh.wikisource.org/wiki/三國志/卷45) |
+| 巴东、鱼复、涪陵、武陵 | 用江峡与支谷分别交代守峡、入山和沿江转运的条件。鱼复与永安按年代对读。 | [32](https://zh.wikisource.org/wiki/三國志/卷32)、[33](https://zh.wikisource.org/wiki/三國志/卷33)、[39](https://zh.wikisource.org/wiki/三國志/卷39)、[41](https://zh.wikisource.org/wiki/三國志/卷41)、[43](https://zh.wikisource.org/wiki/三國志/卷43)、[49](https://zh.wikisource.org/wiki/三國志/卷49) |
+| 交州、交阯、龙编、苍梧、广信、南海、番禺、合浦、郁林 | 内河转海路时船只、货场、淡水补给地点随之改变。突出士燮与步骘相关的地方治理和远行，郡治多说并存时标范围。 | [47](https://zh.wikisource.org/wiki/三國志/卷47)、[49](https://zh.wikisource.org/wiki/三國志/卷49)、[52](https://zh.wikisource.org/wiki/三國志/卷52)、[60](https://zh.wikisource.org/wiki/三國志/卷60)、[61](https://zh.wikisource.org/wiki/三國志/卷61) |
+| 九真、日南、朱崖、夷洲、亶洲 | 郡域与未定岛屿分级，远航从可核的出发海岸逐渐进入不确定海域，不替古名强配现代岛屿。 | [47](https://zh.wikisource.org/wiki/三國志/卷47)、[48](https://zh.wikisource.org/wiki/三國志/卷48)、[60](https://zh.wikisource.org/wiki/三國志/卷60)、[61](https://zh.wikisource.org/wiki/三國志/卷61) |
+| 辽东、带方、韩、倭、对马国、一大国、邪马壹国、夫余、高句丽、挹娄、东沃沮 | 海路看分段渡海及停靠条件，陆路看山川阻隔和沿途聚居。按卷三十原文记录异名，不把争议行程画成唯一精确航线。 | [8](https://zh.wikisource.org/wiki/三國志/卷08)、[28](https://zh.wikisource.org/wiki/三國志/卷28)、[30](https://zh.wikisource.org/wiki/三國志/卷30)、[47](https://zh.wikisource.org/wiki/三國志/卷47) |
+
+## 六　让人记住时代的日常景象
+
+| 地点 | 现场要能读出的关系 | 查证卷次 |
+|---|---|---|
+| 定军山、沔阳 | 先有 219 年山地争夺，另看 234 年后朴素墓地，再单独核对 263 年立庙。葬地、祭祀和战场的相对位置留有距离。 | [33](https://zh.wikisource.org/wiki/三國志/卷33)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[36](https://zh.wikisource.org/wiki/三國志/卷36) |
+| 许下、陈留、淮南、芍陂、茹陂、七门、吴塘 | 军屯、民屯和地方水利分场。干涸支渠、修补过的渠岸、由村路接向仓场的车辙交代粮秣来源。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[15](https://zh.wikisource.org/wiki/三國志/卷15)、[16](https://zh.wikisource.org/wiki/三國志/卷16) |
+| 邺、铜爵台（铜雀台）、东阿、陈、洛阳 | 曹植不同人生阶段的活动和封地分开。由宴游的开阔高台切到离城车马，避免把诗赋意象当作建筑图纸。 | [1](https://zh.wikisource.org/wiki/三國志/卷01)、[19](https://zh.wikisource.org/wiki/三國志/卷19)、[21](https://zh.wikisource.org/wiki/三國志/卷21) |
+| 徐州、青州、辽东、北海 | 从避乱者离乡、渡海或远行的选择表现士人流徙，取管宁等传分别核路，不能将所有人画进同一支队伍。 | [11](https://zh.wikisource.org/wiki/三國志/卷11)、[12](https://zh.wikisource.org/wiki/三國志/卷12)、[13](https://zh.wikisource.org/wiki/三國志/卷13)、[21](https://zh.wikisource.org/wiki/三國志/卷21) |
+| 成都、都江堰相关灌区、蜀郡、犍为、南中 | 从灌溉农田到手工业聚落和南方物产转运，查清各自年代。后世水工设施的外观和现代景区均不得照搬。 | [31](https://zh.wikisource.org/wiki/三國志/卷31)、[35](https://zh.wikisource.org/wiki/三國志/卷35)、[38](https://zh.wikisource.org/wiki/三國志/卷38)、[39](https://zh.wikisource.org/wiki/三國志/卷39)、[41](https://zh.wikisource.org/wiki/三國志/卷41)、[42](https://zh.wikisource.org/wiki/三國志/卷42) |
+| 江州、涪、汉中、汉水（沔水） | 以蒋琬拟造船东下的计划对照山地陆运。未实际展开的方案只入考据对读，不能留下已出征的现场。 | [44](https://zh.wikisource.org/wiki/三國志/卷44)、[45](https://zh.wikisource.org/wiki/三國志/卷45) |
+| 交阯、合浦、南海、建业 | 以士燮遣使所涉物产与贡运组织码头景象，陈列规模控制在一艘船可见的装卸过程，不虚构具体使团航迹。 | [47](https://zh.wikisource.org/wiki/三國志/卷47)、[49](https://zh.wikisource.org/wiki/三國志/卷49)、[52](https://zh.wikisource.org/wiki/三國志/卷52)、[60](https://zh.wikisource.org/wiki/三國志/卷60) |
+
+## 复核与补遗
+
+卷号链接指向《三国志》维基文库点校文本。检索时同时读上下文，区分正文与裴注，重要异文另对校本。举例来说，卷十七“略阳”另有后一次战事，不能凭同传出现就认作街亭确址。卷三十海路有“一大”与“一支”、“壹”与“台”等异文。卷三十五的“渡泸”不指明一座桥。古籍中的距离先保留原单位，勿直接换作今日公路里程。
+
+| 需要另核的关系 | 取证与表现 |
+|---|---|
+| 同名与异名 | 分开核对吴地与蜀地的永安、武陵与蜀地的汉寿、两处夹石、两处故市、江夏郡与治所。铜爵台、临菑等同时保留常用检索名。 |
+| 地貌底图 | 对照谭其骧主编《中国历史地图集》第二册东汉图组与第三册三国图组，并用 [中国历史地理信息系统](https://chgis.fas.harvard.edu/pages/database/) 核名称和存续时间。逐地记录所用图幅与年代。地名库的一个点不提供城墙边界。 |
+| 河湖变迁 | 参阅[黄河中下游环境变迁研究](https://www.resci.cn/article/2020/1007-7588/1007-7588-42-1-3.shtml)与[江汉平原古湖沼研究介绍](https://voice.cug.edu.cn/info/1006/28687.htm)。黄河下游、江汉平原、淮泗与滨海地带分别复核。不得直接套用现代水库、堤坝、黄河入海口与海岸线。 |
+| 城址年代 | 先看[钱国祥关于汉魏洛阳故城的考古研究](https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html)。同址叠压的宫城、街道、城墙须按时期取舍。其他城市逐城补考古依据，不能由洛阳类推定型。 |
+| 争议地点 | 街亭、赤壁、隆中、华容退路、阴平沿线、海外行程分别登记候选范围、支持与反对依据。确址不明时只呈现有依据的空间关系，候选方案各自成图。 |
+
+### 已有示范与待补的记录
+
+| 地点和年代 | 文本依据 | 可采用的空间关系 | 尚须补证 | 进度 |
+|---|---|---|---|---|
+| 街亭，228 | 卷十七、三十五、四十三 | 陇右前军、南山、低处城与取水路 | 确址、营位、水源 | 已写分镜，待定位复核与成图 |
+| 褒斜通道，234 | 卷三十五、四十 | 两侧河谷、越岭、阁道与渭南驻军 | 具体断点与栈道形制 | 已写分镜，待踏勘资料与成图 |
+| 剑阁，263 | 卷二十八、四十四 | 正面隘口与阴平迂回各有代价 | 守具、分营与逐段路迹 | 已写分镜，待局部地貌图与成图 |
+| 定军山，219 至 263 | 卷三十二、三十五 | 战场、墓地与沔阳祭祀分时表现 | 墓庙相对位置、山前视线 | 后续选景，未成图 |
+
+### 逐卷查漏入口
+
+以下链接覆盖六十五卷，供逐卷回查。目录中的少数背景地貌和后世通名需查地理资料。卷号不表示同一行的每个名称都有同字原文。尚未逐条核定古址、完成复原或完成全书专名校勘。
+
+- **魏书**　[1](https://zh.wikisource.org/wiki/三國志/卷01) · [2](https://zh.wikisource.org/wiki/三國志/卷02) · [3](https://zh.wikisource.org/wiki/三國志/卷03) · [4](https://zh.wikisource.org/wiki/三國志/卷04) · [5](https://zh.wikisource.org/wiki/三國志/卷05) · [6](https://zh.wikisource.org/wiki/三國志/卷06) · [7](https://zh.wikisource.org/wiki/三國志/卷07) · [8](https://zh.wikisource.org/wiki/三國志/卷08) · [9](https://zh.wikisource.org/wiki/三國志/卷09) · [10](https://zh.wikisource.org/wiki/三國志/卷10) · [11](https://zh.wikisource.org/wiki/三國志/卷11) · [12](https://zh.wikisource.org/wiki/三國志/卷12) · [13](https://zh.wikisource.org/wiki/三國志/卷13) · [14](https://zh.wikisource.org/wiki/三國志/卷14) · [15](https://zh.wikisource.org/wiki/三國志/卷15) · [16](https://zh.wikisource.org/wiki/三國志/卷16) · [17](https://zh.wikisource.org/wiki/三國志/卷17) · [18](https://zh.wikisource.org/wiki/三國志/卷18) · [19](https://zh.wikisource.org/wiki/三國志/卷19) · [20](https://zh.wikisource.org/wiki/三國志/卷20) · [21](https://zh.wikisource.org/wiki/三國志/卷21) · [22](https://zh.wikisource.org/wiki/三國志/卷22) · [23](https://zh.wikisource.org/wiki/三國志/卷23) · [24](https://zh.wikisource.org/wiki/三國志/卷24) · [25](https://zh.wikisource.org/wiki/三國志/卷25) · [26](https://zh.wikisource.org/wiki/三國志/卷26) · [27](https://zh.wikisource.org/wiki/三國志/卷27) · [28](https://zh.wikisource.org/wiki/三國志/卷28) · [29](https://zh.wikisource.org/wiki/三國志/卷29) · [30](https://zh.wikisource.org/wiki/三國志/卷30)
+- **蜀书**　[31](https://zh.wikisource.org/wiki/三國志/卷31) · [32](https://zh.wikisource.org/wiki/三國志/卷32) · [33](https://zh.wikisource.org/wiki/三國志/卷33) · [34](https://zh.wikisource.org/wiki/三國志/卷34) · [35](https://zh.wikisource.org/wiki/三國志/卷35) · [36](https://zh.wikisource.org/wiki/三國志/卷36) · [37](https://zh.wikisource.org/wiki/三國志/卷37) · [38](https://zh.wikisource.org/wiki/三國志/卷38) · [39](https://zh.wikisource.org/wiki/三國志/卷39) · [40](https://zh.wikisource.org/wiki/三國志/卷40) · [41](https://zh.wikisource.org/wiki/三國志/卷41) · [42](https://zh.wikisource.org/wiki/三國志/卷42) · [43](https://zh.wikisource.org/wiki/三國志/卷43) · [44](https://zh.wikisource.org/wiki/三國志/卷44) · [45](https://zh.wikisource.org/wiki/三國志/卷45)
+- **吴书**　[46](https://zh.wikisource.org/wiki/三國志/卷46) · [47](https://zh.wikisource.org/wiki/三國志/卷47) · [48](https://zh.wikisource.org/wiki/三國志/卷48) · [49](https://zh.wikisource.org/wiki/三國志/卷49) · [50](https://zh.wikisource.org/wiki/三國志/卷50) · [51](https://zh.wikisource.org/wiki/三國志/卷51) · [52](https://zh.wikisource.org/wiki/三國志/卷52) · [53](https://zh.wikisource.org/wiki/三國志/卷53) · [54](https://zh.wikisource.org/wiki/三國志/卷54) · [55](https://zh.wikisource.org/wiki/三國志/卷55) · [56](https://zh.wikisource.org/wiki/三國志/卷56) · [57](https://zh.wikisource.org/wiki/三國志/卷57) · [58](https://zh.wikisource.org/wiki/三國志/卷58) · [59](https://zh.wikisource.org/wiki/三國志/卷59) · [60](https://zh.wikisource.org/wiki/三國志/卷60) · [61](https://zh.wikisource.org/wiki/三國志/卷61) · [62](https://zh.wikisource.org/wiki/三國志/卷62) · [63](https://zh.wikisource.org/wiki/三國志/卷63) · [64](https://zh.wikisource.org/wiki/三國志/卷64) · [65](https://zh.wikisource.org/wiki/三國志/卷65)
+
+每轮记录新补地名、原有条目更新与未决问题。只核过名称的条目不得算作完成选景，只有总览图的区域不得算作所有名胜均已体现。
