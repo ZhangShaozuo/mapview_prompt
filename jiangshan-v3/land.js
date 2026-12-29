@@ -1,0 +1,280 @@
+'use strict';
+// All horizontal coordinates are in the x,z plane. +z points south.
+const {sin,cos,abs,min,max,floor,ceil,round,sqrt,hypot,PI,exp,pow,atan2}=Math;
+const sat=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t;
+function ease(a,b,x){let t=sat((x-a)/(b-a));return t*t*(3-2*t)}
+let seed=193;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const range=(l,h)=>mix(l,h,rand()),pick=a=>a[floor(rand()*a.length)];
+const table=Float32Array.from({length:65536},()=>rand()*2-1);
+function n(x,z,mask=255){
+  const i=floor(x),j=floor(z);
+  let a=x-i,b=z-j;
+  a*=a*(3-2*a);b*=b*(3-2*b);
+  const l=i&mask,r=(i+1)&mask,t=(j&mask)<<8,d=((j+1)&mask)<<8;
+  return mix(mix(table[t+l],table[t+r],a),mix(table[d+l],table[d+r],a),b);
+}
+function fb(x,z){
+  return n(x,z)*.58+n(z*2.08+53,-x*2.08)*.26+n(x*4.4,z*4.4+11)*.11+n(z*9.2,x*9.2)*.05;
+}
+// Interpolate a route through surveyed points, retaining the local width.
+function curve(points,step,emit){
+  let prev=points[0];
+  for(let i=0;i<points.length-1;i++){
+    let a=points[max(0,i-1)],b=points[i],c=points[i+1],d=points[min(points.length-1,i+2)];
+    let count=ceil(hypot(c[0]-b[0],c[1]-b[1])/step);
+    for(let s=1;s<=count;s++){
+      let f=s/count;
+      let p=b.map((v,j)=>v+.5*f*(c[j]-a[j]+f*(2*a[j]-5*v+4*c[j]-d[j]+f*(3*(v-c[j])+d[j]-a[j]))));
+      emit(prev,p);prev=p;
+    }
+  }
+}
+const X=128,Z=96,S=6,W=2*X*S+1,H=2*Z*S+1,N=W*H;
+const grid=()=>new Float32Array(N),byteMap=()=>new Uint8Array(N*4);
+const height=grid(),water=grid().fill(80),road=grid().fill(80),grade=grid().fill(80),
+      pad=grid().fill(80),mount=grid(),maps=byteMap(),hydro=byteMap(),fields=byteMap();
+const ix=x=>round((x+X)*S), iz=z=>round((z+Z)*S), at=(x,z)=>ix(x)+iz(z)*W;
+function sample(data,x,z){
+  const u=min(W-1.001,max(0,(x+X)*S)),v=min(H-1.001,max(0,(z+Z)*S));
+  let a=floor(u),b=floor(v),i=a+b*W;
+  return mix(mix(data[i],data[i+1],u-a),mix(data[i+W],data[i+W+1],u-a),v-b);
+}
+const ground=(x,z)=>sample(height,x,z);
+function area(x,z,rx,rz,fn){
+  let x0=max(0,ix(x-rx)),x1=min(W-1,ix(x+rx)),z0=max(0,iz(z-rz)),z1=min(H-1,iz(z+rz));
+  for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++)fn(j*W+i,i/S-X-x,j/S-Z-z);
+}
+function strip(a,b,width,margin,fn){
+  let [x,z]=a,dx=b[0]-x,dz=b[1]-z,len=hypot(dx,dz),m=margin+width;
+  area(x+dx*.5,z+dz*.5,abs(dx)*.5+m,abs(dz)*.5+m,(i,u,v)=>{
+    let t=sat((dx*u+dz*v)/(len*len)),p=u-t*dx,q=v-t*dz;
+    let dist=sqrt(p*p+q*q);
+    if(dist<=m)fn(i,dist,t,dx/len,dz/len);
+  });
+}
+const rivers=[];
+function river(silt,...pts){
+  rivers.push(pts);
+  curve(pts,.45,(a,b)=>strip(a,b,max(a[2],b[2]),5,(i,d,t,u,v)=>{
+    let sd=d-mix(a[2],b[2],t);
+    if(sd<water[i]){
+      water[i]=sd;hydro[i*4+1]=127+u*127;hydro[i*4+2]=127+v*127;hydro[i*4+3]=silt;
+    }
+  }));
+}
+function belt(radius,h,...pts){
+  curve(pts,3,(a,b)=>strip(a,b,radius,0,(i,d,t)=>{
+    let w=ease(radius,0,d)*h;
+    mount[i]=max(mount[i],w);
+  }));
+}
+const sites=[], roads=[];
+function town(x,z,r=0,kind='village'){
+  let b=r*.8,limit=r||.93;
+  sites.push({x,z,r,b,kind});
+  area(x,z,limit+5,limit+5,(i,u,v)=>{
+    let d=r?max(abs(u)-r,abs(v)-b):hypot(u,v)-limit;
+    pad[i]=min(pad[i],d);
+  });
+}
+function route(w,...pts){
+  let path=[pts[0]];
+  curve(pts,.13,(a,b)=>path.push(b));
+  // Ease the spline onto the axis of a real gate, including intermediate towns.
+  for(let site of sites){
+    let {x,z,r,b}=site;if(!r)continue;
+    site.gates??=new Set();
+    for(let v of path){
+      let u=v[0]-x,t=v[1]-z,a=abs(u)-r,c=abs(t)-b;
+      // Do not snap a bend outside a corner to two different gates.
+      if(max(a,c)>.92||min(a,c)>.04)continue;
+      if(max(a,c)>-.13&&max(a,c)<.13)site.gates.add(a>c?(u>0?'E':'W'):(t>0?'S':'N'));
+      if(a>c)v[1]=z+t*ease(.17,.92,a);else v[0]=x+u*ease(.17,.92,c);
+    }
+  }
+  roads.push({path,w,pts});
+  for(let k=0;k<path.length-1;k+=3){
+    let p=path[k],q=path[min(k+3,path.length-1)];
+    strip(p,q,w,2.7,(i,d)=>{
+      road[i]=min(road[i],d-w);grade[i]=min(grade[i],d);
+    });
+  }
+}
+// x east, z south. The same control points drive the terrain, atlas and inspection tour.
+// The river arrays run downstream. Width is a local half width, not an ancient measurement.
+function bend(z){return 31.55+.45*sin((z+8)*1.08)}
+const gorge=Array.from({length:17},(_,k)=>[bend(k*.5-13),k*.5-13,.756+.048*cos(k*.76)]);
+const pack=z=>bend(z)+.566;
+const deckX=z=>mix(mix(32.86,32.82,(-5-z)/8),pack(z),ease(-5,-6,z)*ease(-13,-11.7,z));
+river(202,[-64,-58,.33],[-46,-52,.48],[-36,-44,.65],[-23,-42,.74],[-13,-43,.81],[-9,-42.5,.78],[-5,-40,.77],[4,-39,.85],[14,-36,.8],[24,-33,.82],[36,-33,1.02],[46,-32,1.04],[58,-35,1],[67,-36,1.05],[78,-36,1.13],[85,-35,1.12],[104,-38,1.24],[136,-41,1.35]);
+river(79,[24,-57,.21],[18,-54,.3],[12,-52.42,.52],[7,-52.58,.59],[1,-51,.45],[-3,-48,.44],[-4,-44,.45],[-5,-40,.57]);
+river(11,[13,-5,.23],[19,0,.44],[23,3,.58],[28,4,.75],[32,5,.85],[38,5.6,.95],[44,4,.91],[54,3,.94],[62,5,1.14],[70,8,.9],[73,13,1],[85,15,1.06],[95,20,1.18],[104,18,1.12],[131,24,1.27]);
+river(0,[33,-18,.24],[31,-16,.4],...gorge,[31,-2,.88],[31.9,.7,.88],[31.15,3,.76],[32,5,.92]);
+river(0,[37,-20.7,.21],[39,-23,.43],[40,-26,.46],[42,-28,.54],[42,-32.4,.54]);
+river(0,[36,-14,.2],[34.2,-13.7,.235],[32,-12.76,.284]);
+river(0,[25,-25,.24],[23,-20,.31],[20,-16,.47],[14,-9,.45],[12,-1,.61],[10,5,.56],[12,11,.59],[9,18,.85],[6.94,21.6,.88],[11,30,1.01],[10,39,1.04],[15,47,.97],[13,59,1.1],[18,70,1.2],[19,88,1.15],[22,99,1.1]);
+river(32,[-37,-17,.31],[-30,-5,.43],[-24,7,.51],[-18,10,.62],[-10,13,.71],[-4,18,.63],[1,20,.78],[6.94,21.6,.82]);
+river(29,[-10,-26,.26],[-16,-25,.4],[-21,-22,.38],[-23,-14,.56],[-15,-9,.51],[-6,-1,.56],[5,1,.54],[10,5,.61]);
+river(0,[-43,17,.26],[-33,22,.38],[-28,28,.54],[-23.6,32,.66],[-21.7,37,.62],[-20,44,.59],[-15,48,.62],[-13.36,53,.74],[-7,61,.81],[-7,70,.72],[3,86,.88],[22,96,.94]);
+river(0,[-15,14,.2],[-16.4,17,.32],[-18,18.6,.38],[-22,21,.364],[-24.2,26,.41],[-23.6,32,.45]);
+river(0,[-58,42,.37],[-49,52,.48],[-40,62,.66],[-39,69,.76],[-38,73,.77],[-37.9,79,.96],[-38,99,1.12]);
+river(0,[-33,41,.33],[-30,50,.39],[-24,54,.45],[-21,62,.5],[-20,74,.59],[-18,86,.62],[-20,98,.73]);
+// Relief envelopes. Separate the Wei trough, Hanzhong and Chengdu.
+belt(20,7,[-108,-51],[-64,-60],[-20,-64],[6,-64],[24,-70],[54,-56],[97,-53],[120,-65]);
+belt(11,6,[17,-72],[20,-61],[19,-52],[23,-46],[20,-39],[23,-33]);
+belt(15,9,[-74,-21],[-35,-32],[-10,-31],[8,-24],[24,-16],[33,-19],[49,-20],[66,-19],[86,-18],[120,-12]);
+belt(11,6,[8,-17],[19,-14],[27,-9],[36,-11],[45,-8],[63,-11],[77,-12]);
+belt(9,5,[36,-22],[45,-24],[53,-21],[65,-24],[77,-22],[92,-24]);
+belt(10,4,[-25,-51],[-6,-56],[6,-59],[12,-57]);
+belt(16,8,[-92,4],[-50,-1],[-20,-9],[-1,-3],[14,6],[22,13],[34,16],[52,14],[72,20],[108,28]);
+belt(18,8,[-79,40],[-45,28],[-24,17],[-15,19],[-5,11],[8,14]);
+belt(9,4,[-26,36],[-17,31],[-9,24],[1,18],[15,17]);
+belt(9,4,[-22,47],[-10,40],[0,32],[17,27],[43,24],[74,34]);
+belt(19,8,[-82,90],[-61,70],[-49,49],[-36,39],[-33,29],[-28,16]);
+belt(14,2.8,[-17,74],[-10,62],[5,54],[19,49],[36,48],[53,55],[78,52]);
+belt(15,4,[8,94],[26,76],[49,71],[74,81],[101,72]);
+const places={
+  '长安':[80,-30,2.31],'武功':[51,-29,1.12],'陈仓':[37,-36,1.2],
+  '南郑':[37,2,1.93],'沔阳':[26,1,1.02],'成固':[48,0,1.05],
+  '上邽':[5,-36,1.24],'冀城':[-10,-40,1.1],'街亭候选':[6,-49.5,1.06],
+  '汉寿':[4,24,1.1],'梓潼':[-8,47,1.23],'成都':[-34,75,2.32],
+  '涪':[-17,52,1.12],'绵竹':[-27,58,1.05],'江由':[-20.8,32,.97]
+};
+for(let [x,z,r] of Object.values(places))town(x,z,r);
+for(let p of [[33.94,-.61],[37.7,-29.1],[15.4,-49],[.04,-46.8],[-12,40],[-14,10],[12,5.2],[-33,68]])town(...p);
+const ways={};
+function way(name,w,pts){route(w,...pts);ways[name]=roads.at(-1).pts;roads.at(-1).name=name}
+// All city approaches retain a straight stub through the gate.
+way('褒谷',.173,[[37,2],[34,2],[33.53,1.3],[33.04,-.64],[32.75,-2.2],[33.19,-3.6],[32.96,-4.4],[32.86,-5]]);
+way('栈',.123,gorge.slice().reverse().map(([x,z])=>[deckX(z),z]));
+way('斜谷',.112,[[32.82,-13],[33.13,-14.5],[32.5,-16],[34,-18],[36,-19],[36.2,-20.8],[38,-22.84],[37.82,-25],[38.65,-27],[40.31,-29.14],[39,-30.48]]);
+way('陈仓',.097,[[26,1],[26,-1],[22,-3],[18,-7],[17,-10],[20,-13],[22.7,-17],[24.7,-19],[25.4,-22],[26,-24],[26,-27],[29,-30],[34,-32],[34,-36],[37,-36]]);
+way('傥骆',.093,[[48,0],[48,-2],[50,-6],[50,-12],[54,-15],[53,-19],[56,-24],[56,-28],[60,-30]]);
+way('子午',.091,[[48,0],[51,0],[58,-1],[64,-5],[65,-11],[69,-16],[68,-21],[72,-26],[77,-30],[80,-30]]);
+way('渭南',.132,[[39,-30.48],[41,-29],[45,-28],[49,-29],[51,-29],[54,-29],[60,-30],[67,-31],[74,-30],[77,-30],[80,-30]]);
+way('汉中',.137,[[26,1],[28,1],[30,.7],[33,.7],[34,2],[37,2],[40,2],[44,.2],[46,0],[48,0]]);
+way('祁山',.122,[[26,1],[23,1],[20,-1],[14,-5],[11,-9],[8,-12],[4,-14],[-2,-18],[-8,-21],[-11,-24],[-12,-28]]);
+way('陇右',.113,[[-12,-28],[-7,-32],[0,-34],[3,-36],[5,-36],[5,-38.2],[6,-41],[8,-44],[7,-46],[6,-47.8],[6,-49.5]]);
+way('冀城',.105,[[-10,-40],[-8,-40],[-3,-38],[3,-36]]);
+way('来援',.145,[[80,-30],[80,-33],[79,-38],[68,-40],[55,-38],[46,-39],[39,-43],[31,-44],[28,-48],[24,-49],[22,-52],[19,-50],[16,-49.8],[11,-49.5],[8,-49.5],[6,-49.5],[4,-49.5],[.04,-46.8]]);
+way('汲道',.108,[[12,-44],[12,-45.27],[11.2,-46],[11.13,-46.8],[12.6,-47.68],[13,-48.24],[12.5,-49.6],[12.17,-50.31],[12.38,-51.75]]);
+way('金牛',.153,[[26,1],[23,1],[19,2],[16,5],[14,7],[13.7,10.6],[10.2,11],[9.13,14],[6.55,17],[4.92,18.55],[4.62,21.18],[4,22],[4,24],[4,25.62],[2,26.25],[.6,26.6],[-.55,27.6],[.5,28.8],[0,29.48],[0,30],[0,30.6],[-.68,31.78],[-.41,33.2],[-2,35],[-3.5,39],[-7,42],[-8,45],[-8,47]]);
+way('成都',.15,[[-8,47],[-10,47],[-12.1,49],[-13.1,50],[-15.56,50.45],[-15,52],[-17,52],[-19,52],[-23,55],[-25,58],[-27,58],[-27,60],[-29,64],[-32,68],[-34,71],[-34,75]]);
+way('阴平',.069,[[-19,8],[-20,11],[-19.7,12.8],[-18.56,14],[-19.4,15.5],[-18.6,17],[-18,18.6],[-17.36,20.3],[-18,21.76],[-16.3,22.7],[-17,23.8],[-19.1,24.3],[-18.43,25.53],[-20.65,26.66],[-19.6,28],[-20.8,30],[-20.8,32]]);
+way('涪水',.109,[[-20.8,32],[-20.8,34],[-19.8,37],[-20.1,39],[-18.91,43],[-19,47],[-17,50],[-17,52]]);
+way('白水',.098,[[-19,8],[-14,10],[-10,11.23],[-7,12],[-8.32,16.82],[-6.4,19.35],[-3.6,21.1],[0,21.85],[2,22],[4,22]]);
+way('冶场',.074,[[12,5.2],[14,7]]);
+way('岔道',.076,[[-12,40],[-7,42]]);
+way('郊舍',.071,[[-33,68],[-32,68]]);
+way('仓场',.12,[[33.94,-.61],[33.04,-.64],[32.59,-.61]]);
+way('营田',.09,[[37.7,-29.1],[39,-30.48]]);
+way('乡路',.074,[[15.4,-49],[16,-49.8]]);
+function terrain(x,z,m,d,r,p){
+  if(d<-.24)return -.13-.12*min(2,-d);
+  let f=fb(x*.2,z*.2),v=fb(x*.68,z*.68);
+  let desert=ease(-47,-100,x)*ease(-15,-59,z);
+  let h=0;
+  if(m>.01){
+    // Folded bedrock at two scales. Parallel joints follow the fold, including
+    // through the shoulders of a mountain where it meets a side valley.
+    let u=x+1.52*f+.23*v,w=z+1.32*fb(z*.2,x*.2)+.19*n(x*1.1,z*1.2);
+    let spine=1-abs(n(u*.116,w*.132)+.29*n(w*.345,u*.274));
+    let buttress=1-abs(n(u*.4+w*.18,w*.42)-.14*n(u,w));
+    let karst=.16+.48*ease(9,33,z);
+    let mass=ease(.12,1.05,spine*.61+buttress*.21+.264*n(w*.179,u*.207)+.196);
+    let joint=1-abs(n(1.41*u,.82*w)+.34*n(u*2.85,w*1.98));
+    let stratum=mix(mass,ease(.41,.88,mass),karst);
+    h=m*max(.01,.051+.89*stratum+.18*f+.048*v+.123*(joint-.5)+.023*n(u*3.5,w*3.1));
+    h+=.048*sin(7.6*h+.42*u+v)*ease(.72,2.5,h);
+  }
+  h=max(0,h)+desert*(1+f)*1.3;
+  h*=ease(0,3.6+max(m*.35,0),d)*(.032+.968*ease(.23,1.94,r))*ease(.1,3.9,p);
+  let humps=.26+.4*f+.17*v+.21*n(x*.112,z*.112);
+  let groundLevel=.17+max(-.07,humps)*ease(.05,4,d)*(.45+.55*ease(.1,1,r));
+  return mix(-.13-.12*min(2,-d),mix(groundLevel,.275,ease(1.45,.06,p))+h,ease(-.23,.38,d));
+}
+
+function head(x,z){
+  return 1.48*ease(26,31,x)*ease(48,42.4,x)*ease(-1,-19,z)*ease(-31,-19,z);
+}
+function plateau(x,z){
+  const distance=hypot((x-12.02)*.77,z+44.1);
+  return 2.31*ease(4.52,1.51,distance+.17*n(x,z))+.19*ease(4.58,4.22,distance);
+}
+function localRelief(i,x,z){
+  let d=water[i],r=grade[i],p=pad[i],w=mount[i];
+  let m=w>.01?sample(mount,x+1.6*fb(.21*x,z*.21),z+1.6*fb(.22*z,.22*x)):0;
+  let h=terrain(x,z,m,d,r,p);
+  if(d<-.19)return h+head(x,z);
+  const f=fb(x*.7,z*.7);
+  // Loess shelves south of the western-flowing channel. The water trail follows the slope.
+  if(x>-5&&x<23&&z< -38&&z> -62){
+    let fade=ease(10,6,abs(x-11))*ease(8,4,abs(z+47));
+    let plain=.236+.044*f+plateau(x,z)+.26*ease(-44,-40,z)*n(x*.39,z*.44);
+    h=mix(h,plain,fade*ease(0,.64,d)*ease(.08,.74,p));
+  }
+  // The gorge narrows to an undercut rock face. No dry shelf under the plank span.
+  if(z< -3&&z> -15&&x>25&&x<39){
+    let u=x-bend(z),v=abs(u);
+    let pinch=ease(-4.61,-6.34,z)*ease(-12.71,-11.23,z);
+    let wall=(u>0?4.88:2.82)+1.14*n(z*.32,4)+.52*f+.39*n(x*3,z*.88);
+    let steep=u>0?ease(.89,1.35+.08*f,v):ease(.78,2.17,v);
+    let rock=steep*wall+.48*ease(1,2.9,v);
+    h=mix(h,rock,pinch*ease(4.77,1.96,v)*ease(-.18,.2,d+.17));
+    if(u>0&&u<1.25&&z>=-12.49&&z<=-4.8){
+      let t=ease(-4.85,-5.71,z)*ease(-12.42,-11.59,z);
+      h=mix(h,mix(-.215,.177,ease(.708,.91,u))+steep*wall,t);
+    }
+  }
+  // A high saddle separates the catchments. The road climbs it too.
+  if(z< -16&&z> -23)h+=.69*ease(4,0,abs(x-35))*ease(2.05,.14,abs(z+19.41))*ease(0,1.13,d);
+  if(z< -26&&z> -33&&x>33&&x<42){
+    h+=.73*ease(3.7,2.17,abs(x-37.8))*ease(2.75,1.27,abs(z+29.18))*ease(.13,1.05,d);
+  }
+  // An oblique, asymmetric cuesta across the Jinniu corridor with one breach.
+  if(abs(x)<18&&abs(z-30)<13){
+    let axis=z-30+.395*x+.32*sin(x*.88),v=abs(axis);
+    let flank=ease(-.93,.06,axis+.16*f)*ease(5.95,.45,axis);
+    let cliff=(4.54+1.1*n(x*.32,1.93)+.57*f+.33*n(x*2.48,z*.47))*flank;
+    let opening=ease(.344,.718+.15*f,r);
+    let field=.28+.064*f+.085*sin(z*.71)+ease(.44,2.52,r)*(.37+.52*f);
+    let g=field+cliff*opening+.94*ease(.5,3,r)*ease(5,1,v);
+    h=mix(h,g,ease(12,5,abs(x))*ease(7.3,3.61,v)*ease(.01,.71,d)*ease(.2,1.71,p));
+  }
+  if(z>30.8&&z<36&&abs(x)<3.4){
+    // Two terraces on the protected side, beyond the pinch itself.
+    let terrace=ease(31,32.2,z)*ease(35.8,33.84,z)*ease(2.69,1.24,abs(x+.5));
+    h=mix(h,.436+.028*f+.064*(z-32),terrace);
+  }
+  if(x< -13&&x> -24&&z>11&&z<30){
+    // Keep the western trail high and narrow; it never becomes a cart road.
+    let hill=(.85+1.55*ease(28,23,z)+.12*n(x,z))*ease(11,14,z)*ease(30,24,z);
+    h+=hill*ease(0,3.22,d)*ease(2,.25,r);
+  }
+  if(x>37&&x<40&&z< -29&&z> -31.8){
+    h=mix(h,.87,ease(1.14,.4,abs(x-38.6))*ease(1.29,.44,abs(z+30.04)));
+  }
+  if(z< -4.3&&z> -14.22&&abs(x-deckX(z))<.94){
+    const level=ease(.82,.21,abs(x-deckX(z)))*max(ease(.88,.32,abs(z+5)),ease(.88,.31,abs(z+13)));
+    h=mix(h,.336,level*ease(-.15,.24,d));
+  }
+  return mix(h+head(x,z),.275,ease(.52,0,p)*ease(.05,.31,d));
+}
+for(let j=0;j<H;j++)for(let k=0;k<W;k++){
+  let i=j*W+k,x=k/S-X,z=j/S-Z;
+  water[i]+=.124*fb(x*1.6,z*1.6)+.081*fb(x*.72,z*.72);
+  hydro[4*i]=round(255*sat(.5+water[i]/12));
+  height[i]=localRelief(i,x,z);
+  let arid=.58*ease(-28,-56,z)*ease(28,13,x)+.14*ease(-28,-73,z);
+  maps[4*i]=255;
+  let mask=ease(.086,-.105,road[i]);
+  if(z< -5.17&&z> -12.75&&abs(x-pack(z))<.5)mask=0;
+  maps[4*i+1]=round(mask*255);
+  maps[4*i+2]=round(sat(arid+.15*fb(x*.18,z*.18))*255);
+  maps[4*i+3]=round(ease(.26,-.02,pad[i])*255);
+}
+// Independently track the temporary western path and bare ground for the date layers.
+const westTrace=new Uint8Array(N);
+for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
+  area(x,z,.24,.24,(i,u,v)=>{if(u*u+v*v<.056)westTrace[i]=maps[i*4+1]});
