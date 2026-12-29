@@ -113,7 +113,7 @@ function travel(next,h=cameraY){
 }
 function panBy(dx,dz){
   function shift(x,z){
-    return travel([bound(cam[0]+x,-76,99),bound(cam[1]+z,-86,83),...cam.slice(2)])
+    return travel([bound(cam[0]+x,-76,119),bound(cam[1]+z,-86,83),...cam.slice(2)])
   }
   const x=cam[0],z=cam[1];
   if(!shift(dx,dz)&&dx&&dz){

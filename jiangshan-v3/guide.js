@@ -2,7 +2,7 @@
 // Labels use the same camera basis as the terrain. No separate navigation coordinates.
 const atlas=window.mapGuide=(()=>{
   const el=id=>document.getElementById(id);
-  const ui=el('ui'),overlay=el('labels'),ring=el('areaRing'),card=el('note');
+  const ui=el('ui'),overlay=el('labels'),card=el('note');
   const modal=el('guide'),query=el('query'),results=el('results');
   let enabled=true,picked=null,boxes=[],stamp='';
   const points=[];
@@ -15,13 +15,13 @@ const atlas=window.mapGuide=(()=>{
    长安:['渭水以南的汉城旧址。228 年魏明帝至此。西南台基指示未央宫方向，北出渡渭，西向武功。门位与遗构存废为推定。','漢長安'],
    武功:['渭水南侧的道路节点，向西可望斜谷北口。'],
    陈仓:['渭谷与越岭古道相接，从这里向南可入汉中。','陈仓城'],
-   南郑:['汉中盆地城邑。向西北接褒谷换载场，向东去成固。','汉中郡治'],
+   南郑:['汉中盆地城邑。向西北接褒谷换载场，向东去成固。','汉中郡治、漢中郡'],
    沔阳:['沿沔水东往南郑，向西南转入金牛道。','沔陽'],
    成固:['汉中东部的分路处，傥骆与子午两路从这里北上。'],
    上邽:['渭水上游，向北接街亭一带的谷道。','上圭'],
    冀城:['上邽西面的谷地城点。沿路可向东返回陇右。','冀县'],
-   街亭候选:['取陇城一带的山前谷地。北侧有水，南面有高地。城址、营位和取水道均未定，虚线只提示候选范围。','街亭、陇城、秦安'],
-   汉寿:['通往剑阁的北路节点。这里指蜀地的汉寿。','葭萌、漢壽'],
+   街亭:['北侧有水，南面有高地。城址、营位和取水道均未定，按陇城一带复原，具体地望有争议。','街亭、陇城、秦安'],
+   汉寿:['蜀汉改葭萌为汉寿。东门连水埠，西北向白水，南行入剑阁。','葭萌、漢壽'],
    梓潼:['金牛道由此向北入山，西南通往涪。'],
    成都:['西侧桥市连少城，出南门过水可见织锦作坊，北路通绵竹。按旧志的水陆关系示意，三国时具体街坊与门位待考。','蜀郡治'],
    涪:['沿路向北接江由，向东经梓潼入山。','涪县、涪城'],
@@ -29,7 +29,7 @@ const atlas=window.mapGuide=(()=>{
    江由:['阴平山路的南端，出山沿涪水一线可向南行。','江油']
   };
   for(let [name,pos] of Object.entries(places)){
-    let primary=['长安','成都','南郑','上邽','汉寿','陈仓','街亭候选'].includes(name);
+    let primary=['长安','成都','南郑','上邽','汉寿','陈仓','街亭'].includes(name);
     add(name,pos,'city',primary?0:1,...cities[name])
   }
   for(let [name,i,j,desc,alias] of [
@@ -48,11 +48,17 @@ const atlas=window.mapGuide=(()=>{
   add('灌渠',[-37.6,67.8],'river',2,'干渠向东南分流，小渠沿田畦分水。西门外汇入城南水网。河渠比降压缩，支线均为示意。','郫江、稻田、成都灌区');
   add('锦里',[-35.09,78.84],'way',2,'桥南道西设临水织锦作坊，彩经张在木架上。取《华阳国志》记载的方位，桥位与作坊布局为推定。','锦官城、蜀锦、织锦');
   add('未央宫址',[78.83,-29.07],'way',2,'汉城西南的夯土台基。借残柱与基址提示宫区，不确定当时还沿用哪些建筑。','未央宫、宫址');
+  add('散关',[28.44,-29.03],'pass',1,'陈仓南出的山口。沿清姜河方向翻入嘉陵水系，关防形制推定。','大散关');
+  add('阳平关',[22,1.13],'pass',1,'取沔阳以西、今勉县武侯镇一带的旧关形势。非后世宁强关址。','阳平、陽平關');
+  add('白水关',[-7.11,13],'pass',1,'由阴平来路临水设障，顺谷下行可达汉寿。蜀汉驻防规模未详。','白水、白水關');
+  add('潼关',[103,-27.75],'pass',0,'取黄河南岸、塬上旧关及上塬道路的形势，汉魏故址有争议，临河设障为推定。向北可寻蒲坂津。','潼關');
+  add('蒲坂津',[99,-47],'river',1,'建安十六年，徐晃、朱灵等由此方向渡河。图示绕行方向，渡面随河势变动。','蒲阪津、蒲津');
+  add('黄河',[100,-42],'river',0,'自北向南，近潼关折向东。支汊、岸线均为示意。','黃河');
   add('秦岭',[48,-19],'ridge',0,'隔开渭谷与汉中。可比较陈仓、褒斜、傥骆和子午四条谷道。');
   add('陇山',[21,-45],'ridge',0,'关中与陇右之间的山地。');
   add('汉中',[34,6],'ridge',1,'汉水横穿的盆地。越秦岭可抵关中，向西南经剑阁入蜀。','汉中盆地');
   add('成都平原',[-24,70],'ridge',0,'北面的山路在绵竹以南逐渐开阔。');
-  add('剑阁',ways['金牛'][20],'pass',0,'金牛道穿过相夹的岩壁。按 C 查看 263 年的关防与绕行路线。','剑门、剑门关、劍閣',[2,1]);
+  add('剑阁',[0,30],'pass',0,'金牛道穿过相夹的岩壁。按 C 查看 263 年的关防与绕行路线。','剑门、剑门关、劍閣',[2,1]);
   add('阴平',ways['阴平'][0],'pass',1,'向南沿山路可绕开剑阁正面，通往江由。','阴平道、陰平');
   add('五丈原',[37.7,-29.1],'pass',1,'斜谷以北的渭南台地，近处可见营田。','渭南营田',[0,7]);
   add('褒谷',ways['褒谷'][5],'pass',1,'从汉中入山的南口。驮队在谷口接替车运。','褒谷口、褒斜道、褒口',[0,1]);
@@ -84,11 +90,14 @@ const atlas=window.mapGuide=(()=>{
     el('date').textContent=[234,228,263][chapter]+' 年 · '+'春夏秋冬'[season]+(dusk?'暮':'');
     const sig=[...cam,cameraY,...eye,innerWidth,innerHeight,enabled,ui.hidden,picked?.name].join('/');
     if(stamp===sig)return;
-    stamp=sig;boxes=[];ring.hidden=true;
+    stamp=sig;boxes=[];
     const w=innerWidth,h=innerHeight;
     let options=[],keep=new Set();
     if(enabled&&!ui.hidden)for(let s of points){
       let {x,z,y,rank}=s;
+      if(s.name==='汉中'){
+        const alpha=ease(17,30,span);if(!alpha)continue;s.node.style.opacity=alpha
+      }
       let dx=x-eye[0],dz=z-eye[2],dy=y-eye[1];
       let dot=v=>v[0]*dx+v[1]*dy+v[2]*dz;
       let d=dot(front),limit=[Infinity,125,46,15][rank];
@@ -108,7 +117,7 @@ const atlas=window.mapGuide=(()=>{
     if(picked)avoid.push({l:0,r:min(w,380),t:h-278,b:h});
     for(let {s,u,v,d} of options.sort((a,b)=>b.priority-a.priority)){
       let size=(w<760?13:15)+(s.rank===0?3:0)+(s===picked?2:0);
-      let ww=size*s.name.length*(s.kind==='ridge'?1.31:1.13)+9,hh=size*1.48;
+      let ww=(s.name==='汉中'?5:0)*size+size*s.name.length*(s.kind==='ridge'?1.31:1.13)+9,hh=size*1.48;
       let gap=s.kind==='city'?min(h*.16,11+h*.85/d):s.kind==='pass'||s.kind==='way'?min(66,11+h*.19/d):0;
       let shifts=[[0,-gap-hh/2],[0,gap+hh/2],[ww*.5+gap,0],[-ww*.5-gap,0]];
       let order=[s.slot,...[0,1,2,3].filter(k=>k!==s.slot)];
@@ -119,11 +128,9 @@ const atlas=window.mapGuide=(()=>{
         s.slot=slot;
         let node=s.node;node.hidden=false;
         if(node.className!==s.kind+(s===picked?' marked':''))node.className=s.kind+(s===picked?' marked':'');
+        if(s.name==='汉中'){node.style.letterSpacing='2em';node.style.paddingLeft='1em'}
         node.style.fontSize=size+'px';node.style.width=ww+'px';node.style.transform='translate3d('+l+'px,'+t+'px,0)';
-        if(s.name==='街亭候选'&&d>5){
-          let a=min(w*.19,h*5.8/d),b=a*max(.23,sin(cam[4]))*.62;
-          ring.hidden=false;ring.style.cssText='left:'+(u-a)+'px;top:'+(v-b)+'px;width:'+a*2+'px;height:'+b*2+'px'
-        }
+
         break
       }
     }
@@ -135,7 +142,7 @@ const atlas=window.mapGuide=(()=>{
     card.querySelector('h2').textContent=s.name;
     card.querySelector('small').textContent=[234,228,263][chapter]+' 年'+(s.alias?' · '+s.alias:'');
     card.querySelector('p').textContent=s.description;
-    const trip=s.view||({街亭候选:[1,1],阴平:[2,5],江由:[2,9],绵竹:[2,10],成都:[2,12],斜谷:[0,6]})[s.name];
+    const trip=s.view||({街亭:[1,1],阴平:[2,5],江由:[2,9],绵竹:[2,10],成都:[2,12],斜谷:[0,6]})[s.name];
     const enter=el('enter');enter.hidden=!trip;
     if(trip){
       const [a,b]=trip;
@@ -159,7 +166,7 @@ const atlas=window.mapGuide=(()=>{
   function list(){
     let q=query.value.trim();
     let found=q?points.filter(s=>s.name.includes(q)||s.alias.includes(q)).sort((a,b)=>(b.name===q)-(a.name===q)):
-      ['褒谷','褒谷栈道','街亭候选','剑阁','阴平','南郑','长安','成都','都江堰','灌渠','锦里'].map(n=>points.find(s=>s.name===n));
+      ['褒谷','褒谷栈道','街亭','剑阁','阴平','南郑','长安','成都','都江堰','灌渠','锦里'].map(n=>points.find(s=>s.name===n));
     results.replaceChildren();
     for(let s of found){
       let b=document.createElement('button');b.textContent=s.name;b.onclick=()=>visit(s);results.appendChild(b)

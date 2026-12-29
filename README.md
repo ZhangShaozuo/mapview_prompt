@@ -1,10 +1,10 @@
-# 江山行 · 三道　V3.2
+# 江山行 · 三道　V3.3
 
-[下载 V3.2 离线地图](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) · [操作与实景](jiangshan-v3/README.md)
+[下载 V3.3 离线地图](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) · [操作与实景](jiangshan-v3/README.md)
 
 用支持 WebGL 2 的桌面浏览器打开 HTML。首景是 234 年秋日的褒谷桥头。左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**Home** 看区域总览，**F3** 查看与导出性能数据。
 
-沿用三组 30 镜、四季与昼暮，本次局部补入都江堰与成都灌渠。试着搜索「都江堰」「灌渠」「成都」「锦里」，再去长安找西南宫址。搜索剑阁后可在地名卡进入 263 年行程。[画面对照与实测](jiangshan-v3/TESTS.md) · [坐标及接点](jiangshan-v3/LINKS.md)
+沿用三组 30 镜、四季与昼暮，本次补齐关隘、上塬古道、驮队和农田近景。[山河形胜 · 无字实景、游览与性能](jiangshan-v3/evidence/three/README.md)。试着搜索「都江堰」「灌渠」「成都」「锦里」，再去长安找西南宫址。搜索剑阁后可在地名卡进入 263 年行程。[画面对照与实测](jiangshan-v3/TESTS.md) · [坐标及接点](jiangshan-v3/LINKS.md)
 
 ## 开发入口
 

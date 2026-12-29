@@ -1,7 +1,7 @@
 // Geometric checks only. A successful run does not validate the ancient sites.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const run=new Function('assert',['land','model','stories','plains','motion'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+'\n('+inspect.toString()+')()');
-run(assert);
+const run=new Function('assert','fs',['land','model','stories','plains','passes','detail','motion'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+'\n('+inspect.toString()+')()');
+run(assert,fs);
 function inspect(){
   let checked=0,largest=-1;
   const widths={},errors=new Set();
@@ -53,7 +53,7 @@ function inspect(){
   }
   // Follow each added channel to its confluence. A submerged bed and an
   // identical water datum are required through the entire spline.
-  for(const reach of rivers.slice(13)){
+  for(const reach of rivers.slice(14)){
     curve(reach,.055,(_,p)=>{
       assert(sample(water,...p)<0,'dry junction '+p);
       assert(ground(...p)<head(...p),'raised bed '+p)
@@ -62,9 +62,27 @@ function inspect(){
   for(let a=0;a<3;a++)for(let b=0;b<(a===1?3:2);b++){
     chapter=a;phase=b;
     assert.equal(active('span'),a!==0||b===0);
-    assert.equal(active('gate'),a===2);
+    assert.equal(active('gate'),a!==1);
     assert.equal(active('2.1'),a===2&&b===1);
     assert.equal(['234','228','263'].filter(active).length,1);
   }
+  const climbs={};
+  for(const {name,path} of roads){
+    const slopes=[];
+    for(let i=1;i<path.length;i++){
+      const [x,z]=path[i],[a,b]=path[i-1],l=hypot(x-a,z-b);
+      if(l<.001||min(sample(water,a,b),sample(water,x,z))<.3||name==='栈')continue;
+      slopes.push(abs(ground(x,z)-ground(a,b))/l)
+    }
+    if(!slopes.length)continue;
+    slopes.sort((a,b)=>a-b);
+    assert(slopes.at(-1)<1.01,name+' sharp break in dry profile');
+    climbs[name]=[slopes.length,+slopes[floor(.95*slopes.length)].toFixed(3),+slopes.at(-1).toFixed(3)]
+  }
+  for(let {trees:t} of chunks.values())for(let i=0;i<t.length;i+=8){
+    const [x,y,z,h]=t.slice(i,i+4),r=.027+.067*h;
+    assert(y<=min(ground(x+r,z),ground(x-r,z),ground(x,z-r),ground(x,z+r))+.004,'tree base '+x+','+z)
+  }
+  if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({roots,widths,climbs,sluices,bridgeCount},null,1));
   console.log({cities:sites.filter(s=>s.r).length,checked,largest,bridgeCount,crossings:crossings.length,treeCount});
 }

@@ -66,7 +66,7 @@ const {chromium}=require('playwright'),fs=require('node:fs');
      route('来援',navy,[.23,.52,.82]);
      line([[33,1],[32,-7],[32,-11]],'#efe5ca',3,[5,5]);
      label('箕谷疑军方向',43,-9,16,cream,ink);
-     ring(9,-49,6.7,5,gold);label('街亭候选区',9,-56,20,gold,ink);
+     ring(9,-49,6.7,5,gold);label('街亭区',9,-56,20,gold,ink);
      label('张郃来援',50,-43,19,navy);
      label('主力',3,-12,18,red);
    }

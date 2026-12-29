@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>江山行 · 三道　V3.2</title>
+<title>江山行 · 三道　V3.3 · 山河形胜</title>
 <style>
 html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;background:#b9cdcf}
 #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -29,7 +29,6 @@ nav button{font-weight:bold;font-size:14px;letter-spacing:1px}
 #labels .way{color:#ffe1ac}
 #labels .marked{color:#ffdf8e}
 #labels .marked:after{display:block;content:"";width:38%;margin:auto;border-bottom:1px solid #ffd98b}
-#areaRing{position:absolute;top:0;left:0;border:1px dashed #ffe6afbf;border-radius:50%;background:#edc4830b}
 #note{position:absolute;bottom:20px;left:20px;width:min(306px,78vw);padding:18px 21px}
 h2,p{margin:0}h2{font-size:21px;letter-spacing:.12em;color:#ffdf9c}
 p{margin-top:8px;line-height:1.7}
@@ -52,7 +51,7 @@ output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
 <canvas aria-label="三道三维地形"></canvas>
 <img id="poster" src="views/autumn.jpg" alt="">
 <div id="ui">
-<div id="labels"><div id="areaRing" hidden></div></div>
+<div id="labels"></div>
 <div id="stamp"><b>三道</b><span id="date">234 年 · 秋</span></div>
 <nav aria-label="地图导览">
 <button id="home" title="区域总览 (Home)">总览</button><i></i>
@@ -70,12 +69,12 @@ output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
 <div id="results"></div>
 <p>左键或 WASD 平移，滚轮围绕指针缩放。右键或 Shift 横拖转向、纵拖俯仰（5°–90°），Q、E 转向。</p>
 <p>点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
-<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　1–4 四季　F 昼暮　F3 性能与导出</small>
+<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　T 隐显军队　1–4 四季　F 昼暮　F3 性能与导出</small>
 </dialog>
 <script defer src="land.js"></script>
 <script defer src="model.js"></script>
-<script defer src="stories.js"></script><script defer src="plains.js"></script><script defer src="shaders.js"></script>
-<script defer src="motion.js"></script><script defer src="metrics.js"></script><script defer src="render.js"></script><script defer src="guide.js"></script>
+<script defer src="stories.js"></script><script defer src="plains.js"></script><script defer src="passes.js"></script><script defer src="shaders.js"></script>
+<script defer src="detail.js"></script><script defer src="motion.js"></script><script defer src="metrics.js"></script><script defer src="render.js"></script><script defer src="guide.js"></script>
 </body>
 </html>
 

@@ -1,3 +1,11 @@
+## V3.3 山河形胜
+
+[读五段 1080p 数据、分批开销、扩图模拟和五处对照](evidence/three/README.md)。以下为之前版本记录。
+
+坡度数组顺序为干段样本数、P95 和最大高差/水平步长，排除水边 0.3 单位及栈道。此为非等比地形，不能换算古道实测纵坡。桥头另验。根部以树高计算支撑盘半径，并检查四向低侧和陡坡。
+
+复现命令在本目录运行，需要 Node、Playwright、Chrome 和 FFmpeg。先运行 `node pack.cjs`、`node audit.cjs`、`node verify.cjs evidence/three/camera.json`。用 `node fieldwork.cjs three shots` 导出静帧，末参改 labels、compare 或 films 分别重拍地名、对照和连续游览。以 `node bench.cjs 30 evidence/three/sync.json` 和 `node scale.cjs` 复测，另设环境变量 UNCAPPED=1 时将输出指向 bench.json 作提交速度参考。用 `node offline.cjs three` 核验空目录，再用 `node report.cjs three` 更新表。base 目录来自 7fabb3f，wild、natural 另去掉旧版路面压低和着色，仅作地势参照。cost 文件为各阶段留样。
+
 # 三道 V3.2 · 画质、操作与性能
 
 [离线地图](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) · [操作](README.md) · [接点](LINKS.md) · [上一版报告](https://github.com/ZhangShaozuo/mapview_prompt/blob/1f27118/jiangshan-v3/TESTS.md)

@@ -148,3 +148,12 @@ V3 更新以上三条，另将江由、绵竹与蜀汉汉寿纳入剑阁分镜�
 | 长安，228、234 年 | [《三国志》卷三及所引《魏书》《魏略》](https://zh.wikisource.org/wiki/三國志/卷03)可对读街亭战事、魏明帝赴长安及后来是否西行的讨论 | [徐龙国的汉长安城考古报告综述](https://klast.sdu.edu.cn/info/1031/1705.htm)和[汉长安城垣研究](https://iqh.ruc.edu.cn/old/zglsdlyj/lsdl_lzjj/xqzmddlyj/ee803a6862ed4e7f92b1990e8330f865.htm)支持渭南、南高北低、旧城垣折转及西南宫区的关系。北接渡口，东西循渭，南向秦岭 | 西汉城制不能确定魏时诸门开放情况。只示四处通行方向，旧台、残柱、街巷与仓市为艺术推定。搜「长安」「未央宫」或看[西门](jiangshan-v3/compare/v32/west.jpg) |
 | 成都、少城、锦官故址，263 年 | [《三国志》卷二十八邓艾传、钟会传及裴注](https://zh.wikisource.org/wiki/三國志/卷28)支持绵竹至成都的军事方向 | [《华阳国志》卷三蜀志](https://zh.wikisource.org/zh-hans/華陽國志/卷三)记少城、西南两江、桥及桥南道西的锦官故址。城西桥市、南岸织架、北向绵竹可连看 | 晋人追记与后世校注有异文。门数、作坊形制、城墙和桥位仅示意。搜「成都」「锦里」或看[南岸](jiangshan-v3/compare/v32/silk.jpg) |
 | 岷江出山口、湔堋一带，228 至 263 年 | [《史记》河渠书](https://zh.wikisource.org/wiki/史記/卷029)与[蜀志](https://zh.wikisource.org/zh-hans/華陽國志/卷三)记凿离堆和分江灌溉。[四川方志资料](https://m.thepaper.cn/newsDetail_forward_11693703)述蜀汉维护传统，具体制度和人数未采用 | [水利部门的原理说明](https://slt.hubei.gov.cn/slkp/slcs/202612/t20261224_6153427.shtml)用于辨认上游、左岸引水与右岸泄洪，及余水携沙回主槽的方向。沿东南干支渠进入田间与城西 | 地名检索兼用今称「都江堰」「飞沙堰」「宝瓶口」。不能由现代三大工程倒推三国时断面。分水滩、低口、石笼、劳作场面及各支线为功能推定，省略纵坡与流量变化。看[分水](jiangshan-v3/compare/v32/split.jpg)和[灌区](jiangshan-v3/compare/v32/canal.jpg) |
+
+## V3.3 · 山河形胜
+
+[实景入口及对照](jiangshan-v3/evidence/three/README.md)。以古籍记载约束关河与道路关系，局部地形经压缩。栅栏、墙体、望楼、农舍、仓场、役夫及小队数量是功能复原。没有逐年城防测绘，三组年份共用的关津表示通行节点，不能据此断定同一建筑延续数十年。
+
+* [秦岭古道资料](https://sichuan.scol.com.cn/ggxw/202407/82576437.html)与[《三国志》卷三十五](https://zh.wikisource.org/wiki/三國志/卷35)对读。陈仓从清姜河、大散关方向转入嘉陵江谷，褒斜经褒谷木栈、岭上分水至斜水，傥骆取洋县至周至方向的多岭，子午取长安南山与汉水上游间峡道。用折返、窄路和队形区别各道，非里程复原。散关据南出山口设障，未套用今关楼。
+* [汉中地方志](https://hzdqw.hanzhong.gov.cn/hzdfz/zjsy/202608/ca8a0e6df08c465985a51202e338b581.shtml)及[《三国志》卷一](https://zh.wikisource.org/wiki/三國志/卷01)。阳平取沔阳西、今勉县武侯镇一带的汉中西口，不移至后世宁强关。潼关按[汉城遗址与关址沿革](https://m.thepaper.cn/baijiahao_15412872)置主障于塬上，山下临水木障为地势推演，关址与道路仍待考。蒲坂津取建安十六年徐晃等北渡方向，未在三个年代重复布置当年兵阵。
+* [《水经注疏》卷二十](https://ctext.org/wiki.pl?chapter=231952&if=en&remap=gb)及[《先主传》](https://zh.wikisource.org/wiki/三國志/卷32)。白水关在水谷控制入蜀来道，葭萌改汉寿，仅建一城。河埠在东门外，关与城之间保留转运距离。西南诸路以交通关系示意。
+* [《姜维传》](https://zh.wikisource.org/wiki/三國志/卷44)与[《钟会传》](https://zh.wikisource.org/wiki/三國志/卷28)支持景耀六年剑阁拒守。[张澍辑《诸葛亮集·遗迹篇》](https://zh.wikisource.org/wiki/諸葛亮集_(張澍)/遺蹟篇)引后世地志，诸葛亮治蜀期间建阁道与关防的具体年月待核，234 年用开门简障作示意，228 年不强置，263 年闭关列阵。街亭按陇城附近谷地复原，街亭、南山与汲道关系属于一种解释，详见[街亭行程](jiangshan-v3/jie.md)。

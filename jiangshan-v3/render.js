@@ -138,14 +138,14 @@ function buffer(target,array){
 }
 function mesh(verts,indices,tree=false,terrain=false){
   let vao=gl.createVertexArray();gl.bindVertexArray(vao);
-  buffer(gl.ARRAY_BUFFER,verts instanceof Float32Array?verts:new Float32Array(verts));
+  const vertex=buffer(gl.ARRAY_BUFFER,verts instanceof Float32Array?verts:new Float32Array(verts));
   for(let i=0;i<(terrain?2:3);i++){
     gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,terrain?24:32,i*12);
     if(tree)gl.vertexAttribDivisor(i,1);
   }
   let elements=terrain&&indices===tileIndices?levels[1].buffer:indices?buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices)):null;
   if(terrain&&indices===tileIndices)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
-  return {vao,elements,count:tree?verts.length/8:indices.length};
+  return {vao,vertex,elements,count:tree?verts.length/8:indices.length};
 }
 const objects=[...chunks.values()];
 for(let c of objects){
@@ -331,13 +331,32 @@ function bind(mode,mirror){
 function draw(m){
   gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.elements);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0);
 }
+// Bin coarse scenery once. Only the static shadow pass spans the full atlas.
+function spatial(list){
+  const bins=new Map();
+  for(const item of list){
+    const k=floor(item.x/16)+1024*floor(item.z/16);
+    if(!bins.has(k))bins.set(k,[]);
+    bins.get(k).push(item)
+  }
+  return radius=>{
+    if(radius>170)return list;
+    let out=[];
+    for(let j=floor((eye[2]-radius)/16);j<=floor((eye[2]+radius)/16);j++)
+      for(let i=floor((eye[0]-radius)/16);i<=floor((eye[0]+radius)/16);i++){
+        const row=bins.get(i+1024*j);if(row)out.push(...row)
+      }
+    return out
+  }
+}
+const scenery=spatial(objects),terrainBins=spatial(land);
 function scene(mirror){
   const reflecting=mirror===-1,shadow=mirror===0;
   let range=span*(reflecting?1.85:2.4)+14;
   const distance=c=>hypot(eye[0]-c.x,eye[2]-c.z,eye[1]);
-  const blocks=objects.filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
+  const blocks=(shadow?objects:scenery(range)).filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
   bind('land',mirror);
-  let tiles=shadow?land.filter(c=>!c.ext):land.filter(c=>visible(c,mirror)).sort((a,b)=>distance(a)-distance(b));
+  let tiles=shadow?land.filter(c=>!c.ext):terrainBins(1.65*(span*2.6+54)).filter(c=>visible(c,mirror)).sort((a,b)=>distance(a)-distance(b));
   if(software&&!shadow){
     gl.enable(gl.CULL_FACE);gl.cullFace(reflecting?gl.FRONT:gl.BACK)
   }
@@ -353,6 +372,9 @@ function scene(mirror){
   }
   if(software&&!shadow)gl.disable(gl.CULL_FACE);
   bind('model',mirror);
+  if(mirror===1&&span<18){
+    for(const c of prepareDetail(eye[0],eye[2]))if(visible(c,1))draw(c.m)
+  }
   for(let c of blocks)if(c.mesh){
     let d=distance(c);
     if((shadow||reflecting||d>54)&&(c.layer==="always"||d>30&&!shadow)){
@@ -441,7 +463,7 @@ function frameCache(key,save){
 }
 let previous='',cut=true;
 function render(){
-  let state=[chapter,phase,hideFort,season===3].join(',');
+  let state=[chapter,phase,hideFort,hideArmy,season===3].join(',');
   if(state!==previous){dirtyShadow=true;previous=state}
   if(cut!==(chapter===2&&phase===1)){
     cut=!cut;
@@ -517,7 +539,7 @@ let anchor=null;
 function scaleTo(range,p){
   let d=bound(range,1.15,182),r=d/cam[2];
   const x=p[0]+(cam[0]-p[0])*r,z=p[2]+(cam[1]-p[2])*r;
-  if(x< -76||x>99||z< -86||z>83)return false;
+  if(x< -76||x>119||z< -86||z>83)return false;
   return travel([x,z,d,cam[3],cam[4]],p[1]+(cameraY-p[1])*r);
 }
 function stopZoom(){anchor=null;goal=cam.slice()}
@@ -609,7 +631,8 @@ window.onkeydown=e=>{
   if(e.code==='Digit0')select(chapter,0);
   if(e.code==='KeyO'){select(1,0);changeSeason(0);setView([8,0,154,0,1.565,1]);}
   if(e.code==='KeyV'){phase=phase?0:1;invalid=true}
-  if(e.code==='KeyH'&&chapter===2){hideFort=!hideFort;invalid=true}
+  if(e.code==='KeyT'){hideArmy=!hideArmy;invalid=true}
+  if(e.code==='KeyH'){hideFort=!hideFort;invalid=true}
   let k=['KeyZ','KeyX','KeyC'].indexOf(e.code);
   if(k>=0){changeSeason([1,0,2][k]);select(k,0)}
 };

@@ -28,6 +28,12 @@ void main(){
   ${mode==='model'?`
     col=mod(floor(extra.x/vec3(65536.,256.,1.)),256.)/255.;
     info.x=extra.y;
+    if(extra.y>6.5){
+      float fade=smoothstep(4.,8.,distance(P,eye));
+      P.y-=.31*fade+(season>2.5?.085:0.);
+      if(season<1.5)col*=vec3(.68,1.06,.71);
+      if(season>2.5)col*=vec3(.82,.77,.86);
+    }
   `:mode==='tree'?`
     float h=norm.x,kind=norm.y,seed=norm.z;
     int k=gl_VertexID%6,part=gl_VertexID/6;

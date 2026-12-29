@@ -1,12 +1,12 @@
 'use strict';
 // Crop boundaries share a warped coordinate system within each cultivated valley.
 function cultivate(x,z,rx,rz,angle){
-  let c=cos(angle),s=sin(angle),salt=range(10,160),wet=z>7;
+  let c=cos(angle),s=sin(angle),salt=range(10,160),wet=z>7||z>0&&x<47&&x>22;
   area(x,z,rx+rz,rx+rz,(i,u,v)=>{
     let a=u*c-v*s,b=u*s+v*c;
     if((x+u>8&&x+u<16&&z+v> -49&&z+v< -40)||(abs(x+u)<4&&abs(z+v-30)<5))return;
-    if(a*a/(rx*rx)+b*b/(rz*rz)>1+.44*fb(u,v)||height[i]>(x>34&&x<41&&z< -27?1.26:.91)||water[i]<.37||pad[i]<.22)return;
-    if(abs(height[i-1]-height[i+1])+abs(height[i-W]-height[i+W])>.113)return;
+    if(a*a/(rx*rx)+b*b/(rz*rz)>1+.44*fb(u,v)||height[i]>(x>34&&x<41&&z< -27?1.26:1.05)||water[i]<.37||pad[i]<.22)return;
+    if(abs(height[i-1]-height[i+1])+abs(height[i-W]-height[i+W])>.147)return;
     let q=b*1.23+.19*n(.54*u,.54*v)+.21*sin(.67*a)+salt;
     let t=a*(.51+.18*n(floor(q),salt))+.16*n(.7*u,.7*v)+n(salt,floor(q))*2;
     let dx=abs(t-round(t))*1.8,dy=abs(q-round(q))*.86;
@@ -16,8 +16,8 @@ function cultivate(x,z,rx,rz,angle){
     fields[k+1]=round(255*ease(.016,.192,min(dx,dy)));
     fields[k+2]=wet&&type>.68?245:round(80+66*sin(angle)*cos(angle));
     fields[k+3]=round(255*ease(-.03,.23,road[i]));
-    if(road[i]>.18)height[i]+=.032*ease(.11,.016,min(dx,dy))+.008*sin(36*q)-.025*ease(.035,0,dx);
-    if(wet&&water[i]>.65&&road[i]>.1){
+    if(road[i]>.18&&pad[i]>.49)height[i]+=.032*ease(.11,.016,min(dx,dy))+.008*sin(36*q)-.025*ease(.035,0,dx);
+    if(wet&&pad[i]>.49&&water[i]>.65&&road[i]>.1){
       let y=height[i];height[i]=mix(y,round(y*9)/9,.8);
     }
   });
@@ -34,6 +34,11 @@ cultivate(35.51,-1.73,1.18,1.46,-.29);
 cultivate(29.14,-1.5,1.37,2.1,.43);
 cultivate(10.12,-50.81,1.68,.72,-.16);
 cultivate(36.93,-30.86,2.63,1.02,-.14);
+const fieldSeed=seed;
+// Broader, nearly level dryland strips along the Wei. Sparse upland plots
+// above the basin are short and narrow, with permanent gaps for the trail.
+for(let [x,z,w,d,a] of [[46,-30,5,2,.09],[55,-30,4.6,1.8,-.22],[63,-32,5,2.45,.08],[73,-31,4.2,2,.36],[85,-30,3.4,1.84,.06],[39,2,4,2.6,-.21],[43,.62,3.7,2,.02],[29,2,2,1,.36],[17,-9,1.23,.64,-.7],[13,8,.8,.65,.24],[-40,61,3,2,.31],[-34,68,3.5,2.7,.09]])cultivate(x,z,w,d,a);
+seed=fieldSeed;
 let layer='always';
 const chunks=new Map();
 function chunk(x,z){
@@ -182,9 +187,18 @@ function parapet(x,z,len,turn,scale){
   box(0,.38*scale,0,len,.035,.24*scale,slate);
   for(let k=.06;k<len;k+=.14)box(k-len/2,.38*scale+.034,0,.075,.054,.096,stone);
 }
+function stakePost(x,z){base(x,.275,z);box(0,-.106,0,.075,.29,.067,wood,6)}
 function city({x,z,r,b,kind,gates}){
-  let scale=r>2?1:.8;
+  const market=x===5,edge=x===6||x===-20.8,landing=x===4;
+  let scale=r>2?1:edge?.76:market?.81:landing?.84:.87;
   for(let s of [-1,1]){
+    if(edge&&x<0){
+      for(let u=-r;u<=r;u+=.082){
+        if(abs(u)>.235)stakePost(x+u,z+s*b);
+        if(abs(u)<=b)stakePost(x+s*r,z+u)
+      }
+      continue
+    }
     if(gates.has(s>0?'S':'N'))rampart(x,z+s*b,2*r,s<0?PI:0,scale);
     else parapet(x,z+s*b,2*r,0,scale);
     if(gates.has(s>0?'E':'W'))rampart(x+s*r,z,2*b,-s*PI/2,scale);
@@ -192,13 +206,25 @@ function city({x,z,r,b,kind,gates}){
   }
   base(x,.275,z);
   for(let u of [-r,r])for(let v of [-b,b]){
+    if(edge&&v>0||market||landing&&u>0){box(u,-.09,v,.24,.42*scale+.08,.24,0x987b52,3);continue}
     box(u,-.06,v,.39,.51*scale,.39,0x92816c,3);
     house(u,.51*scale-.06,v,.358,.34,.211,1);
   }
   box(0,-.01,0,2*r,.021,.27,0xc6ac80);
   box(0,-.009,0,.27,.023,2*b,0xc6ac80);
   if(r<1.55){
-    for(let s of [-1,1])for(let t of [-1,1])house(s*r*.48,0,t*b*.49,r*.292,b*.25,.149);
+    for(let s of [-1,1])for(let t of [-1,1]){
+      if(market){
+        if(t<0)house(s*.55,0,-.59,.52,.24,.181,1);
+        else for(let j=0;j<3;j++)house(s*(.31+j*.248),0,.52,.191,.246,.12,0,j%2);
+      }else if(landing||x===37){
+        house(s*r*.55,0,t*b*.54,r*.49,b*.364,landing?.186:.212,0,!landing&&s<0);
+        for(let j=0;j<4;j++)box(s*(.39+j*.085),0,t*.229,.072,.082,.076,wood,6)
+      }else if(edge){
+        if(s*t<0)house(s*.478,0,t*.397,.32,.239,.144,0,x<0);
+        else box(s*.486,0,t*.392,.361,.062,.218,0xb09262)
+      }else house(s*r*.48,0,t*b*.49,r*.292,b*.25,.149)
+    }
     return;
   }
   // Put the assembly hall opposite the main approach. Leave the gate axis open.
@@ -277,7 +303,7 @@ function bridge(p,q,w,trestle=false){
   base((p[0]+q[0])/2,0,(p[1]+q[1])/2,a);
   let y0=p[1]===-13?head(...p)+.357:ground(...p),y1=ground(...q);
   for(let j=0;j<=steps;j++){
-    let t=j/steps,x=len*(t-.5),y=mix(y0,y1,t)+(trestle?.035:.18)*sin(t*PI);
+    let t=j/steps,x=len*(t-.5),y=mix(y0,y1,t)+(trestle?.035:p[1]>76?.118:.18)*sin(t*PI);
     box(x,y-.062,0,len/steps*1.04,.067,wid,j%3===0?0x986039:0xb18251,6);
     for(let s of [-1,1]){
       if(!trestle)box(x,y+.071,s*wid*.47,len/steps*1.08,.018,.018,wood);
@@ -289,7 +315,7 @@ const crossings=[];
 let bridgeCount=0;
 function buildCrossings(routes){
 for(let {path,w,name} of routes){
-  if(name==='栈'||name==='仓场')continue;
+  if(name==='栈'||name==='仓场'||name==='葭萌埠')continue;
   let bank=-1;
   for(let k=0;k<path.length;k++){
     let d=sample(water,...path[k]);
@@ -297,7 +323,7 @@ for(let {path,w,name} of routes){
     if((d>=.276||k===path.length-1)&&bank>=0){
       let p=path[bank],q=path[k];
       if(k-bank>3&&path.slice(bank,k+1).some(v=>sample(water,...v)<.03)){
-        let type=name==='来援'||name==='金牛'&&p[0]>17?'ferry':name==='祁山'&&p[0]>10?'ford':'beam';
+        let type=name==='蒲坂津'||name==='来援'||name==='金牛'&&p[0]>17?'ferry':name==='祁山'&&p[0]>10?'ford':'beam';
         layer=name==='阴平'?'2.1':'always';
         crossings.push({p,q,name,type});
         if(type==='beam'){bridge(p,q,w,name==='阴平'||name==='斜谷');bridgeCount++}

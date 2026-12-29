@@ -1,10 +1,13 @@
 'use strict';
 // Layer IDs are separate from season. Only one of the three campaigns can be active.
-let chapter=0,phase=0,hideFort=false;
+let chapter=0,phase=0,hideFort=false,hideArmy=false;
 function active(tag){
   if(tag==='always')return true;
-  if(tag==='gate')return chapter===2&&!hideFort;
+  if(tag==='gate')return !hideFort&&chapter!==1;
+  if(tag==='barrier')return !hideFort&&chapter===2;
   if(tag==='span')return chapter!==0||!phase;
+  if(hideArmy)return false;
+  if(tag==='watch')return true;
   return tag===[234,228,263][chapter]+''||tag===chapter+'.'+phase;
 }
 const ochre=0xb08851,iron=0x34383a,hemp=0xc1aa76,coal=0x32291f,shu=0x983c29,wei=0x3d5466;
@@ -230,6 +233,7 @@ for(let s of [-1,1]){
 base(0,ground(0,30),30);
 box(0,.452,0,.651,.085,.286,red,6);
 roof(0,.553,0,.926,.477,.194,slate,true);
+layer='barrier';base(0,ground(0,30),30);
 for(let j=-3;j<=3;j++)box(.052*j,0,0,.043,.472,.055,0x6c452c,6);
 layer='263';
 for(let [x,z] of [[-1.27,32.7],[-1.45,33.67],[.29,32.97]])tent(x,z,PI);
@@ -241,7 +245,7 @@ for(let [x,z] of column){
   if(z>=29.47||z<12||abs(z-24)<1.32||sample(water,x,z)<.34)continue;
   if(++tick%3)continue;
   if(tick%15===0&&z<27)wagon(x,z,PI);
-  else for(let u of [-.086,.086])figure(x+u,z,wei,PI);
+  else for(let u of z>27?[0]:[-.086,.086])figure(x+u,z,wei,PI);
 }
 layer='2.1';
 let pathWest=roads.find(q=>q.name==='阴平').path;
