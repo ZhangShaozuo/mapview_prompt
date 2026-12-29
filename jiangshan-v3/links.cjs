@@ -1,6 +1,6 @@
-// Geometric control points only. No new routes or reinterpretation of old place coordinates.
+// Export the same control points used by the offline scene.
 const fs=require('node:fs');
-const {X,Z,S,W,H,ways,rivers,places}=Function(fs.readFileSync('land.js','utf8')+'\nreturn {X,Z,S,W,H,ways,rivers,places}')();
+const {X,Z,S,W,H,ways,rivers,places}=Function(fs.readFileSync('land.js','utf8')+'\nconnectPlains();return {X,Z,S,W,H,ways,rivers,places}')();
 const point=([x,z])=>'('+[x,z].map(v=>Number(v.toFixed(4))).join(', ')+')';
 const lines=[
  '# 三道 · 既有坐标与扩展接点',

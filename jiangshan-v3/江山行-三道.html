@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>江山行 · 三道　V3.1</title>
+<title>江山行 · 三道　V3.2</title>
 <style>
 html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;background:#b9cdcf}
 #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -41,6 +41,10 @@ input{margin:16px 0 8px;width:100%;padding:10px 12px;background:#fff8ee0e;border
 input::placeholder{color:#c6c1ab}
 #results{display:flex;gap:5px;flex-wrap:wrap;max-height:28vh;overflow:auto}
 #results button{border:1px solid #ccb68049;border-radius:2px}
+#metrics{position:fixed;left:20px;top:78px;padding:12px;background:var(--ink);color:var(--paper);border:1px solid var(--rim);max-width:min(370px,76vw)}
+output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
+#next{position:absolute;right:18px;bottom:18px;font-size:13px;padding:6px 13px}
+#enter,#metrics button{margin-top:8px;border:1px solid var(--rim);color:#ffdf9c}
 @media(max-width:610px){#stamp,nav{top:9px;height:39px}#stamp{left:8px;font-size:12px;letter-spacing:0;padding:0 8px}#stamp b{display:none}nav{right:8px;gap:0}nav button{font-size:12px;padding:5px}}
 </style>
 </head>
@@ -55,16 +59,18 @@ input::placeholder{color:#c6c1ab}
 <button id="names" title="切换地名 (N)" aria-pressed="true">地名</button><i></i>
 <button id="find" title="查找地名 (/)">寻地</button>
 <button id="help" aria-label="操作说明">?</button></nav>
-<article id="note" hidden><button class="close" aria-label="收起">×</button><h2></h2><small></small><p></p></article>
+<button id="next" title="进入下一镜"></button>
+<article id="note" hidden><button class="close" aria-label="收起">×</button><h2></h2><small></small><p></p><button id="enter" hidden></button></article>
 </div>
+<aside id="metrics" hidden><output></output><button id="reset">重测</button> <button id="save">导出 JSON</button></aside>
 <dialog id="guide">
 <button class="close" aria-label="关闭">×</button>
 <h2>江山行 · 三道</h2>
 <input id="query" aria-label="查找地点" placeholder="输入地名或别称，如葭萌、石门" autocomplete="off">
 <div id="results"></div>
-<p>左键或 WASD 平移，滚轮围绕指针缩放。按住 Alt 向上拖动左键俯看，向下拖动平视。右键或 Shift 拖动环绕，Q、E 转向。</p>
+<p>左键或 WASD 平移，滚轮围绕指针缩放。右键或 Shift 横拖转向、纵拖俯仰（5°–90°），Q、E 转向。</p>
 <p>点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
-<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　1–4 四季　F 昼暮</small>
+<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　1–4 四季　F 昼暮　F3 性能与导出</small>
 </dialog>
 <script>
 'use strict';
@@ -347,6 +353,56 @@ for(let j=0;j<H;j++)for(let k=0;k<W;k++){
 const westTrace=new Uint8Array(N);
 for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
   area(x,z,.24,.24,(i,u,v)=>{if(u*u+v*v<.056)westTrace[i]=maps[i*4+1]});
+// Generate these connections separately so the inherited, sequential stand
+// sampler sees the same inputs in the other valleys.
+const originalRoadCount=roads.length;
+function connectPlains(){
+  way('渭东',.158,[[80,-30],[83,-30],[85,-30.4],[88,-31.6],[92,-31],[96,-30.4]]);
+  way('子午北口',.131,[[80,-30],[80,-27.5],[79.7,-26.7],[78,-26],[75,-26],[72,-26]]);
+  way('郫江',.146,[[-34,75],[-37,75],[-39.3,75],[-40,74],[-41.2,71],[-42.6,67],[-43.6,64],[-45.3,61]]);
+  way('锦里',.151,[[-34,75],[-34,77.4],[-34,79.2],[-33.4,81],[-32,82]]);
+  // Keep the old upper Min reach. Its western branch skirts a long gravel bar.
+  // Left bank of the downstream-facing river is east. The low spill connects
+  // to the outer channel upstream of the intake.
+  area(-45.5,55.5,3.7,4.3,i=>{water[i]=80});
+  river(0,[-58,42,.37],[-49,52,.48],[-47.8,53.1,.64],[-47.27,54.58,.53],[-46.39,56.73,.63],
+    [-44.95,57.86,.68],[-40,62,.66],[-39,69,.76],[-38,73,.77],[-37.9,79,.96],[-38,99,1.12]);
+  rivers[11]=rivers.pop();
+  river(6,[-47.8,53.1,.51],[-46.55,53.85,.55],[-45.31,54.4,.54],[-44.43,55.26,.53],
+    [-44.12,56.57,.45],[-43.41,57.45,.31],[-42.3,58.44,.39],[-41.1,61.55,.37],
+    [-39,64.4,.345],[-37.6,67.8,.35],[-37.12,71,.36],[-37.46,75,.324],
+    [-36.55,77.16,.37],[-34,77.86,.41],[-31,78.13,.49],[-26,79.2,.5],[-18.48,82,.51]);
+  river(152,[-44.2,56.32,.29],[-44.76,56.89,.235],[-44.95,57.86,.29]);
+  river(25,[-41.1,61.55,.21],[-38,62.5,.215],[-34.8,64.5,.195],[-32.6,66,.18],[-29.35,70,.21],[-28.6,76,.22],[-26,79.2,.22]);
+  river(16,[-37.6,67.8,.2],[-35,68.9,.19],[-32.25,70,.21],[-29.35,70,.21]);
+  river(12,[-39,64.4,.19],[-36.6,65.2,.167],[-35,67.1,.16],[-35,68.9,.19]);
+  river(8,[-32.25,70,.18],[-30.4,72.5,.17],[-30.1,75.6,.18],[-31,78.13,.19]);
+  // Update only the new fan and approaches. Preserve water and field texture
+  // elsewhere, including the old channel's natural variation.
+  area(-34,67,16,17,(i,u,v)=>{
+    const x=u-34,z=v+67,d=water[i];
+    if(d<1.1||abs(x+45.5)<3.8&&abs(z-55.5)<4.4){
+      hydro[4*i]=round(255*sat(.5+d/12));
+      if(d<.34)fields[4*i+3]=0;
+      height[i]=abs(x+45.5)<3.8&&abs(z-55.5)<4.4?localRelief(i,x,z):mix(localRelief(i,x,z),height[i],ease(.44,1.1,d))
+    }
+    const lip=hypot((x+43.8)*1.38,z-57.91);
+    const ridge=hypot((x+42.51)*1.14,z-56.48);
+    const spur=1.44*ease(1.13,.22,lip)+2.97*ease(2.29,.42,ridge);
+    height[i]+=spur*(1+.26*fb(x*1.4,z*1.4))*ease(-.02,.45,d);
+    if(x< -44&&z<57.8&&z>53&&d<1.24)
+      height[i]=mix(height[i],.139+.05*fb(x,z),ease(.01,.36,d)*ease(1.24,1,d));
+  });
+  area(80,-30,9,6,(i,u,v)=>{
+    const south=ease(1.93,4.51,v)*ease(6,4.65,v),north=ease(-1.96,-4.12,v);
+    height[i]=mix(height[i],.275+.21*south-.152*north,ease(9,4,abs(u))*ease(.19,1,water[i])*ease(6,4.8,abs(v)))
+  });
+  for(const {path} of roads.slice(originalRoadCount))for(const [x,z] of path)
+    area(x,z,.56,.56,i=>{
+      maps[i*4+1]=round(255*ease(.086,-.105,road[i]));
+      if(road[i]<.11)fields[i*4+3]=0
+    });
+}
 
 </script>
 <script>
@@ -399,11 +455,13 @@ function shade(x,z,r,amt){
     if(t>0)maps[4*i]=max(52,maps[4*i]*(1-amt*t));
   });
 }
+let scattering=false;
 let batch,ox,oy,oz,cs,sn;
 function base(x,y,z,a=0){
   batch=chunk(x,z);ox=x;oy=y;oz=z;cs=cos(a);sn=sin(a);
 }
 function quad(a,b,c,d,color,kind=1){
+  if(kind===4&&scattering&&((ox< -19&&ox> -49&&oz>52&&oz<83)||(ox>70&&oz< -24&&oz> -35)))return;
   let ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2];
   let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx,l=hypot(x,y,z)||1;
   let nx=(cs*x-sn*z)/l,ny=y/l,nz=(sn*x+cs*z)/l;
@@ -486,7 +544,7 @@ function banner(x,y,z){
 }
 function rampart(x,z,len,turn,scale){
   base(x,.275,z,turn);
-  const h=.38*scale,w=.21*scale,g=.245*scale;
+  const h=.41*scale,w=.21*scale,g=.32*scale+.03;
   for(let s of [-1,1]){
     let l=len/2-g;
     box(s*(g+l/2),-.065,0,l,h+.065,w,0xb7a581,3);
@@ -501,23 +559,30 @@ function rampart(x,z,len,turn,scale){
     let steps=round(l/.142);
     for(let i=0;i<steps;i++)box(s*(g+(i+.5)*l/steps),h+.028,w*.42,.083,.064,.052,0xc9af82);
   }
+  // Give even the small towns space for the .298-high loaded pack animal.
+  const lintel=.441+.022*scale;
   for(let s of [-1,1]){
-    box(s*g,0,.076,.119,h*.92,.367,0xad9774,3);
-    box(s*g,0,.253,.072,h*.86,.056,red);
-    box(s*g,h*.81,.265,.109,.048,.086,0xb88443);
+    box(s*g,0,.076, .119,lintel*.92,.367,0xad9774,3);
+    box(s*g,0,.253,.072,lintel*.86,.056,red);
+    box(s*g,lintel*.81,.265,.109,.048,.086,0xb88443);
   }
-  box(0,h*.71,.239,g*2.26,.073,.061,wood);
+  box(0,lintel*.77,.239,g*2.26,.066,.061,wood,5);
   for(let s of [-1,1]){
-    box(s*g*.87,.003,.163,.028,h*.719,.091,0x8e3622);
-    box(s*g*.66,h*.48,.285,.042,.073,.044,0xc13f1e);
-    box(s*g*.66,h*.48+.069,.285,.053,.011,.052,0xc69144);
+    box(s*g*.87,.003,.163,.028,lintel*.763,.091,0x8e3622);
+    box(s*g*.82,lintel*.48,.285,.042,.073,.044,0xc13f1e);
+    box(s*g*.82,lintel*.48+.069,.285,.053,.011,.052,0xc69144);
   }
-  box(0,h*.78,0,g*2.5,h*.35,w*1.56,stone);
+  box(0,lintel*.79,0,g*2.5,lintel*.34,w*1.56,stone,5);
+  // Open leaves lie against the jambs. Their outer faces clear the cart track.
   for(let s of [-1,1]){
-    box(s*g,0,0,.096,h*1.09,w*1.7,0x75634f);
+    box(s*(g-.077),.012,-.026,.025,lintel*.707,.244,red,5);
+    for(let y of [.058,lintel*.59])box(s*(g-.091),y,-.026,.008,.019,.24,wood);
+  }
+  for(let s of [-1,1]){
+    box(s*g,0,0,.096,lintel*1.09,w*1.7,0x75634f);
     banner(s*(g+.135),h+.03,.102);
   }
-  house(0,h*1.12,0,.59*scale,.32*scale,.224*scale,2);
+  house(0,lintel*1.12,0,.732*scale,.32*scale,.224*scale,2);
 }
 function parapet(x,z,len,turn,scale){
   base(x,.275,z,turn);
@@ -555,16 +620,6 @@ function city({x,z,r,b,kind,gates}){
     box(q,.004,0,r-.12,.013,.172,0x97836a);
     for(let k=0;k<6;k++)box(a*.104,.015,.12+(b-.22)*k/6,.021,.009,.12,0xc5ad8a);
   }
-  if(r>2){
-    for(let s of [-1,1]){
-      house(s*.85,0,-.66,.32,.55,.194,1);
-      banner(s*.58,.06,-.21);
-      box(s*.465,0,.35,.067,.36,.067,red);
-    }
-    box(0,.34,.35,1.04,.05,.084,wood);
-    roof(0,.39,.35,1.13,.19,.092,slate,true);
-    house(0,0,-1.54,.84,.4,.226,1);
-  }
   // Vary plot widths, courtyard depth and the direction of the wings.
   for(let s of [-1,1])for(let t of [-1,1]){
     let rows=max(1,round((b-.41)/.525)),dz=(b-.41)/rows;
@@ -574,8 +629,7 @@ function city({x,z,r,b,kind,gates}){
         let end=min(r-.2,start+range(.41,.76));
         if(r-.2-end<.34)end=r-.2;
         let dx=end-start,u=s*(start+dx*.5),v=t*(.193+dz*(j+.5));start=end;
-        if((t<0&&abs(u)<1.25&&abs(v)<1.18)||(t<0&&abs(u)<.63&&abs(v)<1.93&&r>2))continue;
-        if(abs(u)<1.274&&t>0&&j===0&&r>2)continue;
+        if(t<0&&abs(u)<1.25&&abs(v)<1.18)continue;
         u*=flip;v*=flip;
         if(dx<.33||rand()<.154){
           chunk(x+u,z+v).trees.push(x+u,.235,z+v,range(.26,.53),0,rand(),rand()*.49+.21,rand());
@@ -596,22 +650,6 @@ function city({x,z,r,b,kind,gates}){
     }
   }
   base(x,.275,z);
-  if(r>2&&(gates.has('S')||gates.has('N'))){
-    const savedSeed=seed;
-    base(x,.275,z,flip<0?PI:0);
-    for(let s of [-1,1]){
-      for(let j=0;j<3;j++){
-        let xx=s*(.32+j*.284);
-        box(xx,.012,.524,.235,.082,.156,wood);
-        for(let q of [-1,1])box(xx+.098*q,.013,.524,.012,.169,.018,wood);
-        box(xx,.17,.524,.264,.019,.21,pick([0xb45636,0xe3ca8d,0xb99055]));
-      }
-      house(s*.54,ground(x+flip*s*.54,z+flip*(b+.39))-.287,b+.39,.39,.255,.16);
-      banner(s*.296,0,b+.265);
-      shade(x+flip*s*.54,z+flip*(b+.39),.385,.52);
-    }
-    seed=savedSeed;
-  }
   for(let u=-r;u<=r;u+=.29)for(let v of [b,-b])shade(x+u,z+v,.39,.42);
   for(let v=-b;v<=b;v+=.29)for(let u of [r,-r])shade(x+u,z+v,.39,.42);
 }
@@ -635,6 +673,9 @@ function village({x,z,kind}){
   }
 }
 for(let site of sites){
+  // Separate random streams at the two redesigned sites. These are the
+  // original post-city seeds, keeping the other thirteen towns reproducible.
+  if(site.r>2){seed=site.x>0?1214213574:4135636429;continue}
   if(site.r&&['village','port','pass'].includes(site.kind))city(site);
   else village(site);
 }
@@ -654,7 +695,8 @@ function bridge(p,q,w,trestle=false){
 }
 const crossings=[];
 let bridgeCount=0;
-for(let {path,w,name} of roads){
+function buildCrossings(routes){
+for(let {path,w,name} of routes){
   if(name==='栈'||name==='仓场')continue;
   let bank=-1;
   for(let k=0;k<path.length;k++){
@@ -686,6 +728,8 @@ for(let {path,w,name} of roads){
     }
   }
 }
+}
+buildCrossings(roads);
 function port(x,z,turn,dist){
   base(x,.19,z,turn);
   for(let j=0;j<=dist*9;j++){
@@ -748,6 +792,7 @@ for(let k=0;k<1120000;k++){
     }
   }
 }
+scattering=true;
 // Exposed weathered boulders at the waterline and on talus.
 for(let j=0;j<46000;j++){
   let x=range(-108,88),z=range(-82,78),i=at(x,z);
@@ -768,6 +813,30 @@ for(let j=0;j<46000;j++){
   }
   shade(x,z,1.43*r,.49);
 }
+scattering=false;
+connectPlains();
+const approach=roads.find(r=>r.name==='成都');
+buildCrossings([...roads.slice(originalRoadCount),{...approach,path:approach.path.filter(p=>p[1]>61)}]);
+for(const [x,z,rx,rz,a] of [[-36,66.7,3.8,2.45,.39],[-32,71,3.95,1.94,-.22],[-39.9,70,2.4,4,.38],[-30,74,2.37,3,.17],[-36,80,3,1.6,.22]])
+  cultivate(x,z,rx,rz,a);
+for(const c of chunks.values()){
+  if(!(c.x< -12&&c.z>=42||c.x>64&&c.z< -16))continue;
+  const a=c.trees;
+  let k=0;
+  for(let j=0;j<a.length;j+=8){
+    const x=a[j],z=a[j+2],i=at(x,z);
+    if((x> -50&&x< -18&&z>50&&z<84||x>70&&z< -24&&z> -35)){
+      if(x>73&&x<77.62&&abs(z+30)<.58||water[i]<.18||road[i]<.18||fields[4*i+3]>50||pad[i]<.43||
+         (x> -36&&x< -33&&z>78&&z<80)||(x> -46.8&&x< -43.7&&z>53&&z<57.5)){
+        treeCount--;continue
+      }
+      a[j+1]=ground(x,z)-.047
+    }
+    for(let l=0;l<8;l++)a[k++]=a[j+l]
+  }
+  a.length=k
+}
+seed=4086089134; // Original stream at the start of the historical layers.
 
 </script>
 <script>
@@ -1037,97 +1106,214 @@ for(let j=0;j<6;j++)figure(-27+j*.14,56.7,wei,PI);
 layer='always';
 
 </script><script>
-// Moving on a CPU rasterizer: interpolate the broad lighting and aerial
-// perspective at vertices. Fine materials are restored once input settles.
-function previewVertex(mode){
-  return `#version 300 es
-precision highp float;
-${uniforms}
-layout(location=0) in vec3 position;
-layout(location=1) in vec3 norm;
-layout(location=2) in vec2 extra;
-out vec3 tint;
-out vec2 st;
-out float air;
-out vec3 localPoint;
-void main(){
-  vec3 p=position;
-  tint=vec3(1.);
-  st=mapUV(p.xz);
-  ${mode==='model'?`
-  tint=mod(floor(extra.x/vec3(65536.,256.,1.)),256.)/255.;
-  tint*=.54+.91*max(.0,dot(norm,normalize(sun)));
-  `:mode==='tree'?`
-  int k=gl_VertexID%6;
-  vec2 q=vec2(k==1||k==2||k==4?1.:0.,k==2||k==4||k==5?1.:0.);
-  float pine=step(.5,norm.y);
-  float winter=step(2.5,season);
-  float tile=pine>.5?2.:winter>.5?3.:floor(norm.z*2.);
-  st=vec2((q.x+tile)*.25,1.-q.y);
-  p+=norm.x*(right*(q.x-.5)*(1.15-.46*pine)+up*(q.y-.5)+vec3(0.,.49,0.));
-  tint=season<1.5?mix(vec3(.126,.24,.082),vec3(.482,.595,.192),extra.x):
-    mix(vec3(.373,.104,.027),vec3(.811,.483,.135),extra.x);
-  if(winter>.5)tint=vec3(.34,.266,.219);
-  if(pine>.5)tint=vec3(.152,.254,.143);
-  `:mode==='land'?`
-  tint=season<1.5?vec3(.505,.605,.293):vec3(.627,.515,.262);
-  tint=mix(vec3(.466,.427,.362),tint,smoothstep(.41,.874,norm.y));
-  if(season>2.5)tint=mix(vec3(.36,.393,.435),vec3(.814,.843,.867),norm.y);
-  tint*=vec3(.422,.46,.516)+vec3(1.02,.894,.725)*max(.0,dot(norm,normalize(sun)));
-  `:`
-  if(abs(season-1.)<.5)p.y+=.044;
-  `}
-  localPoint=p;
-  ${mode==='land'?'if(section>0.)p.y=min(p.y,ceilingAt(p.xz));':''}
-  vec3 v=p-eye;
-  float z=dot(v,front);
-  gl_Position=vec4(dot(v,right)*lens.x,dot(v,up)*lens.y,z*1.0002-.145,z);
-  air=min(.86,max(.0,z/span-.86)*.453+max(.0,z)*.002);
-}`;
+'use strict';
+// V3.2. Keep scenery random numbers local to the irrigated fan and Wei terraces.
+{
+const saved=seed;
+seed=263228;
+function line(x,z,u,v,w,h,c,y=.27,kind=5){
+  base((x+u)/2,y,(z+v)/2,atan2(v-z,u-x));
+  box(0,0,0,hypot(x-u,z-v)+.009,h,w,c,kind)
 }
-function previewFragment(mode){
-  return `#version 300 es
-precision highp float;
-${uniforms}
-in vec3 tint;
-in vec2 st;
-in float air;
-in vec3 localPoint;
-out vec4 result;
-void main(){
-  ${mode!=='land'?'if(section>0.&&localPoint.y>ceilingAt(localPoint.xz))discard;':''}
-  vec3 c=tint;
-  ${mode==='land'?`
-    vec4 m=texture(landTex,st);
-    c=mix(c,vec3(.683,.477,.294),.73*m.b);
-    c=mix(c,vec3(.799,.63,.398),m.g);
-    c*=.32+.68*m.r;
-  `:mode==='water'?`
-    vec4 flow=texture(riverTex,st);
-    c=mix(vec3(.088,.249,.294),vec3(.639,.476,.233),flow.a)+.083*smoothstep(.43,.5,flow.r);
-  `:mode==='tree'?`
-    vec4 leaf=texture(leaves,st);
-    if(leaf.a<.35)discard;
-    c*=.46+leaf.r;
-  `:''}
-  result=vec4(mix(c*mix(vec3(1.),vec3(1.15,.81,.57),dusk),mix(vec3(.758,.793,.808),vec3(.745,.738,.731),dusk),air),1.);
-}`;
+function tree(x,z,h,bamboo=false){
+  chunk(x,z).trees.push(x,ground(x,z)-.026,z,h,bamboo?2:0,rand(),range(.18,.68),rand());
+  shade(x,z,h*.71,.54)
 }
+function hall(x,z,w,d,h,rank=0,a=0,y=ground(x,z)){
+  base(x,y,z,a);house(0,0,0,w,d,h,rank);shade(x,z,.73*max(w,d),.55)
+}
+function stall(x,z,a,i){
+  base(x,ground(x,z),z,a);
+  box(0,0,0,.295,.091,.16,wood,5);
+  for(let s of [-1,1])for(let t of [-1,1])box(s*.13,0,t*.083,.014,.216,.014,wood);
+  box(0,.209,0,.338,.012,.256,[0xa64a2d,0xd7b976,0x526f69][i%3],5);
+  for(let k=-1;k<=1;k++)jar(.078*k,.09,0);
+  shade(x,z,.24,.6)
+}
+function walls(name,corners){
+  const [x,z,r]=places[name],b=r*.8;
+  const {gates}=sites.find(s=>s.x===x&&s.z===z);
+  const p=corners.map(([u,v])=>[x+u*r,z+v*b]);
+  for(let i=0;i<p.length;i++){
+    const [u,v]=p[i],[a,t]=p[(i+1)%p.length];
+    const dx=a-u,dz=t-v,l=hypot(dx,dz);
+    const angle=atan2(dz,dx)+PI;
+    if((u-x)*(a-x)<0&&(v===t&&gates.has(v<z?'N':'S'))||
+       (v-z)*(t-z)<0&&u===a&&gates.has(u<x?'W':'E')){
+      const cx=dx?x:u,cz=dz?z:v;
+      rampart(cx,cz,1.72,angle,1);
+      for(const [m,n] of [[a,t],[u,v]]){
+        const len=hypot(m-cx,n-cz)-.845;
+        if(len>0)parapet(m-(m-cx)*len/(2*(len+.845)),n-(n-cz)*len/(2*(len+.845)),len,angle,1)
+      }
+    }else parapet((u+a)/2,(v+t)/2,l+.06,angle,1);
+    if(l>1.2){
+      base(u,.275,v);
+      box(0,-.092,0,.332,.565,.332,0x987451,3);
+      house(0,.47,0,.287,.245,.169,1)
+    }
+    for(let j=0;j<l;j+=.26)shade(u+dx*j/l,v+dz*j/l,.31,.42)
+  }
+}
+// Northwest bend of the old circuit, broad traffic axes on the Wei terrace.
+// Leave the old southwestern palace platforms open to the sky.
+walls('长安',[[-1,-.54],[-.69,-1],[1,-1],[1,1],[-1,1]]);
+line(77.5,-30,82.5,-30,.43,.018,0xd0b283);
+line(80,-31.95,80,-28.15,.36,.016,0xc9aa78);
+for(let s of [-1,1]){
+  line(77.52,-30+s*.13,82.48,-30+s*.13,.022,.021,0x98744c);
+  line(80+s*.133,-31.92,80+s*.133,-28.12,.022,.019,0x93714c)
+}
+base(78.83,.275,-29.07);
+for(let j=0;j<3;j++)box(0,j*.058,0,1.49-j*.19,.06,1.05-j*.126,0xb59567,5);
+for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+  const u=(i-2)*.237,v=(j-1)*.287;
+  box(u,.176,v,.079,.045,.079,stone,5);
+  if((i+2*j)%4===1)box(u,.21,v,.046,.061+i*.029,.046,wood)
+}
+for(let j=0;j<4;j++)box(.664-.051*j,j*.044,0,.109,.045,.34,0xab8b63,5);
+for(let [x,z,u,v] of [[77.96,-29.68,79.61,-29.68],[79.65,-29.62,79.65,-29.28],[79.65,-28.85,79.65,-28.54],[77.94,-29.61,77.94,-28.56]]){
+  line(x,z,u,v,.099,.132,0xa4865e)
+}
+tree(78.04,-29.43,.49);tree(79.45,-28.72,.32);
+// Working courtyards and stores cluster to the north and east.
+for(let j=0;j<2;j++){
+  line(78.48,-30.88+j*.56,81.98,-30.88+j*.56,.112,.013,0xc7a474);
+  for(let i=0;i<3;i++)hall(80.53+.566*i,-31.27+j*.666,.396,.266,.192,j===0?1:0);
+  for(let i=0;i<2;i++)hall(78.79+.57*i,-31.31+j*.671,.37,.229,.169)
+}
+for(let i=0;i<4;i++)stall(78.24+.395*i,-30.342,0,i);
+line(80.29,-29.71,82,-29.71,.058,.118,0xb29972);
+hall(81.1,-28.93,.89,.45,.267,1);
+for(let s of [-1,1])hall(81.14+s*.717,-29.039,.625,.216,.181,0,PI/2);
+for(let i=0;i<4;i++){
+  // Eroded outer wall, stepped footprint rather than a second gate line.
+  let u=77.14-i*.86,v=-31.92+i*.085;
+  line(u,v,u-.78,v+.074,.32,.28-.052*i,0xab8b60,ground(u,v)-.082);
+  tree(u-.28,v+.37,.4+i*.052)
+}
+for(let j=0;j<3;j++){
+  const x=76.32-j*.858;
+  wagon(x,-30.06,PI/2);animal(x+.47,-30.06,ground(x+.47,-30.06),PI/2,0x72422b);
+  figure(x,-29.77,hemp,-PI/2,undefined,true)
+}
+for(let j=0;j<5;j++)tree(82.92+j*.324,-30.54,.37+rand()*.39);
+// The lower western market enclosure shares a through street with the taller
+// administrative courtyards. Silk and wet work are south of the bridge.
+walls('成都',[[-1,-.77],[-.35,-.77],[-.35,-1],[1,-1],[1,1],[-.35,1],[-.35,.76],[-1,.76]]);
+line(-36.42,75,-31.94,75,.335,.019,0xccaa71);
+line(-34,73,-34,77.01,.336,.021,0xd0ae7f);
+for(let s of [-1,1]){
+  line(-34.81,75+s*.269,-34.81,75+s*1.39,.074,.241,0xb69867);
+  line(-34.81,75+s*.269,-34.81,75+s*1.39,.112,.027,slate,.51);
+  for(let j=0;j<3;j++){
+    stall(-36+j*.38,75+s*.32,s<0?0:PI,j+(s+1));
+    hall(-35.95+j*.38,75+s*.927,.25,.32,.15);
+    figure(-35.925+j*.391,75+s*.18,hemp,s<0?0:PI)
+  }
+  for(let j=0;j<3;j++){
+    const v=75+s*(.48+j*.46);
+    hall(-34.48,v,.31,.181,.159,0,PI/2);
+    hall(-32.1,v,.29,.224,.171,0,PI/2)
+  }
+}
+hall(-32.95,73.74,.927,.4,.321,2);
+for(let s of [-1,1])hall(-32.95+s*.487,74.432,.485,.197,.164,1,PI/2);
+for(let j=0;j<3;j++)for(let k=0;k<2;k++)hall(-33.44+.506*j,75.53+k*.639,.33,.273,.174,k);
+for(let [x,z] of [[-33.72,73.52],[-32.32,74.19],[-33.1,75.81],[-33.68,76.382],[-35.77,73.88],[-35.39,76.14]]){
+  tree(x,z,.51,true);tree(x+.128,z+.047,.41,true)
+}
+for(let s of [-1,1])for(let i=0;i<4;i++){
+  const x=-34+s*(.51+i*.419);
+  stall(x,72.81+.036*sin(i*1.7),PI,i+(s+1));
+  figure(x,72.57,hemp,PI,undefined,i%2===0);
+  hall(x,72.217,.305,.212,.14)
+}
+for(let i=0;i<7;i++)tree(-36.4+i*.684,71.63+.18*sin(i),range(.47,.78),i%3>0);
+boat(-34.89,77.68,.21,.637);
+boat(-32.91,78.01,.076,.774);
+for(let j=0;j<3;j++){
+  const x=-34.56-j*.677,z=79.27-.1*j;
+  hall(x,z,.482,.38,.214,1);
+  // Timber frame with taut warp, contrasting weft bands and hanging brocade.
+  const v=z-.427;
+  base(x,ground(x,v),v);
+  const silk=[0x9e3125,0x236666,0xc38630][j];
+  for(let s of [-1,1]){
+    box(.2*s,-.095,0,.023,.449,.037,wood);
+    box(.2*s,.079,0,.028,.03,.296,wood);
+    box(0,.075,s*.136,.435,.026,.027,wood);
+  }
+  box(0,.323,0,.474,.037,.035,wood);
+  for(let k=-6;k<=6;k++){
+    let u=k*.026;
+    box(u,.082,-.071,.024,.009,.165,k%3?silk:hemp);
+    box(u,.122,0,.026,.201,.009,abs(k)===6?hemp:silk);
+    for(let t of [-1,1])box(u,.217+t*(abs(k%4-2)-1)*.019,-.006,.026,.017,.006,0xffd69b)
+  }
+  figure(x+.21,v-.224,hemp,PI,undefined,true);
+  tree(x+.19,z+.31,.598,true)
+}
+// The low upstream nose is built from laced stone-filled baskets. Individual
+// cobbles and hoops are shown close up. Leave the side spill below the tip open.
+function basket(x,z,y,a){
+  base(x,y,z,a);
+  limb([-.191,0,0],[.191,0,0],.092,.093,0x857551,9);
+  for(let i=0;i<7;i++){
+    const u=i*.06-.18;
+    limb([u-.005,0,0],[u+.005,0,0],.098,.098,0xe2b975,10);
+    for(let j=0;j<4;j++){
+      const t=j*1.57;
+      box(u,.091*cos(t)-.005,.091*sin(t),.042,.031,.034,pick(granite))
+    }
+  }
+  for(let j=0;j<8;j++){
+    let a=j*PI/4;
+    box(0,.094*cos(a),.094*sin(a),.396,.008,.008,0xac813f)
+  }
+}
+const nose=[[-47.12,53.96],[-46.63,54.48],[-45.53,55.05],[-44.96,55.67],[-44.72,56.32]];
+curve(nose,.383,(a,b)=>{
+  let x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;
+  basket(x,z,max(.067,ground(x,z)+.054),atan2(b[1]-a[1],b[0]-a[0]))
+});
+for(let i=0;i<5;i++){
+  let x=-45.18+i*.133,z=56.46+i*.088;
+  basket(x,z,.014,.52);
+}
+for(let i=0;i<4;i++){
+  let x=-46.42+i*.344,z=54.99+i*.261;
+  figure(x,z,hemp,2.35,undefined,i!==1);
+  if(i){
+    base(x-.13,ground(x-.13,z+.084),z+.084,.63);
+    for(let j=0;j<5;j++)limb([-.145,.017+(j%2)*.025,.023*j],[.145,.017+(j%2)*.025,.023*j],.015,.013,j%2?hemp:0x98743a);
+  }
+}
+for(let i=0;i<428;i++){
+  const x=range(-47.8,-42),z=range(53.9,58.96),d=sample(water,x,z);
+  if(d<-.21||d>.29)continue;
+  if(ground(x,z)>.48||x< -45.4&&z>54.8&&z<56)continue;
+  const r=range(.019,.108);
+  block(x,ground(x,z)-r*.15,z,r,r*.76,r*.87,rand()*PI,pick(granite))
+}
+for(let i=0;i<9;i++){
+  const x=-42.9+i*.192,z=56.82+i*.171;
+  block(x,ground(x,z)-.19,z,.271,range(.42,.985),.36,.45,pick(granite))
+}
+for(let i=0;i<72;i++){
+  const x=range(-49,-42.4),z=range(52.3,59.3),y=ground(x,z);
+  if(y<.24||sample(water,x,z)<.32||y>2.8||x< -44.25&&z>53.54&&z<57.7)continue;
+  tree(x,z,range(.29,.7),i%3===0)
+}
+seed=saved
+}
+
+</script><script>
 'use strict';
 const uniforms=`
 uniform vec3 eye, right, up, front;
-uniform vec2 lens;
-// A local section around an obstructed eye. Only the view changes: samples,
-// navigation, shadows and the archived camera poses keep their original heights.
-uniform float mirror, season, clock, dusk, span, quick, section;
-float ceilingAt(vec2 p){
-  float r=distance(p,eye.xz);
-  // A shallow cut face, opening gradually only when the eye is obstructed.
-  float run=max(0.,r-.6);
-  float slope=.026*run+.16*max(0.,run-min(6.,span*1.75));
-  return eye.y-.66+slope+(1.-section)*(.28+2.7*run)+12.*pow(1.-section,24.);
-}
-
+uniform vec2 lens,mirrorScale;
+uniform float mirror, season, clock, dusk, span, quick, nearDepth;
 uniform sampler2D noiseTex, landTex, fieldTex, riverTex, leaves, reflection;
 uniform highp sampler2DShadow shadeTex;
 float datum(vec2 p){
@@ -1187,17 +1373,9 @@ void main(){
   `:''}
   ${depth?'gl_Position=vec4(shadow(P)*2.,1.);':`
   if(abs(season-1.)<.5&&${mode==='water'?'true':'false'})P.y+=.044;
-  ${mode==='land'?`
-  if(section>0.){
-    float cap=ceilingAt(P.xz);
-    info.w=max(0.,P.y-cap);
-    P.y=min(P.y,cap);
-    // Keep small variations of the exposed rock without moving the camera.
-    P.y-=min(.22,info.w*.09)*(.58+.42*normal.y);
-  }`:''}
   vec3 d=vec3(P.x,P.y*mirror+(1.-mirror)*datum(P.xz),P.z)-eye;
   float z=dot(d,front);
-  gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,z*1.0002-.145,z);
+  gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,z*1.0002-nearDepth,z);
   `}
 }`;
 }
@@ -1252,7 +1430,6 @@ ${depth?'':common}
 void main(){
   ${mode==='tree'?'vec4 leaf=texture(leaves,uv,-.92); if(leaf.a<(info.z>.5?.14:.53))discard;':''}
   ${depth?'':`
-  ${mode!=='land'?'if(section>0.&&P.y>ceilingAt(P.xz))discard;':''}
   if(mirror<0.&&P.y<datum(P.xz))discard;
   vec3 c=vec3(0.);
   ${chunksGL[mode]}
@@ -1332,11 +1509,7 @@ land:`
   c=illuminate(base,N,P,(.39+.61*m.r)*recess,1.);
   c*=.888+.137*m.r;
   c+=.086*(f.a-.5);
-  if(info.w>0.){
-    float weathering=.51+.34*max(.0,N.y)+.27*mottled+.16*ledge+.09*(f.b-.5);
-    vec3 face=rockColor*weathering+vec3(.045,.063,.078);
-    c=mix(c,face,smoothstep(.0,.17,info.w));
-  }
+
 `,
 model:`
   vec3 N=normalize(normal);
@@ -1415,9 +1588,9 @@ water:`
     vec4 swell=texture(noiseTex,across*vec2(.064,.128)+clock*vec2(.006,-.013));
     vec2 slope=(swell.gb-.5)*.257+micro*.36;
     vec3 N=normalize(vec3(slope.x,1.,slope.y));
-    vec2 loc=gl_FragCoord.xy/vec2(textureSize(reflection,0))*.5;
+    vec2 loc=gl_FragCoord.xy/vec2(textureSize(reflection,0))*.5/mirrorScale;
     vec2 perturb=slope*(.102-.061*abs(view.y))+.0015*(swell.r-.5);
-    vec3 mirrorColor=texture(reflection,clamp(loc+perturb,0.,1.)).rgb;
+    vec3 mirrorColor=texture(reflection,min(clamp(loc+perturb,0.,1.)*mirrorScale,mirrorScale-.5/vec2(textureSize(reflection,0)))).rgb;
     float fresnel=.184+.62*pow(1.-clamp(dot(view,N),0.,1.),2.54);
     vec3 blue=mix(vec3(.061,.254,.262),vec3(.021,.137,.201),smoothstep(.00,1.24,depth));
     blue=mix(blue,vec3(.019,.118,.17),smoothstep(1.,5.,depth));
@@ -1434,18 +1607,210 @@ water:`
     float foam=(1.-smoothstep(.0,.124,depth+.085*(swell.g-.5)))*smoothstep(.41,.762,swell.r+.26*micro.y);
     c+=sunlit*(goldLight*.89*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
     c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
+    if(P.x< -42. && P.y<.1 && abs(P.z-56.)<4.){
+      vec2 p=P.xz-vec2(-44.76,56.89);
+      float spill=1.-smoothstep(.12,.82,length(vec2(p.x+.54*p.y,p.y*.66)));
+      float jet=1.-smoothstep(.14,.76,length(P.xz-vec2(-43.41,57.45)));
+      float crest=smoothstep(.48,.81,swell.r+.71*micro.x+.16*micro.y);
+      c=mix(c,vec3(.58,.406,.217),spill*.31);
+      c+=vec3(.57,.646,.6)*crest*(jet+spill);
+    }
   }
 `};
 
 </script>
 <script>
 'use strict';
+// Index substantial faces once, before render.js releases CPU mesh data.
+// Keep both triangles of each face for exact roof picking and near-plane clearance.
+const surfaces=new Map(), cellKey=(x,z)=>floor(x*2)+1024*floor(z*2);
+for(const {v,layer} of chunks.values()){
+  for(let i=0;i<v.length;i+=32){
+    const kind=v[i+7];
+    if(kind===1&&layer!=='gate'&&layer!=='span'&&layer!=='always')continue;
+    let x=Infinity,z=x,y=x,X=-x,Y=X,Z=X;
+    for(let j=i;j<i+32;j+=8){
+      x=min(x,v[j]);X=max(X,v[j]);y=min(y,v[j+1]);Y=max(Y,v[j+1]);z=min(z,v[j+2]);Z=max(Z,v[j+2])
+    }
+    if(kind===1&&max(X-x,Y-y,Z-z)<.09)continue;
+    const p=new Float32Array(12);
+    for(let j=0;j<4;j++)for(let k=0;k<3;k++)p[3*j+k]=v[i+j*8+k];
+    const f={layer,x,X,y,Y,z,Z,p};
+    for(let u=floor(2*x);u<=floor(2*X);u++)for(let w=floor(2*z);w<=floor(2*Z);w++){
+      let key=u+1024*w;
+      if(!surfaces.has(key))surfaces.set(key,[]);
+      surfaces.get(key).push(f)
+    }
+  }
+}
+const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function faceTest(p,x,y,z,ray,limit){
+  // Ray intersection for picking, squared distance for collision.
+  const a=[x-p[0],y-p[1],z-p[2]],edge=i=>[p[i]-p[0],p[i+1]-p[1],p[i+2]-p[2]];
+  let u=edge(3);
+  for(let i of [6,9]){
+    let v=edge(i),n=cross3(u,v),nn=dot3(n,n);
+    if(nn>1e-16){
+      let h=dot3(a,n),t=ray?-h/dot3(ray,n):0;
+      if(!ray||t>0&&t<limit){
+        const q=ray?a.map((r,j)=>r+ray[j]*t):a;
+        let b=dot3(cross3(q,v),n),c=dot3(cross3(u,q),n);
+        if(b>=0&&c>=0&&b+c<=nn)limit=min(limit,ray?t:h*h/nn);
+        else if(!ray){
+          for(let [j,k] of [[0,i-3],[i-3,i],[i,0]]){
+            let dx=p[k]-p[j],dy=p[k+1]-p[j+1],dz=p[k+2]-p[j+2];
+            let l=x-p[j],m=y-p[j+1],r=z-p[j+2];
+            let f=sat((dx*l+dy*m+dz*r)/(dx*dx+dy*dy+dz*dz||1));
+            limit=min(limit,(l-f*dx)**2+(m-f*dy)**2+(r-f*dz)**2)
+          }
+        }
+      }
+    }
+    u=v
+  }
+  return limit
+}
+function pickFaces(ray,limit){
+  let last=null;
+  for(let t=0;t<=limit+.12;t+=.12){
+    let key=cellKey(eye[0]+t*ray[0],eye[2]+t*ray[2]);
+    if(last===key)continue;
+    last=key;
+    for(const f of surfaces.get(key)||[])if(active(f.layer))limit=faceTest(f.p,...eye,ray,limit);
+  }
+  return limit
+}
+// Same diagonal as the near terrain index buffer.
+function floorAt(x,z){
+  let u=min(W-1.001,max(0,(x+X)*S)),v=min(H-1.001,max(0,(z+Z)*S));
+  const i=floor(u)+floor(v)*W;u-=floor(u);v-=floor(v);
+  const h=u+v<=1?height[i]*(1-u-v)+height[i+1]*u+height[i+W]*v:
+    height[i+W+1]*(u+v-1)+height[i+1]*(1-v)+height[i+W]*(1-u);
+  return sample(water,x,z)<0?max(h,head(x,z)+(season===1?.044:0)):h
+}
+function clearance([x,y,z]){
+  if(y>11)return 1;
+  const r=.115;
+  let gap=y-floorAt(x,z);
+  for(const [u,v] of [[.04,0],[-.04,0],[0,.04],[0,-.04]])
+    gap=min(gap,y-floorAt(x+u,z+v));
+  if(gap<0)return gap;
+  let limit=r*r;
+  for(let i=floor((x-r)*2);i<=floor((x+r)*2);i++)for(let j=floor((z-r)*2);j<=floor((z+r)*2);j++){
+    for(const f of surfaces.get(i+j*1024)||[]){
+      if(f.x>x+r||f.X<x-r||f.y>y+r||f.Y<y-r||f.z>z+r||f.Z<z-r||!active(f.layer))continue;
+      limit=faceTest(f.p,x,y,z,null,limit)
+    }
+  }
+  return min(gap,sqrt(limit))
+}
+function eyeAt([x,z,l,a,b],h){
+  return [x+sin(a)*cos(b)*l,h+sin(b)*l,z+cos(a)*cos(b)*l]
+}
+// Sweep the actual orbit arc or translation. On contact consume input, so
+// reversing the mouse immediately backs away even after a very large drag.
+function travel(next,h=cameraY){
+  const start=cam,baseY=cameraY;
+  let from=eyeAt(start,baseY),to=eyeAt(next,h);
+  const arc=max(start[2],next[2])*(abs(next[3]-start[3])+abs(next[4]-start[4]));
+  const length=max(arc,hypot(...from.map((v,i)=>to[i]-v)));
+  if(!length)return true;
+  if(min(from[1],to[1])>11){cam=next;cameraY=h;return true}
+  let steps=ceil(length/.028),gap=clearance(from);
+  for(let i=1;i<=steps;i++){
+    let t=i/steps,v=i===steps?next:start.map((x,k)=>mix(x,next[k],t)),y=i===steps?h:mix(baseY,h,t);
+    let d=clearance(eyeAt(v,y));
+    if(d<gap-1e-7&&d<.074){
+      const f=ease(.043,.074,gap);
+      if(f<.001)return false;
+      v=cam.map((x,k)=>mix(x,v[k],f));y=mix(cameraY,y,f);
+      d=clearance(eyeAt(v,y));
+      if(d>=.043){cam=v;cameraY=y}
+      return false
+    }
+    gap=d;cam=v;cameraY=y
+  }
+  return true
+}
+function panBy(dx,dz){
+  function shift(x,z){
+    return travel([bound(cam[0]+x,-76,99),bound(cam[1]+z,-86,83),...cam.slice(2)])
+  }
+  const x=cam[0],z=cam[1];
+  if(!shift(dx,dz)&&dx&&dz){
+    shift(x+dx-cam[0],0);shift(0,z+dz-cam[1])
+  }
+}
+function orbit(da,db){
+  if(!da&&!db)return;
+  let v=cam.slice();v[3]+=da;v[4]=bound(v[4]+db,minPitch,maxPitch);
+  if(!travel(v)&&da&&db)travel([...cam.slice(0,4),v[4]])
+}
+
+</script><script>
+'use strict';
+// Bounded rAF timeline. Keep submission cost distinct from frame intervals.
+const metrics=(()=>{
+  const panel=document.querySelector('#metrics'),out=panel.querySelector('output');
+  const rows=new Array(3600);
+  let count=0,stamp=0,last=0,start=0,release=null,settled=null;
+  function report(){
+    const frames=Array.from({length:min(count,rows.length)},(_,i)=>rows[(max(0,count-rows.length)+i)%rows.length]);
+    const moving=frames.filter(f=>f.moving),sample=moving.length?moving:frames;
+    let ms=sample.map(f=>f.ms).sort((a,b)=>a-b);
+    return {renderer:gpuInfo?gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL):'WebGL 2',
+      browser:navigator.userAgent,viewport:[innerWidth,innerHeight],size:[canvas.width,canvas.height],render:[viewWidth,viewHeight],
+      year:[234,228,263][chapter],season,phase,dusk,labels:atlas.enabled,cam:[...cam,cameraY],
+      frameCount:ms.length,scope:moving.length?'movement':'idle',
+      fps:1000*ms.length/(ms.reduce((a,b)=>a+b,0)||1),p95:ms[ceil(.95*ms.length)-1]||0,
+      over100:ms.filter(m=>m>100).length,settled,heapMiB:performance.memory?.usedJSHeapSize/1048576||null,frames}
+  }
+  function update(){
+    const r=report();
+    out.textContent=[r.renderer,r.viewport.join(' × ')+' → '+r.render.join(' × '),
+      (r.scope==='movement'?'运动':'空闲')+' '+r.frameCount+' 帧　'+r.fps.toFixed(1)+' FPS',
+      'P95 '+r.p95.toFixed(1)+' ms　>100 ms '+r.over100+' 次',
+      '停稳 '+(settled==null?'—':settled.toFixed(0)+' ms')+'　堆 '+(r.heapMiB?.toFixed(1)||'—')+' MiB'].join('\n')
+  }
+  function reset(){last=count=stamp=0;settled=release=null;update()}
+  panel.querySelector('#save').onclick=()=>{
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(report())],{type:'application/json'}));
+    link.download='江山行-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+  };
+  panel.querySelector('#reset').onclick=reset;
+  window.addEventListener('keydown',e=>{
+    if(e.code!=='F3'||e.repeat)return;
+    e.preventDefault();panel.hidden=!panel.hidden;
+    if(!panel.hidden)reset()
+  });
+  for(let ev of ['wheel','pointerup','keyup'])window.addEventListener(ev,()=>{
+    if(!panel.hidden)release=performance.now()
+  });
+  document.addEventListener('visibilitychange',()=>{last=0});
+  return {
+    begin(){if(!panel.hidden)start=performance.now()},
+    end(t,drawn,changed){
+      if(panel.hidden)return;
+      if(last)rows[count++%rows.length]={t,ms:t-last,moving:changed,width:viewWidth,height:viewHeight,drawn,submitMs:performance.now()-start};
+      last=t;
+      if(release!==null&&!movingView&&!anchor&&!held.size&&!pointers.size){
+        settled=performance.now()-release;release=null
+      }
+      if(t-stamp>400){update();stamp=t}
+    }
+  }
+})();
+
+</script><script>
+'use strict';
 const canvas=document.querySelector('canvas');
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
 if(!gl)throw Error('需要支持 WebGL 2 的浏览器。');
 const gpuInfo=gl.getExtension('WEBGL_debug_renderer_info');
 const software=gpuInfo&&/SwiftShader|llvmpipe|Basic Render/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL));
-let lastScene='',movingView=false,fast=false,invalid=true,settle=0;
+let lastScene='',movingView=false,invalid=true,settle=0;
 const programs={};
 // x, z, range, azimuth (0 north), depression, optional focus elevation, phase.
 const sequences=[
@@ -1467,19 +1832,19 @@ function shader(type,code){
   return s;
 }
 const textures=['noiseTex','landTex','fieldTex','riverTex','leaves','reflection','shadeTex'];
-for(let mode of ['land','tree','model','water'])for(let depth of [false,true,'preview']){
+for(let mode of ['land','tree','model','water'])for(let depth of [false,true]){
   if(mode==='water'&&depth===true)continue;
-  let preview=depth==='preview';
+
   let p=gl.createProgram();
-  gl.attachShader(p,shader(gl.VERTEX_SHADER,preview?previewVertex(mode):vertex(mode,depth)));
-  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,preview?previewFragment(mode):fragment(mode,depth)));
+  gl.attachShader(p,shader(gl.VERTEX_SHADER,vertex(mode,depth)));
+  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fragment(mode,depth)));
   gl.linkProgram(p);
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   gl.useProgram(p);
   let u={p};
-  for(let key of ['eye','right','up','front','lens','mirror','season','clock','dusk','span','quick','section'])u[key]=gl.getUniformLocation(p,key);
+  for(let key of ['eye','right','up','front','lens','mirror','season','clock','dusk','span','quick','nearDepth','mirrorScale'])u[key]=gl.getUniformLocation(p,key);
   textures.forEach((t,i)=>gl.uniform1i(gl.getUniformLocation(p,t),i));
-  programs[mode+(preview?'Preview':depth?'Shadow':'')]=u;
+  programs[mode+(depth?'Shadow':'')]=u;
 }
 function texture(unit,data,w,h,repeat=false){
   let tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -1592,28 +1957,25 @@ const objects=[...chunks.values()];
 for(let c of objects){
   if(c.v.length){
     c.mesh=mesh(c.v,c.index);
-    // Group moving-view faces by small spatial cells. Retain roofs, walls,
-    // cliffs and the larger parts of vehicles even on the software path.
+    // Software spends significant time transforming hidden faces. Split the
+    // complete index set into conservative 2-unit cells without dropping faces.
     if(software){
-      const grouped=new Map(),src=c.layer==='always'?c.far:c.index;
-      const v=c.v;
-      for(let i=0;i<src.length;i+=6){
-        const k=src[i]*8;
-        if(c.layer!=='always'&&max(abs(v[k]-v[k+16]),abs(v[k+1]-v[k+17]),abs(v[k+2]-v[k+18]))<.048)continue;
-        const x=floor(v[k]/3),z=floor(v[k+2]/3),key=x+z*200;
-        if(!grouped.has(key))grouped.set(key,{x:x*3+1.5,z:z*3+1.5,ids:[],lo:99,hi:-99,r:2.2});
-        const b=grouped.get(key);
-        for(let j=0;j<6;j++)b.ids.push(src[i+j]);
+      const groups=new Map(),indices=[];
+      for(let i=0;i<c.index.length;i+=6){
+        const v=c.v,k=c.index[i]*8,x=floor(v[k]/2)*2+1,z=floor(v[k+2]/2)*2+1,key=x+z*512;
+        if(!groups.has(key))groups.set(key,{x,z,lo:Infinity,hi:-Infinity,r:0,ids:[]});
+        const g=groups.get(key);
         for(let j=k;j<k+32;j+=8){
-          b.lo=min(b.lo,v[j+1]);b.hi=max(b.hi,v[j+1]);b.r=max(b.r,abs(v[j]-b.x),abs(v[j+2]-b.z));
+          g.lo=min(g.lo,v[j+1]);g.hi=max(g.hi,v[j+1]);g.r=max(g.r,hypot(v[j]-x,v[j+2]-z))
         }
+        for(let j=0;j<6;j++)g.ids.push(c.index[i+j])
       }
-      const ids=[];c.parts=[];
-      for(let {ids:list,x,z,r,lo,hi} of grouped.values()){
-        c.parts.push({x,z,y:(lo+hi)/2,r:hypot(r,r,(hi-lo)/2),start:ids.length,count:list.length});
-        for(let k of list)ids.push(k)
+      c.cells=[];
+      for(let {x,z,lo,hi,r,ids} of groups.values()){
+        c.cells.push({x,z,y:(lo+hi)*.5,r:hypot(r,(hi-lo)*.5),offset:indices.length*4,count:ids.length});
+        for(let i of ids)indices.push(i)
       }
-      gl.bindVertexArray(null);c.moving=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids))
+      gl.bindVertexArray(null);c.cellIndices=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices))
     }
     gl.bindVertexArray(null);
     c.proxy={vao:c.mesh.vao,elements:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(c.far)),count:c.far.length};
@@ -1644,24 +2006,6 @@ for(let step of [1,2,3,4,6,8]){
   }
   gl.bindVertexArray(null);
   levels[step]={buffer:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids)),count:ids.length};
-}
-// Partition the same water samples by 8-unit cells. A static view reuses the
-// visible index ranges even while ripples continue to animate.
-// The two preview grids meet at a common four-sample edge stride.
-for(const step of [4,8]){
-  let ids=[];
-  for(let y=0;y<side;y+=step)for(let x=0;x<side;x+=step){
-    const a=y*49+x,b=a+step*49;
-    if(step===4||x&&y&&x<40&&y<40)ids.push(a,b,a+step,a+step,b,b+step);
-    else{
-      for(let [s,t,border] of [[a,49,x===0],[b,1,y===40],[b+8,-49,x===40],[a+8,-1,y===0]]){
-        const stride=border?4:8;
-        for(let j=0;j<8;j+=stride)ids.push(s+j*t,s+(j+stride)*t,a+200);
-      }
-    }
-  }
-  gl.bindVertexArray(null);
-  levels['move'+step]={buffer:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids)),count:ids.length};
 }
 const wetTiles=[],waterMesh=(()=>{
   let v=[],idx=[];
@@ -1721,18 +2065,6 @@ for(let z=-144;z<144;z+=16)for(let x=-176;x<176;x+=16){
   land.push({x:x+8,z:z+8,high:9,low:-1,ext:true,mesh:mesh(verts,tileIndices,false,true)});
 }
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-// CPU rasterizers have high per-instance dispatch overhead. Cull individual
-// crowns, batch the visible quads and submit them in one draw during motion.
-const stream=software?(()=>{
-  const vao=gl.createVertexArray(),vbo=gl.createBuffer();
-  const data=new Float32Array(6*8*8192);
-  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
-  gl.bufferData(gl.ARRAY_BUFFER,data.byteLength,gl.STREAM_DRAW);
-  for(let i=0;i<3;i++){
-    gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,i*12)
-  }
-  return {vao,vbo,data}
-})():null;
 // Preserve instance order and all five crown layers in the settled view.
 // The test sphere contains even the outermost branch vertices.
 const crownsBatch=software?(()=>{
@@ -1774,44 +2106,15 @@ function fullTrees(blocks,mirror,range){
   }
   flush()
 }
-function previewTrees(blocks){
-  const {vao,vbo,data}=stream;
-  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
-  let k=0;
-  function flush(){
-    if(!k)return;
-    gl.bufferSubData(gl.ARRAY_BUFFER,0,data,0,k);
-    gl.drawArrays(gl.TRIANGLES,0,k/8);k=0
-  }
-  for(const c of blocks){
-    const a=c.samples;if(!a)continue;
-    if(hypot(c.x-eye[0],c.z-eye[2],eye[1])>span*1.58+8)continue;
-    for(let i=0;i<a.length;i+=8){
-      const x=a[i]-eye[0],y=a[i+1]-eye[1]+.49*a[i+3],z=a[i+2]-eye[2],r=a[i+3]*1.5;
-      const d=x*front[0]+y*front[1]+z*front[2];
-      if(d< -r||abs(x*right[0]+z*right[2])*lens[0]>d+r||abs(x*up[0]+y*up[1]+z*up[2])*lens[1]>d+r)continue;
-      // Thin only distant canopies on the software motion path.
-      if(d>max(6,span*.85)&&a[i+7]>min(1,6/d))continue;
-      for(let j=0;j<6;j++)for(let m=0;m<8;m++)data[k++]=a[i+m];
-      if(k===data.length)flush()
-    }
-  }
-  flush()
-}
-let section=0,eye,right,up,front,lens,span,now=0,dirtyShadow=true;
+let nearDepth=.145,eye,right,up,front,lens,span,now=0,dirtyShadow=true;
 let initialized=false;
 function camera(){
-  let [x,z,l,a,b]=cam;
+  let [,,l,a,b]=cam;
   span=l;
   let dx=sin(a),dz=cos(a),t=cos(b),s=sin(b);
-  let px=x+dx*t*l,pz=z+dz*t*l,py=cameraY+s*l;
-  // Only a near-eye cutaway can change here, never the camera transform.
-  let top=ground(px,pz);
-  for(let u of [-.23,0,.23])for(let v of [-.23,0,.23])
-    top=max(top,ground(px+u,pz+v));
-  if(sample(water,px,pz)<0)top=max(top,head(px,pz)+.05);
-  section=ease(.56,.12,py-top);
-  eye=[px,py,pz];right=[dz,0,-dx];
+
+  eye=eyeAt(cam,cameraY);nearDepth=mix(.048,.145,ease(.075,.115,clearance(eye)));
+  right=[dz,0,-dx];
   up=[-dx*s,t,-dz*s];front=[-dx*t,-s,-dz*t];
   lens=[1.98*canvas.height/canvas.width,1.98];
 }
@@ -1823,22 +2126,13 @@ function visible(c,mirror){
   return abs(x*up[0]+z*up[2]+y*up[1])<r+(d+r)/lens[1];
 }
 function bind(mode,mirror){
-  let u=programs[mode+(mirror===0?'Shadow':fast?'Preview':'')];
+  let u=programs[mode+(mirror===0?'Shadow':'')];
   gl.useProgram(u.p);
-  gl.uniform1f(u.section,mirror===1?section:0);
+  gl.uniform1f(u.nearDepth,nearDepth);
+  if(mode==='water')gl.uniform2f(u.mirrorScale,viewWidth/canvas.width,viewHeight/canvas.height);
   gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.right,right);gl.uniform3fv(u.up,up);gl.uniform3fv(u.front,front);
   gl.uniform2fv(u.lens,lens);gl.uniform1f(u.mirror,mirror);gl.uniform1f(u.season,season);
-  gl.uniform1f(u.clock,now);gl.uniform1f(u.span,span);gl.uniform1f(u.dusk,dusk);gl.uniform1f(u.quick,mirror===-1||(fast||movingView&&mode==='water')&&mirror!==0?1:0);
-}
-function drawVisibleParts(c){
-  gl.bindVertexArray(c.mesh.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,c.moving);
-  for(let b of c.parts){
-    const x=b.x-eye[0],y=b.y-eye[1],z=b.z-eye[2],r=b.r;
-    const d=x*front[0]+y*front[1]+z*front[2];
-    if(d< -r||abs(x*right[0]+z*right[2])*lens[0]>d+r*hypot(1,lens[0]))continue;
-    if(abs(x*up[0]+y*up[1]+z*up[2])*lens[1]>d+r*hypot(1,lens[1]))continue;
-    gl.drawElements(gl.TRIANGLES,b.count,gl.UNSIGNED_INT,b.start*4)
-  }
+  gl.uniform1f(u.clock,now);gl.uniform1f(u.span,span);gl.uniform1f(u.dusk,dusk);gl.uniform1f(u.quick,mirror===-1?1:0);
 }
 function draw(m){
   gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.elements);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0);
@@ -1850,38 +2144,43 @@ function scene(mirror){
   const blocks=objects.filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
   bind('land',mirror);
   let tiles=shadow?land.filter(c=>!c.ext):land.filter(c=>visible(c,mirror)).sort((a,b)=>distance(a)-distance(b));
-  if(fast&&!shadow)gl.enable(gl.CULL_FACE);
+  if(software&&!shadow){
+    gl.enable(gl.CULL_FACE);gl.cullFace(reflecting?gl.FRONT:gl.BACK)
+  }
   for(let c of tiles){
     let d=distance(c);
-    let step=shadow?2:reflecting||fast?d<38?4:6:c.ext?6:
+    let step=shadow?2:reflecting?d<38?4:6:c.ext?6:
       d<49?1:d<88?2:d<125?3:4;
-    if(fast&&!shadow){
-      if(d>span*2.65+21&&!c.ext)continue;
-      step=d<12?'move4':'move8'
-    }
-    else if(movingView&&!shadow&&!reflecting)step=max(step,d>44?4:2);
+    if(software&&movingView&&!shadow&&!reflecting&&d>18)step=max(step,d>36?4:2);
     let level=levels[step];
     gl.bindVertexArray(c.mesh.vao);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,level.buffer);
     gl.drawElements(gl.TRIANGLES,level.count,gl.UNSIGNED_INT,0);
   }
-  if(fast&&!shadow)gl.disable(gl.CULL_FACE);
+  if(software&&!shadow)gl.disable(gl.CULL_FACE);
   bind('model',mirror);
   for(let c of blocks)if(c.mesh){
     let d=distance(c);
-    if(fast&&!shadow&&d>span*1.48+7)continue;
-    if(fast&&!shadow&&c.parts){drawVisibleParts(c);continue}
-    if((shadow||reflecting||fast||d>(movingView?24:54))&&(c.layer==="always"||d>30&&!shadow)){
+    if((shadow||reflecting||d>54)&&(c.layer==="always"||d>30&&!shadow)){
       if(c.proxy.count)draw(c.proxy);
+    }else if(software&&!shadow&&!reflecting&&movingView){
+      gl.bindVertexArray(c.mesh.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,c.cellIndices);
+      for(const cell of c.cells){
+        let x=cell.x-eye[0],y=cell.y-eye[1],z=cell.z-eye[2],r=cell.r;
+        const d=x*front[0]+y*front[1]+z*front[2];
+        if(d< -r||abs(x*right[0]+z*right[2])*lens[0]>d+r*hypot(1,lens[0]))continue;
+        if(abs(x*up[0]+y*up[1]+z*up[2])*lens[1]>d+r*hypot(1,lens[1]))continue;
+        gl.drawElements(gl.TRIANGLES,cell.count,gl.UNSIGNED_INT,cell.offset)
+      }
     }else draw(c.mesh);
   }
   bind('tree',mirror);
-  if(fast&&!shadow)return previewTrees(blocks);
+
   if(software&&!shadow)return fullTrees(blocks,mirror,distance);
-  let compact=reflecting||fast;
+  let compact=reflecting;
   for(let c of blocks)if(c.forest){
     let d=distance(c);
-    let simple=shadow||reflecting||fast||d>(movingView?27:53);
+    let simple=shadow||reflecting||d>53;
     if(simple!==compact){
       compact=simple;gl.uniform1f(programs[shadow?'treeShadow':'tree'].quick,simple?1:0);
     }
@@ -1890,13 +2189,28 @@ function scene(mirror){
     gl.drawArraysInstanced(gl.TRIANGLES,simple?6:0,simple?6:30,count);
   }
 }
+// CPU rasterizers use a preallocated motion target. Keep the canvas, shadow
+// map, materials, reflection pass and every near silhouette throughout a zoom.
+let viewWidth,viewHeight;
+const motionTarget=software?{fbo:gl.createFramebuffer(),color:gl.createRenderbuffer(),depth:gl.createRenderbuffer()}:null;
 function resize(){
   lastScene='';
   invalid=true;
-  let factor=min(devicePixelRatio,1.75,(fast?536:software?1520:movingView?1410:2592)/innerWidth,(fast?324:software?960:movingView?864:1620)/innerHeight);
+  let factor=min(devicePixelRatio,1.75,(software?1520:2592)/innerWidth,(software?960:1620)/innerHeight);
   let w=max(2,2*round(innerWidth*factor/2)),h=max(2,2*round(innerHeight*factor/2));
   if(canvas.width===w&&canvas.height===h&&initialized)return;
-  initialized=true;canvas.width=w;canvas.height=h;
+  initialized=true;canvas.width=viewWidth=w;canvas.height=viewHeight=h;
+  if(software){
+    const f=min(1,536/w,324/h),t=motionTarget;
+    t.w=max(2,2*round(w*f/2));t.h=max(2,2*round(h*f/2));
+    gl.bindFramebuffer(gl.FRAMEBUFFER,t.fbo);
+    for(const [rb,fmt,point] of [[t.color,gl.RGBA8,gl.COLOR_ATTACHMENT0],[t.depth,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]]){
+      gl.bindRenderbuffer(gl.RENDERBUFFER,rb);
+      gl.renderbufferStorage(gl.RENDERBUFFER,fmt,t.w,t.h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,rb)
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+  }
   gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,mirrorTexture);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,canvas.width/2,canvas.height/2,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
   gl.bindRenderbuffer(gl.RENDERBUFFER,depthBuffer);
@@ -1906,7 +2220,7 @@ function resize(){
 // exact matches. Hardware keeps live reflections and never takes this path.
 const sceneCache=new Map();
 function frameCache(key,save){
-  if(!software||movingView||fast||paused)return false;
+  if(!software||movingView||paused)return false;
   const w=canvas.width,h=canvas.height;
   let f=sceneCache.get(key);
   if(!save&&!f)return false;
@@ -1943,13 +2257,15 @@ function render(){
     gl.generateMipmap(gl.TEXTURE_2D);
   }
   camera();
-  let key=[state,...cam,cameraY,season,dusk,fast,movingView,canvas.width,canvas.height].join(',');
+  const low=software&&movingView;
+  viewWidth=low?motionTarget.w:canvas.width;viewHeight=low?motionTarget.h:canvas.height;
+  let key=[state,...cam,cameraY,season,dusk,viewWidth,viewHeight].join(',');
   // A cache hit only restores color. Invalidate depth-dependent reuse.
   if(frameCache(key,false)){lastScene='';return}
   // Preserve static depth and opaque color. Only the water needs redrawing
   // while the camera is locked. Depth writes stay off during that pass.
   if(lastScene===key&&!dirtyShadow){
-    drawWater();return;
+    if(!low)drawWater();return;
   }
   lastScene=key;waterVisibility();
   if(dirtyShadow){
@@ -1957,35 +2273,30 @@ function render(){
     gl.clear(gl.DEPTH_BUFFER_BIT);scene(0);dirtyShadow=false;
   }
   gl.clearColor(mix(.758,.745,dusk),mix(.793,.738,dusk),mix(.808,.731,dusk),1);
-  if(!movingView){
-    gl.bindFramebuffer(gl.FRAMEBUFFER,reflectFbo);gl.viewport(0,0,canvas.width/2,canvas.height/2);
+  if(wetRanges.length){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,reflectFbo);gl.viewport(0,0,viewWidth/2,viewHeight/2);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(-1);
   }
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,low?motionTarget.fbo:null);gl.viewport(0,0,viewWidth,viewHeight);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);
-  drawWater();frameCache(key,true);
+  drawWater();
+  if(low){
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
+    gl.blitFramebuffer(0,0,viewWidth,viewHeight,0,0,canvas.width,canvas.height,gl.COLOR_BUFFER_BIT,gl.LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+  }
+  frameCache(key,true);
 }
-// Intersect the viewing ray with a horizontal plane. Around the horizon extend
-// the upper part continuously instead of reversing the pan direction.
-function planeOffset(px,py,v=cam){
-  let a=v[3],b=v[4],dx=(px-innerWidth*.5)*2/(1.98*innerHeight);
-  let dy=(innerHeight*.5-py)*2/(1.98*innerHeight);
-  let s=sin(b),d=s-dy*cos(b),edge=min(.28,s*.72);
-  if(d<edge)d=edge/(2-d/edge);
-  let u=dx*v[2]*s/d,w=-dy*v[2]/d;
-  return [u*cos(a)+w*sin(a),w*cos(a)-u*sin(a)];
-}
+// Constant lateral gain. Bound longitudinal gain as the horizon enters view.
 const bound=(x,l,h)=>max(l,min(h,x));
 function move(dx,dy){
   if(!dx&&!dy)return;
-  let a=cam[3];
-  cam[0]=bound(cam[0]+dx*cos(a)+dy*sin(a),-76,99);
-  cam[1]=bound(cam[1]+dy*cos(a)-dx*sin(a),-86,83);
+  const a=cam[3];
+  panBy(dx*cos(a)+dy*sin(a),dy*cos(a)-dx*sin(a))
 }
 function panAt(start,x,y){
-  const [u,v]=planeOffset(x,y);
-  cam[0]=bound(start.u-u,-76,99);
-  cam[1]=bound(start.v-v,-86,83);
+  let unit=cam[2]*2/(1.98*innerHeight);
+  move((start.x-x)*unit,(start.y-y)*unit/max(.47,sin(cam[4])))
 }
 // Pick the first terrain/water surface (or the deck) once per zoom gesture.
 // Scaling both focus and eye around that point preserves its screen projection.
@@ -1996,10 +2307,7 @@ function zoomPivot(x,y){
   function point(t){return eye.map((p,i)=>p+t*ray[i])}
   function above(t){
     const [u,h,v]=point(t);
-    let top=ground(u,v);
-    if(sample(water,u,v)<0)top=max(top,head(u,v)+(season===1?.044:0));
-    if(v>=-13&&v<=-5&&abs(u-deckX(v))<.155&&active('span'))top=max(top,deckY(v));
-    return h-top
+    return h-floorAt(u,v)
   }
   let step=max(.033,span/360);
   for(let t=.09; t<span*3+4;t+=step){
@@ -2007,16 +2315,16 @@ function zoomPivot(x,y){
     if(t<.13)break;
     let a=t-step,b=t;
     for(let j=0;j<12;j++){let m=(a+b)*.5;if(above(m)>0)a=m;else b=m}
-    return point((a+b)*.5)
+    return point(pickFaces(ray,(a+b)*.5))
   }
-  return point(span)
+  return point(pickFaces(ray,span))
 }
 let anchor=null;
 function scaleTo(range,p){
   let d=bound(range,1.15,182),r=d/cam[2];
-  cam[0]=bound(p[0]+(cam[0]-p[0])*r,-76,99);
-  cam[1]=bound(p[2]+(cam[1]-p[2])*r,-86,83);
-  cameraY=p[1]+(cameraY-p[1])*r;cam[2]=d;
+  const x=p[0]+(cam[0]-p[0])*r,z=p[2]+(cam[1]-p[2])*r;
+  if(x< -76||x>99||z< -86||z>83)return false;
+  return travel([x,z,d,cam[3],cam[4]],p[1]+(cameraY-p[1])*r);
 }
 function stopZoom(){anchor=null;goal=cam.slice()}
 function zoomAt(x,y,factor){
@@ -2040,9 +2348,11 @@ function overview(){
   setView([8,10,distance,0,PI/2,1]);
 }
 const order=[[0,1,2,5,6,7,3,4],[0,1,2,6,7,3,4,8,5],[0,1,2,3,4,5,6,7,8,9,10,12,11]];
+function nextStop(step=1){
+  const list=order[chapter];return list[(list.indexOf(current)+list.length+step)%list.length]
+}
 function advance(step){
-  let list=order[chapter];
-  select(chapter,list[(list.indexOf(current)+list.length+step)%list.length]);
+  select(chapter,nextStop(step));
 }
 function changeSeason(k){
   if(k===3||season===3)dirtyShadow=true;
@@ -2056,13 +2366,12 @@ canvas.onwheel=e=>{
   if(!pointers.size)zoomAt(e.clientX,e.clientY,exp(bound(e.deltaY*(e.deltaMode?.039:.00129),-.48,.48)));
 };
 function gesture(id,x,y,mode){
-  let [u,v]=planeOffset(x,y);
-  pointers.set(id,{x,y,x0:x,y0:y,u:cam[0]+u,v:cam[1]+v,a:cam[3],b:cam[4],mode,moved:false});
+  pointers.set(id,{x,y,x0:x,y0:y,mode,moved:false});
 }
 canvas.onpointerdown=e=>{
   if(e.button!==0&&e.button!==2)return;
   canvas.setPointerCapture(e.pointerId);stopZoom();held.clear();
-  gesture(e.pointerId,e.clientX,e.clientY,e.button===0&&e.altKey?'pitch':e.button===2||e.shiftKey?'orbit':'pan');
+  gesture(e.pointerId,e.clientX,e.clientY,e.button===2||e.shiftKey?'orbit':'pan');
 };
 canvas.onpointermove=e=>{
   let t=pointers.get(e.pointerId),x=e.clientX,y=e.clientY;
@@ -2073,10 +2382,9 @@ canvas.onpointermove=e=>{
     let other=[...pointers.values()].find(q=>q!==t);
     let u=other.x,v=other.y;
     scaleTo(cam[2]*hypot(t.x-u,t.y-v)/max(1,hypot(x-u,y-v)),[cam[0],cameraY,cam[1]]);
-    cam[3]+=atan2(t.y-v,t.x-u)-atan2(y-v,x-u);
+    orbit(atan2(t.y-v,t.x-u)-atan2(y-v,x-u),0);
     t.moved=other.moved=true;
-  }else if(t.mode==='pitch')cam[4]=bound(t.b-dy*PI/innerHeight,minPitch,maxPitch);
-  else if(t.mode==='orbit'){cam[3]=t.a-dx*.005;cam[4]=bound(t.b+dy*.004,minPitch,maxPitch)}
+  }else if(t.mode==='orbit')orbit((t.x-x)*.005,(y-t.y)*.004);
   else if(t.moved)panAt(t,x,y);
   t.x=x;t.y=y;stopZoom()
 };
@@ -2089,8 +2397,9 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
     let [[id,p]]=pointers;gesture(id,p.x,p.y,'pan');pointers.get(id).moved=true
   }
 };
-canvas.ondblclick=e=>{if(!e.altKey&&!e.shiftKey&&!window.mapGuide?.at(e.clientX,e.clientY))zoomAt(e.clientX,e.clientY,.56)};
+canvas.ondblclick=e=>{if(!e.shiftKey&&!window.mapGuide?.at(e.clientX,e.clientY))zoomAt(e.clientX,e.clientY,.56)};
 window.onkeydown=e=>{
+  if(e.target.closest?.('button')&&e.code==='Space'){e.preventDefault();e.target.blur()}
   if(e.isComposing||e.ctrlKey||e.metaKey||window.mapGuide?.open||e.target.closest?.('input,textarea,[contenteditable]'))return;
   if(e.code==='Slash'){e.preventDefault();window.mapGuide?.search();return}
   if(e.code==='KeyN'&&!e.repeat){window.mapGuide?.toggle();return}
@@ -2116,25 +2425,27 @@ let last=0,paused=false,lastPose='',first=true;
 function animate(ms){
   requestAnimationFrame(animate);
   if(paused||document.hidden)return;
+  metrics.begin();
   let dt=min(.09,(ms-last)*.001);last=ms;
   if(held.size&&!pointers.size){
     const key=k=>Number(held.has('Key'+k)),speed=dt*cam[2]*.56;
     move((key('D')-key('A'))*speed,(key('S')-key('W'))*speed);
-    cam[3]+=(key('E')-key('Q'))*dt;stopZoom();
+    orbit((key('E')-key('Q'))*dt,0);stopZoom();
   }
   if(anchor){
     let next=mix(cam[2],goal[2],1-exp(-dt*19));
     if(abs(next-goal[2])<goal[2]*.0006)next=goal[2];
-    scaleTo(next,anchor.p);if(cam[2]===goal[2])anchor=null;
+    if(!scaleTo(next,anchor.p)||cam[2]===goal[2])stopZoom();
   }
   const pose=cam.join(',')+','+cameraY,changed=lastPose!==''&&pose!==lastPose;
   lastPose=pose;
-  if(changed)settle=ms+245;
+  if(changed)settle=ms+(software?245:50);
   const moving=changed||movingView&&ms<settle&& !invalid;
-  if(!changed&&!invalid&&moving===movingView&&(software||moving||ms-now*1000<32))return;
-  if(moving!==movingView){movingView=moving;fast=!!software&&moving;resize()}
+  if(!changed&&!invalid&&moving===movingView&&(software||moving||ms-now*1000<32))return metrics.end(ms,false,changed);
+  movingView=moving;
   now=first?.375:ms*.001;
   invalid=false;render();window.mapGuide?.draw();
+  metrics.end(ms,true,changed);
   if(first){first=false;requestAnimationFrame(()=>document.getElementById('poster')?.remove())}
 }
 function deepLink(){
@@ -2161,7 +2472,7 @@ const atlas=window.mapGuide=(()=>{
     points.push({name,x,z,y,kind,rank,description,alias,view,node,slot:0})
   }
   const cities={
-   长安:['关中东部重镇。向西沿渭南可到武功、陈仓，向南接子午道。','漢長安'],
+   长安:['渭水以南的汉城旧址。228 年魏明帝至此。西南台基指示未央宫方向，北出渡渭，西向武功。门位与遗构存废为推定。','漢長安'],
    武功:['渭水南侧的道路节点，向西可望斜谷北口。'],
    陈仓:['渭谷与越岭古道相接，从这里向南可入汉中。','陈仓城'],
    南郑:['汉中盆地城邑。向西北接褒谷换载场，向东去成固。','汉中郡治'],
@@ -2172,7 +2483,7 @@ const atlas=window.mapGuide=(()=>{
    街亭候选:['取陇城一带的山前谷地。北侧有水，南面有高地。城址、营位和取水道均未定，虚线只提示候选范围。','街亭、陇城、秦安'],
    汉寿:['通往剑阁的北路节点。这里指蜀地的汉寿。','葭萌、漢壽'],
    梓潼:['金牛道由此向北入山，西南通往涪。'],
-   成都:['平原上的城郭。向北可循道路经绵竹、涪回到梓潼。','蜀郡治'],
+   成都:['西侧桥市连少城，出南门过水可见织锦作坊，北路通绵竹。按旧志的水陆关系示意，三国时具体街坊与门位待考。','蜀郡治'],
    涪:['沿路向北接江由，向东经梓潼入山。','涪县、涪城'],
    绵竹:['成都平原北面的通道，连接涪和成都。','綿竹'],
    江由:['阴平山路的南端，出山沿涪水一线可向南行。','江油']
@@ -2190,6 +2501,13 @@ const atlas=window.mapGuide=(()=>{
   ]){
     const p=rivers[i][j];add(name,p,'river',i===0||i===2?0:2,desc,alias,null,head(...p)+.08);
   }
+  add('岷江',[-48.7,52.28],'river',1,'出山后分流。面向下游，左侧引水入平原，右侧主流继续南下。','汶江');
+  add('都江堰',[-45.52,55.85],'pass',0,'古堰引岷江水灌成都平原。沿石笼向下看，东汊穿山口，西汊承洪。堰体、排沙口与役作均为功能推定，沿用今名便于检索。','湔堋、都安堰、鱼嘴、都江堰渠首');
+  add('溢流口',[-44.76,56.89],'way',3,'低口让余水携沙退回西汊。借后世名称指示功能，三国时期的结构与位置待核。','飞沙堰、排沙');
+  add('引水口',[-43.41,57.45],'way',2,'沿山脚收束的东汊穿过石脊，下行沿渠可追至田畴与成都。','宝瓶口、离堆、内江');
+  add('灌渠',[-37.6,67.8],'river',2,'干渠向东南分流，小渠沿田畦分水。西门外汇入城南水网。河渠比降压缩，支线均为示意。','郫江、稻田、成都灌区');
+  add('锦里',[-35.09,78.84],'way',2,'桥南道西设临水织锦作坊，彩经张在木架上。取《华阳国志》记载的方位，桥位与作坊布局为推定。','锦官城、蜀锦、织锦');
+  add('未央宫址',[78.83,-29.07],'way',2,'汉城西南的夯土台基。借残柱与基址提示宫区，不确定当时还沿用哪些建筑。','未央宫、宫址');
   add('秦岭',[48,-19],'ridge',0,'隔开渭谷与汉中。可比较陈仓、褒斜、傥骆和子午四条谷道。');
   add('陇山',[21,-45],'ridge',0,'关中与陇右之间的山地。');
   add('汉中',[34,6],'ridge',1,'汉水横穿的盆地。越秦岭可抵关中，向西南经剑阁入蜀。','汉中盆地');
@@ -2214,7 +2532,15 @@ const atlas=window.mapGuide=(()=>{
     add(same.length?term+' '+'①②③④'[same.length]:term,[x,z],'way',3,'沿'+name+'段道路过水。按地形示意，名称用于寻路。','',null,max(ground(...p),ground(...q)))
   }
   function at(x,y){return boxes.find(b=>x>=b.l&&x<b.r&&y>=b.t&&y<b.b)?.s}
+  const titles=[
+    ['褒斜全览','褒谷桥头','峡中木栈','回望崖弯','断栈','山口','秦岭分水','五丈原'],
+    ['陇右全览','街亭','南山','谷道','断水','撤兵','山上','汲道','断路'],
+    ['蜀道全览','剑阁','关前','关后','金牛道','阴平全览','越岭','渡水','险径','江由','绵竹','回望剑阁','成都']
+  ];
+  el('next').onclick=()=>advance(1);
   function draw(){
+    const hint='空格 › '+[234,228,263][chapter]+' · '+titles[chapter][nextStop()];
+    if(el('next').textContent!==hint)el('next').textContent=hint;
     el('date').textContent=[234,228,263][chapter]+' 年 · '+'春夏秋冬'[season]+(dusk?'暮':'');
     const sig=[...cam,cameraY,...eye,innerWidth,innerHeight,enabled,ui.hidden,picked?.name].join('/');
     if(stamp===sig)return;
@@ -2238,7 +2564,8 @@ const atlas=window.mapGuide=(()=>{
       options.push({s,u,v,d,priority})
     }
     const avoid=[{l:0,r:169,t:0,b:70},{l:w-263,r:w,t:0,b:70}];
-    if(picked)avoid.push({l:0,r:min(w,380),t:h-207,b:h});
+    avoid.push({l:w-225,r:w,t:h-65,b:h});
+    if(picked)avoid.push({l:0,r:min(w,380),t:h-278,b:h});
     for(let {s,u,v,d} of options.sort((a,b)=>b.priority-a.priority)){
       let size=(w<760?13:15)+(s.rank===0?3:0)+(s===picked?2:0);
       let ww=size*s.name.length*(s.kind==='ridge'?1.31:1.13)+9,hh=size*1.48;
@@ -2268,6 +2595,13 @@ const atlas=window.mapGuide=(()=>{
     card.querySelector('h2').textContent=s.name;
     card.querySelector('small').textContent=[234,228,263][chapter]+' 年'+(s.alias?' · '+s.alias:'');
     card.querySelector('p').textContent=s.description;
+    const trip=s.view||({街亭候选:[1,1],阴平:[2,5],江由:[2,9],绵竹:[2,10],成都:[2,12],斜谷:[0,6]})[s.name];
+    const enter=el('enter');enter.hidden=!trip;
+    if(trip){
+      const [a,b]=trip;
+      enter.textContent='进入 '+[234,228,263][a]+' 年行程 · '+titles[a][b]+' ›';
+      enter.onclick=()=>{changeSeason([1,0,2][a]);select(a,b)}
+    }
     draw()
   }
   function show(value){if(value)ui.hidden=false;enabled=value;el('names').setAttribute('aria-pressed',String(value));clear()}
@@ -2275,13 +2609,17 @@ const atlas=window.mapGuide=(()=>{
   function visit(s){
     modal.close();
     if(s.view)setView(sequences[s.view[0]][s.view[1]]);
+    else if(s.name==='都江堰')setView([-45.52,55.85,7.47,-.56,.89,.12]);
+    else if(s.name==='锦里')setView([-35.09,78.84,1.51,3.36,.328,.345]);
+    else if(s.name==='引水口')setView([-43.58,57.51,4.77,-1.74,.472,.14]);
+    else if(s.name==='灌渠')setView([-37,68,14.9,-2.53,.756,.3]);
     else setView([s.x,s.z,s.kind==='ridge'?45:s.kind==='river'?26:s.kind==='city'?13:8,0,1.06,s.y+.15]);
     camera();show(true);describe(s)
   }
   function list(){
     let q=query.value.trim();
     let found=q?points.filter(s=>s.name.includes(q)||s.alias.includes(q)).sort((a,b)=>(b.name===q)-(a.name===q)):
-      ['褒谷','褒谷栈道','街亭候选','剑阁','阴平','南郑','长安','成都'].map(n=>points.find(s=>s.name===n));
+      ['褒谷','褒谷栈道','街亭候选','剑阁','阴平','南郑','长安','成都','都江堰','灌渠','锦里'].map(n=>points.find(s=>s.name===n));
     results.replaceChildren();
     for(let s of found){
       let b=document.createElement('button');b.textContent=s.name;b.onclick=()=>visit(s);results.appendChild(b)

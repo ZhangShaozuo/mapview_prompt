@@ -1,13 +1,30 @@
 // Geometric checks only. A successful run does not validate the ancient sites.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const run=new Function('assert',['land','model','stories'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+'\n('+inspect.toString()+')()');
+const run=new Function('assert',['land','model','stories','plains','motion'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+'\n('+inspect.toString()+')()');
 run(assert);
 function inspect(){
   let checked=0,largest=-1;
+  const widths={},errors=new Set();
+  // Check passage against the actual permanent mesh, including both gate leaves.
+  // Ground/road slabs stop below .302. Test full route width and 0.310 headroom.
+  const checkGate=(x,z,side,w,name)=>{
+    const [dx,dz]=({E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]})[side];
+    for(let j=-18;j<=10;j++){
+      const u=x+dx*j*.035,v=z+dz*j*.035;
+      if(ground(u,v)>.307||ground(u,v)<.211)errors.add(name+' '+side+' grade '+ground(u,v));
+      for(let k=-4;k<=4;k++){
+        const a=u-dz*k*w/4,b=v+dx*k*w/4;
+        for(const f of surfaces.get(cellKey(a,b))||[]){
+          if(f.layer!=='always'||a<f.x-.001||a>f.X+.001||b<f.z-.001||b>f.Z+.001||f.Y<.302||f.y>.612)continue;
+          errors.add([name,side,'blocked',f.x,f.y,f.z,f.X,f.Y,f.Z].join(' '))
+        }
+      }
+    }
+  };
   for(let {x,z,r,b,gates} of sites.filter(s=>s.r)){
     area(x,z,r,b,i=>assert(water[i]>0,'wet city floor'));
     const used=new Set();
-    for(let {path,name} of roads)for(let j=1;j<path.length;j++){
+    for(let {path,name,w} of roads)for(let j=1;j<path.length;j++){
       const [u,v]=path[j-1],[p,q]=path[j];
       for(let [side,a,c,limit,d,e,other] of [
         ['E',u-x,p-x,r,v-z,q-z,b],['W',x-u,x-p,r,v-z,q-z,b],
@@ -17,15 +34,30 @@ function inspect(){
         const error=abs(mix(d,e,(limit-a)/(c-a)));
         if(error>other)continue;
         assert(gates.has(side)&&error<.135,name+' at '+x+','+z+' '+side);
+        const label=Object.keys(places).find(k=>places[k][0]===x&&places[k][1]===z);
+        const key=label+' '+side;
+        widths[key]=max(widths[key]||0,2*w);
+        checkGate(x+(side==='E'?r:side==='W'?-r:0),z+(side==='S'?b:side==='N'?-b:0),side,w,label);
         used.add(side);checked++;largest=max(largest,error);
       }
     }
     assert.deepEqual(used,gates);
   }
+  console.log(widths);
+  for(const line of errors)console.error(line);
+  assert.equal(errors.size,0);
   for(const {name,p,q,type} of crossings){
     const length=hypot(p[0]-q[0],p[1]-q[1]);
     if(length>3.5)console.warn('review long crossing',name,length);
     for(let a of [p,q])if(!(name==='斜谷'&&a[1]===-13))assert(ground(...a)>head(...a),name);
+  }
+  // Follow each added channel to its confluence. A submerged bed and an
+  // identical water datum are required through the entire spline.
+  for(const reach of rivers.slice(13)){
+    curve(reach,.055,(_,p)=>{
+      assert(sample(water,...p)<0,'dry junction '+p);
+      assert(ground(...p)<head(...p),'raised bed '+p)
+    })
   }
   for(let a=0;a<3;a++)for(let b=0;b<(a===1?3:2);b++){
     chapter=a;phase=b;

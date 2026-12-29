@@ -12,7 +12,7 @@ const atlas=window.mapGuide=(()=>{
     points.push({name,x,z,y,kind,rank,description,alias,view,node,slot:0})
   }
   const cities={
-   长安:['关中东部重镇。向西沿渭南可到武功、陈仓，向南接子午道。','漢長安'],
+   长安:['渭水以南的汉城旧址。228 年魏明帝至此。西南台基指示未央宫方向，北出渡渭，西向武功。门位与遗构存废为推定。','漢長安'],
    武功:['渭水南侧的道路节点，向西可望斜谷北口。'],
    陈仓:['渭谷与越岭古道相接，从这里向南可入汉中。','陈仓城'],
    南郑:['汉中盆地城邑。向西北接褒谷换载场，向东去成固。','汉中郡治'],
@@ -23,7 +23,7 @@ const atlas=window.mapGuide=(()=>{
    街亭候选:['取陇城一带的山前谷地。北侧有水，南面有高地。城址、营位和取水道均未定，虚线只提示候选范围。','街亭、陇城、秦安'],
    汉寿:['通往剑阁的北路节点。这里指蜀地的汉寿。','葭萌、漢壽'],
    梓潼:['金牛道由此向北入山，西南通往涪。'],
-   成都:['平原上的城郭。向北可循道路经绵竹、涪回到梓潼。','蜀郡治'],
+   成都:['西侧桥市连少城，出南门过水可见织锦作坊，北路通绵竹。按旧志的水陆关系示意，三国时具体街坊与门位待考。','蜀郡治'],
    涪:['沿路向北接江由，向东经梓潼入山。','涪县、涪城'],
    绵竹:['成都平原北面的通道，连接涪和成都。','綿竹'],
    江由:['阴平山路的南端，出山沿涪水一线可向南行。','江油']
@@ -41,6 +41,13 @@ const atlas=window.mapGuide=(()=>{
   ]){
     const p=rivers[i][j];add(name,p,'river',i===0||i===2?0:2,desc,alias,null,head(...p)+.08);
   }
+  add('岷江',[-48.7,52.28],'river',1,'出山后分流。面向下游，左侧引水入平原，右侧主流继续南下。','汶江');
+  add('都江堰',[-45.52,55.85],'pass',0,'古堰引岷江水灌成都平原。沿石笼向下看，东汊穿山口，西汊承洪。堰体、排沙口与役作均为功能推定，沿用今名便于检索。','湔堋、都安堰、鱼嘴、都江堰渠首');
+  add('溢流口',[-44.76,56.89],'way',3,'低口让余水携沙退回西汊。借后世名称指示功能，三国时期的结构与位置待核。','飞沙堰、排沙');
+  add('引水口',[-43.41,57.45],'way',2,'沿山脚收束的东汊穿过石脊，下行沿渠可追至田畴与成都。','宝瓶口、离堆、内江');
+  add('灌渠',[-37.6,67.8],'river',2,'干渠向东南分流，小渠沿田畦分水。西门外汇入城南水网。河渠比降压缩，支线均为示意。','郫江、稻田、成都灌区');
+  add('锦里',[-35.09,78.84],'way',2,'桥南道西设临水织锦作坊，彩经张在木架上。取《华阳国志》记载的方位，桥位与作坊布局为推定。','锦官城、蜀锦、织锦');
+  add('未央宫址',[78.83,-29.07],'way',2,'汉城西南的夯土台基。借残柱与基址提示宫区，不确定当时还沿用哪些建筑。','未央宫、宫址');
   add('秦岭',[48,-19],'ridge',0,'隔开渭谷与汉中。可比较陈仓、褒斜、傥骆和子午四条谷道。');
   add('陇山',[21,-45],'ridge',0,'关中与陇右之间的山地。');
   add('汉中',[34,6],'ridge',1,'汉水横穿的盆地。越秦岭可抵关中，向西南经剑阁入蜀。','汉中盆地');
@@ -65,7 +72,15 @@ const atlas=window.mapGuide=(()=>{
     add(same.length?term+' '+'①②③④'[same.length]:term,[x,z],'way',3,'沿'+name+'段道路过水。按地形示意，名称用于寻路。','',null,max(ground(...p),ground(...q)))
   }
   function at(x,y){return boxes.find(b=>x>=b.l&&x<b.r&&y>=b.t&&y<b.b)?.s}
+  const titles=[
+    ['褒斜全览','褒谷桥头','峡中木栈','回望崖弯','断栈','山口','秦岭分水','五丈原'],
+    ['陇右全览','街亭','南山','谷道','断水','撤兵','山上','汲道','断路'],
+    ['蜀道全览','剑阁','关前','关后','金牛道','阴平全览','越岭','渡水','险径','江由','绵竹','回望剑阁','成都']
+  ];
+  el('next').onclick=()=>advance(1);
   function draw(){
+    const hint='空格 › '+[234,228,263][chapter]+' · '+titles[chapter][nextStop()];
+    if(el('next').textContent!==hint)el('next').textContent=hint;
     el('date').textContent=[234,228,263][chapter]+' 年 · '+'春夏秋冬'[season]+(dusk?'暮':'');
     const sig=[...cam,cameraY,...eye,innerWidth,innerHeight,enabled,ui.hidden,picked?.name].join('/');
     if(stamp===sig)return;
@@ -89,7 +104,8 @@ const atlas=window.mapGuide=(()=>{
       options.push({s,u,v,d,priority})
     }
     const avoid=[{l:0,r:169,t:0,b:70},{l:w-263,r:w,t:0,b:70}];
-    if(picked)avoid.push({l:0,r:min(w,380),t:h-207,b:h});
+    avoid.push({l:w-225,r:w,t:h-65,b:h});
+    if(picked)avoid.push({l:0,r:min(w,380),t:h-278,b:h});
     for(let {s,u,v,d} of options.sort((a,b)=>b.priority-a.priority)){
       let size=(w<760?13:15)+(s.rank===0?3:0)+(s===picked?2:0);
       let ww=size*s.name.length*(s.kind==='ridge'?1.31:1.13)+9,hh=size*1.48;
@@ -119,6 +135,13 @@ const atlas=window.mapGuide=(()=>{
     card.querySelector('h2').textContent=s.name;
     card.querySelector('small').textContent=[234,228,263][chapter]+' 年'+(s.alias?' · '+s.alias:'');
     card.querySelector('p').textContent=s.description;
+    const trip=s.view||({街亭候选:[1,1],阴平:[2,5],江由:[2,9],绵竹:[2,10],成都:[2,12],斜谷:[0,6]})[s.name];
+    const enter=el('enter');enter.hidden=!trip;
+    if(trip){
+      const [a,b]=trip;
+      enter.textContent='进入 '+[234,228,263][a]+' 年行程 · '+titles[a][b]+' ›';
+      enter.onclick=()=>{changeSeason([1,0,2][a]);select(a,b)}
+    }
     draw()
   }
   function show(value){if(value)ui.hidden=false;enabled=value;el('names').setAttribute('aria-pressed',String(value));clear()}
@@ -126,13 +149,17 @@ const atlas=window.mapGuide=(()=>{
   function visit(s){
     modal.close();
     if(s.view)setView(sequences[s.view[0]][s.view[1]]);
+    else if(s.name==='都江堰')setView([-45.52,55.85,7.47,-.56,.89,.12]);
+    else if(s.name==='锦里')setView([-35.09,78.84,1.51,3.36,.328,.345]);
+    else if(s.name==='引水口')setView([-43.58,57.51,4.77,-1.74,.472,.14]);
+    else if(s.name==='灌渠')setView([-37,68,14.9,-2.53,.756,.3]);
     else setView([s.x,s.z,s.kind==='ridge'?45:s.kind==='river'?26:s.kind==='city'?13:8,0,1.06,s.y+.15]);
     camera();show(true);describe(s)
   }
   function list(){
     let q=query.value.trim();
     let found=q?points.filter(s=>s.name.includes(q)||s.alias.includes(q)).sort((a,b)=>(b.name===q)-(a.name===q)):
-      ['褒谷','褒谷栈道','街亭候选','剑阁','阴平','南郑','长安','成都'].map(n=>points.find(s=>s.name===n));
+      ['褒谷','褒谷栈道','街亭候选','剑阁','阴平','南郑','长安','成都','都江堰','灌渠','锦里'].map(n=>points.find(s=>s.name===n));
     results.replaceChildren();
     for(let s of found){
       let b=document.createElement('button');b.textContent=s.name;b.onclick=()=>visit(s);results.appendChild(b)

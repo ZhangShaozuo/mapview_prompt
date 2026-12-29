@@ -1,94 +1,8 @@
-// Moving on a CPU rasterizer: interpolate the broad lighting and aerial
-// perspective at vertices. Fine materials are restored once input settles.
-function previewVertex(mode){
-  return `#version 300 es
-precision highp float;
-${uniforms}
-layout(location=0) in vec3 position;
-layout(location=1) in vec3 norm;
-layout(location=2) in vec2 extra;
-out vec3 tint;
-out vec2 st;
-out float air;
-out vec3 localPoint;
-void main(){
-  vec3 p=position;
-  tint=vec3(1.);
-  st=mapUV(p.xz);
-  ${mode==='model'?`
-  tint=mod(floor(extra.x/vec3(65536.,256.,1.)),256.)/255.;
-  tint*=.54+.91*max(.0,dot(norm,normalize(sun)));
-  `:mode==='tree'?`
-  int k=gl_VertexID%6;
-  vec2 q=vec2(k==1||k==2||k==4?1.:0.,k==2||k==4||k==5?1.:0.);
-  float pine=step(.5,norm.y);
-  float winter=step(2.5,season);
-  float tile=pine>.5?2.:winter>.5?3.:floor(norm.z*2.);
-  st=vec2((q.x+tile)*.25,1.-q.y);
-  p+=norm.x*(right*(q.x-.5)*(1.15-.46*pine)+up*(q.y-.5)+vec3(0.,.49,0.));
-  tint=season<1.5?mix(vec3(.126,.24,.082),vec3(.482,.595,.192),extra.x):
-    mix(vec3(.373,.104,.027),vec3(.811,.483,.135),extra.x);
-  if(winter>.5)tint=vec3(.34,.266,.219);
-  if(pine>.5)tint=vec3(.152,.254,.143);
-  `:mode==='land'?`
-  tint=season<1.5?vec3(.505,.605,.293):vec3(.627,.515,.262);
-  tint=mix(vec3(.466,.427,.362),tint,smoothstep(.41,.874,norm.y));
-  if(season>2.5)tint=mix(vec3(.36,.393,.435),vec3(.814,.843,.867),norm.y);
-  tint*=vec3(.422,.46,.516)+vec3(1.02,.894,.725)*max(.0,dot(norm,normalize(sun)));
-  `:`
-  if(abs(season-1.)<.5)p.y+=.044;
-  `}
-  localPoint=p;
-  ${mode==='land'?'if(section>0.)p.y=min(p.y,ceilingAt(p.xz));':''}
-  vec3 v=p-eye;
-  float z=dot(v,front);
-  gl_Position=vec4(dot(v,right)*lens.x,dot(v,up)*lens.y,z*1.0002-.145,z);
-  air=min(.86,max(.0,z/span-.86)*.453+max(.0,z)*.002);
-}`;
-}
-function previewFragment(mode){
-  return `#version 300 es
-precision highp float;
-${uniforms}
-in vec3 tint;
-in vec2 st;
-in float air;
-in vec3 localPoint;
-out vec4 result;
-void main(){
-  ${mode!=='land'?'if(section>0.&&localPoint.y>ceilingAt(localPoint.xz))discard;':''}
-  vec3 c=tint;
-  ${mode==='land'?`
-    vec4 m=texture(landTex,st);
-    c=mix(c,vec3(.683,.477,.294),.73*m.b);
-    c=mix(c,vec3(.799,.63,.398),m.g);
-    c*=.32+.68*m.r;
-  `:mode==='water'?`
-    vec4 flow=texture(riverTex,st);
-    c=mix(vec3(.088,.249,.294),vec3(.639,.476,.233),flow.a)+.083*smoothstep(.43,.5,flow.r);
-  `:mode==='tree'?`
-    vec4 leaf=texture(leaves,st);
-    if(leaf.a<.35)discard;
-    c*=.46+leaf.r;
-  `:''}
-  result=vec4(mix(c*mix(vec3(1.),vec3(1.15,.81,.57),dusk),mix(vec3(.758,.793,.808),vec3(.745,.738,.731),dusk),air),1.);
-}`;
-}
 'use strict';
 const uniforms=`
 uniform vec3 eye, right, up, front;
-uniform vec2 lens;
-// A local section around an obstructed eye. Only the view changes: samples,
-// navigation, shadows and the archived camera poses keep their original heights.
-uniform float mirror, season, clock, dusk, span, quick, section;
-float ceilingAt(vec2 p){
-  float r=distance(p,eye.xz);
-  // A shallow cut face, opening gradually only when the eye is obstructed.
-  float run=max(0.,r-.6);
-  float slope=.026*run+.16*max(0.,run-min(6.,span*1.75));
-  return eye.y-.66+slope+(1.-section)*(.28+2.7*run)+12.*pow(1.-section,24.);
-}
-
+uniform vec2 lens,mirrorScale;
+uniform float mirror, season, clock, dusk, span, quick, nearDepth;
 uniform sampler2D noiseTex, landTex, fieldTex, riverTex, leaves, reflection;
 uniform highp sampler2DShadow shadeTex;
 float datum(vec2 p){
@@ -148,17 +62,9 @@ void main(){
   `:''}
   ${depth?'gl_Position=vec4(shadow(P)*2.,1.);':`
   if(abs(season-1.)<.5&&${mode==='water'?'true':'false'})P.y+=.044;
-  ${mode==='land'?`
-  if(section>0.){
-    float cap=ceilingAt(P.xz);
-    info.w=max(0.,P.y-cap);
-    P.y=min(P.y,cap);
-    // Keep small variations of the exposed rock without moving the camera.
-    P.y-=min(.22,info.w*.09)*(.58+.42*normal.y);
-  }`:''}
   vec3 d=vec3(P.x,P.y*mirror+(1.-mirror)*datum(P.xz),P.z)-eye;
   float z=dot(d,front);
-  gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,z*1.0002-.145,z);
+  gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,z*1.0002-nearDepth,z);
   `}
 }`;
 }
@@ -213,7 +119,6 @@ ${depth?'':common}
 void main(){
   ${mode==='tree'?'vec4 leaf=texture(leaves,uv,-.92); if(leaf.a<(info.z>.5?.14:.53))discard;':''}
   ${depth?'':`
-  ${mode!=='land'?'if(section>0.&&P.y>ceilingAt(P.xz))discard;':''}
   if(mirror<0.&&P.y<datum(P.xz))discard;
   vec3 c=vec3(0.);
   ${chunksGL[mode]}
@@ -293,11 +198,7 @@ land:`
   c=illuminate(base,N,P,(.39+.61*m.r)*recess,1.);
   c*=.888+.137*m.r;
   c+=.086*(f.a-.5);
-  if(info.w>0.){
-    float weathering=.51+.34*max(.0,N.y)+.27*mottled+.16*ledge+.09*(f.b-.5);
-    vec3 face=rockColor*weathering+vec3(.045,.063,.078);
-    c=mix(c,face,smoothstep(.0,.17,info.w));
-  }
+
 `,
 model:`
   vec3 N=normalize(normal);
@@ -376,9 +277,9 @@ water:`
     vec4 swell=texture(noiseTex,across*vec2(.064,.128)+clock*vec2(.006,-.013));
     vec2 slope=(swell.gb-.5)*.257+micro*.36;
     vec3 N=normalize(vec3(slope.x,1.,slope.y));
-    vec2 loc=gl_FragCoord.xy/vec2(textureSize(reflection,0))*.5;
+    vec2 loc=gl_FragCoord.xy/vec2(textureSize(reflection,0))*.5/mirrorScale;
     vec2 perturb=slope*(.102-.061*abs(view.y))+.0015*(swell.r-.5);
-    vec3 mirrorColor=texture(reflection,clamp(loc+perturb,0.,1.)).rgb;
+    vec3 mirrorColor=texture(reflection,min(clamp(loc+perturb,0.,1.)*mirrorScale,mirrorScale-.5/vec2(textureSize(reflection,0)))).rgb;
     float fresnel=.184+.62*pow(1.-clamp(dot(view,N),0.,1.),2.54);
     vec3 blue=mix(vec3(.061,.254,.262),vec3(.021,.137,.201),smoothstep(.00,1.24,depth));
     blue=mix(blue,vec3(.019,.118,.17),smoothstep(1.,5.,depth));
@@ -395,5 +296,13 @@ water:`
     float foam=(1.-smoothstep(.0,.124,depth+.085*(swell.g-.5)))*smoothstep(.41,.762,swell.r+.26*micro.y);
     c+=sunlit*(goldLight*.89*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
     c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
+    if(P.x< -42. && P.y<.1 && abs(P.z-56.)<4.){
+      vec2 p=P.xz-vec2(-44.76,56.89);
+      float spill=1.-smoothstep(.12,.82,length(vec2(p.x+.54*p.y,p.y*.66)));
+      float jet=1.-smoothstep(.14,.76,length(P.xz-vec2(-43.41,57.45)));
+      float crest=smoothstep(.48,.81,swell.r+.71*micro.x+.16*micro.y);
+      c=mix(c,vec3(.58,.406,.217),spill*.31);
+      c+=vec3(.57,.646,.6)*crest*(jet+spill);
+    }
   }
 `};

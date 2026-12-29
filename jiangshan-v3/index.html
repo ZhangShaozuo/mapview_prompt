@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>江山行 · 三道　V3.1</title>
+<title>江山行 · 三道　V3.2</title>
 <style>
 html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;background:#b9cdcf}
 #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -41,6 +41,10 @@ input{margin:16px 0 8px;width:100%;padding:10px 12px;background:#fff8ee0e;border
 input::placeholder{color:#c6c1ab}
 #results{display:flex;gap:5px;flex-wrap:wrap;max-height:28vh;overflow:auto}
 #results button{border:1px solid #ccb68049;border-radius:2px}
+#metrics{position:fixed;left:20px;top:78px;padding:12px;background:var(--ink);color:var(--paper);border:1px solid var(--rim);max-width:min(370px,76vw)}
+output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
+#next{position:absolute;right:18px;bottom:18px;font-size:13px;padding:6px 13px}
+#enter,#metrics button{margin-top:8px;border:1px solid var(--rim);color:#ffdf9c}
 @media(max-width:610px){#stamp,nav{top:9px;height:39px}#stamp{left:8px;font-size:12px;letter-spacing:0;padding:0 8px}#stamp b{display:none}nav{right:8px;gap:0}nav button{font-size:12px;padding:5px}}
 </style>
 </head>
@@ -55,21 +59,23 @@ input::placeholder{color:#c6c1ab}
 <button id="names" title="切换地名 (N)" aria-pressed="true">地名</button><i></i>
 <button id="find" title="查找地名 (/)">寻地</button>
 <button id="help" aria-label="操作说明">?</button></nav>
-<article id="note" hidden><button class="close" aria-label="收起">×</button><h2></h2><small></small><p></p></article>
+<button id="next" title="进入下一镜"></button>
+<article id="note" hidden><button class="close" aria-label="收起">×</button><h2></h2><small></small><p></p><button id="enter" hidden></button></article>
 </div>
+<aside id="metrics" hidden><output></output><button id="reset">重测</button> <button id="save">导出 JSON</button></aside>
 <dialog id="guide">
 <button class="close" aria-label="关闭">×</button>
 <h2>江山行 · 三道</h2>
 <input id="query" aria-label="查找地点" placeholder="输入地名或别称，如葭萌、石门" autocomplete="off">
 <div id="results"></div>
-<p>左键或 WASD 平移，滚轮围绕指针缩放。按住 Alt 向上拖动左键俯看，向下拖动平视。右键或 Shift 拖动环绕，Q、E 转向。</p>
+<p>左键或 WASD 平移，滚轮围绕指针缩放。右键或 Shift 横拖转向、纵拖俯仰（5°–90°），Q、E 转向。</p>
 <p>点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
-<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　1–4 四季　F 昼暮</small>
+<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　1–4 四季　F 昼暮　F3 性能与导出</small>
 </dialog>
 <script defer src="land.js"></script>
 <script defer src="model.js"></script>
-<script defer src="stories.js"></script><script defer src="shaders.js"></script>
-<script defer src="render.js"></script><script defer src="guide.js"></script>
+<script defer src="stories.js"></script><script defer src="plains.js"></script><script defer src="shaders.js"></script>
+<script defer src="motion.js"></script><script defer src="metrics.js"></script><script defer src="render.js"></script><script defer src="guide.js"></script>
 </body>
 </html>
 

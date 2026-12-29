@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),{pathToFileURL}=require('node:url');
 (async()=>{
- const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--enable-precise-memory-info']});
+ const browser=await chromium.launch({channel:'chrome',args:[...(process.env.UNCAPPED?['--disable-frame-rate-limit','--disable-gpu-vsync']:[]),...(process.env.SOFTWARE?['--use-angle=swiftshader']:[]),'--enable-unsafe-swiftshader','--enable-precise-memory-info']});
  try{
  const page=await browser.newPage({viewport:{width:1920,height:1080},offline:true});
  const errors=[],duration=+(process.argv[2]||30);
@@ -12,6 +12,14 @@ const fs=require('node:fs'),{pathToFileURL}=require('node:url');
  await page.waitForFunction('typeof atlas!=="undefined"&&!first&&!document.getElementById("poster")',null,{timeout:90000});
  let data=await page.evaluate(()=>({viewport:[innerWidth,innerHeight],full:[canvas.width,canvas.height],
    device:gpuInfo&&gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL),software,openMs:performance.now(),labels:atlas.enabled}));
+ data.uncapped=!!process.env.UNCAPPED;
+ data.idleFPS=await page.evaluate(async()=>{
+   paused=true;
+   const tick=()=>new Promise(requestAnimationFrame),start=await tick();
+   let count=0,end=start;
+   while(end-start<1100&&count<600){end=await tick();count++}
+   paused=false;return 1000*count/(end-start)
+ });
  Object.assign(data,{version:browser.version(),cpu:require('os').cpus()[0].model,errors,runs:[]});console.log(data);
  for(let name of ['剑阁横拖','栈道俯仰','成都缩放']){
    await page.evaluate(async n=>{
@@ -21,8 +29,8 @@ const fs=require('node:fs'),{pathToFileURL}=require('node:url');
     gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
    },data.runs.length);
    const route=data.runs.length;
-   if(route===1)await page.keyboard.down('Alt');
-   if(route!==2){await page.mouse.move(960,540);await page.mouse.down()}
+   const button=route===1?'right':'left';
+   if(route!==2){await page.mouse.move(960,540);await page.mouse.down({button})}
    let row=await page.evaluate(async({name,route,duration})=>{
      const raf=()=>new Promise(r=>requestAnimationFrame(r)),mem=()=>performance.memory.usedJSHeapSize/1048576;
      let pointerId=[...pointers.keys()][0],times=[],peak=mem(),dims,initial=mem(),actual=0;
@@ -31,13 +39,13 @@ const fs=require('node:fs'),{pathToFileURL}=require('node:url');
      while(last-start<duration*1000){
        let t=(last-start)/1000,u=sin(t*PI/3);
        if(route<2){
-        canvas.onpointermove({pointerId,clientX:960+(route===0?835*u:0),clientY:540+(route===1?44*u:0)})
+        canvas.onpointermove({pointerId,clientX:960+(route===0?835*u:0),clientY:540+(route===1?-32*u:0)})
        }else{
         let next=8.3*exp(-u*.69);
         canvas.onwheel({clientX:948,clientY:554,deltaY:Math.log(next/goal[2])/.00129,deltaMode:0,preventDefault(){}})
        }
        let ms=await raf();times.push(ms-last);last=ms;peak=max(peak,mem());
-       if(movingView){dims=[canvas.width,canvas.height];actual++}
+       if(movingView){dims=typeof viewWidth==='undefined'?[canvas.width,canvas.height]:[viewWidth,viewHeight];actual++}
        const value=route===0?cam[0]:route===1?cam[4]*180/PI:cam[2];
        lo=min(lo,value);hi=max(hi,value)
      }
@@ -46,8 +54,8 @@ const fs=require('node:fs'),{pathToFileURL}=require('node:url');
       fps:times.length*1000/(last-start),p95:times[ceil(.95*times.length)-1],over100:times.filter(x=>x>100).length,
       worst:times.at(-1),ended}
    },{name,route,duration});
-   if(route!==2)await page.mouse.up();
-   if(route===1)await page.keyboard.up('Alt');
+   if(route!==2)await page.mouse.up({button});
+
    let end=await page.evaluate(async ended=>{
      do{await new Promise(r=>requestAnimationFrame(r))}while(movingView||anchor||invalid);
      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));

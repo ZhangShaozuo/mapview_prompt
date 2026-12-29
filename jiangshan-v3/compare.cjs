@@ -1,7 +1,7 @@
 // Keep comparison images out of the original views directory.
 const {chromium}=require('playwright'),fs=require('node:fs'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
 (async()=>{
- const before=process.argv[2]==='before',dir='compare/'+(before?'before':'after');
+ const before=process.argv[2]==='before',dir='compare/v32/'+(before?'before':'after');
  if(before&&fs.existsSync(dir+'/bao.jpg'))throw Error('Baseline already exists');
  fs.mkdirSync(dir,{recursive:true});
  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
@@ -22,13 +22,13 @@ const {chromium}=require('playwright'),fs=require('node:fs'),{pathToFileURL}=req
    },[name,a,b]);
    const buf=Buffer.from(shot.jpg,'base64');delete shot.jpg;assert.equal(shot.error,0);
    fs.writeFileSync(dir+'/'+name+'.jpg',buf);
-   if(!before)shot.identical=buf.equals(fs.readFileSync('compare/before/'+name+'.jpg'));
+   if(!before)shot.identical=buf.equals(fs.readFileSync('compare/v32/before/'+name+'.jpg'));
    console.log(shot);result.shots.push(shot)
  }
  await p.setViewportSize({width:1920,height:1080});
  for(let [n,a,b] of [shots[3],shots[1],shots[4]]){
    const sample=await p.evaluate(([name,a,b])=>{
-    select(a,b);changeSeason(2);movingView=true;fast=!!software;resize();let times=[];
+    select(a,b);changeSeason(2);movingView=true;resize();let times=[];
     for(let i=0;i<9;i++){
       if(name==='jian')cam[0]+=.07;else if(name==='deck')cam[4]+=.01;else cam[2]*=.975;
       let t=performance.now();render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));if(i)times.push(performance.now()-t)

@@ -278,3 +278,53 @@ for(let j=0;j<H;j++)for(let k=0;k<W;k++){
 const westTrace=new Uint8Array(N);
 for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
   area(x,z,.24,.24,(i,u,v)=>{if(u*u+v*v<.056)westTrace[i]=maps[i*4+1]});
+// Generate these connections separately so the inherited, sequential stand
+// sampler sees the same inputs in the other valleys.
+const originalRoadCount=roads.length;
+function connectPlains(){
+  way('渭东',.158,[[80,-30],[83,-30],[85,-30.4],[88,-31.6],[92,-31],[96,-30.4]]);
+  way('子午北口',.131,[[80,-30],[80,-27.5],[79.7,-26.7],[78,-26],[75,-26],[72,-26]]);
+  way('郫江',.146,[[-34,75],[-37,75],[-39.3,75],[-40,74],[-41.2,71],[-42.6,67],[-43.6,64],[-45.3,61]]);
+  way('锦里',.151,[[-34,75],[-34,77.4],[-34,79.2],[-33.4,81],[-32,82]]);
+  // Keep the old upper Min reach. Its western branch skirts a long gravel bar.
+  // Left bank of the downstream-facing river is east. The low spill connects
+  // to the outer channel upstream of the intake.
+  area(-45.5,55.5,3.7,4.3,i=>{water[i]=80});
+  river(0,[-58,42,.37],[-49,52,.48],[-47.8,53.1,.64],[-47.27,54.58,.53],[-46.39,56.73,.63],
+    [-44.95,57.86,.68],[-40,62,.66],[-39,69,.76],[-38,73,.77],[-37.9,79,.96],[-38,99,1.12]);
+  rivers[11]=rivers.pop();
+  river(6,[-47.8,53.1,.51],[-46.55,53.85,.55],[-45.31,54.4,.54],[-44.43,55.26,.53],
+    [-44.12,56.57,.45],[-43.41,57.45,.31],[-42.3,58.44,.39],[-41.1,61.55,.37],
+    [-39,64.4,.345],[-37.6,67.8,.35],[-37.12,71,.36],[-37.46,75,.324],
+    [-36.55,77.16,.37],[-34,77.86,.41],[-31,78.13,.49],[-26,79.2,.5],[-18.48,82,.51]);
+  river(152,[-44.2,56.32,.29],[-44.76,56.89,.235],[-44.95,57.86,.29]);
+  river(25,[-41.1,61.55,.21],[-38,62.5,.215],[-34.8,64.5,.195],[-32.6,66,.18],[-29.35,70,.21],[-28.6,76,.22],[-26,79.2,.22]);
+  river(16,[-37.6,67.8,.2],[-35,68.9,.19],[-32.25,70,.21],[-29.35,70,.21]);
+  river(12,[-39,64.4,.19],[-36.6,65.2,.167],[-35,67.1,.16],[-35,68.9,.19]);
+  river(8,[-32.25,70,.18],[-30.4,72.5,.17],[-30.1,75.6,.18],[-31,78.13,.19]);
+  // Update only the new fan and approaches. Preserve water and field texture
+  // elsewhere, including the old channel's natural variation.
+  area(-34,67,16,17,(i,u,v)=>{
+    const x=u-34,z=v+67,d=water[i];
+    if(d<1.1||abs(x+45.5)<3.8&&abs(z-55.5)<4.4){
+      hydro[4*i]=round(255*sat(.5+d/12));
+      if(d<.34)fields[4*i+3]=0;
+      height[i]=abs(x+45.5)<3.8&&abs(z-55.5)<4.4?localRelief(i,x,z):mix(localRelief(i,x,z),height[i],ease(.44,1.1,d))
+    }
+    const lip=hypot((x+43.8)*1.38,z-57.91);
+    const ridge=hypot((x+42.51)*1.14,z-56.48);
+    const spur=1.44*ease(1.13,.22,lip)+2.97*ease(2.29,.42,ridge);
+    height[i]+=spur*(1+.26*fb(x*1.4,z*1.4))*ease(-.02,.45,d);
+    if(x< -44&&z<57.8&&z>53&&d<1.24)
+      height[i]=mix(height[i],.139+.05*fb(x,z),ease(.01,.36,d)*ease(1.24,1,d));
+  });
+  area(80,-30,9,6,(i,u,v)=>{
+    const south=ease(1.93,4.51,v)*ease(6,4.65,v),north=ease(-1.96,-4.12,v);
+    height[i]=mix(height[i],.275+.21*south-.152*north,ease(9,4,abs(u))*ease(.19,1,water[i])*ease(6,4.8,abs(v)))
+  });
+  for(const {path} of roads.slice(originalRoadCount))for(const [x,z] of path)
+    area(x,z,.56,.56,i=>{
+      maps[i*4+1]=round(255*ease(.086,-.105,road[i]));
+      if(road[i]<.11)fields[i*4+3]=0
+    });
+}

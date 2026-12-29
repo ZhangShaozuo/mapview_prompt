@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),fs=require('node:fs');
  try{
  const page=await browser.newPage();
  await page.setContent('<meta charset=utf-8><canvas width=1540 height=1384></canvas>');
- await page.addScriptTag({content:fs.readFileSync('land.js','utf8')});
+ await page.addScriptTag({content:fs.readFileSync('land.js','utf8')+'\nconnectPlains();'});
  for(let year of [0,228,234,263]){
  const png=await page.evaluate(year=>{
  const cv=document.querySelector('canvas'),g=cv.getContext('2d');

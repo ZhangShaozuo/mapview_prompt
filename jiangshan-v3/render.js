@@ -4,7 +4,7 @@ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawing
 if(!gl)throw Error('需要支持 WebGL 2 的浏览器。');
 const gpuInfo=gl.getExtension('WEBGL_debug_renderer_info');
 const software=gpuInfo&&/SwiftShader|llvmpipe|Basic Render/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL));
-let lastScene='',movingView=false,fast=false,invalid=true,settle=0;
+let lastScene='',movingView=false,invalid=true,settle=0;
 const programs={};
 // x, z, range, azimuth (0 north), depression, optional focus elevation, phase.
 const sequences=[
@@ -26,19 +26,19 @@ function shader(type,code){
   return s;
 }
 const textures=['noiseTex','landTex','fieldTex','riverTex','leaves','reflection','shadeTex'];
-for(let mode of ['land','tree','model','water'])for(let depth of [false,true,'preview']){
+for(let mode of ['land','tree','model','water'])for(let depth of [false,true]){
   if(mode==='water'&&depth===true)continue;
-  let preview=depth==='preview';
+
   let p=gl.createProgram();
-  gl.attachShader(p,shader(gl.VERTEX_SHADER,preview?previewVertex(mode):vertex(mode,depth)));
-  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,preview?previewFragment(mode):fragment(mode,depth)));
+  gl.attachShader(p,shader(gl.VERTEX_SHADER,vertex(mode,depth)));
+  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fragment(mode,depth)));
   gl.linkProgram(p);
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   gl.useProgram(p);
   let u={p};
-  for(let key of ['eye','right','up','front','lens','mirror','season','clock','dusk','span','quick','section'])u[key]=gl.getUniformLocation(p,key);
+  for(let key of ['eye','right','up','front','lens','mirror','season','clock','dusk','span','quick','nearDepth','mirrorScale'])u[key]=gl.getUniformLocation(p,key);
   textures.forEach((t,i)=>gl.uniform1i(gl.getUniformLocation(p,t),i));
-  programs[mode+(preview?'Preview':depth?'Shadow':'')]=u;
+  programs[mode+(depth?'Shadow':'')]=u;
 }
 function texture(unit,data,w,h,repeat=false){
   let tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -151,28 +151,25 @@ const objects=[...chunks.values()];
 for(let c of objects){
   if(c.v.length){
     c.mesh=mesh(c.v,c.index);
-    // Group moving-view faces by small spatial cells. Retain roofs, walls,
-    // cliffs and the larger parts of vehicles even on the software path.
+    // Software spends significant time transforming hidden faces. Split the
+    // complete index set into conservative 2-unit cells without dropping faces.
     if(software){
-      const grouped=new Map(),src=c.layer==='always'?c.far:c.index;
-      const v=c.v;
-      for(let i=0;i<src.length;i+=6){
-        const k=src[i]*8;
-        if(c.layer!=='always'&&max(abs(v[k]-v[k+16]),abs(v[k+1]-v[k+17]),abs(v[k+2]-v[k+18]))<.048)continue;
-        const x=floor(v[k]/3),z=floor(v[k+2]/3),key=x+z*200;
-        if(!grouped.has(key))grouped.set(key,{x:x*3+1.5,z:z*3+1.5,ids:[],lo:99,hi:-99,r:2.2});
-        const b=grouped.get(key);
-        for(let j=0;j<6;j++)b.ids.push(src[i+j]);
+      const groups=new Map(),indices=[];
+      for(let i=0;i<c.index.length;i+=6){
+        const v=c.v,k=c.index[i]*8,x=floor(v[k]/2)*2+1,z=floor(v[k+2]/2)*2+1,key=x+z*512;
+        if(!groups.has(key))groups.set(key,{x,z,lo:Infinity,hi:-Infinity,r:0,ids:[]});
+        const g=groups.get(key);
         for(let j=k;j<k+32;j+=8){
-          b.lo=min(b.lo,v[j+1]);b.hi=max(b.hi,v[j+1]);b.r=max(b.r,abs(v[j]-b.x),abs(v[j+2]-b.z));
+          g.lo=min(g.lo,v[j+1]);g.hi=max(g.hi,v[j+1]);g.r=max(g.r,hypot(v[j]-x,v[j+2]-z))
         }
+        for(let j=0;j<6;j++)g.ids.push(c.index[i+j])
       }
-      const ids=[];c.parts=[];
-      for(let {ids:list,x,z,r,lo,hi} of grouped.values()){
-        c.parts.push({x,z,y:(lo+hi)/2,r:hypot(r,r,(hi-lo)/2),start:ids.length,count:list.length});
-        for(let k of list)ids.push(k)
+      c.cells=[];
+      for(let {x,z,lo,hi,r,ids} of groups.values()){
+        c.cells.push({x,z,y:(lo+hi)*.5,r:hypot(r,(hi-lo)*.5),offset:indices.length*4,count:ids.length});
+        for(let i of ids)indices.push(i)
       }
-      gl.bindVertexArray(null);c.moving=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids))
+      gl.bindVertexArray(null);c.cellIndices=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices))
     }
     gl.bindVertexArray(null);
     c.proxy={vao:c.mesh.vao,elements:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(c.far)),count:c.far.length};
@@ -203,24 +200,6 @@ for(let step of [1,2,3,4,6,8]){
   }
   gl.bindVertexArray(null);
   levels[step]={buffer:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids)),count:ids.length};
-}
-// Partition the same water samples by 8-unit cells. A static view reuses the
-// visible index ranges even while ripples continue to animate.
-// The two preview grids meet at a common four-sample edge stride.
-for(const step of [4,8]){
-  let ids=[];
-  for(let y=0;y<side;y+=step)for(let x=0;x<side;x+=step){
-    const a=y*49+x,b=a+step*49;
-    if(step===4||x&&y&&x<40&&y<40)ids.push(a,b,a+step,a+step,b,b+step);
-    else{
-      for(let [s,t,border] of [[a,49,x===0],[b,1,y===40],[b+8,-49,x===40],[a+8,-1,y===0]]){
-        const stride=border?4:8;
-        for(let j=0;j<8;j+=stride)ids.push(s+j*t,s+(j+stride)*t,a+200);
-      }
-    }
-  }
-  gl.bindVertexArray(null);
-  levels['move'+step]={buffer:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids)),count:ids.length};
 }
 const wetTiles=[],waterMesh=(()=>{
   let v=[],idx=[];
@@ -280,18 +259,6 @@ for(let z=-144;z<144;z+=16)for(let x=-176;x<176;x+=16){
   land.push({x:x+8,z:z+8,high:9,low:-1,ext:true,mesh:mesh(verts,tileIndices,false,true)});
 }
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-// CPU rasterizers have high per-instance dispatch overhead. Cull individual
-// crowns, batch the visible quads and submit them in one draw during motion.
-const stream=software?(()=>{
-  const vao=gl.createVertexArray(),vbo=gl.createBuffer();
-  const data=new Float32Array(6*8*8192);
-  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
-  gl.bufferData(gl.ARRAY_BUFFER,data.byteLength,gl.STREAM_DRAW);
-  for(let i=0;i<3;i++){
-    gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,i*12)
-  }
-  return {vao,vbo,data}
-})():null;
 // Preserve instance order and all five crown layers in the settled view.
 // The test sphere contains even the outermost branch vertices.
 const crownsBatch=software?(()=>{
@@ -333,44 +300,15 @@ function fullTrees(blocks,mirror,range){
   }
   flush()
 }
-function previewTrees(blocks){
-  const {vao,vbo,data}=stream;
-  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
-  let k=0;
-  function flush(){
-    if(!k)return;
-    gl.bufferSubData(gl.ARRAY_BUFFER,0,data,0,k);
-    gl.drawArrays(gl.TRIANGLES,0,k/8);k=0
-  }
-  for(const c of blocks){
-    const a=c.samples;if(!a)continue;
-    if(hypot(c.x-eye[0],c.z-eye[2],eye[1])>span*1.58+8)continue;
-    for(let i=0;i<a.length;i+=8){
-      const x=a[i]-eye[0],y=a[i+1]-eye[1]+.49*a[i+3],z=a[i+2]-eye[2],r=a[i+3]*1.5;
-      const d=x*front[0]+y*front[1]+z*front[2];
-      if(d< -r||abs(x*right[0]+z*right[2])*lens[0]>d+r||abs(x*up[0]+y*up[1]+z*up[2])*lens[1]>d+r)continue;
-      // Thin only distant canopies on the software motion path.
-      if(d>max(6,span*.85)&&a[i+7]>min(1,6/d))continue;
-      for(let j=0;j<6;j++)for(let m=0;m<8;m++)data[k++]=a[i+m];
-      if(k===data.length)flush()
-    }
-  }
-  flush()
-}
-let section=0,eye,right,up,front,lens,span,now=0,dirtyShadow=true;
+let nearDepth=.145,eye,right,up,front,lens,span,now=0,dirtyShadow=true;
 let initialized=false;
 function camera(){
-  let [x,z,l,a,b]=cam;
+  let [,,l,a,b]=cam;
   span=l;
   let dx=sin(a),dz=cos(a),t=cos(b),s=sin(b);
-  let px=x+dx*t*l,pz=z+dz*t*l,py=cameraY+s*l;
-  // Only a near-eye cutaway can change here, never the camera transform.
-  let top=ground(px,pz);
-  for(let u of [-.23,0,.23])for(let v of [-.23,0,.23])
-    top=max(top,ground(px+u,pz+v));
-  if(sample(water,px,pz)<0)top=max(top,head(px,pz)+.05);
-  section=ease(.56,.12,py-top);
-  eye=[px,py,pz];right=[dz,0,-dx];
+
+  eye=eyeAt(cam,cameraY);nearDepth=mix(.048,.145,ease(.075,.115,clearance(eye)));
+  right=[dz,0,-dx];
   up=[-dx*s,t,-dz*s];front=[-dx*t,-s,-dz*t];
   lens=[1.98*canvas.height/canvas.width,1.98];
 }
@@ -382,22 +320,13 @@ function visible(c,mirror){
   return abs(x*up[0]+z*up[2]+y*up[1])<r+(d+r)/lens[1];
 }
 function bind(mode,mirror){
-  let u=programs[mode+(mirror===0?'Shadow':fast?'Preview':'')];
+  let u=programs[mode+(mirror===0?'Shadow':'')];
   gl.useProgram(u.p);
-  gl.uniform1f(u.section,mirror===1?section:0);
+  gl.uniform1f(u.nearDepth,nearDepth);
+  if(mode==='water')gl.uniform2f(u.mirrorScale,viewWidth/canvas.width,viewHeight/canvas.height);
   gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.right,right);gl.uniform3fv(u.up,up);gl.uniform3fv(u.front,front);
   gl.uniform2fv(u.lens,lens);gl.uniform1f(u.mirror,mirror);gl.uniform1f(u.season,season);
-  gl.uniform1f(u.clock,now);gl.uniform1f(u.span,span);gl.uniform1f(u.dusk,dusk);gl.uniform1f(u.quick,mirror===-1||(fast||movingView&&mode==='water')&&mirror!==0?1:0);
-}
-function drawVisibleParts(c){
-  gl.bindVertexArray(c.mesh.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,c.moving);
-  for(let b of c.parts){
-    const x=b.x-eye[0],y=b.y-eye[1],z=b.z-eye[2],r=b.r;
-    const d=x*front[0]+y*front[1]+z*front[2];
-    if(d< -r||abs(x*right[0]+z*right[2])*lens[0]>d+r*hypot(1,lens[0]))continue;
-    if(abs(x*up[0]+y*up[1]+z*up[2])*lens[1]>d+r*hypot(1,lens[1]))continue;
-    gl.drawElements(gl.TRIANGLES,b.count,gl.UNSIGNED_INT,b.start*4)
-  }
+  gl.uniform1f(u.clock,now);gl.uniform1f(u.span,span);gl.uniform1f(u.dusk,dusk);gl.uniform1f(u.quick,mirror===-1?1:0);
 }
 function draw(m){
   gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.elements);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0);
@@ -409,38 +338,43 @@ function scene(mirror){
   const blocks=objects.filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
   bind('land',mirror);
   let tiles=shadow?land.filter(c=>!c.ext):land.filter(c=>visible(c,mirror)).sort((a,b)=>distance(a)-distance(b));
-  if(fast&&!shadow)gl.enable(gl.CULL_FACE);
+  if(software&&!shadow){
+    gl.enable(gl.CULL_FACE);gl.cullFace(reflecting?gl.FRONT:gl.BACK)
+  }
   for(let c of tiles){
     let d=distance(c);
-    let step=shadow?2:reflecting||fast?d<38?4:6:c.ext?6:
+    let step=shadow?2:reflecting?d<38?4:6:c.ext?6:
       d<49?1:d<88?2:d<125?3:4;
-    if(fast&&!shadow){
-      if(d>span*2.65+21&&!c.ext)continue;
-      step=d<12?'move4':'move8'
-    }
-    else if(movingView&&!shadow&&!reflecting)step=max(step,d>44?4:2);
+    if(software&&movingView&&!shadow&&!reflecting&&d>18)step=max(step,d>36?4:2);
     let level=levels[step];
     gl.bindVertexArray(c.mesh.vao);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,level.buffer);
     gl.drawElements(gl.TRIANGLES,level.count,gl.UNSIGNED_INT,0);
   }
-  if(fast&&!shadow)gl.disable(gl.CULL_FACE);
+  if(software&&!shadow)gl.disable(gl.CULL_FACE);
   bind('model',mirror);
   for(let c of blocks)if(c.mesh){
     let d=distance(c);
-    if(fast&&!shadow&&d>span*1.48+7)continue;
-    if(fast&&!shadow&&c.parts){drawVisibleParts(c);continue}
-    if((shadow||reflecting||fast||d>(movingView?24:54))&&(c.layer==="always"||d>30&&!shadow)){
+    if((shadow||reflecting||d>54)&&(c.layer==="always"||d>30&&!shadow)){
       if(c.proxy.count)draw(c.proxy);
+    }else if(software&&!shadow&&!reflecting&&movingView){
+      gl.bindVertexArray(c.mesh.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,c.cellIndices);
+      for(const cell of c.cells){
+        let x=cell.x-eye[0],y=cell.y-eye[1],z=cell.z-eye[2],r=cell.r;
+        const d=x*front[0]+y*front[1]+z*front[2];
+        if(d< -r||abs(x*right[0]+z*right[2])*lens[0]>d+r*hypot(1,lens[0]))continue;
+        if(abs(x*up[0]+y*up[1]+z*up[2])*lens[1]>d+r*hypot(1,lens[1]))continue;
+        gl.drawElements(gl.TRIANGLES,cell.count,gl.UNSIGNED_INT,cell.offset)
+      }
     }else draw(c.mesh);
   }
   bind('tree',mirror);
-  if(fast&&!shadow)return previewTrees(blocks);
+
   if(software&&!shadow)return fullTrees(blocks,mirror,distance);
-  let compact=reflecting||fast;
+  let compact=reflecting;
   for(let c of blocks)if(c.forest){
     let d=distance(c);
-    let simple=shadow||reflecting||fast||d>(movingView?27:53);
+    let simple=shadow||reflecting||d>53;
     if(simple!==compact){
       compact=simple;gl.uniform1f(programs[shadow?'treeShadow':'tree'].quick,simple?1:0);
     }
@@ -449,13 +383,28 @@ function scene(mirror){
     gl.drawArraysInstanced(gl.TRIANGLES,simple?6:0,simple?6:30,count);
   }
 }
+// CPU rasterizers use a preallocated motion target. Keep the canvas, shadow
+// map, materials, reflection pass and every near silhouette throughout a zoom.
+let viewWidth,viewHeight;
+const motionTarget=software?{fbo:gl.createFramebuffer(),color:gl.createRenderbuffer(),depth:gl.createRenderbuffer()}:null;
 function resize(){
   lastScene='';
   invalid=true;
-  let factor=min(devicePixelRatio,1.75,(fast?536:software?1520:movingView?1410:2592)/innerWidth,(fast?324:software?960:movingView?864:1620)/innerHeight);
+  let factor=min(devicePixelRatio,1.75,(software?1520:2592)/innerWidth,(software?960:1620)/innerHeight);
   let w=max(2,2*round(innerWidth*factor/2)),h=max(2,2*round(innerHeight*factor/2));
   if(canvas.width===w&&canvas.height===h&&initialized)return;
-  initialized=true;canvas.width=w;canvas.height=h;
+  initialized=true;canvas.width=viewWidth=w;canvas.height=viewHeight=h;
+  if(software){
+    const f=min(1,536/w,324/h),t=motionTarget;
+    t.w=max(2,2*round(w*f/2));t.h=max(2,2*round(h*f/2));
+    gl.bindFramebuffer(gl.FRAMEBUFFER,t.fbo);
+    for(const [rb,fmt,point] of [[t.color,gl.RGBA8,gl.COLOR_ATTACHMENT0],[t.depth,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]]){
+      gl.bindRenderbuffer(gl.RENDERBUFFER,rb);
+      gl.renderbufferStorage(gl.RENDERBUFFER,fmt,t.w,t.h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,rb)
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+  }
   gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,mirrorTexture);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,canvas.width/2,canvas.height/2,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
   gl.bindRenderbuffer(gl.RENDERBUFFER,depthBuffer);
@@ -465,7 +414,7 @@ function resize(){
 // exact matches. Hardware keeps live reflections and never takes this path.
 const sceneCache=new Map();
 function frameCache(key,save){
-  if(!software||movingView||fast||paused)return false;
+  if(!software||movingView||paused)return false;
   const w=canvas.width,h=canvas.height;
   let f=sceneCache.get(key);
   if(!save&&!f)return false;
@@ -502,13 +451,15 @@ function render(){
     gl.generateMipmap(gl.TEXTURE_2D);
   }
   camera();
-  let key=[state,...cam,cameraY,season,dusk,fast,movingView,canvas.width,canvas.height].join(',');
+  const low=software&&movingView;
+  viewWidth=low?motionTarget.w:canvas.width;viewHeight=low?motionTarget.h:canvas.height;
+  let key=[state,...cam,cameraY,season,dusk,viewWidth,viewHeight].join(',');
   // A cache hit only restores color. Invalidate depth-dependent reuse.
   if(frameCache(key,false)){lastScene='';return}
   // Preserve static depth and opaque color. Only the water needs redrawing
   // while the camera is locked. Depth writes stay off during that pass.
   if(lastScene===key&&!dirtyShadow){
-    drawWater();return;
+    if(!low)drawWater();return;
   }
   lastScene=key;waterVisibility();
   if(dirtyShadow){
@@ -516,35 +467,30 @@ function render(){
     gl.clear(gl.DEPTH_BUFFER_BIT);scene(0);dirtyShadow=false;
   }
   gl.clearColor(mix(.758,.745,dusk),mix(.793,.738,dusk),mix(.808,.731,dusk),1);
-  if(!movingView){
-    gl.bindFramebuffer(gl.FRAMEBUFFER,reflectFbo);gl.viewport(0,0,canvas.width/2,canvas.height/2);
+  if(wetRanges.length){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,reflectFbo);gl.viewport(0,0,viewWidth/2,viewHeight/2);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(-1);
   }
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,low?motionTarget.fbo:null);gl.viewport(0,0,viewWidth,viewHeight);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);
-  drawWater();frameCache(key,true);
+  drawWater();
+  if(low){
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
+    gl.blitFramebuffer(0,0,viewWidth,viewHeight,0,0,canvas.width,canvas.height,gl.COLOR_BUFFER_BIT,gl.LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+  }
+  frameCache(key,true);
 }
-// Intersect the viewing ray with a horizontal plane. Around the horizon extend
-// the upper part continuously instead of reversing the pan direction.
-function planeOffset(px,py,v=cam){
-  let a=v[3],b=v[4],dx=(px-innerWidth*.5)*2/(1.98*innerHeight);
-  let dy=(innerHeight*.5-py)*2/(1.98*innerHeight);
-  let s=sin(b),d=s-dy*cos(b),edge=min(.28,s*.72);
-  if(d<edge)d=edge/(2-d/edge);
-  let u=dx*v[2]*s/d,w=-dy*v[2]/d;
-  return [u*cos(a)+w*sin(a),w*cos(a)-u*sin(a)];
-}
+// Constant lateral gain. Bound longitudinal gain as the horizon enters view.
 const bound=(x,l,h)=>max(l,min(h,x));
 function move(dx,dy){
   if(!dx&&!dy)return;
-  let a=cam[3];
-  cam[0]=bound(cam[0]+dx*cos(a)+dy*sin(a),-76,99);
-  cam[1]=bound(cam[1]+dy*cos(a)-dx*sin(a),-86,83);
+  const a=cam[3];
+  panBy(dx*cos(a)+dy*sin(a),dy*cos(a)-dx*sin(a))
 }
 function panAt(start,x,y){
-  const [u,v]=planeOffset(x,y);
-  cam[0]=bound(start.u-u,-76,99);
-  cam[1]=bound(start.v-v,-86,83);
+  let unit=cam[2]*2/(1.98*innerHeight);
+  move((start.x-x)*unit,(start.y-y)*unit/max(.47,sin(cam[4])))
 }
 // Pick the first terrain/water surface (or the deck) once per zoom gesture.
 // Scaling both focus and eye around that point preserves its screen projection.
@@ -555,10 +501,7 @@ function zoomPivot(x,y){
   function point(t){return eye.map((p,i)=>p+t*ray[i])}
   function above(t){
     const [u,h,v]=point(t);
-    let top=ground(u,v);
-    if(sample(water,u,v)<0)top=max(top,head(u,v)+(season===1?.044:0));
-    if(v>=-13&&v<=-5&&abs(u-deckX(v))<.155&&active('span'))top=max(top,deckY(v));
-    return h-top
+    return h-floorAt(u,v)
   }
   let step=max(.033,span/360);
   for(let t=.09; t<span*3+4;t+=step){
@@ -566,16 +509,16 @@ function zoomPivot(x,y){
     if(t<.13)break;
     let a=t-step,b=t;
     for(let j=0;j<12;j++){let m=(a+b)*.5;if(above(m)>0)a=m;else b=m}
-    return point((a+b)*.5)
+    return point(pickFaces(ray,(a+b)*.5))
   }
-  return point(span)
+  return point(pickFaces(ray,span))
 }
 let anchor=null;
 function scaleTo(range,p){
   let d=bound(range,1.15,182),r=d/cam[2];
-  cam[0]=bound(p[0]+(cam[0]-p[0])*r,-76,99);
-  cam[1]=bound(p[2]+(cam[1]-p[2])*r,-86,83);
-  cameraY=p[1]+(cameraY-p[1])*r;cam[2]=d;
+  const x=p[0]+(cam[0]-p[0])*r,z=p[2]+(cam[1]-p[2])*r;
+  if(x< -76||x>99||z< -86||z>83)return false;
+  return travel([x,z,d,cam[3],cam[4]],p[1]+(cameraY-p[1])*r);
 }
 function stopZoom(){anchor=null;goal=cam.slice()}
 function zoomAt(x,y,factor){
@@ -599,9 +542,11 @@ function overview(){
   setView([8,10,distance,0,PI/2,1]);
 }
 const order=[[0,1,2,5,6,7,3,4],[0,1,2,6,7,3,4,8,5],[0,1,2,3,4,5,6,7,8,9,10,12,11]];
+function nextStop(step=1){
+  const list=order[chapter];return list[(list.indexOf(current)+list.length+step)%list.length]
+}
 function advance(step){
-  let list=order[chapter];
-  select(chapter,list[(list.indexOf(current)+list.length+step)%list.length]);
+  select(chapter,nextStop(step));
 }
 function changeSeason(k){
   if(k===3||season===3)dirtyShadow=true;
@@ -615,13 +560,12 @@ canvas.onwheel=e=>{
   if(!pointers.size)zoomAt(e.clientX,e.clientY,exp(bound(e.deltaY*(e.deltaMode?.039:.00129),-.48,.48)));
 };
 function gesture(id,x,y,mode){
-  let [u,v]=planeOffset(x,y);
-  pointers.set(id,{x,y,x0:x,y0:y,u:cam[0]+u,v:cam[1]+v,a:cam[3],b:cam[4],mode,moved:false});
+  pointers.set(id,{x,y,x0:x,y0:y,mode,moved:false});
 }
 canvas.onpointerdown=e=>{
   if(e.button!==0&&e.button!==2)return;
   canvas.setPointerCapture(e.pointerId);stopZoom();held.clear();
-  gesture(e.pointerId,e.clientX,e.clientY,e.button===0&&e.altKey?'pitch':e.button===2||e.shiftKey?'orbit':'pan');
+  gesture(e.pointerId,e.clientX,e.clientY,e.button===2||e.shiftKey?'orbit':'pan');
 };
 canvas.onpointermove=e=>{
   let t=pointers.get(e.pointerId),x=e.clientX,y=e.clientY;
@@ -632,10 +576,9 @@ canvas.onpointermove=e=>{
     let other=[...pointers.values()].find(q=>q!==t);
     let u=other.x,v=other.y;
     scaleTo(cam[2]*hypot(t.x-u,t.y-v)/max(1,hypot(x-u,y-v)),[cam[0],cameraY,cam[1]]);
-    cam[3]+=atan2(t.y-v,t.x-u)-atan2(y-v,x-u);
+    orbit(atan2(t.y-v,t.x-u)-atan2(y-v,x-u),0);
     t.moved=other.moved=true;
-  }else if(t.mode==='pitch')cam[4]=bound(t.b-dy*PI/innerHeight,minPitch,maxPitch);
-  else if(t.mode==='orbit'){cam[3]=t.a-dx*.005;cam[4]=bound(t.b+dy*.004,minPitch,maxPitch)}
+  }else if(t.mode==='orbit')orbit((t.x-x)*.005,(y-t.y)*.004);
   else if(t.moved)panAt(t,x,y);
   t.x=x;t.y=y;stopZoom()
 };
@@ -648,8 +591,9 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
     let [[id,p]]=pointers;gesture(id,p.x,p.y,'pan');pointers.get(id).moved=true
   }
 };
-canvas.ondblclick=e=>{if(!e.altKey&&!e.shiftKey&&!window.mapGuide?.at(e.clientX,e.clientY))zoomAt(e.clientX,e.clientY,.56)};
+canvas.ondblclick=e=>{if(!e.shiftKey&&!window.mapGuide?.at(e.clientX,e.clientY))zoomAt(e.clientX,e.clientY,.56)};
 window.onkeydown=e=>{
+  if(e.target.closest?.('button')&&e.code==='Space'){e.preventDefault();e.target.blur()}
   if(e.isComposing||e.ctrlKey||e.metaKey||window.mapGuide?.open||e.target.closest?.('input,textarea,[contenteditable]'))return;
   if(e.code==='Slash'){e.preventDefault();window.mapGuide?.search();return}
   if(e.code==='KeyN'&&!e.repeat){window.mapGuide?.toggle();return}
@@ -675,25 +619,27 @@ let last=0,paused=false,lastPose='',first=true;
 function animate(ms){
   requestAnimationFrame(animate);
   if(paused||document.hidden)return;
+  metrics.begin();
   let dt=min(.09,(ms-last)*.001);last=ms;
   if(held.size&&!pointers.size){
     const key=k=>Number(held.has('Key'+k)),speed=dt*cam[2]*.56;
     move((key('D')-key('A'))*speed,(key('S')-key('W'))*speed);
-    cam[3]+=(key('E')-key('Q'))*dt;stopZoom();
+    orbit((key('E')-key('Q'))*dt,0);stopZoom();
   }
   if(anchor){
     let next=mix(cam[2],goal[2],1-exp(-dt*19));
     if(abs(next-goal[2])<goal[2]*.0006)next=goal[2];
-    scaleTo(next,anchor.p);if(cam[2]===goal[2])anchor=null;
+    if(!scaleTo(next,anchor.p)||cam[2]===goal[2])stopZoom();
   }
   const pose=cam.join(',')+','+cameraY,changed=lastPose!==''&&pose!==lastPose;
   lastPose=pose;
-  if(changed)settle=ms+245;
+  if(changed)settle=ms+(software?245:50);
   const moving=changed||movingView&&ms<settle&& !invalid;
-  if(!changed&&!invalid&&moving===movingView&&(software||moving||ms-now*1000<32))return;
-  if(moving!==movingView){movingView=moving;fast=!!software&&moving;resize()}
+  if(!changed&&!invalid&&moving===movingView&&(software||moving||ms-now*1000<32))return metrics.end(ms,false,changed);
+  movingView=moving;
   now=first?.375:ms*.001;
   invalid=false;render();window.mapGuide?.draw();
+  metrics.end(ms,true,changed);
   if(first){first=false;requestAnimationFrame(()=>document.getElementById('poster')?.remove())}
 }
 function deepLink(){

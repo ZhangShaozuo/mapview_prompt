@@ -22,13 +22,16 @@ const {pathToFileURL}=require('node:url');
   assert.deepEqual(after.slice(0,6),release);assert.notEqual(after[0],start[0]);assert.deepEqual(after.slice(2),start.slice(2));
   await p.keyboard.down('w');await p.waitForTimeout(350);await p.keyboard.up('w');await wait();
   let key=await snapshot();assert.deepEqual(key.slice(2),start.slice(2));assert.notEqual(key[1],after[1]);
-  await p.mouse.move(510,460);await p.keyboard.down('Alt');await p.mouse.down();
-  await p.mouse.move(810,460);assert.deepEqual(await snapshot(),key);
-  await p.mouse.move(810,30);await p.keyboard.up('Alt');await p.mouse.move(945,28);
-  let top=await p.evaluate(()=>[...cam,cameraY]);assert.equal(top[4],Math.PI/2);
-  await p.mouse.move(825,705);await p.mouse.up();await wait();
+  await p.evaluate(()=>setView([8,10,32,0,.55,10]));
+  const orbitStart=await snapshot();
+  await p.mouse.move(510,345);await p.mouse.down({button:'right'});
+  await p.mouse.move(510,681,{steps:6});
+  let top=await snapshot();assert.equal(top[4],Math.PI/2);
+  await p.mouse.move(510,30,{steps:6});await p.mouse.up({button:'right'});await wait();
   let bottom=await snapshot();assert.equal(bottom[4],Math.PI/36);
-  for(let k of [0,1,2,3,5])assert(top[k]===key[k]&&bottom[k]===key[k]);
+  for(let k of [0,1,2,3,5])assert(top[k]===orbitStart[k]&&bottom[k]===orbitStart[k]);
+  await p.keyboard.down('Shift');await p.mouse.down();await p.mouse.move(680,136);await p.mouse.up();await p.keyboard.up('Shift');
+  assert.notEqual((await snapshot())[3],bottom[3]);
   await p.keyboard.press('Home');await wait();
   const names=await p.evaluate(()=>atlas.boxes.map(b=>b.s.name));
   for(const n of ['剑阁','街亭候选','秦岭','成都','长安'])assert(names.includes(n),n);
@@ -48,27 +51,70 @@ const {pathToFileURL}=require('node:url');
     const d=a.map((v,i)=>v-eye[i]),dot=v=>v.reduce((s,c,i)=>s+c*d[i],0);
     return hypot(640+360*1.98*dot(right)/dot(front)-548,360-360*1.98*dot(up)/dot(front)-380)
   },anchor);assert(zoomError<.001);
+  await p.keyboard.press('Slash');await p.fill('#query','鱼嘴');await p.keyboard.press('Enter');await wait();
+  assert.equal(await p.textContent('#note h2'),'都江堰');
+  await p.keyboard.press('Slash');await p.fill('#query','剑阁');await p.keyboard.press('Enter');await wait();
+  assert.equal(await p.evaluate(()=>chapter),0);
+  await p.click('#enter');await wait();
+  assert.deepEqual(await p.evaluate(()=>[chapter,current]),[2,1]);
+  await p.keyboard.press('Space');await wait();assert.equal(await p.evaluate(()=>current),2);
+  await p.keyboard.press('F3');assert(await p.isVisible('#metrics'));
+  const exported=p.waitForEvent('download');await p.click('#save');
+  const metric=JSON.parse(fs.readFileSync(await (await exported).path(),'utf8'));assert(metric.renderer&&metric.size[0]===1280);
+  await p.keyboard.press('F3');
+  await p.setViewportSize({width:1920,height:1080});await wait();
   const pans=await p.evaluate(()=>{
-   const list=[];
-   for(let [name,a,b] of [['剑阁',2,1],['栈道',0,2],['褒谷',0,1],['街亭',1,1]])for(let step of [5,75]){
-    select(a,b);camera();
-    const measure=()=>[eye[1],atan2(-front[1],hypot(front[0],front[2])),atan2(right[2],right[0]),hypot(eye[0]-cam[0],eye[1]-cameraY,eye[2]-cam[1]),cam[2]];
-    const s=measure(),reference=[cam[0],cam[1]];
-    let worst=[0,0,0,0,0],cutFrames=0;
-    gesture(99,640,360,'pan');
-    for(let dx=0;dx<=4800;dx+=step){
-      const x=dx<=1200?dx:dx<=3600?2400-dx:dx-4800;
-      canvas.onpointermove({pointerId:99,clientX:640+x,clientY:360});camera();
-      let state=measure();worst=worst.map((v,i)=>max(v,abs(state[i]-s[i])));if(section>0)cutFrames++;
+    const list=[];
+    for(const angle of [5,15,30])for(const y of [108,540,972]){
+      select(2,1);cam[4]=angle*PI/180;camera();
+      const s=eye.slice(),l=cam[2];
+      gesture(99,960,y,'pan');
+      canvas.onpointermove({pointerId:99,clientX:1060,clientY:y});camera();
+      const distance=hypot(eye[0]-s[0],eye[2]-s[2]);
+      list.push({angle,y,distance,heightError:eye[1]-s[1],rangeError:cam[2]-l});
+      pointers.clear()
     }
-    pointers.clear();
-    list.push({name,step,initial:s,maxDelta:worst,returnError:hypot(reference[0]-cam[0],reference[1]-cam[1]),cutFrames})
-   }
-   return list
+    return list
   });
-  assert(pans.every(q=>q.maxDelta.every(v=>v<1e-10)&&q.returnError<1e-10));
+  for(let a of [5,15,30]){
+    const d=pans.filter(r=>r.angle===a).map(r=>r.distance);
+    assert(Math.min(...d)>0&&Math.max(...d)/Math.min(...d)<=2)
+  }
+  assert(pans.every(q=>!q.heightError&&!q.rangeError));
+  const checks=await p.evaluate(()=>{
+    const gates=[];
+    for(const {x,z,r,b,gates:sides} of sites.filter(s=>s.r))for(const side of sides){
+      let a=({N:PI,E:PI/2,S:0,W:-PI/2})[side];
+      const dx=sin(a),dz=cos(a),l=abs(dx)>.5?r:b;
+      const u=x+dx*l,v=z+dz*l;
+      setView([u-dx*.66,v-dz*.66,1.2,a,minPitch,.423-1.2*sin(minPitch)]);
+      move(0,-1.03);camera();
+      const incoming=(eye[0]-u)*dx+(eye[2]-v)*dz;
+      move(0,1.03);camera();
+      gates.push({x,z,side,incoming,outgoing:(eye[0]-u)*dx+(eye[2]-v)*dz})
+    }
+    setView([81.7,-29.32,1.2,PI/2,minPitch,.45-1.2*sin(minPitch)]);
+    move(0,-2);camera();const wall=eye.slice();move(0,.3);camera();const retreat=eye.slice();
+    select(0,2);const start=eye.slice();
+    for(let i=0;i<90;i++)orbit(.035,0);
+    camera();const orbitGap=clearance(eye);
+    const anchors=[];
+    for(const [a,b] of [[2,12],[0,1],[2,1]]){
+      select(a,b);const point=zoomPivot(958,557);
+      for(const k of [.8,.65,.9,1.2,1]){
+        scaleTo(sequences[a][b][2]*k,point);camera();
+        const d=point.map((v,i)=>v-eye[i]);
+        anchors.push(hypot(960+540*1.98*dot3(right,d)/dot3(front,d)-958,540-540*1.98*dot3(up,d)/dot3(front,d)-557))
+      }
+    }
+    return {gates,wall,retreat,start,orbitGap,anchors}
+  });
+  console.log(checks.gates.filter(g=>g.incoming>-.4||g.outgoing<.45),checks.wall,checks.retreat,checks.orbitGap,pans);
+  assert(checks.gates.every(g=>g.incoming<-.4&&g.outgoing>.45));
+  assert(checks.wall[0]>82.4&&checks.wall[0]<82.55&&checks.retreat[0]>checks.wall[0]+.25&&checks.orbitGap>.042);
+  assert(Math.max(...checks.anchors)<.001);
   assert.equal(await p.evaluate(()=>gl.getError()),0);assert.deepEqual(errors,[]);
-  const report={check,release,after,key,top,bottom,names,zoomError,pans,errors};
-  console.log(JSON.stringify(report));if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2))
+  const report={check,release,after,key,top,bottom,names,zoomError,pans,checks,errors};
+  console.log('Verified',checks.gates.length,'gates');if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

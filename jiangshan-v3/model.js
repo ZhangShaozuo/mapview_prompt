@@ -47,11 +47,13 @@ function shade(x,z,r,amt){
     if(t>0)maps[4*i]=max(52,maps[4*i]*(1-amt*t));
   });
 }
+let scattering=false;
 let batch,ox,oy,oz,cs,sn;
 function base(x,y,z,a=0){
   batch=chunk(x,z);ox=x;oy=y;oz=z;cs=cos(a);sn=sin(a);
 }
 function quad(a,b,c,d,color,kind=1){
+  if(kind===4&&scattering&&((ox< -19&&ox> -49&&oz>52&&oz<83)||(ox>70&&oz< -24&&oz> -35)))return;
   let ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2];
   let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx,l=hypot(x,y,z)||1;
   let nx=(cs*x-sn*z)/l,ny=y/l,nz=(sn*x+cs*z)/l;
@@ -134,7 +136,7 @@ function banner(x,y,z){
 }
 function rampart(x,z,len,turn,scale){
   base(x,.275,z,turn);
-  const h=.38*scale,w=.21*scale,g=.245*scale;
+  const h=.41*scale,w=.21*scale,g=.32*scale+.03;
   for(let s of [-1,1]){
     let l=len/2-g;
     box(s*(g+l/2),-.065,0,l,h+.065,w,0xb7a581,3);
@@ -149,23 +151,30 @@ function rampart(x,z,len,turn,scale){
     let steps=round(l/.142);
     for(let i=0;i<steps;i++)box(s*(g+(i+.5)*l/steps),h+.028,w*.42,.083,.064,.052,0xc9af82);
   }
+  // Give even the small towns space for the .298-high loaded pack animal.
+  const lintel=.441+.022*scale;
   for(let s of [-1,1]){
-    box(s*g,0,.076,.119,h*.92,.367,0xad9774,3);
-    box(s*g,0,.253,.072,h*.86,.056,red);
-    box(s*g,h*.81,.265,.109,.048,.086,0xb88443);
+    box(s*g,0,.076, .119,lintel*.92,.367,0xad9774,3);
+    box(s*g,0,.253,.072,lintel*.86,.056,red);
+    box(s*g,lintel*.81,.265,.109,.048,.086,0xb88443);
   }
-  box(0,h*.71,.239,g*2.26,.073,.061,wood);
+  box(0,lintel*.77,.239,g*2.26,.066,.061,wood,5);
   for(let s of [-1,1]){
-    box(s*g*.87,.003,.163,.028,h*.719,.091,0x8e3622);
-    box(s*g*.66,h*.48,.285,.042,.073,.044,0xc13f1e);
-    box(s*g*.66,h*.48+.069,.285,.053,.011,.052,0xc69144);
+    box(s*g*.87,.003,.163,.028,lintel*.763,.091,0x8e3622);
+    box(s*g*.82,lintel*.48,.285,.042,.073,.044,0xc13f1e);
+    box(s*g*.82,lintel*.48+.069,.285,.053,.011,.052,0xc69144);
   }
-  box(0,h*.78,0,g*2.5,h*.35,w*1.56,stone);
+  box(0,lintel*.79,0,g*2.5,lintel*.34,w*1.56,stone,5);
+  // Open leaves lie against the jambs. Their outer faces clear the cart track.
   for(let s of [-1,1]){
-    box(s*g,0,0,.096,h*1.09,w*1.7,0x75634f);
+    box(s*(g-.077),.012,-.026,.025,lintel*.707,.244,red,5);
+    for(let y of [.058,lintel*.59])box(s*(g-.091),y,-.026,.008,.019,.24,wood);
+  }
+  for(let s of [-1,1]){
+    box(s*g,0,0,.096,lintel*1.09,w*1.7,0x75634f);
     banner(s*(g+.135),h+.03,.102);
   }
-  house(0,h*1.12,0,.59*scale,.32*scale,.224*scale,2);
+  house(0,lintel*1.12,0,.732*scale,.32*scale,.224*scale,2);
 }
 function parapet(x,z,len,turn,scale){
   base(x,.275,z,turn);
@@ -203,16 +212,6 @@ function city({x,z,r,b,kind,gates}){
     box(q,.004,0,r-.12,.013,.172,0x97836a);
     for(let k=0;k<6;k++)box(a*.104,.015,.12+(b-.22)*k/6,.021,.009,.12,0xc5ad8a);
   }
-  if(r>2){
-    for(let s of [-1,1]){
-      house(s*.85,0,-.66,.32,.55,.194,1);
-      banner(s*.58,.06,-.21);
-      box(s*.465,0,.35,.067,.36,.067,red);
-    }
-    box(0,.34,.35,1.04,.05,.084,wood);
-    roof(0,.39,.35,1.13,.19,.092,slate,true);
-    house(0,0,-1.54,.84,.4,.226,1);
-  }
   // Vary plot widths, courtyard depth and the direction of the wings.
   for(let s of [-1,1])for(let t of [-1,1]){
     let rows=max(1,round((b-.41)/.525)),dz=(b-.41)/rows;
@@ -222,8 +221,7 @@ function city({x,z,r,b,kind,gates}){
         let end=min(r-.2,start+range(.41,.76));
         if(r-.2-end<.34)end=r-.2;
         let dx=end-start,u=s*(start+dx*.5),v=t*(.193+dz*(j+.5));start=end;
-        if((t<0&&abs(u)<1.25&&abs(v)<1.18)||(t<0&&abs(u)<.63&&abs(v)<1.93&&r>2))continue;
-        if(abs(u)<1.274&&t>0&&j===0&&r>2)continue;
+        if(t<0&&abs(u)<1.25&&abs(v)<1.18)continue;
         u*=flip;v*=flip;
         if(dx<.33||rand()<.154){
           chunk(x+u,z+v).trees.push(x+u,.235,z+v,range(.26,.53),0,rand(),rand()*.49+.21,rand());
@@ -244,22 +242,6 @@ function city({x,z,r,b,kind,gates}){
     }
   }
   base(x,.275,z);
-  if(r>2&&(gates.has('S')||gates.has('N'))){
-    const savedSeed=seed;
-    base(x,.275,z,flip<0?PI:0);
-    for(let s of [-1,1]){
-      for(let j=0;j<3;j++){
-        let xx=s*(.32+j*.284);
-        box(xx,.012,.524,.235,.082,.156,wood);
-        for(let q of [-1,1])box(xx+.098*q,.013,.524,.012,.169,.018,wood);
-        box(xx,.17,.524,.264,.019,.21,pick([0xb45636,0xe3ca8d,0xb99055]));
-      }
-      house(s*.54,ground(x+flip*s*.54,z+flip*(b+.39))-.287,b+.39,.39,.255,.16);
-      banner(s*.296,0,b+.265);
-      shade(x+flip*s*.54,z+flip*(b+.39),.385,.52);
-    }
-    seed=savedSeed;
-  }
   for(let u=-r;u<=r;u+=.29)for(let v of [b,-b])shade(x+u,z+v,.39,.42);
   for(let v=-b;v<=b;v+=.29)for(let u of [r,-r])shade(x+u,z+v,.39,.42);
 }
@@ -283,6 +265,9 @@ function village({x,z,kind}){
   }
 }
 for(let site of sites){
+  // Separate random streams at the two redesigned sites. These are the
+  // original post-city seeds, keeping the other thirteen towns reproducible.
+  if(site.r>2){seed=site.x>0?1214213574:4135636429;continue}
   if(site.r&&['village','port','pass'].includes(site.kind))city(site);
   else village(site);
 }
@@ -302,7 +287,8 @@ function bridge(p,q,w,trestle=false){
 }
 const crossings=[];
 let bridgeCount=0;
-for(let {path,w,name} of roads){
+function buildCrossings(routes){
+for(let {path,w,name} of routes){
   if(name==='栈'||name==='仓场')continue;
   let bank=-1;
   for(let k=0;k<path.length;k++){
@@ -334,6 +320,8 @@ for(let {path,w,name} of roads){
     }
   }
 }
+}
+buildCrossings(roads);
 function port(x,z,turn,dist){
   base(x,.19,z,turn);
   for(let j=0;j<=dist*9;j++){
@@ -396,6 +384,7 @@ for(let k=0;k<1120000;k++){
     }
   }
 }
+scattering=true;
 // Exposed weathered boulders at the waterline and on talus.
 for(let j=0;j<46000;j++){
   let x=range(-108,88),z=range(-82,78),i=at(x,z);
@@ -416,3 +405,27 @@ for(let j=0;j<46000;j++){
   }
   shade(x,z,1.43*r,.49);
 }
+scattering=false;
+connectPlains();
+const approach=roads.find(r=>r.name==='成都');
+buildCrossings([...roads.slice(originalRoadCount),{...approach,path:approach.path.filter(p=>p[1]>61)}]);
+for(const [x,z,rx,rz,a] of [[-36,66.7,3.8,2.45,.39],[-32,71,3.95,1.94,-.22],[-39.9,70,2.4,4,.38],[-30,74,2.37,3,.17],[-36,80,3,1.6,.22]])
+  cultivate(x,z,rx,rz,a);
+for(const c of chunks.values()){
+  if(!(c.x< -12&&c.z>=42||c.x>64&&c.z< -16))continue;
+  const a=c.trees;
+  let k=0;
+  for(let j=0;j<a.length;j+=8){
+    const x=a[j],z=a[j+2],i=at(x,z);
+    if((x> -50&&x< -18&&z>50&&z<84||x>70&&z< -24&&z> -35)){
+      if(x>73&&x<77.62&&abs(z+30)<.58||water[i]<.18||road[i]<.18||fields[4*i+3]>50||pad[i]<.43||
+         (x> -36&&x< -33&&z>78&&z<80)||(x> -46.8&&x< -43.7&&z>53&&z<57.5)){
+        treeCount--;continue
+      }
+      a[j+1]=ground(x,z)-.047
+    }
+    for(let l=0;l<8;l++)a[k++]=a[j+l]
+  }
+  a.length=k
+}
+seed=4086089134; // Original stream at the start of the historical layers.
