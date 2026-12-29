@@ -3,20 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>江山行 · 三道</title>
+<title>江山行 · 三道　V3.1</title>
 <style>
 html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;background:#b9cdcf}
 #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 canvas{cursor:grab} canvas:active{cursor:grabbing}
+body,button,input{font:15px/1.5 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif}
+:root{--paper:#fff0ca;--rim:#d7b87d80;--ink:#142421eb}
+[hidden]{display:none!important}
+button{color:inherit;background:none;border:0;cursor:pointer;padding:6px 10px}
+button:hover,button:focus-visible{background:#cba96b30;color:#fff9eb}
+button:focus-visible,input:focus-visible{outline:1px solid #eac47d}
+#ui,#labels{position:fixed;inset:0;pointer-events:none;color:var(--paper)}
+#ui>*:not(#labels),dialog{pointer-events:auto;background:var(--ink);box-shadow:0 3px 14px #10201838,inset 0 0 0 2px #16221e;outline:1px solid var(--rim);outline-offset:-4px;border-radius:4px}
+#stamp,nav{position:absolute;top:18px;display:flex;align-items:center;height:45px;padding:0 9px}
+#stamp{left:20px;letter-spacing:2px;font-size:14px;padding-right:14px;font-weight:bold}
+#stamp b{background:#993727;border:1px solid #efc588;padding:1px 2px;writing-mode:vertical-rl;letter-spacing:0;font-size:13px;margin-right:11px}
+nav{right:20px;gap:2px}
+nav i{height:14px;border-left:1px solid var(--rim)}
+nav button{font-weight:bold;font-size:14px;letter-spacing:1px}
+#names[aria-pressed=false]{color:#acb5a6;text-decoration:line-through}
+#labels span{position:absolute;top:0;left:0;white-space:nowrap;text-align:center;line-height:1.38;letter-spacing:.1em;font-weight:700;color:#fff3cf;text-shadow:0 1px 2px #100d06,0 0 5px #10130c,1px 0 2px #141309,-1px 0 2px #191712,0 -1px 2px #24231f;will-change:transform}
+#labels .river{color:#bdebf3}
+#labels .ridge{color:#eee5c8;letter-spacing:.26em}
+#labels .way{color:#ffe1ac}
+#labels .marked{color:#ffdf8e}
+#labels .marked:after{display:block;content:"";width:38%;margin:auto;border-bottom:1px solid #ffd98b}
+#areaRing{position:absolute;top:0;left:0;border:1px dashed #ffe6afbf;border-radius:50%;background:#edc4830b}
+#note{position:absolute;bottom:20px;left:20px;width:min(306px,78vw);padding:18px 21px}
+h2,p{margin:0}h2{font-size:21px;letter-spacing:.12em;color:#ffdf9c}
+p{margin-top:8px;line-height:1.7}
+small{display:block;margin-top:8px;color:#d1c6ac;letter-spacing:.04em}
+.close{position:absolute;right:9px;top:7px;font:20px serif}
+dialog{padding:26px;width:min(420px,76vw);border:0;color:var(--paper);max-height:80vh}
+dialog::backdrop{background:#10191361}
+input{margin:16px 0 8px;width:100%;padding:10px 12px;background:#fff8ee0e;border:1px solid var(--rim);box-sizing:border-box;color:var(--paper)}
+input::placeholder{color:#c6c1ab}
+#results{display:flex;gap:5px;flex-wrap:wrap;max-height:28vh;overflow:auto}
+#results button{border:1px solid #ccb68049;border-radius:2px}
+@media(max-width:610px){#stamp,nav{top:9px;height:39px}#stamp{left:8px;font-size:12px;letter-spacing:0;padding:0 8px}#stamp b{display:none}nav{right:8px;gap:0}nav button{font-size:12px;padding:5px}}
 </style>
 </head>
 <body>
 <canvas aria-label="三道三维地形"></canvas>
-<img id="poster" src="views/bao-02.jpg" alt="">
+<img id="poster" src="views/autumn.jpg" alt="">
+<div id="ui">
+<div id="labels"><div id="areaRing" hidden></div></div>
+<div id="stamp"><b>三道</b><span id="date">234 年 · 秋</span></div>
+<nav aria-label="地图导览">
+<button id="home" title="区域总览 (Home)">总览</button><i></i>
+<button id="names" title="切换地名 (N)" aria-pressed="true">地名</button><i></i>
+<button id="find" title="查找地名 (/)">寻地</button>
+<button id="help" aria-label="操作说明">?</button></nav>
+<article id="note" hidden><button class="close" aria-label="收起">×</button><h2></h2><small></small><p></p></article>
+</div>
+<dialog id="guide">
+<button class="close" aria-label="关闭">×</button>
+<h2>江山行 · 三道</h2>
+<input id="query" aria-label="查找地点" placeholder="输入地名或别称，如葭萌、石门" autocomplete="off">
+<div id="results"></div>
+<p>左键或 WASD 平移，滚轮围绕指针缩放。按住 Alt 向上拖动左键俯看，向下拖动平视。右键或 Shift 拖动环绕，Q、E 转向。</p>
+<p>点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
+<small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　1–4 四季　F 昼暮</small>
+</dialog>
 <script defer src="land.js"></script>
 <script defer src="model.js"></script>
 <script defer src="stories.js"></script><script defer src="shaders.js"></script>
-<script defer src="render.js"></script>
+<script defer src="render.js"></script><script defer src="guide.js"></script>
 </body>
 </html>
 

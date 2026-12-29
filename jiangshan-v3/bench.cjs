@@ -1,0 +1,62 @@
+// 1080p, offline. Playwright starts a real drag, then rAF advances the pointer
+// via the map handler. The zoom run drives the same anchored wheel pipeline.
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const fs=require('node:fs'),{pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--enable-precise-memory-info']});
+ try{
+ const page=await browser.newPage({viewport:{width:1920,height:1080},offline:true});
+ const errors=[],duration=+(process.argv[2]||30);
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!/^(file|data):/.test(r.url()))errors.push(r.url())});
+ await page.goto(pathToFileURL(process.env.FILE||'江山行-三道.html').href,{timeout:150000});
+ await page.waitForFunction('typeof atlas!=="undefined"&&!first&&!document.getElementById("poster")',null,{timeout:90000});
+ let data=await page.evaluate(()=>({viewport:[innerWidth,innerHeight],full:[canvas.width,canvas.height],
+   device:gpuInfo&&gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL),software,openMs:performance.now(),labels:atlas.enabled}));
+ Object.assign(data,{version:browser.version(),cpu:require('os').cpus()[0].model,errors,runs:[]});console.log(data);
+ for(let name of ['剑阁横拖','栈道俯仰','成都缩放']){
+   await page.evaluate(async n=>{
+    if(n===0)select(2,1);if(n===1)select(0,2);if(n===2)select(2,12);
+    changeSeason(2);dusk=0;
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+   },data.runs.length);
+   const route=data.runs.length;
+   if(route===1)await page.keyboard.down('Alt');
+   if(route!==2){await page.mouse.move(960,540);await page.mouse.down()}
+   let row=await page.evaluate(async({name,route,duration})=>{
+     const raf=()=>new Promise(r=>requestAnimationFrame(r)),mem=()=>performance.memory.usedJSHeapSize/1048576;
+     let pointerId=[...pointers.keys()][0],times=[],peak=mem(),dims,initial=mem(),actual=0;
+     let lo=Infinity,hi=0;
+     let start=await raf(),last=start;
+     while(last-start<duration*1000){
+       let t=(last-start)/1000,u=sin(t*PI/3);
+       if(route<2){
+        canvas.onpointermove({pointerId,clientX:960+(route===0?835*u:0),clientY:540+(route===1?44*u:0)})
+       }else{
+        let next=8.3*exp(-u*.69);
+        canvas.onwheel({clientX:948,clientY:554,deltaY:Math.log(next/goal[2])/.00129,deltaMode:0,preventDefault(){}})
+       }
+       let ms=await raf();times.push(ms-last);last=ms;peak=max(peak,mem());
+       if(movingView){dims=[canvas.width,canvas.height];actual++}
+       const value=route===0?cam[0]:route===1?cam[4]*180/PI:cam[2];
+       lo=min(lo,value);hi=max(hi,value)
+     }
+     let ended=performance.now();times.sort((a,b)=>a-b);
+     return {name,initial,peak,dims,actual,lo,hi,seconds:(last-start)/1000,frames:times.length,
+      fps:times.length*1000/(last-start),p95:times[ceil(.95*times.length)-1],over100:times.filter(x=>x>100).length,
+      worst:times.at(-1),ended}
+   },{name,route,duration});
+   if(route!==2)await page.mouse.up();
+   if(route===1)await page.keyboard.up('Alt');
+   let end=await page.evaluate(async ended=>{
+     do{await new Promise(r=>requestAnimationFrame(r))}while(movingView||anchor||invalid);
+     gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+     return {settleMs:performance.now()-ended,restored:[canvas.width,canvas.height],endMiB:performance.memory.usedJSHeapSize/1048576,error:gl.getError()}
+   },row.ended);
+   Object.assign(row,end);delete row.ended;console.log(row);data.runs.push(row);
+   fs.writeFileSync(process.argv[3]||'local-bench.json',JSON.stringify(data,null,2));
+   assert.deepEqual(row.restored,data.full);assert.equal(row.error,0);assert(row.actual>0)
+ }
+ assert.deepEqual(errors,[])
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
