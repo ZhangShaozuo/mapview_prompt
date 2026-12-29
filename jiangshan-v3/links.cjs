@@ -38,4 +38,4 @@ rivers.forEach((p,i)=>{
  const edge=Math.abs(c[0])>=X-.00001||Math.abs(c[1])>=Z-.00001;
  lines.push('| '+[i,point(p[0]),point(a),point(b),b[2],edge?point(c)+' · '+c[2].toFixed(3):'内接'].join(' | ')+' |')
 });
-fs.writeFileSync('LINKS.md',lines.join('\n')+'\n')
+fs.writeFileSync('LINKS.md',lines.concat('','## 独立分图','', '[北疆同点采样](evidence/north/JOINS.md) · 北疆全局 z = 局部 z − 136。局部 z 为 49 至 96 时沿用三道地表，40 至 49 向新地形过渡。').join('\n')+'\n')

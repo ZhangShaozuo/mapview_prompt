@@ -1,4 +1,10 @@
-# 江山行 · 三道　V3.3
+# 江山行 · 离线地图
+
+[下载北疆 · V3.4 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) · [北疆实景和游览](jiangshan-v3/evidence/north/README.md)
+
+北疆为东汉中平五年（188）。从黄河渡头出发，Z 沿水岸，X 入塬梁，C 越阴山。键入 / 搜索「高阙」「沙泽」「牧地」。各图均可单独下载打开。
+
+## 三道 · 山河形胜
 
 [下载 V3.3 离线地图](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) · [操作与实景](jiangshan-v3/README.md)
 

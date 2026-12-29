@@ -1,3 +1,11 @@
+# V3.4 北疆 · 塞上长风
+
+[离线单文件](江山行-北疆.html) · [实景与实测](evidence/north/README.md) · [接边表](evidence/north/JOINS.md) · [考据](../ATLAS.md)
+
+188 年秋，首景位于河套。可顺路到阴山山口，也可反向沿沟水寻找南部旧城。Z、X、C 分别走黄河水岸、南部塬梁、阴山内外。搜索不切换季节，卡片可进入行程。G 隐藏界面，N 切换地名，四季、昼暮、自由移动和 F3 与三道同。
+
+在本目录运行 `node pack.cjs north`。区域文件 north.js 维护地形、人文、镜头和地名，north.cjs 维护验收轨迹。region.js 装入重叠地形并构造外延。editions.cjs 使用同一组模型、渲染和操作源码，打包时裁剪旧图高度循环、移除旧战事。修改三道生成顺序后，需重新核对农田随机流接点和 joins.cjs 输出。
+
 # 江山行 V3.3 · 三道
 
 [山河形胜验收册](evidence/three/README.md) · [汉中越岭](evidence/three/divide.mp4) · [葭萌过剑阁](evidence/three/gorge.mp4) · [沿渠到成都](evidence/three/weir.mp4)

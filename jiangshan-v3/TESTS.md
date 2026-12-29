@@ -1,3 +1,9 @@
+## V3.4 北疆
+
+[五段轨迹与游览](evidence/north/README.md) · [同机位旧谷地](evidence/north/old-seam.jpg) / [北疆](evidence/north/seam.jpg) · [三道黄河](evidence/north/old-east.jpg) / [北疆](evidence/north/east.jpg)。高度、河床和道路接点另见采样表。两版树木按本图气候及年代重新分布，轮廓不逐株对齐。全域地形仍常驻，较稀的北疆主林不能代表十三州密林合图。
+
+运行 `node pack.cjs north`，`node joins.cjs north`，`node offline.cjs three north`，`node fieldwork.cjs north shots`（末参另选 labels、films），`node bench.cjs 30 evidence/north/bench.json north` 和 `node report.cjs north`。用 FILE 指向三道单文件并传入 overlap 复拍旧图接点。重新生成首景图后再打包以更新封面。
+
 ## V3.3 山河形胜
 
 [读五段 1080p 数据、分批开销、扩图模拟和五处对照](evidence/three/README.md)。以下为之前版本记录。
