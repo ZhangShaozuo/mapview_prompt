@@ -1,6 +1,11 @@
 ## V3.5 因地制宜
 
-[三道实测](evidence/v35/three/RESULTS.md)。按各图验收册运行，先用 node audit.cjs 检查主图几何，再按图打包。扩展图还要运行 node joins.cjs north 或 node joins.cjs south。三图完成后运行 node offline.cjs three north south 与 node recheck.cjs。新记录在 evidence/v35，以下保留旧版基准。
+[三道](evidence/v35/three/RESULTS.md) · [北疆](evidence/v35/north/RESULTS.md) · [南中](evidence/v35/south/RESULTS.md) · [三图地名与四季检查](evidence/v35/checks.json)
+
+按各图验收册运行，先用 node audit.cjs 检查主图几何，再按图打包。扩展图还要运行 node joins.cjs north 或 node joins.cjs south。三图完成后运行 node offline.cjs three north south 与 node recheck.cjs，最后运行 node qc35.cjs 核对成品摘要、断网机位、净空、录像轨迹、实测时长和本轮验收链接。新记录在 evidence/v35，以下保留旧版基准。
+
+`node sky.cjs` 复查草原三轮远眺。`node explore35.cjs three` 使用真实鼠标事件穿南郑西门和环绕缩放，北疆、南中用对应英文图名。每个动作采样后手动重绘，记录位姿和净空。扩容试验只扩大视锥候选索引，固定地表和常驻模型，不用于估算全国版内存。`node links.cjs` 重新导出控制点。
+
 ## 三份成品复测与南中独立验收
 
 [同机复测](evidence/retest/README.md) · [三图别名、四季、战事和地形检查](evidence/retest/checks.json) · [南中五段实测](evidence/south/README.md)

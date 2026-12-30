@@ -1,3 +1,7 @@
+# V3.5 南中 · 越巂宽谷与湖滨县邑
+
+[单文件](江山行-南中.html) · [实景、考据与复验](evidence/v35/south/README.md) · [改前改后](evidence/v35/south/RESULTS.md)
+
 # V3.5 北疆 · 塞道与河曲
 
 [单文件](江山行-北疆.html) · [实景、考据与复验](evidence/v35/north/README.md) · [改前改后](evidence/v35/north/RESULTS.md)

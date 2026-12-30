@@ -11,6 +11,9 @@ function source(key){
  if(!['north','south'].includes(key))throw Error(key);
  const north=key==='north';
  let land=read('land.js');
+ // The southern bank profile extends beyond the five-unit strip of the
+ // parent river. Keep the source grid unchanged until the regional layout.
+ if(!north)land=swap(land,'max(a[2],b[2]),5,','max(a[2],b[2]),newPlots===160?12:5,');
  // Advance the same stream even outside the shared band. Omit the separate
  // rock scatter pass, which follows the last parent tree draw.
  let model=swap(read('model.js'),/scattering=true;[\s\S]*?connectPlains\(\);/,
@@ -20,7 +23,7 @@ function source(key){
  if(!north)model=swap(model,"let type=['塬梁','津道'].includes(name)||",
    "let type=(newPlots&&head(...p)<.1&&hypot(p[0]-q[0],p[1]-q[1])>1.95)||");
  let story=read('stories.js').split('const granite=')[0];
- if(!north)story=story.replace("if(tag==='always')","if(tag==='may')return chapter===1; if(tag==='always')");
+ if(!north)story=story.replace("if(tag==='always')","if(tag==='settled')return chapter!==1; if(tag==='may')return chapter===1; if(tag==='always')");
  // Keep the released northern page byte-reproducible. It has a single
  // elevation for open water. Only the southern lake needs a raised plane.
  let region=read('region.js');
@@ -51,10 +54,16 @@ function build(key){
     .replace(/\[.褒谷.,.褒谷栈道.*?\.map\(n=>points/,'edition.menu.map(n=>points')
     .replace(/else if\(s.name==='都江堰'[\s\S]*?else setView/,'else setView');
  if(edition.when)guide=guide.replace("+' 年 · '+'春夏秋冬'","+' 年 · '+(edition.when?.[chapter]||'')+'春夏秋冬'");
- const shaders=swap(read('shaders.js'),/return 1\.48\*smoothstep[\s\S]*?;/,edition.glslDatum||'return 0.;')
+ let shaders=swap(read('shaders.js'),/return 1\.48\*smoothstep[\s\S]*?;/,edition.glslDatum||'return 0.;')
     .replace('vec3(.812,.643,.416),smoothstep(.14,.81,path)',north?'vec3(.812,.643,.416),smoothstep(.14,.81,path)':'vec3(.92,.722,.475),smoothstep(.12,.74,path)').replace('vec2 flow=dir*.347;',edition.flow||'vec2 flow=dir*.347;')
    .replace('c+=vec3(.21,.234,.218)*foam',north?'c+=vec3(.21,.234,.218)*foam':'foam+=smoothstep(.68,.86,swell.g+.7*micro.y)*smoothstep(1.5,3.25,abs(P.x+47.))*(1.-smoothstep(3.,6.,abs(P.z-26.)));c+=vec3(.41,.424,.398)*foam').replace('f=max(f,smoothstep','f*=1.-.42*smoothstep(90.,180.,span); f=max(f,smoothstep')
    .replace('float rock=1.',shader+'\n  float rock=1.');
+ if(!north)shaders=swap(shaders,'if(info.x>.5&&info.x<1.5)base=',`if(info.x<.5&&season>1.5&&season<2.5){
+    float wetSlope=smoothstep(-68.,-53.,P.z)*smoothstep(.24,2.6,P.y);
+    vec3 laurel=mix(vec3(.10,.224,.115),vec3(.392,.507,.156),t);
+    base=mix(base,laurel,wetSlope*(.59+.34*smoothstep(.32,.61,t)));
+  }
+  if(info.x>.5&&info.x<1.5)base=`);
  const scripts=[src,shaders,motion,read('metrics.js'),render,guide];
  page=swap(page,/<script defer[\s\S]*?<\/body>/,scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
  fs.writeFileSync('江山行-'+name+'.html',page.replace(/[ \t]+$/gm,'').trimEnd()+'\n')

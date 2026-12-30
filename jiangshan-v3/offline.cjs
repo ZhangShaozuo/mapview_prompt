@@ -13,8 +13,7 @@ const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('no
    p.on('request',r=>{if(!/^(file|data):/.test(r.url()))errors.push(r.url())});
    p.setDefaultTimeout(180000);
    const wait=()=>p.waitForFunction('!first&&!movingView&&!invalid&&!anchor&&!document.getElementById("poster")');
-   p.setDefaultTimeout(180000);
-  await p.goto(pathToFileURL(target).href,{timeout:150000});await wait();
+   await p.goto(pathToFileURL(target).href,{timeout:150000});await wait();
    const report=await p.evaluate(()=>{
      const start=[chapter,current,season,dusk],trip=[],labels=atlas.points.map(s=>s.name);
      const pose=()=>({chapter,current,clear:clearance(eye),labels:atlas.boxes.map(b=>b.s.name),error:gl.getError()});

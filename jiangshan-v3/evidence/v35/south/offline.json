@@ -1,0 +1,319 @@
+{
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "五月渡泸",
+    "安上",
+    "旄牛旧道",
+    "邛都",
+    "朱提",
+    "僰道",
+    "泸水",
+    "犍为"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "五月渡泸",
+    "泸水",
+    "南岸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "岷江",
+    "锦里"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "犍为"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "安上",
+    "僰道"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 1,
+   "labels": [
+    "邛都"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "邛都"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 7,
+   "clear": 1,
+   "labels": [
+    "旄牛旧道"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 8,
+   "clear": 1,
+   "labels": [
+    "五月渡泸",
+    "泸水",
+    "南岸",
+    "安宁河"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "五月渡泸",
+    "南岸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "五月渡泸",
+    "泸水",
+    "南岸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "五月渡泸",
+    "泸水",
+    "南岸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "五月渡泸",
+    "泸水",
+    "南岸",
+    "安宁河"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "五月渡泸",
+    "泸水",
+    "南岸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "五月渡泸",
+    "味县",
+    "滇池县",
+    "朱提",
+    "泸水",
+    "滇池",
+    "湖埠",
+    "永昌方向"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 1,
+   "labels": [
+    "五月渡泸",
+    "滇池县",
+    "滇池",
+    "泸水",
+    "湖埠",
+    "永昌方向"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "滇池"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "滇池"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "滇池县",
+    "湖埠"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "滇池县",
+    "滇池",
+    "湖埠"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "味县"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 7,
+   "clear": 1,
+   "labels": [
+    "永昌方向"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 8,
+   "clear": 1,
+   "labels": [
+    "牂牁方向"
+   ],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "成都",
+  "锦里",
+  "岷江",
+  "犍为",
+  "朱提",
+  "僰道",
+  "安上",
+  "旄牛旧道",
+  "邛都",
+  "安宁河",
+  "滇池",
+  "湖埠",
+  "滇池县",
+  "味县",
+  "永昌方向",
+  "牂牁方向",
+  "泸水",
+  "五月渡泸",
+  "南岸"
+ ],
+ "search": [
+  {
+   "q": "五月渡泸",
+   "s": "五月渡泸",
+   "after": [
+    1,
+    1
+   ]
+  },
+  {
+   "q": "滇池",
+   "s": "滇池",
+   "after": [
+    2,
+    1
+   ]
+  },
+  {
+   "q": "越巂",
+   "s": "邛都",
+   "after": [
+    0,
+    6
+   ]
+  },
+  {
+   "q": "建宁",
+   "s": "味县",
+   "after": [
+    2,
+    6
+   ]
+  },
+  {
+   "q": "旄牛旧道",
+   "s": "旄牛旧道",
+   "after": [
+    0,
+    7
+   ]
+  }
+ ]
+}
