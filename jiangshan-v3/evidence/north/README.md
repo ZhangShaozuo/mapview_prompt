@@ -1,5 +1,11 @@
 # 北疆 · 断网验收
 
+| 黄土塬 | 秋渡 | 帐群 |
+|---|---|---|
+| ![黄土塬](loess.jpg) | ![秋渡](first.jpg) | ![帐群](camp.jpg) |
+
+## 实机表现
+
 12th Gen Intel(R) Core(TM) i5-12500H，Chrome 159.0.8154.113，ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)。页面 1920×1080，画布 1920×1080。从导航到首帧且封面撤下 3860.3 ms。暂停绘制时浏览器回调 51.58 次/秒。
 
 | 实机轨迹 | 秒 | 运动尺寸 | FPS | P95 ms | 最慢 ms | >100 ms | 停稳 ms | JS 堆起 / 峰 / 末 MiB | 细节驻留 MiB |
@@ -10,21 +16,30 @@
 | 越阴山 | 30.01 | 1920×1080 | 56.35 | 18.3 | 19.2 | 0 | 56.4 | 120.59 / 152.2 / 114.95 | 3.94 |
 | 跨区往返 | 30 | 1920×1080 | 56.36 | 18.3 | 19.3 | 0 | 54.1 | 117.45 / 140.89 / 133.63 | 3.43 |
 
-每段以 requestAnimationFrame 计时，停稳含浏览器调度和读回。首启为新浏览器上下文，未清系统磁盘缓存。JS 堆为逐帧采样，含垃圾回收波动，不含全部显存。细节仅计顶点和索引有效载荷。目标为 60 FPS、P95 ≤ 33.3 ms、>100 ms 为零。按原始数据列出差距，不向上取整。独立软件渲染及其他设备的同规格五段测试待测。
+每段以 requestAnimationFrame 计时，停稳含浏览器调度和读回。首启为新浏览器上下文，未清系统磁盘缓存。JS 堆为逐帧采样，含垃圾回收波动，不含全部显存。细节仅计顶点和索引有效载荷。目标为 60 FPS、P95 ≤ 33.3 ms、>100 ms 为零。按原始数据列出差距，不向上取整。此表为阶段实测。三份交付文件的同步刷新及软件后备路径见[同机复测](../retest/README.md)。其他设备待测。
 
 [实机记录](bench.json) · [空目录回归](offline.json) · [无字视点及净空](shots.json) · [连续轨迹摘要](films.json)
 
 ## 无字实景
 
-[camp](camp.jpg) · [pebble](pebble.jpg) · [ripple](ripple.jpg) · [whole](whole.jpg) · [loess](loess.jpg) · [cut](cut.jpg) · [sand](sand.jpg) · [inn](inn.jpg) · [plain](plain.jpg) · [herd](herd.jpg) · [sky](sky.jpg) · [gobi](gobi.jpg) · [dune](dune.jpg) · [ruin](ruin.jpg) · [bend](bend.jpg) · [seam](seam.jpg) · [east](east.jpg) · [first](first.jpg) · [ford](ford.jpg) · [land](land.jpg) · [pass](pass.jpg) · [back](back.jpg) · [grass](grass.jpg)
+| 地段 | 观察位置 |
+|---|---|
+| 南界 | [北向全图](whole.jpg) · [接边山地](seam.jpg) · [东侧河道](east.jpg) |
+| 塬梁至沙地 | [黄土塬](loess.jpg) · [沟底](cut.jpg) · [草沙交界](sand.jpg) · [沿途歇脚](inn.jpg) |
+| 河套 | [河曲](bend.jpg) · [秋渡](first.jpg) · [舟埠](ford.jpg) · [农田与山口](land.jpg) |
+| 阴山 | [遗迹](ruin.jpg) · [入山](pass.jpg) · [回望河套](back.jpg) |
+| 山北草原 | [远眺](sky.jpg) · [草坡](plain.jpg) · [水草与营地](grass.jpg) · [帐群](camp.jpg) · [牧群](herd.jpg) |
+| 砾地与沙丘 | [砾漠远景](gobi.jpg) · [石砾](pebble.jpg) · [沙丘远景](dune.jpg) · [风纹](ripple.jpg) |
 
 ## 寻地与游览
 
-[高阙](search.jpg)
-[草原](steppe.jpg)
-[五原郡](county.jpg)
-[沙泽](marsh.jpg)
-[loessRoad · 464 帧](loessRoad.mp4)
-[wind · 406 帧](wind.mp4)
+[高阙](search.jpg) · [草原](steppe.jpg) · [五原郡](county.jpg) · [沙泽](marsh.jpg)
+
+- [塬梁下沟至草沙交界 · 464 帧](loessRoad.mp4)
+- [河套渡口越阴山入草原 · 406 帧](wind.mp4)
 
 连续游览取自离线页面的同一 WebGL 画布，按世界坐标曲线连续移动，逐帧导出后编码为 960×540、24 fps，无转场、无切镜。播放帧率与实测性能分开。
+
+[同点测量](JOINS.md) · [重叠带原景](old-seam.jpg) / [分图](seam.jpg)
+
+[河道原景](old-east.jpg) / [北疆河道](east.jpg)

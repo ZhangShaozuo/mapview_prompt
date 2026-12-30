@@ -72,7 +72,10 @@ async function fly(p,name,route){
      await p.keyboard.press('Slash');await p.fill('#query',query);await p.keyboard.press('Enter');
      await p.waitForFunction('!invalid&&!movingView');assert(await p.isVisible('#note'));
      await p.screenshot({path:dir+file+'.jpg',quality:89});
-     if(await p.isVisible('#enter'))await p.click('#enter');
+     if(await p.isVisible('#enter')){
+       await p.click('#enter');await p.waitForFunction('!invalid&&!movingView');
+       if(file==='may')await p.screenshot({path:dir+'crossing.jpg',quality:89})
+     }
      await p.keyboard.press('Escape')
    }
    for(const key of ['Home','0','Space','ArrowLeft','n','n','4','f','g','g','F3','F3'])await p.keyboard.press(key);

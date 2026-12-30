@@ -1,3 +1,11 @@
+## 三份成品复测与南中独立验收
+
+[同机复测](evidence/retest/README.md) · [三图别名、四季、战事和地形检查](evidence/retest/checks.json) · [南中五段实测](evidence/south/README.md)
+
+[三道成都](evidence/south/old-seam.jpg) / [南中成都](evidence/south/seam.jpg) · [三道锦里](evidence/south/old-silk.jpg) / [南中锦里](evidence/south/silk.jpg) · [八组接点](evidence/south/JOINS.md)。植被按视域和区域另采样，重叠带保留地表、旧路与水网。渡口、镇市和山口为推定位置。
+
+南中复现沿用北疆命令，将 north 换为 south。运行 `node offline.cjs three north south` 逐个复制至空目录，检查搜索、换镜、转向、平移、缩放、季节与性能面板。`node recheck.cjs` 另测各行程换季不改高程、水体或战事层选择。拍摄脚本对准控制点，连续游览使用三维曲线和地表净空修正。录屏按固定时间步导出，不能代替实时帧耗时。南中的分段初测后把僰道等长跨改为摆渡，并移除三份临时网格副本，交付版本以三图复测为准。
+
 ## V3.4 北疆
 
 [五段轨迹与游览](evidence/north/README.md) · [同机位旧谷地](evidence/north/old-seam.jpg) / [北疆](evidence/north/seam.jpg) · [三道黄河](evidence/north/old-east.jpg) / [北疆](evidence/north/east.jpg)。高度、河床和道路接点另见采样表。两版树木按本图气候及年代重新分布，轮廓不逐株对齐。全域地形仍常驻，较稀的北疆主林不能代表十三州密林合图。

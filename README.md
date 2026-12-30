@@ -1,16 +1,20 @@
 # 江山行 · 离线地图
 
-[下载北疆 · V3.4 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) · [北疆实景和游览](jiangshan-v3/evidence/north/README.md)
+用支持 WebGL 2 的桌面浏览器打开任意一份 HTML。各图可独立复制、断网运行。开局为秋日，行程只提供起点，随时可以自由移动。
 
-北疆为东汉中平五年（188）。从黄河渡头出发，Z 沿水岸，X 入塬梁，C 越阴山。键入 / 搜索「高阙」「沙泽」「牧地」。各图均可单独下载打开。
+| 离线下载 | 年代与首景 | 可检索地点 | 实景与实测 |
+|---|---|---|---|
+| [三道 · 山河形胜](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) | V3.3，234 年褒谷。另含 228、263 年 | 阳平关、街亭、葭萌、潼关 | [30 镜与三段游览](jiangshan-v3/evidence/three/README.md) |
+| [北疆 · 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) | V3.4，188 年河套 | 高阙、九原、沙泽、牧地 | [17 镜与两段游览](jiangshan-v3/evidence/north/README.md) |
+| [南中 · 泸水千山](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-南中.html) | V3.4，225 年泸水 | 五月渡泸、安上、滇池、味县 | [23 镜与两段游览](jiangshan-v3/evidence/south/README.md) |
 
-## 三道 · 山河形胜
+左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**G** 切换界面，**Home** 看总览，**F3** 查看与导出性能。Z、X、C 切换各图的三组行程，空格换镜，1–4 换季，F 切换昼暮。
 
-[下载 V3.3 离线地图](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) · [操作与实景](jiangshan-v3/README.md)
+[操作与构建](jiangshan-v3/README.md) · [地图接点](jiangshan-v3/LINKS.md) · [考据与争议](ATLAS.md) · [三图成品复测](jiangshan-v3/evidence/retest/README.md)
 
-用支持 WebGL 2 的桌面浏览器打开 HTML。首景是 234 年秋日的褒谷桥头。左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**Home** 看区域总览，**F3** 查看与导出性能数据。
-
-沿用三组 30 镜、四季与昼暮，本次补齐关隘、上塬古道、驮队和农田近景。[山河形胜 · 无字实景、游览与性能](jiangshan-v3/evidence/three/README.md)。试着搜索「都江堰」「灌渠」「成都」「锦里」，再去长安找西南宫址。搜索剑阁后可在地名卡进入 263 年行程。[画面对照与实测](jiangshan-v3/TESTS.md) · [坐标及接点](jiangshan-v3/LINKS.md)
+| 秦岭折返 | 河套水岸 | 滇池湖埠 |
+|---|---|---|
+| ![秦岭](jiangshan-v3/evidence/three/trial.jpg) | ![北疆](jiangshan-v3/evidence/north/first.jpg) | ![南中](jiangshan-v3/evidence/south/wells.jpg) |
 
 ## 开发入口
 

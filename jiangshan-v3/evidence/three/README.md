@@ -1,5 +1,11 @@
 # 三道 · 断网验收
 
+| 傥骆道 | 葭萌舟埠 | 成都 |
+|---|---|---|
+| ![傥骆道](trial.jpg) | ![葭萌舟埠](quay.jpg) | ![成都](farm.jpg) |
+
+## 实机表现
+
 12th Gen Intel(R) Core(TM) i5-12500H，Chrome 159.0.8154.113，ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)。页面 1920×1080，画布 1920×1080。从导航到首帧且封面撤下 3512.2 ms。暂停绘制时浏览器回调 49.92 次/秒。
 
 | 实机轨迹 | 秒 | 运动尺寸 | FPS | P95 ms | 最慢 ms | >100 ms | 停稳 ms | JS 堆起 / 峰 / 末 MiB | 细节驻留 MiB |
@@ -10,21 +16,34 @@
 | 密田低飞 | 30.01 | 1920×1080 | 56.25 | 18.3 | 18.9 | 0 | 56.6 | 132.25 / 149.3 / 114.65 | 2.91 |
 | 跨区往返 | 30 | 1920×1080 | 56.19 | 18.2 | 18.7 | 0 | 53.2 | 115.29 / 146.72 / 142.57 | 3.29 |
 
-每段以 requestAnimationFrame 计时，停稳含浏览器调度和读回。首启为新浏览器上下文，未清系统磁盘缓存。JS 堆为逐帧采样，含垃圾回收波动，不含全部显存。细节仅计顶点和索引有效载荷。目标为 60 FPS、P95 ≤ 33.3 ms、>100 ms 为零。按原始数据列出差距，不向上取整。独立软件渲染及其他设备的同规格五段测试待测。
+每段以 requestAnimationFrame 计时，停稳含浏览器调度和读回。首启为新浏览器上下文，未清系统磁盘缓存。JS 堆为逐帧采样，含垃圾回收波动，不含全部显存。细节仅计顶点和索引有效载荷。目标为 60 FPS、P95 ≤ 33.3 ms、>100 ms 为零。按原始数据列出差距，不向上取整。此表为阶段实测。三份交付文件的同步刷新及软件后备路径见[同机复测](../retest/README.md)。其他设备待测。
 
 [实机记录](sync.json) · [空目录回归](offline.json) · [无字视点及净空](shots.json) · [连续轨迹摘要](films.json)
 
 ## 无字实景
 
-[nanzheng](nanzheng.jpg) · [shanggui](shanggui.jpg) · [chencang](chencang.jpg) · [hanshou](hanshou.jpg) · [jiangyou](jiangyou.jpg) · [jieting](jieting.jpg) · [village](village.jpg) · [capital](capital.jpg) · [farm](farm.jpg) · [farm2](farm2.jpg) · [farm3](farm3.jpg) · [plain](plain.jpg) · [valley](valley.jpg) · [loess](loess.jpg) · [yang](yang.jpg) · [yangBack](yangBack.jpg) · [yangSky](yangSky.jpg) · [bai](bai.jpg) · [baiBack](baiBack.jpg) · [baiSky](baiSky.jpg) · [san](san.jpg) · [sanBack](sanBack.jpg) · [sanSky](sanSky.jpg) · [tong](tong.jpg) · [tongBack](tongBack.jpg) · [crest](crest.jpg) · [tongSky](tongSky.jpg) · [jian](jian.jpg) · [jianBack](jianBack.jpg) · [jianSky](jianSky.jpg) · [chen](chen.jpg) · [xie](xie.jpg) · [zi](zi.jpg) · [quay](quay.jpg) · [side](side.jpg) · [cliff](cliff.jpg) · [trial](trial.jpg) · [high](high.jpg)
+| 地段 | 观察位置 |
+|---|---|
+| 四道越岭 | [陈仓道](chen.jpg) · [褒斜道](xie.jpg) · [傥骆道](trial.jpg) · [子午道](zi.jpg) |
+| 山脊与边崖 | [傥骆侧望](side.jpg) · [循路上坡](high.jpg) · [长安南崖](cliff.jpg) |
+| 剑阁 | [关前](jian.jpg) · [回望](jianBack.jpg) · [俯视](jianSky.jpg) |
+| 白水关 | [关前](bai.jpg) · [回望](baiBack.jpg) · [俯视](baiSky.jpg) |
+| 潼关 | [关前](tong.jpg) · [回望](tongBack.jpg) · [俯视](tongSky.jpg) |
+| 阳平关 | [关前](yang.jpg) · [回望](yangBack.jpg) · [俯视](yangSky.jpg) |
+| 散关 | [关前](san.jpg) · [回望](sanBack.jpg) · [俯视](sanSky.jpg) |
+| 沿水换道 | [葭萌舟埠](quay.jpg) · [潼关山塬](crest.jpg) |
+| 三地近田 | [成都](farm.jpg) · [汉中](farm2.jpg) · [关中](farm3.jpg) |
+| 灌溉与分布 | [成都](plain.jpg) · [汉中](valley.jpg) · [关中](loess.jpg) |
+| 城邑同尺度 | [南郑](nanzheng.jpg) · [上邽](shanggui.jpg) · [陈仓](chencang.jpg) · [汉寿](hanshou.jpg) |
+| 规模对读 | [江由](jiangyou.jpg) · [街亭](jieting.jpg) · [村落](village.jpg) · [成都](capital.jpg) |
 
 ## 寻地与游览
 
-[街亭](street.jpg)
-[汉中](basin.jpg)
-[divide · 377 帧](divide.mp4)
-[gorge · 348 帧](gorge.mp4)
-[weir · 319 帧](weir.mp4)
+[街亭](street.jpg) · [汉中](basin.jpg)
+
+- [汉中至秦岭分水岭 · 377 帧](divide.mp4)
+- [葭萌经金牛道过剑阁 · 348 帧](gorge.mp4)
+- [都江堰沿渠入成都 · 319 帧](weir.mp4)
 
 连续游览取自离线页面的同一 WebGL 画布，按世界坐标曲线连续移动，逐帧导出后编码为 960×540、24 fps，无转场、无切镜。播放帧率与实测性能分开。
 
@@ -38,13 +57,13 @@
 
 [基准](base/bench.json) · [解除限帧回调](bench.json) · [坡度与树根](geometry.json) · [穿门与操作检查](camera.json)
 
-[bao 原](base/bao.jpg) / [本轮](compare/bao.jpg)
-[deck 原](base/deck.jpg) / [本轮](compare/deck.jpg)
-[jie 原](base/jie.jpg) / [本轮](compare/jie.jpg)
-[jian 原](base/jian.jpg) / [本轮](compare/jian.jpg)
-[chengdu 原](base/chengdu.jpg) / [本轮](compare/chengdu.jpg)
+- [褒谷 原](base/bao.jpg) / [本轮](compare/bao.jpg)
+- [木栈 原](base/deck.jpg) / [本轮](compare/deck.jpg)
+- [街亭 原](base/jie.jpg) / [本轮](compare/jie.jpg)
+- [剑阁 原](base/jian.jpg) / [本轮](compare/jian.jpg)
+- [成都 原](base/chengdu.jpg) / [本轮](compare/chengdu.jpg)
 
-傥骆道 [无路](base/wild.jpg) / [原路](base/trial.jpg) / [折返](trial.jpg) / [循路](high.jpg)。南崖 [修前](base/cliff.jpg) / [修后](cliff.jpg)。
+傥骆道 [无路](base/wild.jpg) / [原路](base/trial.jpg) / [折返](trial.jpg) / [循路](high.jpg)。侧看山脊 [无路](base/natural.jpg) / [原路](base/side.jpg) / [改后](side.jpg)。南崖 [修前](base/cliff.jpg) / [修后](cliff.jpg)。
 
 同步刷新测试约 56 次/秒，平均值未达 60。后续修正根部和道路局部接坡后，以相同尺寸另测解除帧率限制的回调，仅反映提交速度，不能视作屏幕实际显示 FPS。
 

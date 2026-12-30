@@ -16,7 +16,7 @@ for(const [key,c] of [...chunks]){
  for(let v of [c.trees,c.v])for(let j=2;j<v.length;j+=8)v[j]-=offset;
  chunks.set('border:'+key,c)
 }
-head=()=>0;
+head=edition.datum||(()=>0);
 seed=edition.year*27013;
 mount.fill(0);grade.fill(80);
 sites.length=rivers.length=roads.length=crossings.length=0;
@@ -36,7 +36,7 @@ for(let j=0;j<H;j++){
    water[i]=d;hydro[m]=round(255*sat(.5+d/12));
    let y=edition.relief(x,z,d,i);
    y=mix(-.135-.17*min(2,-d),y,ease(-.19,.39,d));
-   height[i]=mix(y,height[i],keep);
+   height[i]=mix(y+head(x,z),height[i],keep);
    maps[m]=255;maps[m+1]=round(255*ease(.103,-.121,road[i]));
    maps[m+2]=round(mix(255*sat(edition.dry(x,z,d,y)),maps[m+2],keep));
    maps[m+3]=0

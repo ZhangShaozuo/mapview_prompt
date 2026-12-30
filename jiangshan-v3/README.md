@@ -1,3 +1,11 @@
+# V3.4 南中 · 泸水千山
+
+[单文件](江山行-南中.html) · [实景与实测](evidence/south/README.md) · [建兴三年五月](evidence/south/crossing.jpg) · [接边表](evidence/south/JOINS.md)
+
+225 年秋览从泸水开始。Z 回越巂行程，X 进入五月渡泸，C 游滇池湖盆。搜索「五月渡泸」或「滇池」可先看当前位置，再按地名卡的进入按钮切换。按 0 回本组总览，Home 看全图。换季只改环境，五月行程内的舟队仍在。北段与成都南郊相接，西道与东道分别提示永昌、牂牁方向。
+
+在本目录运行 `node pack.cjs south`。south.js 维护地形、生产活动和叙事，south.cjs 维护验收轨迹。扩展地图用 `node pack.cjs north` 或 `node pack.cjs south` 打包后运行，不用三道的开发页启动。三份页面均不需要本地服务器。
+
 # V3.4 北疆 · 塞上长风
 
 [离线单文件](江山行-北疆.html) · [实景与实测](evidence/north/README.md) · [接边表](evidence/north/JOINS.md) · [考据](../ATLAS.md)

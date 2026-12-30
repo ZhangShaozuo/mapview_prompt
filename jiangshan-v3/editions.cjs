@@ -16,11 +16,19 @@ function source(key){
    'seed=3668259731; // Rejoin the parent random stream at the Chengdu fan.\nconnectPlains();');
  model='var newPlots;\n'+model.replace('wet=z>7||z>0&&x<47&&x>22','wet=newPlots?newPlots>0:z>7||z>0&&x<47&&x>22').replace('height[i]>(x>34','!newPlots&&height[i]>(x>34').replace('if((x+u>8','if(!newPlots&&((x+u>8').replace('abs(z+v-30)<5))','abs(z+v-30)<5)))');
  model=model.replace("name==='蒲坂津'||","['塬梁','津道'].includes(name)||name==='蒲坂津'||");
- const story=read('stories.js').split('const granite=')[0];
- return [land,model,story,north?'':read('plains.js'),read(key+'.js'),read('region.js'),read('detail.js')].join('\n')
+ if(!north)model=swap(model,"let type=['塬梁','津道'].includes(name)||",
+   "let type=(newPlots&&head(...p)<.1&&hypot(p[0]-q[0],p[1]-q[1])>1.95)||");
+ let story=read('stories.js').split('const granite=')[0];
+ if(!north)story=story.replace("if(tag==='always')","if(tag==='may')return chapter===1; if(tag==='always')");
+ // Keep the released northern page byte-reproducible. It has a single
+ // elevation for open water. Only the southern lake needs a raised plane.
+ let region=read('region.js');
+ if(north)region=region.replace('edition.datum||(()=>0)','()=>0').replace('mix(y+head(x,z),','mix(y,');
+ else region=region.replace(/const parentHeight=.*?;\n/,'');
+ return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),region,read('detail.js')].join('\n')
 }
 function build(key){
- const src=source(key),edition=Function(src+';return edition')();
+ const north=key==='north',src=source(key),edition=Function(src+';return edition')();
  const {name,title,year,keys,shader,query}=edition;
  let page=read('index.html').replaceAll('三道',name).replace('V3.3 · 山河形胜','V3.4 · '+title)
    .replace('234 年',year+' 年').replace('葭萌、石门',query)
@@ -40,10 +48,12 @@ function build(key){
  guide=guide.replaceAll('[234,228,263][chapter]','edition.year').replaceAll('[234,228,263][a]','edition.year')
     .replace('[1,0,2][a]','edition.seasons[a]').replace(/const trip=s.view.*;/,'const trip=s.view;')
     .replace(/\[.褒谷.,.褒谷栈道.*?\.map\(n=>points/,'edition.menu.map(n=>points')
-    .replace(/else if\(s.name==='都江堰'[\s\S]*?else setView/,'else setView')
-    .replace("+' 年 · '+'春夏秋冬'","+' 年 · '+'春夏秋冬'");
- const shaders=swap(read('shaders.js'),/return 1\.48\*smoothstep[\s\S]*?;/,'return 0.;')
-   .replace('f=max(f,smoothstep','f*=1.-.42*smoothstep(90.,180.,span); f=max(f,smoothstep').replace('float rock=1.',shader+'\n  float rock=1.');
+    .replace(/else if\(s.name==='都江堰'[\s\S]*?else setView/,'else setView');
+ if(edition.when)guide=guide.replace("+' 年 · '+'春夏秋冬'","+' 年 · '+(edition.when?.[chapter]||'')+'春夏秋冬'");
+ const shaders=swap(read('shaders.js'),/return 1\.48\*smoothstep[\s\S]*?;/,edition.glslDatum||'return 0.;')
+    .replace('vec3(.812,.643,.416),smoothstep(.14,.81,path)',north?'vec3(.812,.643,.416),smoothstep(.14,.81,path)':'vec3(.92,.722,.475),smoothstep(.12,.74,path)').replace('vec2 flow=dir*.347;',edition.flow||'vec2 flow=dir*.347;')
+   .replace('c+=vec3(.21,.234,.218)*foam',north?'c+=vec3(.21,.234,.218)*foam':'foam+=smoothstep(.68,.86,swell.g+.7*micro.y)*smoothstep(1.5,3.25,abs(P.x+47.))*(1.-smoothstep(3.,6.,abs(P.z-26.)));c+=vec3(.41,.424,.398)*foam').replace('f=max(f,smoothstep','f*=1.-.42*smoothstep(90.,180.,span); f=max(f,smoothstep')
+   .replace('float rock=1.',shader+'\n  float rock=1.');
  const scripts=[src,shaders,motion,read('metrics.js'),render,guide];
  page=swap(page,/<script defer[\s\S]*?<\/body>/,scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
  fs.writeFileSync('江山行-'+name+'.html',page.replace(/[ \t]+$/gm,'').trimEnd()+'\n')
