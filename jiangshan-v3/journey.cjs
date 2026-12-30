@@ -22,9 +22,9 @@ function mux(packets){
  const p=await b.newPage({viewport:{width,height},offline:true});
  await p.addInitScript(()=>window.requestAnimationFrame=()=>0);
  await p.goto(pathToFileURL('江山行-'+book.name+'.html').href,{timeout:240000});
- let logs={};
+ let logs=process.env.ROUTE?JSON.parse(fs.readFileSync(dir+'flight.json','utf8')):{};
  for(const [name,route] of Object.entries(book.films)){
-   if(name==='divide')continue;
+   if(name==='divide'||process.env.ROUTE&&name!==process.env.ROUTE)continue;
    const {packets,...log}=await p.evaluate(async({key,route,name,width,height,fps,frames})=>{
      if(key==='three')select(2,1);
      if(key==='south')select(name==='lu'?1:2,1);
@@ -39,8 +39,20 @@ function mux(packets){
      },error:e=>errors.push(e.message)});
      encoder.configure({codec:'vp8',width,height,framerate:fps,bitrate:238000,latencyMode:'realtime'});
      curve(route,.025,(_,p)=>path.push(p));
+     // Ease above the actual mountain silhouette before the bend. Test
+     // swept samples too, not just the original control points.
+     const lift=path.map(v=>{
+       let y=v[5],e=eyeAt(v,y);
+       y+=max(0,floorAt(e[0],e[2])+.24-e[1]);
+       while(clearance(eyeAt(v,y))<.09&&y<14)y+=.09;
+       return y-v[5]
+     });
      for(let i=0;i<frames;i++){
-       const v=path[Math.round(i*(path.length-1)/(frames-1))];
+       const index=Math.round(i*(path.length-1)/(frames-1)),v=path[index].slice();
+       let rise=0;
+       for(let j=0;j<path.length;j++)rise=max(rise,lift[j]*ease(250,18,abs(j-index)));
+       v[5]+=rise;
+       while(clearance(eyeAt(v,v[5]))<.08&&v[5]<14)v[5]+=.085;
        setView(v);now=.375+i/fps;movingView=true;render();
        flight.push([...eye,clearance(eye)].map(n=>+n.toFixed(4)));
        const frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps)});
@@ -50,7 +62,7 @@ function mux(packets){
      await encoder.flush();encoder.close();
      return {packets,errors,flight,error:gl.getError(),size:[canvas.width,canvas.height],chapter,season}
    },{key,route,name,width,height,fps,frames});
-   if(log.error||log.errors.length||packets.length!==frames)throw Error(JSON.stringify(log.errors)+packets.length);
+   if(log.flight.some(v=>v[3]<.04)||log.error||log.errors.length||packets.length!==frames)throw Error(JSON.stringify(log.errors)+packets.length);
    const file=dir+name+'.webm',data=mux(packets);fs.writeFileSync(file,data);
    const playback=await p.evaluate(async url=>{
      let v=document.createElement('video');v.muted=true;v.src=url;await v.play();

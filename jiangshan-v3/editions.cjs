@@ -1,5 +1,5 @@
-// Use the same drawing code for the three self-contained pages. Compile only
-// the adjoining rows of the parent relief, then change the local grid origin.
+// Use the same drawing code for the three self-contained pages. Evaluate the full parent
+// DEM so the same seeded forest candidates survive on both sides of a join.
 const fs=require('node:fs');
 const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
 function swap(src,needle,to){
@@ -10,10 +10,11 @@ function swap(src,needle,to){
 function source(key){
  if(!['north','south'].includes(key))throw Error(key);
  const north=key==='north';
- let land=swap(read('land.js'),'for(let j=0;j<H;j++)for(let k=0;k<W;k++)',
-   'for(let j='+(north?'0;j<410':'815;j<H')+';j++)for(let k=0;k<W;k++)');
- let model=swap(read('model.js'),/for\(let k=0;k<1120000[\s\S]*?connectPlains\(\);/,
-   'seed=3668259731; // Rejoin the parent random stream at the Chengdu fan.\nconnectPlains();');
+ let land=read('land.js');
+ // Advance the same stream even outside the shared band. Omit the separate
+ // rock scatter pass, which follows the last parent tree draw.
+ let model=swap(read('model.js'),/scattering=true;[\s\S]*?connectPlains\(\);/,
+   'seed=2853643414; connectPlains();');
  model='var newPlots;\n'+model.replace('wet=z>7||z>0&&x<47&&x>22','wet=newPlots?newPlots>0:z>7||z>0&&x<47&&x>22').replace('height[i]>(x>34','!newPlots&&height[i]>(x>34').replace('if((x+u>8','if(!newPlots&&((x+u>8').replace('abs(z+v-30)<5))','abs(z+v-30)<5)))');
  model=model.replace("name==='蒲坂津'||","['塬梁','津道'].includes(name)||name==='蒲坂津'||");
  if(!north)model=swap(model,"let type=['塬梁','津道'].includes(name)||",

@@ -1,0 +1,233 @@
+{
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "北河渡",
+    "高阙",
+    "鸡鹿塞",
+    "朔方故地",
+    "河套",
+    "黄河",
+    "阴山",
+    "牧地",
+    "渡仓"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "北河渡",
+    "高阙",
+    "河套",
+    "渡仓"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "高阙",
+    "河套"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "高阙"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "高阙",
+    "北河渡",
+    "河套",
+    "渡仓"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "圜水",
+    "沙泽"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "陇东"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "沙泽"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "高阙",
+    "阴山",
+    "牧地",
+    "石漠"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "牧地"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "鸡鹿塞"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "九原",
+    "稒阳道"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "石漠"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "沙丘"
+   ],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "渡仓",
+  "河套",
+  "北河渡",
+  "阴山",
+  "高阙",
+  "黄河",
+  "鸡鹿塞",
+  "朔方故地",
+  "北地故地",
+  "陇东",
+  "肤施",
+  "美稷",
+  "稒阳道",
+  "圜水",
+  "沙泽",
+  "牧地",
+  "石漠",
+  "沙丘",
+  "陇山北麓",
+  "九原"
+ ],
+ "search": [
+  {
+   "q": "高阙",
+   "s": "高阙",
+   "after": [
+    0,
+    3
+   ]
+  },
+  {
+   "q": "草原",
+   "s": "牧地",
+   "after": [
+    2,
+    1
+   ]
+  },
+  {
+   "q": "五原郡",
+   "s": "九原",
+   "after": [
+    2,
+    3
+   ]
+  },
+  {
+   "q": "沙泽",
+   "s": "沙泽",
+   "after": [
+    1,
+    4
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>江山行 · 北疆　V3.4 · 塞上长风</title>
+<title>江山行 · 北疆　V3.5 · 塞上长风</title>
 <style>
 html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;background:#b9cdcf}
 #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -211,6 +211,7 @@ belt(19,8,[-82,90],[-61,70],[-49,49],[-36,39],[-33,29],[-28,16]);
 belt(14,2.8,[-17,74],[-10,62],[5,54],[19,49],[36,48],[53,55],[78,52]);
 belt(15,4,[8,94],[26,76],[49,71],[74,81],[101,72]);
 const places={
+  '郿':[45,-28,.85],'槐里':[67,-31,1.035],'汉城':[29.2,.7,.74],'乐城':[44,.2,.72],'祁山堡':[-12,-28,.75],
   '长安':[80,-30,2.31],'武功':[51,-29,1.12],'陈仓':[37,-36,1.2],
   '南郑':[37,2,1.93],'沔阳':[26,1,1.02],'成固':[48,0,1.05],
   '上邽':[5,-36,1.24],'冀城':[-10,-40,1.1],'街亭':[6,-49.5,1.06],
@@ -227,28 +228,28 @@ way('栈',.123,gorge.slice().reverse().map(([x,z])=>[deckX(z),z]));
 way('斜谷',.112,[[32.82,-13],[33.13,-14.5],[32.5,-16],[33.53,-17.08],[34.49,-17.69],[33.93,-18.44],[35.05,-19.35],[36,-19.53],[36.2,-20.8],[38,-22.84],[37.82,-25],[38.65,-27],[40.31,-29.14],[39,-30.48]]);
 way('陈仓',.097,[[26,1],[26,-1],[22,-3],[20.8,-3.67],[21.6,-4.45],[19.4,-5.44],[18,-7],[17,-10],[20,-13],[22.7,-17],[24.7,-19],[25.4,-22],[26,-24],[26,-27],[25.23,-28.4],[26.14,-28.66],[27.57,-28.28],[28.44,-29.03],[29,-30],[34,-32],[34,-36],[37,-36]]);
 way('傥骆',.105,[[48,0],[48,-2],[49,-3],[51,-3.6],[50.45,-4.27],[48.7,-4.96],[49.3,-5.55],[51.35,-6.15],[50.47,-7.51],[49.31,-8.28],[50.25,-9.3],[51.85,-10.7],[50.57,-11.58],[51.74,-12.7],[53.95,-13.67],[55.18,-14.26],[54.18,-14.94],[52.55,-15.14],[52.77,-15.95],[54.8,-16.51],[54.35,-17.35],[52.52,-18.2],[53.12,-19.15],[55.24,-20.34],[54,-21.28],[55.64,-22.25],[57,-22.91],[55.91,-23.55],[55.3,-24.48],[56.75,-25.37],[56.25,-27.2],[57.9,-29.21],[60,-30]]);
-way('子午',.091,[[48,0],[51,0],[58,-1],[64,-5],[65,-11],[66.2,-12.93],[65.48,-13.67],[67.44,-14.32],[68.07,-15.6],[66.98,-16.54],[68.42,-17.19],[69.66,-18.28],[68.23,-19.32],[67.93,-20.45],[69.26,-21.61],[68.96,-23.29],[70.17,-24.49],[72,-26],[77,-30],[80,-30]]);
+way('子午',.091,[[48,0],[51,0],[58,-1],[64,-5],[65,-11],[66.2,-12.93],[65.48,-13.67],[67.44,-14.32],[68.07,-15.6],[66.98,-16.54],[68.42,-17.19],[69.66,-18.28],[68.23,-19.32],[67.93,-20.45],[69.26,-21.61],[68.96,-23.29],[70.17,-24.49],[72,-26],[71.7,-26.97],[72.71,-27.48],[72.18,-28.32],[73.33,-28.94],[75,-29.16],[77,-30],[80,-30]]);
 way('渭南',.132,[[39,-30.48],[41,-29],[45,-28],[49,-29],[51,-29],[54,-29],[60,-30],[67,-31],[74,-30],[77,-30],[80,-30]]);
 way('汉中',.137,[[26,1],[28,1],[30,.7],[33,.7],[34,2],[37,2],[40,2],[44,.2],[46,0],[48,0]]);
 way('祁山',.122,[[26,1],[23,1],[20,-1],[14,-5],[11,-9],[8,-12],[4,-14],[-2,-18],[-8,-21],[-11,-24],[-12,-28]]);
-way('陇右',.113,[[-12,-28],[-7,-32],[0,-34],[3,-36],[5,-36],[5,-38.2],[6,-41],[8,-44],[7,-46],[6,-47.8],[6,-49.5]]);
+way('陇右',.113,[[-12,-28],[-11.83,-29.31],[-10.61,-30.04],[-9,-30.9],[-10,-31.7],[-8.66,-32.6],[-8.94,-33.6],[-8,-35.22],[-9,-37],[-8,-40],[-3,-38],[3,-36],[5,-36],[5,-38.2],[6,-41],[8,-44],[7,-46],[6,-47.8],[6,-49.5]]);
 way('冀城',.105,[[-10,-40],[-8,-40],[-3,-38],[3,-36]]);
-way('来援',.145,[[80,-30],[80,-33],[79,-38],[68,-40],[55,-38],[46,-39],[39,-43],[31,-44],[28,-48],[24,-49],[22,-52],[19,-50],[16,-49.8],[11,-49.5],[8,-49.5],[6,-49.5],[4,-49.5],[.04,-46.8]]);
+way('来援',.145,[[80,-30],[80,-33],[79,-38],[68,-40],[55,-38],[46,-39],[39,-43],[31,-44],[31,-47.33],[28.33,-50.33],[23.67,-53.67],[19.67,-53.33],[19,-52.67],[16,-49.8],[11,-49.5],[8,-49.5],[6,-49.5],[4,-49.5],[.04,-46.8]]);
 way('汲道',.108,[[12,-44],[12,-45.27],[11.2,-46],[11.13,-46.8],[12.6,-47.68],[13,-48.24],[12.5,-49.6],[12.17,-50.31],[12.38,-51.75]]);
-way('金牛',.153,[[26,1],[23,1],[19,2],[16,5],[14,7],[13.7,10.6],[10.2,11],[9.13,14],[6.55,17],[4.92,18.55],[4.62,21.18],[4,22],[4,24],[4,25.62],[2,26.25],[.6,26.6],[-.55,27.6],[.5,28.8],[0,29.48],[0,30],[0,30.6],[-.68,31.78],[-.41,33.2],[-2,35],[-3.15,35.86],[-2.43,36.55],[-3.9,37.65],[-3.5,39],[-4.04,40],[-5.83,40.45],[-7,42],[-8,45],[-8,47]]);
+way('金牛',.153,[[26,1],[23,1],[19,2],[16,5],[14,7],[13.7,10.6],[10.2,11],[9.13,14],[9,15.33],[8.33,16],[7.67,17.33],[5.39,18.98],[4.36,19.67],[4.23,21.18],[4,22],[4,24],[4,25.62],[2,26.25],[.6,26.6],[-.55,27.6],[.5,28.8],[0,29.48],[0,30],[0,30.6],[-.35,31.78],[-.41,33.2],[-2,35],[-3.15,35.86],[-2.43,36.55],[-3.9,37.65],[-3.5,39],[-4.04,40],[-5.83,40.45],[-7,42],[-8,45],[-8,47]]);
 way('成都',.15,[[-8,47],[-10,47],[-12.1,49],[-13.1,50],[-15.56,50.45],[-15,52],[-17,52],[-19,52],[-23,55],[-25,58],[-27,58],[-27,60],[-29,64],[-32,68],[-34,71],[-34,75]]);
 way('阴平',.069,[[-19,8],[-20,11],[-19.7,12.8],[-18.56,14],[-19.4,15.5],[-18.6,17],[-18,18.6],[-17.36,20.3],[-18,21.76],[-16.3,22.7],[-17,23.8],[-19.1,24.3],[-18.43,25.53],[-20.65,26.66],[-19.6,28],[-20.8,30],[-20.8,32]]);
 way('涪水',.109,[[-20.8,32],[-20.8,34],[-19.8,37],[-20.1,39],[-18.91,43],[-19,47],[-17,50],[-17,52]]);
 way('白水',.098,[[-19,8],[-14,10],[-10,11.23],[-7,12],[-8.32,16.82],[-6.4,19.35],[-3.6,21.1],[0,21.85],[2,22],[4,22]]);
 way('冶场',.074,[[12,5.2],[14,7]]);
-way('岔道',.076,[[-12,40],[-7,42]]);
+way('岔道',.076,[[-12,40],[-10.67,40],[-10,39.33],[-8,40.33],[-7,42]]);
 way('郊舍',.071,[[-33,68],[-32,68]]);
 way('仓场',.12,[[33.94,-.61],[33.04,-.64],[32.59,-.61]]);
 way('营田',.09,[[37.7,-29.1],[39,-30.48]]);
 way('乡路',.074,[[15.4,-49],[16,-49.8]]);
 way('潼关',.137,[[96,-30.4],[99,-30.56],[101,-30.42],[103,-30.35],[105,-29.89],[109,-29.74],[114,-30.28],[119,-29.32]]);
-way('塬关',.112,[[96,-30.4],[98,-29.8],[99.4,-28.2],[101.1,-27.8],[103,-27.75],[105,-27.9],[107,-27.7],[109.3,-29.74]]);
-way('蒲坂津',.109,[[94,-31],[94.62,-34.7],[95,-37],[96,-41.73],[96,-46],[97,-47],[101,-47],[104,-46.7],[107,-42],[111,-37.78],[115,-36]]);
+way('塬关',.112,[[96,-30.4],[96.72,-29.33],[97.33,-28.67],[98,-28.33],[101.1,-27.8],[103,-27.75],[105,-27.9],[107,-27.7],[109.55,-28.06],[111,-29],[110.33,-29.67],[109.3,-29.74]]);
+way('蒲坂津',.109,[[94,-31],[94.62,-34.7],[95,-37],[96,-41.73],[96,-46],[97,-47],[100.33,-47.33],[102.33,-45.33],[104,-43.67],[107,-42],[111,-37.78],[115,-36]]);
 way('葭萌埠',.122,[[4,24],[5.55,24],[6.29,23.67],[6.71,23.42]]);
 function terrain(x,z,m,d,r,p){
   if(d<-.24)return -.13-.12*min(2,-d);
@@ -303,6 +304,9 @@ function localRelief(i,x,z){
     basin(27,-28.7,3.14,3,.38+.63*ease(2.44,0,abs(z+28.6)));
     basin(21,-4.5,4,4,1.2)
   }
+  // Watershed between the upper West Han and Wei basins. The broad
+  // interfluve is defined before any path or construction width is sampled.
+  if(x<0&&z< -21&&z> -43)basin(-9.6-.21*(z+31),-32,6.42,10.5,.37+1.92*ease(5.8,0,abs(z+32.8)));
   if(z>6&&z<34)basin(-18.98,21,4.65,13,1.31+.68*n(z*.37,1));
   if(z>32&&z<45)basin(-2.85,37,4.7,6,.7+1.17*ease(5,0,abs(z-37)));
   if(x>93&&z< -23&&z> -41){
@@ -349,7 +353,7 @@ function localRelief(i,x,z){
     let cliff=(4.54+1.1*n(x*.32,1.93)+.57*f+.33*n(x*2.48,z*.47))*flank;
     let opening=ease(.355,.78+.12*f,abs(x+.14*axis));
     let field=.28+.064*f+.085*sin(z*.71)+ease(.44,2.52,abs(x))*(.37+.52*f);
-    let g=field+cliff*opening+.94*ease(.5,3,r)*ease(5,1,v);
+    let g=field+cliff*opening+.94*ease(.5,3,abs(x+.14*axis))*ease(3.3,1,v);
     h=mix(h,g,ease(12,5,abs(x))*ease(7.3,3.61,v)*ease(.01,.71,d)*ease(.2,1.71,p));
   }
   if(z>30.8&&z<36&&abs(x)<3.4){
@@ -367,7 +371,7 @@ function localRelief(i,x,z){
   }
   return mix(h+head(x,z),.275,(z>61?ease(.52,0,p):ease(1.08,.49,p))*ease(.05,.31,d));
 }
-for(let j=0;j<410;j++)for(let k=0;k<W;k++){
+for(let j=0;j<H;j++)for(let k=0;k<W;k++){
   let i=j*W+k,x=k/S-X,z=j/S-Z;
   water[i]+=.124*fb(x*1.6,z*1.6)+.081*fb(x*.72,z*.72);
   hydro[4*i]=round(255*sat(.5+water[i]/12));
@@ -382,6 +386,8 @@ for(let j=0;j<410;j++)for(let k=0;k<W;k++){
 }
 // Crossfall and grade are fitted on the sampled relief. Only a narrow bench
 // receives cut/fill. The unconstrained profile remains visible at the shoulders.
+// Absolute budget against the unbenched DEM, including repeated passes at junctions.
+const natural=height.slice();
 function benchRoad({path,w,name}){
   const raw=path.map(v=>ground(...v)),profile=raw.slice(),touched=new Map();
   const length=path.map(([x,z],i)=>i?hypot(x-path[i-1][0],z-path[i-1][1]):0);
@@ -404,7 +410,9 @@ function benchRoad({path,w,name}){
   });
   for(const [i,{d,y}] of touched){
     let f=ease(w+.59,w+.089,d)*ease(.17,.51,water[i])*ease(.39,.46,pad[i]);
-    height[i]=mix(height[i],mix(.275,y,ease(.475,.83,pad[i])),f)
+    const target=mix(.275,y,ease(.475,.83,pad[i]));
+    const cut=name==='金牛'||name==='子午'?.55:.78;
+    height[i]=max(natural[i]-cut,min(natural[i]+.36,mix(height[i],target,f)))
   }
 }
 for(const r of roads)if(!['栈','仓场','郊舍'].includes(r.name))benchRoad(r);
@@ -418,7 +426,7 @@ for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
 const originalRoadCount=roads.length;
 function connectPlains(){
   way('渭东',.158,[[80,-30],[83,-30],[85,-30.4],[88,-31.6],[92,-31],[96,-30.4]]);
-  way('子午北口',.131,[[80,-30],[80,-27.5],[79.7,-26.7],[78,-26],[75,-26],[72,-26]]);
+  way('子午北口',.131,[[80,-30],[80,-27.5],[79.7,-26.7],[78,-26],[77,-27.55],[75,-29.16]]);
   way('郫江',.146,[[-34,75],[-37,75],[-39.3,75],[-40,74],[-41.2,71],[-42.6,67],[-43.6,64],[-45.3,61]]);
   way('锦里',.151,[[-34,75],[-34,77.4],[-34,79.2],[-33.4,81],[-32,82]]);
   // Keep the old upper Min reach. Its western branch skirts a long gravel bar.
@@ -457,6 +465,8 @@ function connectPlains(){
     const south=ease(1.93,4.51,v)*ease(6,4.65,v),north=ease(-1.96,-4.12,v);
     height[i]=mix(height[i],.275+.21*south-.152*north,ease(9,4,abs(u))*ease(.19,1,water[i])*ease(6,4.8,abs(v)))
   });
+  area(-34,67,16,17,i=>natural[i]=height[i]);
+  area(80,-30,9,6,i=>natural[i]=height[i]);
   for(const route of roads)if(['子午','子午北口','郫江','渭东','蒲坂津','冶场'].includes(route.name))benchRoad(route);
   for(const {path} of roads.slice(originalRoadCount))for(const [x,z] of path)
     area(x,z,.56,.56,i=>{
@@ -680,6 +690,26 @@ function city({x,z,r,b,kind,gates}){
   }
   box(0,-.01,0,2*r,.021,.27,0xc6ac80);
   box(0,-.009,0,.27,.023,2*b,0xc6ac80);
+  // Separate grain yards and barracks. Leave the axial supply lane open.
+  if(x===29.2||x===44||x===-12){
+    for(const s of [-1,1]){
+      if(x===44)house(s*.368,0,-.336,.29,.204,.163,0,true);
+      else for(let i=0;i<3;i++)box(s*(.236+i*.116),0,-.326,.092,.132,.218,0xb58747,6);
+      house(s*.376,0,.327,x===29.2?.36:.251,.194,x===-12?.208:.142,1)
+    }
+    return
+  }
+  if(x===45||x===67||x===-10){
+    const west=x===-10;
+    house(-r*.49,0,-b*.51,.4,.217,west?.198:.235,1);
+    for(let i=0;i<3;i++){
+      house(r*(.29+i*.213),0,-b*.58,.142,.239,.145,0,true);
+      box(-r*(.28+i*.226),0,b*.43,.117,.087,.146,0x926939)
+    }
+    if(west)box(.52,0,.47,.45,.047,.34,0xb49362);
+    else house(.425,0,.392,.345,.209,.149,0,true);
+    return
+  }
   if(r<1.55){
     for(let s of [-1,1])for(let t of [-1,1]){
       if(market){
@@ -854,8 +884,31 @@ function clearing(x,z){
 }
 // Randomly sampled stands share climate and soil, never a fixed planting lattice.
 let treeCount=0;
-seed=3668259731; // Rejoin the parent random stream at the Chengdu fan.
-connectPlains();
+for(let k=0;k<1120000;k++){
+  let x=range(-121,94),z=range(-89,85),i=at(x,z),y=height[i],m=4*i;
+  if(clearing(x,z)||water[i]<.14||pad[i]<.28||road[i]<.175||fields[m+3]>50||y>6.3)continue;
+  let slope=abs(height[i+1]-height[i-1])+abs(height[i+W]-height[i-W]);
+  if(slope>.59)continue;
+  let climate=1-maps[m+2]/265,stand=fb(x*.43,z*.43)+.31*n(x*.13,z*.13);
+  let chance=(.016+.95*ease(-.012,.441,stand+.238*min(1,y)+.055*ease(2,0,water[i])))*climate*ease(6.65,2.43,y);
+  if(rand()>chance||maps[m]<90)continue;
+  let alpine=rand()<.164+min(y*.106,.52)+.16*n(z*.4,x*.4);
+  let type=alpine?1:z>11&&n(.3*x,.3*z)>.29?2:0;
+  let size=range(.231,.753)*(1+type*.14)*(1.01+.29*stand);
+  if(rand()<.17)size*=.53;
+  if(min(pad[i],road[i])<.35)size*=.63;
+  chunk(x,z).trees.push(x,ground(x,z)-.054,z,size,type,rand(),n(x*.32,z*.32)*.27+rand()*.43+.27,rand());
+  shade(x,z,size*.61,.63);shade(x+size*.32,z+size*.21,size*.58,.31);
+  treeCount++;
+  if(rand()<.51&&size>.38){
+    let a=rand()*PI*2,l=size*range(.42,.755),u=x+cos(a)*l,v=z+sin(a)*l,k=at(u,v);
+    if(!clearing(u,v)&&water[k]>.084&&road[k]>.102&&pad[k]>.195&&fields[k*4+3]<51&&abs(height[k]-y)<.298){
+      chunk(u,v).trees.push(u,ground(u,v)-.024,v,size*range(.28,.67),0,rand(),n(.32*u,.32*v)*.18+rand()*.44+.19,rand());
+      shade(u,v,.24,.47);treeCount++;
+    }
+  }
+}
+seed=2853643414; connectPlains();
 const approach=roads.find(r=>r.name==='成都');
 buildCrossings([...roads.slice(originalRoadCount),{...approach,path:approach.path.filter(p=>p[1]>61)}]);
 for(const [x,z,rx,rz,a] of [[-36,66.7,3.8,2.45,.39],[-32,71,3.95,1.94,-.22],[-39.9,70,2.4,4,.38],[-30,74,2.37,3,.17],[-36,80,3,1.6,.22]])
@@ -884,11 +937,12 @@ seed=4086089134; // Original stream at the start of the historical layers.
 let chapter=0,phase=0,hideFort=false,hideArmy=false;
 function active(tag){
   if(tag==='always')return true;
+  if(tag==='pass')return !hideFort;
   if(tag==='gate')return !hideFort&&chapter!==1;
   if(tag==='barrier')return !hideFort&&chapter===2;
   if(tag==='span')return chapter!==0||!phase;
   if(hideArmy)return false;
-  if(tag==='watch')return true;
+  if(tag==='watch')return !hideFort;
   return tag===[234,228,263][chapter]+''||tag===chapter+'.'+phase;
 }
 const ochre=0xb08851,iron=0x34383a,hemp=0xc1aa76,coal=0x32291f,shu=0x983c29,wei=0x3d5466;
@@ -1008,16 +1062,95 @@ function block(x,y,z,r,h,d,a,c,lean=0){
   }
   for(let i=2;i<8;i++)quad(prev[0],prev[i],prev[i-1],prev[i-1],c,4);
 }
+// Closed trapezoidal strip. Heights are absolute. Both outside edges and
+// the middle bear on the terrain, even where the section crosses a gully.
+function revet(path,width,h,color,kind=3){
+ let last;
+ for(let i=0;i<path.length;i++){
+   const [x,z]=path[i],p=path[max(0,i-1)],q=path[min(path.length-1,i+1)];
+   const a=atan2(q[1]-p[1],q[0]-p[0]),cx=-sin(a)*width,cz=cos(a)*width;
+   const top=(path[i][2]??ground(x,z))+h;
+   const foot=min(ground(x,z),ground(x+cx,z+cz),ground(x-cx,z-cz))-.09;
+   const next=[[x-cx,foot,z-cz],[x-.65*cx,top,z-.65*cz],[x+.65*cx,top,z+.65*cz],[x+cx,foot,z+cz]];
+   base(x,0,z);
+   const local=([u,y,v])=>[u-x,y,v-z],r=next.map(local);
+   if(!last)quad(...r.slice().reverse(),color,kind);
+   else{
+     const l=last.map(local);
+     for(let j=0;j<3;j++)quad(l[j],l[j+1],r[j+1],r[j],color,kind)
+   }
+   if(i===path.length-1)quad(...r,color,kind);
+   last=next
+ }
+}
 
 
 'use strict';
 // The loop bends east after the western irrigation channels. Local z -136 is
 // the shared coordinate. Neither the ferry nor the caravan is a named event.
 function ruin(x,z,r=.78){
- for(let s of [-1,1])for(let i=-r;i<r;i+=.21)for(let [u,v,a] of [[s*r,i,PI/2],[i,s*r,0]]){
-   if(rand()<.27||sample(road,x+u,z+v)<.09||sample(water,x+u,z+v)<.12)continue;
-   base(x+u,ground(x+u,z+v),z+v,a);
-   box(0,-.22,0,.215,.29+rand()*.24,.167,0xb49061,3)
+ // Broken earth banks taper into their own talus. Gaps follow washouts.
+ for(let s of [-1,1])for(let axis=0;axis<2;axis++){
+   let path=[];
+   const flush=()=>{if(path.length>1)revet(path,.107,.034,0xa2825c);path=[]};
+   for(let i=-r;i<=r+.01;i+=.089){
+     let t=r*s+.042*n(i*3,x),u=x+(axis?t:i),v=z+(axis?i:t);
+     const wear=n(u*2.21,v*1.96)+.45*n(u*5,v*5);
+     if(wear<-.32||sample(road,u,v)<.119||sample(water,u,v)<.28){flush();continue}
+     const h=.29*ease(-.38,.32,wear);
+     path.push([u,v,ground(u,v)+h]);
+     if(weakened(h,i))stoneAt(u+.14,v+.106,.067,.073,.047,i,0x937957)
+   }
+   flush()
+ }
+ function weakened(h,i){return h<.09&&sin(i*32)>.48}
+}
+function station(x,z,a,store){
+ if(sample(water,x,z)<.51||sample(road,x,z)<.265)return;
+ const toe=min(...[-1,1].flatMap(s=>[-1,1].map(t=>ground(x+s*.36,z+t*.22))));
+ const y=ground(x,z);
+ if(y-toe>.18)return;
+ base(x,y,z,a);
+ box(0,toe-y-.078,0,.72,y-toe+.137,.437,0x927152,3);
+ if(store){
+   house(0,.056,0,.66,.341,.221,0,true);
+   for(let j=-2;j<=2;j++)box(j*.115,.064,.189,.092,.12,.08,0xb88b4c,6)
+ }else{
+   for(const s of [-1,1])for(const t of [-1,1])box(.27*s,.052,.17*t,.042,.268,.05,wood);
+   roof(0,.312,0,.824,.5,.135,0x79523b,true);
+   for(let j=0;j<4;j++)box(-.212+j*.132,.056,.036,.106,.092,.192,j%2?0xb98743:wood,6)
+ }
+ area(x,z,.52,.52,i=>{pad[i]=0;fields[4*i+3]=0});shade(x,z,.67,.41)
+}
+function frontier(){
+ // An occupied inner yard inside the much larger abandoned circuit. The
+ // animals approach the open east side, stores back onto the north bank.
+ for(const p of [[59.57,-13.94,-.07,true],[60.22,-12.94,1.53,false],[59.4,-12.43,.21,true],
+    [-21.93,-16.59,.27,true],[-22.05,-17.09,.27,false],[-20.12,-17.87,-.32,true],
+    [77.34,32.79,.6,false],[-52.66,28.59,.25,true],[83.53,10.71,.32,false]])station(...p);
+ for(const [x,z,dx,dz] of [[58.71,-13.48,.15,1.1],[58.86,-12.38,.8,.21],[59,-14.45,1.35,.03],[-22.51,-16.29,1.19,.32]]){
+   let wall=[];
+   for(let i=0;i<=14;i++){
+     const u=x+i*dx/14,v=z+i*dz/14;
+     if(sample(water,u,v)>.16&&sample(road,u,v)>.12)wall.push([u,v])
+   }
+   if(wall.length>1)revet(wall,.079,.215,0xb69365)
+ }
+ // Approaches of the old passes. Low masonry and one missing lintel suggest
+ // past use without showing a permanent Han garrison in 188.
+ for(const [name,v] of [['塞道',-29],['旧塞',-30],['稒阳',-30]]){
+   const [x,z]=roads.find(r=>r.name===name).path.reduce((a,b)=>abs(a[1]-v)<abs(b[1]-v)?a:b);
+   for(const side of [-1,1]){
+     let run=[];
+     for(let i=0;i<=34;i++){
+       const u=x+side*(.26+i*.068),w=z+side*i*.009+.047*sin(i*.21),h=ground(u,w);
+       if(h-ground(x,z)>.63||sample(water,u,w)<.13)break;
+       run.push([u,w,h+.13*ease(19,2,i)+.049*n(5*u,4*w)])
+     }
+     if(run.length>1)revet(run,.134,.197,0x95795e);
+     base(x+side*.275,ground(x+side*.275,z),z);
+     box(0,-.132,0,.179,side>0?.62:.546,.345,0x88735e,3)
+   }
  }
 }
 function beacon(x,z,h){
@@ -1071,12 +1204,15 @@ function northSand(x,z){
 }
 function gobi(x,z){return ease(-45,-74,z)*ease(33,-7,x)*(.69+.31*n(.034*x,.05*z))}
 function northLoess(x,z){
- const scar=abs(n(x*.151+1.12*n(.14*x,.19*z),z*.15));
- return ease(14,34,z)*ease(57,41,z)*ease(96,71,x)*ease(-58,-25,x)*(.5+1.99*ease(.013,.335,scar)+.69*n(x*.1,z*.1))
+ const u=x*.141+.87*n(.139*x,.16*z),v=z*.15+.113*n(.35*x,.21*z);
+ const scar=abs(n(u,v));
+ const feeder=abs(n(1.96*u+.48*v,2.26*v));
+ const ravine=ease(.22,.028,feeder)*ease(.61,.22,scar);
+ return ease(14,34,z)*ease(57,41,z)*ease(96,71,x)*ease(-58,-25,x)*(.5+1.68*ease(.014,.337,scar)*(1-.46*ravine)+.69*n(x*.1,z*.1))
 }
 function notch(x,z){
- const west=ease(1.25,3.32,abs(x+20.8-.58*sin(z*1.32)));
- return min(west,ease(.61,2.21,abs(x+55-.53*sin(z*.93))),ease(.97,3.89,abs(x-61+sin(z*.53))))
+ const west=ease(1.54,4.06,abs(x+20.8-.49*sin(z*.93)));
+ return min(west,ease(1.11,2.76,abs(x+55-.53*sin(z*.93))),ease(1.44,4.12,abs(x-61+sin(z*.53))))
 }
 const edition={
  name:'北疆',title:'塞上长风',year:188,offset:-136,keys:['水岸','塬梁','出塞'],query:'高阙、九原',seasons:[2,2,2],
@@ -1087,6 +1223,7 @@ const edition={
  [[0,-59,48,.3,.7,1],[-14,-48.7,6,.02,.36,1.41],[-55,-31,8,.1,.57,.92],[59,-13,7,.24,.52,.56],[-42,-70,16,.5,.49,2.1],[55,-64,10,.41,.58,2.2]]],
  menu:['河套','高阙','九原','阴山','北河渡','朔方故地','肤施','鸡鹿塞','牧地','石漠','美稷'],
  points:[
+ ['渡仓',[-21.93,-16.59],'way',2,'在北河渡旁晒粮装袋，驮队由塞道出山。为导览用语，未定汉名。','换载场'],
  ['河套',[-23,-20],'ridge',0,'黄河西来，分流环抱河滩。田地只占近水的一带。','后套、巴彦淖尔',[0,0]],
  ['北河渡',[-21,-15.8],'pass',0,'以分汊与平滩推定的换载处，木舟、畜力交接。渡名为导览用语。','渡口、黄河渡口',[0,1]],
  ['阴山',[-6,-32],'ridge',0,'南坡峻急，越过山口可入高原牧地。','狼山'],
@@ -1105,7 +1242,7 @@ const edition={
  ['石漠',[-42,-70],'ridge',1,'草原向西北渐见裸砾。低处有季节水洼，通行循浅谷。','戈壁',[2,4]],
  ['沙丘',[55,-64],'ridge',1,'北方草原中的局部堆沙，风成起伏为地貌推演。','风沙',[2,5]],
  ['陇山北麓',[11,84],'ridge',2,'沿旧图谷水向北越过山地。此为中平五年，街亭战事尚未发生。','街亭、陇城'],
- ['九原',[60,-13],'city',0,'五原郡属县，包头西南一带。旧墙示地望，汉末实守与户口未定。','五原郡、包头',[2,3]]],
+ ['九原',[59.4,-13],'city',0,'五原郡属县，包头西南一带。旧垣内缩成小院，南侧近河，东接稒阳道。院内居住和换载属推演，汉末实守与户口未定。','五原郡、包头',[2,3]]],
  layout(){
    river(199,[-129,22,1.16],[-104,28,1.41],[-78,31,1.4],[-59,30,1.39],[-56,17,1.39],[-63,1,1.45],[-58,-11,1.53],[-46,-17,1.23],[-39,-16,1.38],[-29,-17,1.14],[-21,-14.5,1.26],[-10,-14,1.39],[3,-17,1.35],[19,-15,1.53],[37,-12,1.37],[51,-13,1.12],[62,-10,1.52],[78,-8,1.46],[93,-4,1.49],[100,5,1.4],[96,13,1.38],[102,27,1.36],[101.9,40,1.1],[101.6,51,1.05]);
    river(152,[-58,-11,.61],[-46,-21,.75],[-36,-20,.51],[-23,-23,.43],[-16,-21,.49],[-3,-22,.55],[16,-18,.74],[19,-15,.64]);
@@ -1120,14 +1257,14 @@ const edition={
    river(129,[-54,-64,.07],[-51,-66,.6],[-50,-66,.25]);
    river(85,[53,6.1,.032],[55,5,.61],[56,4,.57],[57,5,.19]);
    river(97,[-13,3,.152],[-16,2,.33],[-17,2,.49],[-19,1,.07]);
-   way('塬梁',.114,[[34,41],[33.5,39],[39,36],[40,34],[38,32.48],[40,31.35],[42,28.5],[43.62,27.11],[46.65,26.13],[47.3,24.61],[46.4,23.6],[48.11,22.88],[50.48,19],[51.87,16],[50.1,13],[52.15,9],[52,7.91]]);
-   way('西出',.094,[[39,36],[28,31],[21,32],[11,30],[5,31],[-1,26],[-6,26],[-10,22],[-15,22],[-29,31],[-41,31],[-55,29]]);
-   way('旧塞',.078,[[-48,-19],[-51,-24],[-54,-26],[-55,-29],[-54.6,-33],[-55,-35],[-56,-38],[-61,-41]]);
+   way('塬梁',.114,[[34,41],[36.46,39.6],[39,36],[40,34],[38,32.48],[40,31.35],[42,28.5],[43.62,27.11],[46.65,26.13],[47.3,24.61],[46.4,23.6],[48.11,22.88],[50.48,19],[51.87,16],[50.1,13],[52.15,9],[52,7.91]]);
+   way('西出',.094,[[39,36],[28,31],[22.6,30.56],[21,32],[11,30],[5,31],[-1,26],[-6,26],[-10,22],[-15,22],[-29,29.55],[-41,31],[-55,29]]);
+   way('旧塞',.078,[[-48,-19],[-51,-24],[-54,-26],[-55,-29],[-54.6,-33],[-55,-35],[-55,-38],[-54.68,-40.84],[-56,-42],[-59,-42.34],[-61,-41]]);
    way('阴南',.115,[[58,-13],[55,-15],[48,-15],[44,-16],[37,-15],[28,-18],[19,-19],[14,-17],[5,-20],[-4,-18],[-16,-18],[-20.44,-18.15],[-32,-19],[-39,-18],[-48,-19]]);
    way('牧径',.064,[[-13,-48],[-16.7,-50],[-17,-54],[-19,-59],[-28,-64],[-39,-63],[-48,-66]]);
-   way('稒阳',.088,[[58,-13],[59,-19],[61,-22],[60,-25],[62,-30],[61,-34],[59,-38],[55,-43],[45,-49],[38,-52]]);
-   way('沙泽',.058,[[52,7.91],[44,5],[38,1],[33,1],[22,3],[10,7],[3,4],[-7,2],[-15,4]]);
-   way('塞道',.139,[[-21,-15.81],[-21.28,-16.8],[-20.44,-18.15],[-21.8,-20.7],[-21.51,-22.67],[-19.92,-25.5],[-20.4,-27.33],[-21,-29],[-21.42,-31],[-20.51,-33],[-21,-36],[-17,-40],[-16,-44],[-13,-48]]);
+   way('稒阳',.088,[[58,-13],[59,-19],[61,-22],[60,-25],[62,-30],[61,-34],[61,-38],[60.51,-41],[58,-44.26],[55,-43],[45,-49],[38,-52]]);
+   way('沙泽',.058,[[52,7.91],[44,5],[38,1],[33,1],[22,3],[13.4,3.78],[10,5.85],[3,4],[-7,2],[-15,4]]);
+   way('塞道',.139,[[-21,-15.81],[-21.28,-16.8],[-20.44,-18.15],[-21.8,-20.7],[-21.51,-22.67],[-19.92,-25.5],[-20.4,-27.33],[-21,-29],[-21.42,-31],[-20.51,-33],[-21,-36],[-20.49,-38.9],[-21.49,-40.58],[-20,-42.6],[-18,-44],[-17,-45.6],[-16,-44],[-13,-48]]);
  },
  relief(x,z,d,i){
    let v=fb(x*.44,z*.44),a=n(x*.15,z*.13),p=n(x*.08,z*.11);
@@ -1137,52 +1274,56 @@ const edition={
    peaks+=ease(6,.6,abs(z-line+6))*max(0,3+1.9*p+1.26*v);
    const upland=ease(-31,-43,z)*(.84+1.17*a+.76*p+.29*v);
    let sand=northSand(x,z),g=gobi(x,z);
-   const wind=x*.215+z*.609+1.4*p+.48*v;
-   const dune=sand*(.46+1.14*pow(.5+.5*sin(wind*2),2)+.26*a);
+   const wind=x*.169+z*.525+1.8*p+.17*v+1.38*n(.12*x,.04*z);
+   const crest=.5+.5*sin(2*wind+.64*sin(2*wind+.42));
+   const dune=sand*(.33+(1.21+.86*p)*pow(crest,1.53)+.17*a+.175*n(.81*x,.62*z));
    const shelf=northLoess(x,z)*ease(.08,2.7,d);
    let rolling=ease(-6,4,z)*ease(32,23,z)*(.49+.33*a+.28*v)+g*(.5+1.2*abs(p));
    if(z< -58)rolling+=ease(-60,-79,z)*max(0,.4+1.86*n(x*.061,z*.092)+.54*a);
    const relief=max(.119,dune+shelf+rolling+.18+.078*v+.054*a+max(.074,upland)+max(0,peaks)*gap+.26*ease(8,1,abs(z-line))+.28*ease(1,8,d)*a);
-   if(z< -44&&x< -7&&x> -21&&z> -58){
+   {
      const grass=mix(.24,1.18+.092*v,ease(.03,1.8,d));
-     return mix(relief,grass,ease(6.41,3.12,hypot(x+14,z+49)))
+     return mix(mix(relief,mix(.21,relief,ease(.01,2.54,d)),max(ease(-39,-44,z),ease(-8,-4,z))),grass,ease(6.41,3.12,hypot(x+14,z+49))*ease(-42,-46,z))
    }
-   return z< -41||z> -6?mix(.21,relief,ease(.01,2.54,d)):relief
  },
- dry(x,z,d){return .132+.32*ease(.4,5,d)+.19*n(x*.18,z*.15)+.51*northSand(x,z)+.3*gobi(x,z)-.26*ease(-38,-51,z)},
+ dry(x,z,d){return max(1.18*northSand(x,z)*ease(.35,1.51,d),.132+.32*ease(.4,5,d)+.19*n(x*.18,z*.15)+.51*northSand(x,z)+.3*gobi(x,z)-.26*ease(-38,-51,z))},
  plots:[[40,34,2.7,1.6,-.19],[49,26,1.71,.98,.21],[-10,22,1.5,1,.26],[-52,29,1.6,2,.36],[60,-13,2.45,2,.27],[53,-15,3,2,.17],[36,-15,3,1.62,.21],[-46,-18,2,1.42,.09],[-24,-18.69,3.85,2,.19],[-20,-19.76,4.31,2.78,-.25],[-14,-18,3,2.11,.32],[-26,-20,4,1,.13],[-22,-24,2.6,1,.15]],
  scatter:470000,
  forest(x,z,y,k){return (.004+.38*ease(2.38,.21,water[k])+.18*ease(.4,3,y)*ease(-45,-33,z)+.12*ease(16,29,z))*ease(6.2,2.5,y)*(1-northSand(x,z))},
  gravel(x,z,k){return .062+gobi(x,z)*.93},
  tuft(k,x,z){return n(x*.62,z*.42)>-.19&&rand()<.39*(1-northSand(x,z))*(1-gobi(x,z))?range(.37,1.05):0},
- shader:`float wind=sin(P.x*6.+P.z*16.+4.*a.g+2.2*sin(P.x*1.8));
-  grass=mix(grass,vec3(.804,.668,.425)+.069*wind*(1.-smoothstep(6.,21.,distance(eye,P))),smoothstep(.54,.99,dry));
+ shader:`float wind=.52*sin(P.x*5.7+P.z*15.+3.*a.g+1.58*sin(P.x*1.61+P.z*.63))+.48*(b.r-.5);
+  float sands=smoothstep(.61,.96,dry);
+  float slabs=smoothstep(.43,.73,b.g+.25*(a.r-.48));
+  grass=mix(grass,vec3(.804,.668,.425)+.054*wind*(1.-smoothstep(6.,21.,distance(eye,P))),smoothstep(.54,.99,dry));
   float gravel=(1.-smoothstep(-75.,-47.,P.z))*(1.-smoothstep(-7.,33.,P.x));
-  grass=mix(grass,vec3(.452,.388,.344)+.22*(a.r-.38)+.185*(b.g-.5),gravel*.93);
-  if(season<2.5)grass=mix(grass,vec3(.57,.561,.282)+.17*(a.r-.4),.39*(1.-smoothstep(-55.,-38.,P.z))*(1.-gravel)*(1.-dry));`,
+  grass=mix(grass,vec3(.452,.388,.344)+.22*(a.r-.38)+.185*(b.g-.5),gravel*(.67+.24*slabs));
+  if(season<2.5)grass=mix(grass,vec3(.57,.561,.282)+.17*(a.r-.4),.39*(1.-smoothstep(-55.,-38.,P.z))*(1.-gravel)*(1.-dry));
+  grass=mix(grass,vec3(.847,.701,.467)+.113*(a.r-.54)+.03*wind,sands*(1.-gravel));`,
  life(){
    buildCrossings(roads.filter(r=>r.name!=='塬梁'));
    buildCrossings(roads.filter(r=>r.name==='塬梁'));
+   frontier();
    for(const p of [[-14,-48.7],[-48,-65],[38,-54],[52.6,4.3],[-15,3],[74,7],[12,-8],[-46,-16]])encamp(...p);
    for(const p of [[-16,-54,24],[79,-23,30],[37,-51,24],[52,9,31],[-12,4,36],[56,-14,15]])herd(...p);
    for(const p of [[59,-13,1.6],[-51,-21,1.04],[-55,-30,.84],[84,10,1.22],[-54,29,.9],[78,33,.78]])ruin(...p);
    for(const p of [[-55.96,-32],[61,-29.5],[58,-25],[-53,-27.12]])beacon(...p,.84);
-   for(const p of [[58,-14,5],[40,33,8],[46.81,26.65,5],[-45,-18,4],[-52,28,5],[-10,22,4],[76,32,4],[35,-16,4]])hamlet(...p);
+   for(const p of [[57.24,-14.29,4],[40,33,8],[46.81,26.65,5],[-45,-18,4],[-52,28,5],[-10,22,4],[76,32,4],[35,-16,4]])hamlet(...p);
    convoy('塬梁',4,5);convoy('塬梁',139,6);convoy('沙泽',35,7);convoy('阴南',32,6);convoy('稒阳',39,6);
    for(let j=0;j<360;j++){
      let x=range(-82,81),z=range(-83,-68);
-     if(gobi(x,z)>.43)stoneAt(x,z,.42,.26+rand()*.51,.295,.6,0x776252)
+     if(gobi(x,z)>.43){let r=range(.087,.36);stoneAt(x,z,r,r*range(.31,.84),r*range(.53,1),range(-.22,1.31),pick([0x776252,0x584f46,0x857665]))}
    }
    beacon(-19.38,-28.45,1.02);beacon(-22.52,-31.22,.88);ruin(-19.45,-26.8,.6);
    for(let i=0;i<13;i++)stoneAt(-22.44+sin(i*.48)*.31+range(-.17,.18),-27.34-i*.35,.32,.31+rand()*.79,.336,.18,0x8a6850);
-   for(let j=0;j<6;j++)figure(-22.76+j*.303,-18.71+.29*sin(j),j%2?hemp:ochre,2,undefined,true);
+   for(let j=0;j<4;j++)figure(-22.9+j*.462,-18.79+.47*sin(j*2),j%2?hemp:ochre,2,undefined,true);
    port(-21,-16.3,PI*.5,1.22);boat(-20.24,-14.97,.44,1.03);boat(-22.4,-14.39,.06,.82);
    hamlet(-22.48,-17.48,5);hamlet(-17.8,-19.36,6);
    convoy('塞道',5,8);convoy('塞道',80,9);
    for(let j=0;j<5;j++){
      base(-20.55+j*.135,ground(-20.55+j*.135,-16.34),-16.34);
      box(0,-.04,0,.124,.162,.147,j%2?wood:ochre,6);
-     figure(-20.44+j*.21,-16.69,hemp,2,undefined,true)
+     if(j%2===0)figure(-20.44+j*.21,-16.69,hemp,2,undefined,true)
    }
    for(let j=0;j<24;j++)treeAt(-23+range(-2.6,.68),-16.7+range(-.9,.1),range(.23,.58));
  }
@@ -1201,7 +1342,15 @@ for(const [buf,stride,blank] of [[height,1,0],[water,1,80],[road,1,80],[pad,1,80
 }
 for(const [key,c] of [...chunks]){
  chunks.delete(key);
- if(c.layer!=='always'||inherited(c.z-offset)<.01||abs(c.z-offset)>101)continue;
+ if(c.layer!=='always'||inherited(c.z-offset+(offset<0?6:-6))<.01||abs(c.z-offset)>102)continue;
+ const forest=c.trees;
+ let used=0;
+ for(let j=0;j<forest.length;j+=8){
+   const z=forest[j+2]-offset;
+   if(abs(z)>=95.6||inherited(z)<.5)continue;
+   for(let a=0;a<8;a++)forest[used++]=forest[j+a]
+ }
+ forest.length=used;
  c.z-=offset;
  for(let v of [c.trees,c.v])for(let j=2;j<v.length;j+=8)v[j]-=offset;
  chunks.set('border:'+key,c)
@@ -1232,6 +1381,7 @@ for(let j=0;j<H;j++){
    maps[m+3]=0
  }
 }
+natural.set(height);
 for(const r of roads)benchRoad(r);
 for(const patch of edition.plots)cultivate(...patch);
 layer='always';
@@ -1249,9 +1399,13 @@ function farmstead(x,z,a=0,r=.38,raised=false){
 function hamlet(x,z,number,raised=false){
  let count=0;
  for(let i=0;i<70&&count<number;i++){
-   const a=2.4*i,d=.55*sqrt(i),u=x+d*sin(a),v=z+d*cos(a),k=at(u,v);
+   const a=2.4*i+n(.9*x,.67*z)*.6,d=.59*sqrt(i);
+   const u=x+d*sin(a),v=z+d*cos(a)*.76,k=at(u,v);
    if(water[k]<.54||road[k]<.24||abs(height[k+1]-height[k-1])+abs(height[k+W]-height[k-W])>.174)continue;
-   farmstead(u,v,range(-.18,.29),range(.3,.49),raised&&i%3!==0);
+   const dir=atan2(road[k-W]-road[k+W],road[k-1]-road[k+1]);
+   const r=range(.3,.49);
+   if(ground(u,v)-min(ground(u+r*.48,v),ground(u-r*.48,v),ground(u,v+r*.48),ground(u,v-r*.48))>.14)continue;
+   farmstead(u,v,dir-PI/2+range(-.18,.19),r,raised&&i%3!==0);
    area(u,v,.47,.43,k=>{pad[k]=0;fields[k*4+3]=0});
    if(count%4===0)figure(u+.285,v,hemp,.68,undefined,true);
    count++
@@ -1278,7 +1432,7 @@ function stoneAt(x,z,r,h,d,a,c){
 edition.life();
 for(let j=0;j<edition.scatter;j++){
  const x=range(-126,126),z=range(-95,95),i=at(x,z),y=height[i];
- if(water[i]<.14||pad[i]<.12||road[i]<.124||fields[i*4+3]>65||y>7.7)continue;
+ if(inherited(z)>=.5||water[i]<.14||pad[i]<.12||road[i]<.124||fields[i*4+3]>65||y>7.7)continue;
  const slope=abs(height[i+1]-height[i-1])+abs(height[i+W]-height[i-W]);
  if(slope>.57)continue;
  const density=edition.forest(x,z,y,i),stand=.21+n(.41*x,z*.44)+.55*n(x*.14,z*.13);
@@ -1347,13 +1501,14 @@ function detailTile(i,j){
    const a=x+range(-.038,.038),d=z+range(-.036,.036),y=ground(a,d);
    const w=cut?.022:range(.017,.031),h=heightScale*range(.77,1.22)*(cut?.038:wet?.089:.112);
    const color=!cropped?0xa6994f:cut?0xb4873e:green?0x98933b:wet?0xb7af51:0xd5aa47;
-   if(!cut&&cropped){
-     quad([a-w*.42,y-.018,d],[a-w*.3,y+h*1.2,d-w],[a+w*.15,y+h*1.22,d-w],[a+w*.21,y-.017,d],green?0xc7b34c:0xf3c66a,7)
-   }
-   for(let s of [-1,1]){
-     let p=w*s,q=w*.74;
-     quad([a-p*.5,y-.026,d-q*.5],[a-p*1.34,y+h,d-q],[a-p*.61,y+h*.92,d-q*.52],[a+p*.32,y-.021,d+q*.5],color,7);
-     quad([a-p*.35,y-.022,d],[a+p*.63,y+h*.83,d+q],[a+p*1.24,y+h*.77,d+q*1.21],[a+p*.5,y-.015,d],green?0x726e2e:0xae893c,7)
+   // A common tillering base, offset culms and heavy, turned grain heads.
+   const bend=.018*n(6*a,5*d),phase=rand()*PI;
+   for(let k=0;k<3;k++){
+     let dx=w*cos(phase+k*2.1),dz=w*sin(phase+k*2.1);
+     const top=y+h*(1-k*.124),u=a+dx+bend,v=d+dz;
+     quad([a+dx*.55-w*.26,y-.019,d+dz*.3],[u-w*.24,top,v],[u+w*.18,top,v+w*.2],[a+dx*.55+w*.28,y-.019,d+dz*.3],k===1&&!cut?0x918235:color,7);
+     if(!cut&&cropped&&k!==2)
+       quad([u-.007,top-.017,v],[u+.011,top+.024,v-.006],[u+.021,top+.021,v+.004],[u+.005,top-.013,v+.009],green?0xada344:0xf8ce76,7)
    }
  }
  seed=old;batch=null;
@@ -1422,6 +1577,7 @@ void main(){
     col=mod(floor(extra.x/vec3(65536.,256.,1.)),256.)/255.;
     info.x=extra.y;
     if(extra.y>6.5){
+      if(extra.y<7.5)P.x+=.009*sin(clock*2.5+P.x*4.1+P.z*2.6);
       float fade=smoothstep(4.,8.,distance(P,eye));
       P.y-=.31*fade+(season>2.5?.085:0.);
       if(season<1.5)col*=vec3(.68,1.06,.71);
@@ -1550,11 +1706,14 @@ land:`
   if(season>2.5)grass=mix(vec3(.566,.489,.382),vec3(.305,.351,.306),greenness);
   grass=mix(grass,vec3(.726,.49,.307),dry*.78);
   grass=mix(grass,vec3(.223,.286,.147),.72*(1.-m.r));
-  float wind=sin(P.x*6.+P.z*16.+4.*a.g+2.2*sin(P.x*1.8));
-  grass=mix(grass,vec3(.804,.668,.425)+.069*wind*(1.-smoothstep(6.,21.,distance(eye,P))),smoothstep(.54,.99,dry));
+  float wind=.52*sin(P.x*5.7+P.z*15.+3.*a.g+1.58*sin(P.x*1.61+P.z*.63))+.48*(b.r-.5);
+  float sands=smoothstep(.61,.96,dry);
+  float slabs=smoothstep(.43,.73,b.g+.25*(a.r-.48));
+  grass=mix(grass,vec3(.804,.668,.425)+.054*wind*(1.-smoothstep(6.,21.,distance(eye,P))),smoothstep(.54,.99,dry));
   float gravel=(1.-smoothstep(-75.,-47.,P.z))*(1.-smoothstep(-7.,33.,P.x));
-  grass=mix(grass,vec3(.452,.388,.344)+.22*(a.r-.38)+.185*(b.g-.5),gravel*.93);
+  grass=mix(grass,vec3(.452,.388,.344)+.22*(a.r-.38)+.185*(b.g-.5),gravel*(.67+.24*slabs));
   if(season<2.5)grass=mix(grass,vec3(.57,.561,.282)+.17*(a.r-.4),.39*(1.-smoothstep(-55.,-38.,P.z))*(1.-gravel)*(1.-dry));
+  grass=mix(grass,vec3(.847,.701,.467)+.113*(a.r-.54)+.03*wind,sands*(1.-gravel));
   float rock=1.-smoothstep(.38,.85,N.y+mottled*.5-.018*P.y);
   vec2 cliff=vec2(P.x*.89+P.z*.657,P.y*.415+P.z*.065);
   vec4 stone=texture(noiseTex,cliff*.54+a.r*.009);
@@ -2123,7 +2282,9 @@ function drawWater(){
   for(let r of wetRanges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_INT,r.start*4);
   gl.depthMask(true)
 }
-for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
+// Keep the shared DEM. Rebuild evicted vertex buffers from it on demand.
+const residency={tiles:0,loads:0,evicted:0,frame:0};
+function reliefTile(x,z){
   const v=new Float32Array(6*(side+1)**2);
   let k=0,low=30,high=-10;
   for(let j=0;j<=side;j++)for(let i=0;i<=side;i++){
@@ -2134,8 +2295,30 @@ for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
     v[k++]=nx*len;v[k++]=len;v[k++]=nz*len;
     low=min(low,h);high=max(high,h);
   }
-  if(high<-.1)continue;
-  land.push({x:x+4,z:z+4,high,low,mesh:mesh(v,tileIndices,false,true)});
+  return {x:x+4,z:z+4,high,low,data:v}
+}
+for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
+  const tile=reliefTile(x,z);
+  if(tile.high<-.1)continue;
+  land.push(tile)
+}
+function mountTile(c){
+  if(c.mesh)return;
+  const v=c.data||reliefTile(c.x-4,c.z-4).data;
+  c.mesh=mesh(v,tileIndices,false,true);
+  c.data=null;residency.tiles++;residency.loads++
+}
+function retireTiles(){
+  // The cached sun depth map survives eviction. Rebuild on date or snow changes.
+  let budget=3;
+  for(const c of land){
+    if(c.ext)continue;
+    let d=(eye[0]-c.x)**2+(eye[2]-c.z)**2;
+    if(!c.mesh&&budget&&d<24**2){mountTile(c);budget--}
+    if(!c.mesh||d<64**2||residency.frame-(c.seen??-9)<6)continue;
+    gl.deleteVertexArray(c.mesh.vao);gl.deleteBuffer(c.mesh.vertex);
+    c.mesh=null;residency.tiles--;residency.evicted++
+  }
 }
 // Lower density ridgelines continue across the horizon outside the playable area.
 for(let z=-144;z<144;z+=16)for(let x=-176;x<176;x+=16){
@@ -2256,6 +2439,8 @@ function scene(mirror){
       d<49?1:d<88?2:d<125?3:4;
     if(software&&movingView&&!shadow&&!reflecting&&d>18)step=max(step,d>36?4:2);
     let level=levels[step];
+    mountTile(c);
+    if(!shadow)c.seen=residency.frame;
     gl.bindVertexArray(c.mesh.vao);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,level.buffer);
     gl.drawElements(gl.TRIANGLES,level.count,gl.UNSIGNED_INT,0);
@@ -2353,6 +2538,7 @@ function frameCache(key,save){
 }
 let previous='',cut=true;
 function render(){
+  residency.frame++;
   let state=[chapter,phase,hideFort,hideArmy,season===3].join(',');
   if(state!==previous){dirtyShadow=true;previous=state}
 
@@ -2378,7 +2564,7 @@ function render(){
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(-1);
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER,low?motionTarget.fbo:null);gl.viewport(0,0,viewWidth,viewHeight);
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);retireTiles();
   drawWater();
   if(low){
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);

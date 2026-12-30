@@ -11,7 +11,15 @@ for(const [buf,stride,blank] of [[height,1,0],[water,1,80],[road,1,80],[pad,1,80
 }
 for(const [key,c] of [...chunks]){
  chunks.delete(key);
- if(c.layer!=='always'||inherited(c.z-offset)<.01||abs(c.z-offset)>101)continue;
+ if(c.layer!=='always'||inherited(c.z-offset+(offset<0?6:-6))<.01||abs(c.z-offset)>102)continue;
+ const forest=c.trees;
+ let used=0;
+ for(let j=0;j<forest.length;j+=8){
+   const z=forest[j+2]-offset;
+   if(abs(z)>=95.6||inherited(z)<.5)continue;
+   for(let a=0;a<8;a++)forest[used++]=forest[j+a]
+ }
+ forest.length=used;
  c.z-=offset;
  for(let v of [c.trees,c.v])for(let j=2;j<v.length;j+=8)v[j]-=offset;
  chunks.set('border:'+key,c)
@@ -42,6 +50,7 @@ for(let j=0;j<H;j++){
    maps[m+3]=0
  }
 }
+natural.set(height);
 for(const r of roads)benchRoad(r);
 for(const patch of edition.plots)cultivate(...patch);
 layer='always';
@@ -59,9 +68,13 @@ function farmstead(x,z,a=0,r=.38,raised=false){
 function hamlet(x,z,number,raised=false){
  let count=0;
  for(let i=0;i<70&&count<number;i++){
-   const a=2.4*i,d=.55*sqrt(i),u=x+d*sin(a),v=z+d*cos(a),k=at(u,v);
+   const a=2.4*i+n(.9*x,.67*z)*.6,d=.59*sqrt(i);
+   const u=x+d*sin(a),v=z+d*cos(a)*.76,k=at(u,v);
    if(water[k]<.54||road[k]<.24||abs(height[k+1]-height[k-1])+abs(height[k+W]-height[k-W])>.174)continue;
-   farmstead(u,v,range(-.18,.29),range(.3,.49),raised&&i%3!==0);
+   const dir=atan2(road[k-W]-road[k+W],road[k-1]-road[k+1]);
+   const r=range(.3,.49);
+   if(ground(u,v)-min(ground(u+r*.48,v),ground(u-r*.48,v),ground(u,v+r*.48),ground(u,v-r*.48))>.14)continue;
+   farmstead(u,v,dir-PI/2+range(-.18,.19),r,raised&&i%3!==0);
    area(u,v,.47,.43,k=>{pad[k]=0;fields[k*4+3]=0});
    if(count%4===0)figure(u+.285,v,hemp,.68,undefined,true);
    count++
@@ -88,7 +101,7 @@ function stoneAt(x,z,r,h,d,a,c){
 edition.life();
 for(let j=0;j<edition.scatter;j++){
  const x=range(-126,126),z=range(-95,95),i=at(x,z),y=height[i];
- if(water[i]<.14||pad[i]<.12||road[i]<.124||fields[i*4+3]>65||y>7.7)continue;
+ if(inherited(z)>=.5||water[i]<.14||pad[i]<.12||road[i]<.124||fields[i*4+3]>65||y>7.7)continue;
  const slope=abs(height[i+1]-height[i-1])+abs(height[i+W]-height[i-W]);
  if(slope>.57)continue;
  const density=edition.forest(x,z,y,i),stand=.21+n(.41*x,z*.44)+.55*n(x*.14,z*.13);
