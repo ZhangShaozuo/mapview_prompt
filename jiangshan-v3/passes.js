@@ -1,30 +1,47 @@
 'use strict';
 // Controls are offsets from a travelled path, not unconnected ornamental gates.
+const passChecks=[];
 function saddle(route,x,z,angle,left,right,style,scale){
  const path=roads.find(v=>v.name===route).path;
  [x,z]=path.reduce((p,q)=>hypot(q[0]-x,q[1]-z)<hypot(p[0]-x,p[1]-z)?q:p);
  const atWall=(u,v=0)=>[x+u*cos(angle)-v*sin(angle),z+u*sin(angle)+v*cos(angle)];
  const tall=style==='earth',timber=style==='pale',h=scale*.48;
+ const floorY=ground(x,z);
+ layer='pass';
  for(const sign of [-1,1]){
-   const reach=sign<0?left:right;
-   for(let d=.203;d<reach;d+=.106){
-     const [a,b]=atWall(sign*(d+.052),.09*max(0,d-.72));
-     if(sample(water,a,b)<-.05)break;
-     base(a,ground(a,b),b,angle);
-     if(timber||d>1.12&&!tall){
-       for(const u of [-.027,.027])box(u,-.19,0,.049,.19+h*range(.74,.94),.07,wood,6);
-       box(0,.157,.048,.119,.04,.039,ochre,6)
-     }else{
-       box(0,-.31,0,.114,h+.25,.207,tall?0xb28a5b:stone,3);
-       box(0,h-.064,-.067,.074,.094,.066,0x966d48,3);
-       box(0,h*.48,-.104,.109,.016,.012,wood);
-     }
+   const reach=sign<0?left:right,run=[];
+   // Hook back across the plateau to the rim instead of ending on its crown.
+   const toe=d=>atWall(sign*d,.08*max(0,d-.66)+(tall&&sign>0?.68*max(0,d-2.3):0));
+   const limit=tall&&sign>0?5.5:reach;
+   for(let d=.193;d<=limit;d+=.064){
+     const [a,b]=toe(d),y=ground(a,b);
+     if(sample(water,a,b)<-.052)break;
+     const cliff=y-floorY>h*.9&&y-ground(...toe(d-.128))>.115;
+     if(cliff&&run.length)break;
+     run.push([a,b,y]);
+     if(tall&&d>2.8&&y<floorY-.81)break
    }
-   const [a,b]=atWall(sign*.214);
-   base(a,ground(a,b),b,angle);
-   for(const k of [-1,1])box(0,-.12,k*.108,.044,.67,.045,wood,6);
+   if(run.length>1){
+     const color=tall?0xab8559:timber?0x795339:0x91816d;
+     revet(run,timber?.073:.129,timber?.114:h,color);
+     for(let j=1;j<run.length;j++){
+       let [a,b,y]=run[j],[u,v,g]=run[j-1];
+       const tilt=atan2(b-v,a-u);
+       base(a,0,b,tilt);
+       if(timber){
+         box(0,y-.08,0,.056,h+.08+.017*sin(j),.081,wood,6);
+         limb([-.072,g+.23,.049],[.008,y+.23,.049],.018,.018,ochre,6)
+       }else if(j%3!==0)box(0,y+h-.041,-.043,.069,.134,.065,color,3)
+     }
+     passChecks.push({route,sign,run})
+   }
+   for(const k of [-1,1]){
+     const [u,v]=atWall(sign*.214,k*.108),bottom=ground(u,v)-.115;
+     base(u,bottom,v,angle);
+     box(0,0,0,.05,floorY+.501-bottom,.054,wood,6)
+   }
  }
- base(x,ground(x,z),z,angle);
+ base(x,floorY,z,angle);
  box(0,.468,0,.538,.069,.37,wood,6);
  if(!timber){
    for(let u of [-1,1])for(let v of [-1,1])box(.204*u,.53,.117*v,.03,.188,.03,wood);
@@ -37,9 +54,10 @@ function saddle(route,x,z,angle,left,right,style,scale){
    box(0,-.36,0,.409,h+.35,.366,tall?0x9d734a:0x91745a,3);
    house(0,h-.01,0,.389,.355,.199,tall?1:0,timber);
    if(!timber){
-     layer='watch';standard(a+.12,b,route==='金牛'?shu:wei,h+.71);layer='always'
+     layer='watch';standard(a+.12,b,route==='金牛'?shu:wei,h+.71);layer='pass'
    }
  }
+ layer='always'
 }
 saddle('金牛',22,1.13,-1.718,.83,1.54,'stone',1);
 saddle('白水',-7.1,13,.282,2.41,2.4,'pale',.9);
@@ -94,7 +112,7 @@ train('汉中',34,2,1,.42);
 train('白水',2,22,3,.4);
 for(const [u,v] of [[-35.54,70.5],[-41.4,69],[34.5,-2.5],[52,-31],[42,-34.5]]){
  for(let j=0;j<4;j++){
-   let x=u+j*.21,z=v+sin(j)*.28;
+   let x=u+j*.519,z=v+sin(j*3.63)*.57;
    if(fields[at(x,z)*4+3]>94)figure(x,z,j%2?hemp:ochre,.31,undefined,true)
  }
 }
@@ -115,3 +133,23 @@ area(-37,68,6,6,(i,u,v)=>{
  box(.317,.086,0,.052,.043,.212,ochre);
  sluices.push([x,z])
 });
+
+// Drain uphill, retain the outer edge. No wall through a ford or a town.
+for(const {name,path,w} of roads){
+ if(!['金牛','阴平','子午','陈仓','傥骆','陇右','斜谷','白水'].includes(name))continue;
+ for(let j=1;j<path.length;j++){
+   const [x,z]=path[j-1],[u,v]=path[j],a=atan2(v-z,u-x),l=hypot(u-x,v-z);
+   if(sample(water,x,z)<.5||sample(pad,x,z)<.62||l<.045||hypot(x,z-30)<1)continue;
+   const edge=(p,t)=>[p[0]-sin(a)*t,p[1]+cos(a)*t];
+   const side=ground(...edge([x,z],.31))>ground(...edge([x,z],-.31))?1:-1;
+   const rise=ground(u,v)-ground(x,z),y=ground(x,z);
+   if(abs(rise)>.46*l){
+     base(x,y,z,a);
+     for(let k=0;k<2;k++)box(l*(.25+.5*k),rise*(.25+.5*k)-.043,0,.52*l,.064,w*1.69,0x928369,4)
+   }
+   if(abs(y-sample(natural,x,z))<.158||ground(...edge([x,z],-side*.36))>y-.11)continue;
+   revet([[...edge([x,z],-side*(w+.041)),y],[...edge([u,v],-side*(w+.041)),y+rise]],.044,.023,0x817260,4);
+   base(x,y,z,a);
+   limb([0,.009,side*(w+.01)],[l,rise+.009,side*(w+.01)],.015,.014,0x594935,4)
+ }
+}

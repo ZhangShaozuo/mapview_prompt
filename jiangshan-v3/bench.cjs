@@ -23,8 +23,9 @@ const classic=zone==='three';
    paused=false;return 1000*count/(end-start)
  });
  Object.assign(data,{version:browser.version(),cpu:require('os').cpus()[0].model,errors,runs:[]});console.log(data);
- for(let name of (classic?['剑阁横拖','栈道俯仰','成都缩放','密田低飞','跨区往返']:Object.keys(book.tests))){
-   const track=classic?null:book.tests[name];
+ const extra={three:['堰口分流',[[-47,54,5,.42,.54,.4],[-42,59,5,1.53,.48,.6]]],north:['河套城渡',[[-23,-16,6,.5,.49,.5],[-18,-18,5,-.68,.5,.47]]],south:['郡县湖滨',[[-34,71,6,.7,.45,3.78],[-37,68,8,1.52,.58,3.9]]]}[zone];
+ for(let name of [...(classic?['剑阁横拖','栈道俯仰','成都缩放','密田低飞','跨区往返']:Object.keys(book.tests)),extra[0]]){
+   const track=name===extra[0]?extra[1]:classic?null:book.tests[name];
    await page.evaluate(async ({n,track})=>{
     if(track)setView(track[0]);else if(n>=3)setView([-35.5,70.5,n===3?2.7:9,0,.45,.55]);else{
     if(n===0)select(2,1);if(n===1)select(0,2);if(n===2)select(2,12)}
@@ -38,7 +39,7 @@ const classic=zone==='three';
    let row=await page.evaluate(async({name,route,duration,track})=>{
      const raf=()=>new Promise(r=>requestAnimationFrame(r)),mem=()=>performance.memory.usedJSHeapSize/1048576;
      let pointerId=[...pointers.keys()][0],times=[],peak=mem(),dims,initial=mem(),actual=0;
-     let lo=Infinity,hi=0;
+     let lo=Infinity,hi=0,firstFrame;
      let start=await raf(),last=start;
      while(last-start<duration*1000){
        let t=(last-start)/1000,u=sin(t*PI/3);
@@ -52,13 +53,13 @@ const classic=zone==='three';
         let next=8.3*exp(-u*.69);
         canvas.onwheel({clientX:948,clientY:554,deltaY:Math.log(next/goal[2])/.00129,deltaMode:0,preventDefault(){}})
        }
-       let ms=await raf();times.push(ms-last);last=ms;peak=max(peak,mem());
+       let ms=await raf();firstFrame??=ms-last;times.push(ms-last);last=ms;peak=max(peak,mem());
        if(movingView){dims=typeof viewWidth==='undefined'?[canvas.width,canvas.height]:[viewWidth,viewHeight];actual++}
        const value=track||route>=3?cam[0]+cam[2]+cam[3]+cam[1]:route===0?cam[0]:route===1?cam[4]*180/PI:cam[2];
        lo=min(lo,value);hi=max(hi,value)
      }
      let ended=performance.now();times.sort((a,b)=>a-b);
-     return {name,initial,peak,dims,actual,lo,hi,seconds:(last-start)/1000,frames:times.length,
+     return {name,firstFrame,residency:{...residency},initial,peak,dims,actual,lo,hi,seconds:(last-start)/1000,frames:times.length,
       fps:times.length*1000/(last-start),p95:times[ceil(.95*times.length)-1],over100:times.filter(x=>x>100).length,
       worst:times.at(-1),ended}
    },{name,route,duration,track});

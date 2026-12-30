@@ -1,9 +1,9 @@
 // Read current finished pages without using the development index.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const out='evidence/retest/';
+const out='evidence/v35/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
- const browser=await chromium.launch({channel:'chrome'});
+ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
  try{
  const audit={};
  for(const key of ['three','north','south']){
@@ -13,6 +13,7 @@ fs.mkdirSync(out,{recursive:true});
   p.on('request',r=>{if(!/^(data|file):/.test(r.url()))errors.push(r.url())});
   p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>window.requestAnimationFrame=()=>0);
+  p.setDefaultTimeout(180000);
   await p.goto(require('node:url').pathToFileURL(file).href);
   const result=await p.evaluate(key=>{
     const views=[],errors=[],names=atlas.points.map(p=>p.name);

@@ -1,3 +1,6 @@
+## V3.5 因地制宜
+
+[三道实测](evidence/v35/three/RESULTS.md)。按各图验收册运行，先用 node audit.cjs 检查主图几何，再按图打包。扩展图还要运行 node joins.cjs north 或 node joins.cjs south。三图完成后运行 node offline.cjs three north south 与 node recheck.cjs。新记录在 evidence/v35，以下保留旧版基准。
 ## 三份成品复测与南中独立验收
 
 [同机复测](evidence/retest/README.md) · [三图别名、四季、战事和地形检查](evidence/retest/checks.json) · [南中五段实测](evidence/south/README.md)

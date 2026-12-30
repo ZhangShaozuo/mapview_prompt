@@ -1,3 +1,7 @@
+# V3.5 三道 · 从金牛道到岷江
+
+[单文件](江山行-三道.html) · [实景、考据与复验](evidence/v35/three/README.md) · [改前改后](evidence/v35/three/RESULTS.md)
+
 # V3.4 南中 · 泸水千山
 
 [单文件](江山行-南中.html) · [实景与实测](evidence/south/README.md) · [建兴三年五月](evidence/south/crossing.jpg) · [接边表](evidence/south/JOINS.md)

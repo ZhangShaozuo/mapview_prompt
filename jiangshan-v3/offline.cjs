@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('node:path');
 (async()=>{
- const b=await chromium.launch({channel:'chrome'});
+ const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
  try{
  for(const zone of process.argv.slice(2)){
    const book=require('./'+zone+'.cjs'),folder=fs.mkdtempSync(path.join(os.tmpdir(),'jsxtest-'));
@@ -11,8 +11,10 @@ const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('no
    const errors=[],p=await b.newPage({viewport:{width:1280,height:720},offline:true});
    p.on('pageerror',e=>errors.push(e.message));
    p.on('request',r=>{if(!/^(file|data):/.test(r.url()))errors.push(r.url())});
+   p.setDefaultTimeout(180000);
    const wait=()=>p.waitForFunction('!first&&!movingView&&!invalid&&!anchor&&!document.getElementById("poster")');
-   await p.goto(pathToFileURL(target).href,{timeout:150000});await wait();
+   p.setDefaultTimeout(180000);
+  await p.goto(pathToFileURL(target).href,{timeout:150000});await wait();
    const report=await p.evaluate(()=>{
      const start=[chapter,current,season,dusk],trip=[],labels=atlas.points.map(s=>s.name);
      const pose=()=>({chapter,current,clear:clearance(eye),labels:atlas.boxes.map(b=>b.s.name),error:gl.getError()});
@@ -52,7 +54,7 @@ const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('no
    assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>gl.getError()),0);
    await p.close();fs.unlinkSync(target);fs.rmdirSync(folder);
    console.log(zone,report.trip.length,report.trip.filter(s=>s.clear<=0));
-   fs.writeFileSync('evidence/'+zone+'/offline.json',JSON.stringify(report,null,1))
+   fs.writeFileSync('evidence/v35/'+zone+'/offline.json',JSON.stringify(report,null,1))
  }
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

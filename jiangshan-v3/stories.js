@@ -3,11 +3,12 @@
 let chapter=0,phase=0,hideFort=false,hideArmy=false;
 function active(tag){
   if(tag==='always')return true;
+  if(tag==='pass')return !hideFort;
   if(tag==='gate')return !hideFort&&chapter!==1;
   if(tag==='barrier')return !hideFort&&chapter===2;
   if(tag==='span')return chapter!==0||!phase;
   if(hideArmy)return false;
-  if(tag==='watch')return true;
+  if(tag==='watch')return !hideFort;
   return tag===[234,228,263][chapter]+''||tag===chapter+'.'+phase;
 }
 const ochre=0xb08851,iron=0x34383a,hemp=0xc1aa76,coal=0x32291f,shu=0x983c29,wei=0x3d5466;
@@ -127,6 +128,27 @@ function block(x,y,z,r,h,d,a,c,lean=0){
   }
   for(let i=2;i<8;i++)quad(prev[0],prev[i],prev[i-1],prev[i-1],c,4);
 }
+// Closed trapezoidal strip. Heights are absolute. Both outside edges and
+// the middle bear on the terrain, even where the section crosses a gully.
+function revet(path,width,h,color,kind=3){
+ let last;
+ for(let i=0;i<path.length;i++){
+   const [x,z]=path[i],p=path[max(0,i-1)],q=path[min(path.length-1,i+1)];
+   const a=atan2(q[1]-p[1],q[0]-p[0]),cx=-sin(a)*width,cz=cos(a)*width;
+   const top=(path[i][2]??ground(x,z))+h;
+   const foot=min(ground(x,z),ground(x+cx,z+cz),ground(x-cx,z-cz))-.09;
+   const next=[[x-cx,foot,z-cz],[x-.65*cx,top,z-.65*cz],[x+.65*cx,top,z+.65*cz],[x+cx,foot,z+cz]];
+   base(x,0,z);
+   const local=([u,y,v])=>[u-x,y,v-z],r=next.map(local);
+   if(!last)quad(...r.slice().reverse(),color,kind);
+   else{
+     const l=last.map(local);
+     for(let j=0;j<3;j++)quad(l[j],l[j+1],r[j+1],r[j],color,kind)
+   }
+   if(i===path.length-1)quad(...r,color,kind);
+   last=next
+ }
+}
 const granite=[0x82776b,0x95826a,0x6f6d62,0x8a7d68];
 for(let j=0;j<24;j++){
   let z=-5.86-j*.24,x=bend(z)+1.435;
@@ -135,14 +157,24 @@ for(let j=0;j<24;j++){
   let u=bend(z)-1.03;
   block(u,head(u,z)-.18,z,range(.17,.37),range(.35,1.06),.34,.14,pick(granite));
 }
-for(let s of [-1,1])for(let j=0;j<21;j++){
-  let x=s*(1.31+j*.52),z=30-.395*x+.15;
-  let h=3.18+1.05*n(x*.4,2)+range(-.32,.29);
-  for(let k=0;k<3;k++)block(x,.03+k*h*.31,z-.09*k,j?.52:.425,h*.47,.736,-.36,pick(granite),-.055);
-  for(let k=0;k<4;k++){
-    let u=x+range(-.41,.41),v=z-range(.78,1.88);
-    if(sample(grade,u,v)>.32)block(u,ground(u,v)-.039,v,.19,range(.14,.47),.18,.36,pick(granite));
-  }
+// Tilted strata, continuous across joints. Keep the throat clear.
+for(const s of [-1,1]){
+ let prev;
+ for(let j=0;j<=74;j++){
+   const x=s*(.76+j*.147),z=30-.395*x+.15+.18*n(x*1.7,4);
+   let h=(3.31+1.38*n(x*.49,2)+.47*n(2.6*x,6))*ease(.78,1.65,abs(x));
+   let section=[0,.34,.38,.69,.74,1].map((t,k)=>[x,t*h-.09,z-.44-.17*t+.09*(k%2)+.079*n(x*3.4,k)]);
+   section.push([x,h-.14,z+.45],[x,-.1,z+.48]);
+   base(x,0,z);
+   if(prev){
+     const loc=([u,y,v])=>[u-x,y,v-z];
+     for(let k=0;k<7;k++){
+       let face=[prev[k],prev[k+1],section[k+1],section[k]].map(loc);
+       quad(...(s<0?face.reverse():face),[0x796d60,0x554a40,0x928172,0x716156,0x99877a,0x827766,0x6d6256][k],4)
+     }
+   }
+   prev=section
+ }
 }
 // Old sockets and braces persist after the withdrawal. Only the middle frame is lost.
 const deckY=z=>head(deckX(z),z)+.357+.167*ease(-5,-6.1,z)*ease(-13,-11.74,z);
@@ -227,8 +259,18 @@ base(8.7,ground(8.7,-47.98),-47.98);limb([0,.091,-.081],[0,.091,.08],.096,.096,r
 // The timber barrier is a small part of the rock breach.
 layer='gate';
 for(let s of [-1,1]){
-  stakes(s*.196,30,s*1.106,30,.39);
-  base(s*.193,ground(s*.193,30),30);box(0,-.083,0,.078,.68,.095,wood);
+  const datum=ground(0,30);
+  // End the rails inside the first rock contact, never follow the cliff up.
+  let end=.21;
+  while(end<.63&&ground(s*end,30)<datum+.344)end+=.005;
+  for(let u=.245;u<end-.013;u+=.049){
+    const toe=min(ground(s*u,29.961),ground(s*u,30.039),ground(s*u,30))-.072;
+    base(s*u,toe,30);
+    box(0,0,0,.046,datum+.387+.015*sin(u*72)-toe,.063,wood,6)
+  }
+  base(0,datum,30);
+  for(const y of [.14,.314])box(s*(end+.18)/2,y,.039,end-.164,.04,.032,ochre,6);
+  box(s*.193,-.105,0,.078,.598,.135,wood,6);
 }
 base(0,ground(0,30),30);
 box(0,.452,0,.651,.085,.286,red,6);

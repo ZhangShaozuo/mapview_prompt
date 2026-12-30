@@ -30,7 +30,7 @@ function source(key){
 function build(key){
  const north=key==='north',src=source(key),edition=Function(src+';return edition')();
  const {name,title,year,keys,shader,query}=edition;
- let page=read('index.html').replaceAll('三道',name).replace('V3.3 · 山河形胜','V3.4 · '+title)
+ let page=read('index.html').replaceAll('三道',name).replace('V3.5 · 因地制宜','V3.5 · '+title)
    .replace('234 年',year+' 年').replace('葭萌、石门',query)
    .replace(/Z 褒斜.*?1–4/,'Z '+keys[0]+' · X '+keys[1]+' · C '+keys[2]+'　空格或方向键换镜<br>1–4');
  const cover='evidence/'+key+'/first.jpg';

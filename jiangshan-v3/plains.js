@@ -165,20 +165,29 @@ function basket(x,z,y,a){
   }
 }
 const nose=[[-47.12,53.96],[-46.63,54.48],[-45.53,55.05],[-44.96,55.67],[-44.72,56.32]];
-curve(nose,.383,(a,b)=>{
-  let x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;
-  basket(x,z,max(.067,ground(x,z)+.054),atan2(b[1]-a[1],b[0]-a[0]))
+const levee=[];
+curve(nose,.089,(a,b)=>{
+  if(!levee.length)levee.push([...a,.085]);
+  levee.push([...b,.121+.022*n(b[0]*4,b[1])])
 });
-for(let i=0;i<5;i++){
-  let x=-45.18+i*.133,z=56.46+i*.088;
-  basket(x,z,.014,.52);
+revet(levee,.191,.066,0x8e846a);
+revet(levee,.081,.078,0xc4ab7b);
+for(let j=0;j<3;j++){
+  const [x,z]=levee[12+j*4];
+  basket(x-.106,z+.132,.129,.55)
 }
-for(let i=0;i<4;i++){
-  let x=-46.42+i*.344,z=54.99+i*.261;
-  figure(x,z,hemp,2.35,undefined,i!==1);
-  if(i){
-    base(x-.13,ground(x-.13,z+.084),z+.084,.63);
-    for(let j=0;j<5;j++)limb([-.145,.017+(j%2)*.025,.023*j],[.145,.017+(j%2)*.025,.023*j],.015,.013,j%2?hemp:0x98743a);
+for(let i=0;i<2;i++){
+  const [x,z,y]=levee[13+7*i];
+  figure(x,z,hemp,2.35,y+.078,i===0)
+}
+// Salix edge on the depositional side of the bar, clear of the spill.
+for(let j=0;j<84;j++){
+  let x=range(-46.33,-44.9),z=range(55.36,56.5);
+  if(sample(water,x,z)<.12||ground(x,z)>.24||x-z*1.07> -104.24)continue;
+  if(j%9===0)tree(x,z,range(.19,.39),true);
+  else{
+    base(x,ground(x,z),z,rand()*PI);
+    for(let s of [-1,1])limb([0,-.028,0],[s*.034,range(.073,.155),.02],.014,.003,0x868142,4)
   }
 }
 for(let i=0;i<428;i++){

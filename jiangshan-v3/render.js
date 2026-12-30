@@ -233,7 +233,9 @@ function drawWater(){
   for(let r of wetRanges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_INT,r.start*4);
   gl.depthMask(true)
 }
-for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
+// Keep the shared DEM. Rebuild evicted vertex buffers from it on demand.
+const residency={tiles:0,loads:0,evicted:0,frame:0};
+function reliefTile(x,z){
   const v=new Float32Array(6*(side+1)**2);
   let k=0,low=30,high=-10;
   for(let j=0;j<=side;j++)for(let i=0;i<=side;i++){
@@ -244,8 +246,30 @@ for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
     v[k++]=nx*len;v[k++]=len;v[k++]=nz*len;
     low=min(low,h);high=max(high,h);
   }
-  if(high<-.1)continue;
-  land.push({x:x+4,z:z+4,high,low,mesh:mesh(v,tileIndices,false,true)});
+  return {x:x+4,z:z+4,high,low,data:v}
+}
+for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
+  const tile=reliefTile(x,z);
+  if(tile.high<-.1)continue;
+  land.push(tile)
+}
+function mountTile(c){
+  if(c.mesh)return;
+  const v=c.data||reliefTile(c.x-4,c.z-4).data;
+  c.mesh=mesh(v,tileIndices,false,true);
+  c.data=null;residency.tiles++;residency.loads++
+}
+function retireTiles(){
+  // The cached sun depth map survives eviction. Rebuild on date or snow changes.
+  let budget=3;
+  for(const c of land){
+    if(c.ext)continue;
+    let d=(eye[0]-c.x)**2+(eye[2]-c.z)**2;
+    if(!c.mesh&&budget&&d<24**2){mountTile(c);budget--}
+    if(!c.mesh||d<64**2||residency.frame-(c.seen??-9)<6)continue;
+    gl.deleteVertexArray(c.mesh.vao);gl.deleteBuffer(c.mesh.vertex);
+    c.mesh=null;residency.tiles--;residency.evicted++
+  }
 }
 // Lower density ridgelines continue across the horizon outside the playable area.
 for(let z=-144;z<144;z+=16)for(let x=-176;x<176;x+=16){
@@ -366,6 +390,8 @@ function scene(mirror){
       d<49?1:d<88?2:d<125?3:4;
     if(software&&movingView&&!shadow&&!reflecting&&d>18)step=max(step,d>36?4:2);
     let level=levels[step];
+    mountTile(c);
+    if(!shadow)c.seen=residency.frame;
     gl.bindVertexArray(c.mesh.vao);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,level.buffer);
     gl.drawElements(gl.TRIANGLES,level.count,gl.UNSIGNED_INT,0);
@@ -463,6 +489,7 @@ function frameCache(key,save){
 }
 let previous='',cut=true;
 function render(){
+  residency.frame++;
   let state=[chapter,phase,hideFort,hideArmy,season===3].join(',');
   if(state!==previous){dirtyShadow=true;previous=state}
   if(cut!==(chapter===2&&phase===1)){
@@ -494,7 +521,7 @@ function render(){
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(-1);
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER,low?motionTarget.fbo:null);gl.viewport(0,0,viewWidth,viewHeight);
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);retireTiles();
   drawWater();
   if(low){
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);

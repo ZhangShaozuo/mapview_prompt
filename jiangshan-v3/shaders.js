@@ -29,6 +29,7 @@ void main(){
     col=mod(floor(extra.x/vec3(65536.,256.,1.)),256.)/255.;
     info.x=extra.y;
     if(extra.y>6.5){
+      if(extra.y<7.5)P.x+=.009*sin(clock*2.5+P.x*4.1+P.z*2.6);
       float fade=smoothstep(4.,8.,distance(P,eye));
       P.y-=.31*fade+(season>2.5?.085:0.);
       if(season<1.5)col*=vec3(.68,1.06,.71);

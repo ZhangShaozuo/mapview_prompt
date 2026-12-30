@@ -212,6 +212,26 @@ function city({x,z,r,b,kind,gates}){
   }
   box(0,-.01,0,2*r,.021,.27,0xc6ac80);
   box(0,-.009,0,.27,.023,2*b,0xc6ac80);
+  // Separate grain yards and barracks. Leave the axial supply lane open.
+  if(x===29.2||x===44||x===-12){
+    for(const s of [-1,1]){
+      if(x===44)house(s*.368,0,-.336,.29,.204,.163,0,true);
+      else for(let i=0;i<3;i++)box(s*(.236+i*.116),0,-.326,.092,.132,.218,0xb58747,6);
+      house(s*.376,0,.327,x===29.2?.36:.251,.194,x===-12?.208:.142,1)
+    }
+    return
+  }
+  if(x===45||x===67||x===-10){
+    const west=x===-10;
+    house(-r*.49,0,-b*.51,.4,.217,west?.198:.235,1);
+    for(let i=0;i<3;i++){
+      house(r*(.29+i*.213),0,-b*.58,.142,.239,.145,0,true);
+      box(-r*(.28+i*.226),0,b*.43,.117,.087,.146,0x926939)
+    }
+    if(west)box(.52,0,.47,.45,.047,.34,0xb49362);
+    else house(.425,0,.392,.345,.209,.149,0,true);
+    return
+  }
   if(r<1.55){
     for(let s of [-1,1])for(let t of [-1,1]){
       if(market){
