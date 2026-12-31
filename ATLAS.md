@@ -240,3 +240,7 @@ V3 更新以上三条，另将江由、绵竹与蜀汉汉寿纳入剑阁分镜�
 ## V3.6 · 南中 · 越巂、朱提与滇池
 
 [史地登记](jiangshan-v3/evidence/v36/south/HISTORY.md) · [实景与验收](jiangshan-v3/evidence/v36/south/README.md)
+
+## 独立扩图 · 河洛
+
+[211 年崤函大道、东西两关与故都](jiangshan-v3/evidence/v36/heluo/HISTORY.md) · [潼关、汉水与蒲坂津接边记录](jiangshan-v3/evidence/v36/heluo/JOINS.md)

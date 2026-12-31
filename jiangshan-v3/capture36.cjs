@@ -5,7 +5,11 @@ const [zone='three',job='shots',filter='']=process.argv.slice(2);
 const dir='evidence/v36/'+zone+'/'+(process.env.PHASE?process.env.PHASE+'/':''),book=require('./views36.cjs')(zone);
 fs.mkdirSync(dir,{recursive:true});
 const path=process.env.FILE||'江山行-'+book.name+'.html';
-if(process.env.PHASE==='before'){
+if(process.env.PHASE==='before'&&zone==='heluo'){
+ const copy=require('node:path').join(require('node:os').tmpdir(),'heluo-'+process.pid+'.html');
+ fs.writeFileSync(copy,fs.readFileSync(path,'utf8').replace('edition.life();','/* natural */ height.set(eastTerrain);fields.fill(0);for(let i=0;i<N;i++)maps[i*4+1]=0;'));
+ process.on('exit',()=>fs.unlinkSync(copy));process.env.FILE=copy
+}else if(process.env.PHASE==='before'){
  const {execFileSync}=require('node:child_process');
  const original=execFileSync('git',['-c','safe.directory='+require('node:path').resolve('..').replaceAll('\\','/'),'show','09f44f0:jiangshan-v3/'+path],{maxBuffer:5e6});
  const copy=require('node:path').join(require('node:os').tmpdir(),'jsx35-'+process.pid+'.html');

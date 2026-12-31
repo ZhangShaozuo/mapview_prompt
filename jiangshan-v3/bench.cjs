@@ -23,8 +23,8 @@ const classic=zone==='three';
    paused=false;return 1000*count/(end-start)
  });
  Object.assign(data,{version:browser.version(),cpu:require('os').cpus()[0].model,errors,runs:[]});console.log(data);
- const extra={three:['堰口分流',[[-47,54,5,.42,.54,.4],[-42,59,5,1.53,.48,.6]]],north:['河套城渡',[[-23,-16,6,.5,.49,.5],[-18,-18,5,-.68,.5,.47]]],south:['郡县湖滨',[[-34,71,6,.7,.45,3.78],[-37,68,8,1.52,.58,3.9]]]}[zone];
- const heavy={three:['南郑门市',[[34.83,2,2.31,-1.42,.32,.587],[38.1,2,3.7,-1.26,.65,.512]]],north:['鸡鹿塞旧道',[[-55,-28.7,3,.2,.51,1],[-54.7,-32,3,-.31,.46,1]]],south:['味县桥市',[[.24,54.3,3.5,.6,.51,3.96],[2.4,54.8,4,-.3,.48,3.98]]]}[zone];
+ const extra={heluo:book.extra,three:['堰口分流',[[-47,54,5,.42,.54,.4],[-42,59,5,1.53,.48,.6]]],north:['河套城渡',[[-23,-16,6,.5,.49,.5],[-18,-18,5,-.68,.5,.47]]],south:['郡县湖滨',[[-34,71,6,.7,.45,3.78],[-37,68,8,1.52,.58,3.9]]]}[zone];
+ const heavy={heluo:book.heavy,three:['南郑门市',[[34.83,2,2.31,-1.42,.32,.587],[38.1,2,3.7,-1.26,.65,.512]]],north:['鸡鹿塞旧道',[[-55,-28.7,3,.2,.51,1],[-54.7,-32,3,-.31,.46,1]]],south:['味县桥市',[[.24,54.3,3.5,.6,.51,3.96],[2.4,54.8,4,-.3,.48,3.98]]]}[zone];
  for(let name of [...(classic?['剑阁横拖','栈道俯仰','成都缩放','密田低飞','跨区往返']:Object.keys(book.tests)),extra[0],heavy[0]]){
    const track=name===heavy[0]?heavy[1]:name===extra[0]?extra[1]:classic?null:book.tests[name];
    await page.evaluate(async ({n,track})=>{

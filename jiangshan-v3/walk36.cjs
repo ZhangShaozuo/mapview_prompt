@@ -12,7 +12,7 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36
  const wait=()=>p.waitForFunction('!first&&!movingView&&!anchor&&!invalid&&!document.getElementById("poster")');
  await wait();
  const log={navigation:[],queries:[],errors};
- const poses={three:[[35.7,2,1.49,-1.571,.085,.354],[37,2,14,.1,.85,.4],[-7,13,6,.31,.49,.6],[103,-27.75,8,1.58,.74,3.2]],
+ const poses={heluo:book.poses,three:[[35.7,2,1.49,-1.571,.085,.354],[37,2,14,.1,.85,.4],[-7,13,6,.31,.49,.6],[103,-27.75,8,1.58,.74,3.2]],
  north:[[-54.98,-30,1.82,0,.19,null],[-55,-30,8,.15,.58,1],[-21,-17,9,.22,.54,.6],[59,-13,7,.2,.54,.6]],
  south:[[-47,25,4,2,.49,.6],[-5.74,11.95,7,.26,.81,null],[2,54,6,.22,.48,4],[-34,71,7,1,.4,3.77]]}[zone];
  async function pose(v){
@@ -38,7 +38,7 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36
   });
   log.navigation.push({name,...s})
  };
- const queries={three:['蒲坂津','汉城','乐城','南郑','都江堰','街亭'],north:['鸡鹿塞','高阙','五原','九原'],south:['五月渡泸','泸水','朱提','味县','滇池']}[zone];
+ const queries={heluo:book.queries,three:['蒲坂津','汉城','乐城','南郑','都江堰','街亭'],north:['鸡鹿塞','高阙','五原','九原'],south:['五月渡泸','泸水','朱提','味县','滇池']}[zone];
  for(const q of queries){
   await p.keyboard.press('Slash');await p.fill('#query',q);
   const buttons=await p.locator('#results button').allTextContents();

@@ -1,3 +1,7 @@
+## 独立扩图 · 河洛（211）
+
+[单文件](江山行-河洛.html) · [浏览器复测](evidence/v36/heluo/README.md) · [史地与接边](evidence/v36/heluo/HISTORY.md)。构建用 `node pack.cjs heluo`，地形验证用 `node east-check.cjs`。
+
 ## V3.6 整版复验
 
 先完成[三份独立复测](evidence/v36/README.md)，然后运行 `node offline.cjs three north south`、`node recheck.cjs` 与 `node release36.cjs`。最后一项比对成品 SHA-256、离线记录、各图对照册和相对链接。

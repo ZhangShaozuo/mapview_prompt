@@ -8,6 +8,12 @@
 | [北疆 · 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) | V3.6，188 年河套 | 高阙、九原、沙泽、牧地 | [城郭山河 · 实景和实测](jiangshan-v3/evidence/v36/north/README.md) |
 | [南中 · 泸水千山](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-南中.html) | V3.6，225 年泸水 | 五月渡泸、安上、滇池、味县 | [城郭山河 · 实景和实测](jiangshan-v3/evidence/v36/south/README.md) |
 
+## 独立扩图
+
+[河洛 · 崤函故都](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-河洛.html)　建安十六年（211），由潼关沿崤函道东至洛阳。[实景、两段路线与性能](jiangshan-v3/evidence/v36/heluo/README.md) · [史地与接边](jiangshan-v3/evidence/v36/heluo/HISTORY.md)
+
+![汉函谷关](jiangshan-v3/evidence/v36/heluo/hang.jpg)
+
 左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**G** 切换界面，**Home** 看总览，**F3** 查看与导出性能。Z、X、C 切换各图的三组行程，空格换镜，1–4 换季，F 切换昼暮。
 
 [操作与构建](jiangshan-v3/README.md) · [地图接点](jiangshan-v3/LINKS.md) · [考据与争议](ATLAS.md) · [V3.6 三图验收](jiangshan-v3/evidence/v36/README.md) · [V3.5 三图验收](jiangshan-v3/evidence/v35/README.md) · [旧版性能基准](jiangshan-v3/evidence/retest/README.md)

@@ -8,7 +8,7 @@ assert(audit.views.every(a=>!a[2])&&audit.views.length===12);
 assert(offline.trip.every(a=>a.clear>0&&!a.error));
 assert.deepEqual(walk.errors,[]);assert(walk.navigation.every(s=>!s.error&&!s.conflicts.length&&s.clear>0));
 const sheet=read('gallery');
-const links={han:'汉水横穿五城',weir:'从岷江追到成都',walls:'绕行剑阁',jilu:'旧塞道内外',wind:'河套至草场',lu:'越巂渡泸',dian:'味县至滇池',walk:'带字操作与转向'};
+const links={gorge:'弘农过崤山至汉关',capital:'涧水入洛至故都',han:'汉水横穿五城',weir:'从岷江追到成都',walls:'绕行剑阁',jilu:'旧塞道内外',wind:'河套至草场',lu:'越巂渡泸',dian:'味县至滇池',walk:'带字操作与转向'};
 const out=['# '+book.name+' · 城郭山河','',
  '[下载地图](../../../江山行-'+book.name+'.html) · [史地与造型](HISTORY.md) · [复测步骤](../README.md) · [轨迹及视点](../../../views36.cjs)','',
  '## 实景对读','',
@@ -59,4 +59,5 @@ for(const k of ['bench','soft']){
  '截至往返结束，地形现存 '+s.tiles+' 块，累计回收 '+s.evicted+'。主林与模型现存 '+s.scenePages+' 块，累计回收 '+s.sceneDrops+'，顶点与索引有效载荷 '+m(s.sceneBytes)+' MiB，峰值 '+m(s.scenePeak)+' MiB。近景 '+d.cache.tiles+' 块。碰撞细网 '+s.collisionPages+' 页，累计移除 '+s.collisionDrops+' 页，阴影刷新 '+s.sunUpdates+' 次。','')
 }
 out.push('## 限制','','软件路径未达到流畅目标。硬件读数受刷新率与系统调度影响。其余设备、多人关字盲测、小时级稳定性及十三州一体加载待测。遗址界线、尺度及设施细节见本图史料清单。回退本图可从 09f44f0 另存 V3.5 单文件。','');
-fs.writeFileSync(dir+'README.md',out.join('\n'))
+const body=out.join('\n');
+fs.writeFileSync(dir+'README.md',zone==='heluo'?body.replace('[继承带逐格检查](seam.json) · ','').replace('城郭山河','崤函故都').replace('V3.5 与 V3.6','东延地形与成图').replace('回退本图可从 09f44f0 另存 V3.5 单文件。','扩图前版本见 2bc220e。'):body)

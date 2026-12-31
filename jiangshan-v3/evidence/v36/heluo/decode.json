@@ -1,0 +1,20 @@
+{
+ "gorge": {
+  "width": 960,
+  "height": 540,
+  "duration": "20.541667",
+  "nb_read_frames": "493"
+ },
+ "capital": {
+  "width": 960,
+  "height": 540,
+  "duration": "20.541667",
+  "nb_read_frames": "493"
+ },
+ "walk": {
+  "width": 960,
+  "height": 540,
+  "duration": "9.833333",
+  "nb_read_frames": "236"
+ }
+}

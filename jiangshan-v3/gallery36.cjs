@@ -2,7 +2,7 @@
 // Split large selections so individual files are easy to open offline.
 const fs=require('node:fs'),assert=require('node:assert/strict'),zone=process.argv[2];
 const dir='evidence/v36/'+zone+'/',read=k=>JSON.parse(fs.readFileSync(dir+k+'.json'));
-const labels={nz:'南郑',hc:'汉城',lc:'乐城',my:'沔阳',cg:'成固',sg:'上邽',cc:'陈仓',jt:'街亭',hs:'汉寿',jy:'江由',ca:'长安',cd:'成都',qs:'祁山堡',
+const labels={...require('./'+zone+'.cjs').captions,nz:'南郑',hc:'汉城',lc:'乐城',my:'沔阳',cg:'成固',sg:'上邽',cc:'陈仓',jt:'街亭',hs:'汉寿',jy:'江由',ca:'长安',cd:'成都',qs:'祁山堡',
  east:zone==='three'?'南郑东门':'东道',westPier:'沔阳临水',basin:'汉中五城',river:'水陆转运',zi:'子午北坡',weir:'分水',mouth:'引水口',plain:zone==='three'?'成都平原':'草原',farm:'近田',grain:'稻穗',trial:'傥骆道',bao:'褒谷',deck:'木栈',jie:'街亭',sword:'剑阁',chengdu:'成都北路',jian:'剑阁',bai:'白水关',san:'散关',yang:'阳平关',tong:'潼关',jilu:'鸡鹿塞',highPass:'旧塞道俯视',rear:'从塞外回望',zt:'朱提',whole:'北向总览',first:'首景',land:'渡口与田野',pass:'阴山塞道',ford:'北河渡',back:'回望河套',pebble:'砾石',gobi:'戈壁',dune:'沙丘',ripple:'风纹',bend:'河弯',inn:'草沙间歇脚',camp:'帐群',herd:'牧群',grass:'草甸',ruin:'九原旧垣',loess:'黄土塬',cut:'切沟',sand:'沙泽',sky:'远眺',seam:'重叠带',bank:'泸水换载',reverse:'对岸',high:'河谷',down:'下坡',wells:'滇池湖埠',lake:'滇池',town:'味县',shore:'沿湖',qiong:'邛都',hill:'山林',canopy:'林冠',near:'岸边',wood:'林隙',boatyard:'船埠',thick:'密林',trail:'越岭',top:'湖盆山口',silk:'锦里',west:'西道',southward:'犍为',an:'安上',supply:'取水',field:'田畴',may:'五月渡泸',reed:'湿地',cargo:'仓院'};
 const label=k=>{for(let [end,txt] of Object.entries({Back:' · 背面',Foot:' · 贴地',Sky:' · 俯瞰',Side:' · 侧面',Gate:' · 门道'}))if(k.endsWith(end))return labels[k.slice(0,-end.length)]+txt;return labels[k]||k};
 const images=read('shots'),old=read('before/shots');
@@ -29,6 +29,6 @@ function draw(i){pick.selectedIndex=(i+data.length)%data.length;const p=data[pic
 pick.onchange=()=>draw(pick.selectedIndex);el('back').onclick=()=>draw(pick.selectedIndex-1);el('next').onclick=()=>draw(pick.selectedIndex+1);
 for(const [id,v] of [['left',100],['right',0],['half',50],['raw',100]])el(id).onclick=()=>{el('pre').src=data[pick.selectedIndex].frames[id==='raw'?2:0];bar.value=v;show()};
 document.onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowLeft')el('back').click();if(e.key==='ArrowRight')el('next').click()};bar.oninput=show;draw(0)</script></html>`;
- fs.writeFileSync(dir+name,html);linked.push({name,views:set.map(p=>p.title),shifted:set.filter(p=>!p.match).map(p=>p.k)})
+ fs.writeFileSync(dir+name,zone==='heluo'?html.replaceAll('V3.5','地貌').replaceAll('V3.6','河洛'):html);linked.push({name,views:set.map(p=>p.title),shifted:set.filter(p=>!p.match).map(p=>p.k)})
 });
 fs.writeFileSync(dir+'gallery.json',JSON.stringify(linked,null,1));console.table(linked.map(r=>[r.name,r.views.length,r.shifted.join()]))
