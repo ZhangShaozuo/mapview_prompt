@@ -1,0 +1,20 @@
+{
+ "jilu": {
+  "width": 960,
+  "height": 540,
+  "duration": "14.500000",
+  "nb_read_frames": "348"
+ },
+ "wind": {
+  "width": 960,
+  "height": 540,
+  "duration": "16.916667",
+  "nb_read_frames": "406"
+ },
+ "walk": {
+  "width": 960,
+  "height": 540,
+  "duration": "9.583333",
+  "nb_read_frames": "230"
+ }
+}

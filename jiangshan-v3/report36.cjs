@@ -42,7 +42,7 @@ if(zone==='three'){
  '| 阶段 | 增量 |','|---|---:|');
  for(const [k,t] of Object.entries({relief:'地貌重塑',reliefAndPads:'场地与城址',roads:'首次修路',junctions:'交叉道复修',cultivation:'田畴',fan:'岷江扇面',terrace:'渭南台地',approaches:'支路接坡',final:'末次耕整'}))out.push('| '+t+' | '+p.deltas[k].toFixed(5)+' |');
  out.push('')
-}else out.push('[接边测量](JOINS.md) · [地表、树根、水陆及坡度](joins.json)','');
+}else out.push('[继承带逐格检查](seam.json) · [接边测量](JOINS.md) · [地表、树根、水陆及坡度](joins.json)','');
 for(const k of ['bench','soft']){
  const b=read(k);
  assert.equal(b.software,k==='soft');assert(!b.errors.length&&!b.uncapped);assert.equal(b.runs.length,7);

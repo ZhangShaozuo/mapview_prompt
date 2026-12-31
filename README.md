@@ -5,7 +5,7 @@
 | 离线下载 | 年代与首景 | 可检索地点 | 实景与实测 |
 |---|---|---|---|
 | [三道 · 山河形胜](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) | V3.6，234 年褒谷。另含 228、263 年 | 阳平关、街亭、葭萌、潼关 | [城郭山河 · 实景和实测](jiangshan-v3/evidence/v36/three/README.md) |
-| [北疆 · 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) | V3.5，188 年河套 | 高阙、九原、沙泽、牧地 | [因地制宜 · 实景和实测](jiangshan-v3/evidence/v35/north/README.md) |
+| [北疆 · 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) | V3.6，188 年河套 | 高阙、九原、沙泽、牧地 | [城郭山河 · 实景和实测](jiangshan-v3/evidence/v36/north/README.md) |
 | [南中 · 泸水千山](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-南中.html) | V3.5，225 年泸水 | 五月渡泸、安上、滇池、味县 | [因地制宜 · 实景和实测](jiangshan-v3/evidence/v35/south/README.md) |
 
 左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**G** 切换界面，**Home** 看总览，**F3** 查看与导出性能。Z、X、C 切换各图的三组行程，空格换镜，1–4 换季，F 切换昼暮。

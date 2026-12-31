@@ -2,9 +2,11 @@
 
 - [三道 · 汉中五城、山口与岷江](three/README.md)
 
+- [北疆 · 河套与阴山](north/README.md)
+
 ## 阅读材料
 
-每册 HTML 是单独的离线对照工具，可分册下载。原始截图已内嵌，照片目录是重建时的临时输出。分界两端对应整帧。三道部分机位另可切换未施工的高度场。记录由离线包实际绘制，比较时使用同一季节和视角参数。镜头侵入地表时只上调观察高度，差异见各册目录。影片中镜头匀步插值并避障，实际操作和帧时另录。
+每册 HTML 是单独的离线对照工具，可分册下载。在各图目录的 albums.json 记录离线解码、翻页、原始地貌切换与复位测试。原始截图已内嵌，照片目录是重建时的临时输出。分界两端对应整帧。三道部分机位另可切换未施工的高度场。记录由离线包实际绘制，比较时使用同一季节和视角参数。镜头侵入地表时只上调观察高度，差异见各册目录。影片中镜头匀步插值并避障，实际操作和帧时另录。
 
 ## 重建
 
@@ -20,6 +22,7 @@ if ($map -eq 'three') {
   node verify.cjs "$d/camera.json"
 } else {
   node joins.cjs $map
+  node seam36.cjs $map
 }
 $env:SOFTWARE=''
 node bench.cjs 30 "$d/bench.json" $map
@@ -39,6 +42,7 @@ node capture36.cjs $map shots
 node walk36.cjs $map
 node capture36.cjs $map films
 node gallery36.cjs $map
+node albums36.cjs $map
 node report36.cjs $map
 ```
 

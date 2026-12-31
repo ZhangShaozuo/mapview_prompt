@@ -232,3 +232,7 @@ V3 更新以上三条，另将江由、绵竹与蜀汉汉寿纳入剑阁分镜�
 ## V3.6 · 三道 · 汉中与秦蜀诸道
 
 [史地登记](jiangshan-v3/evidence/v36/three/HISTORY.md) · [实景与验收](jiangshan-v3/evidence/v36/three/README.md)
+
+## V3.6 · 北疆 · 河套与阴山
+
+[史地登记](jiangshan-v3/evidence/v36/north/HISTORY.md) · [实景与验收](jiangshan-v3/evidence/v36/north/README.md)

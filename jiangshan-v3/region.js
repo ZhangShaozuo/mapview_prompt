@@ -3,7 +3,6 @@
 // independent relief. Overlap keeps terrain, not the old military layers.
 const {offset}=edition;
 const inherited=z=>offset<0?ease(40,49,z):ease(-64,-72,z);
-const parentHeight=height.slice(),parentRiver=water.slice(),parentRoad=road.slice();
 for(const [buf,stride,blank] of [[height,1,0],[water,1,80],[road,1,80],[pad,1,80],[maps,4,0],[hydro,4,0],[fields,4,0]]){
  const from=max(0,offset*S)*W*stride,to=max(0,-offset*S)*W*stride;
  const size=(H-abs(offset)*S)*W*stride;
@@ -31,6 +30,17 @@ sites.length=rivers.length=roads.length=crossings.length=0;
 for(const key of Object.keys(places))delete places[key];
 for(const key of Object.keys(ways))delete ways[key];
 newPlots=offset;
+// New river distance bands and road grading extend past their control
+// points. Protect the entire inherited strip (including dry cells).
+function protectOverlap(){
+ const lo=offset<0?(Z+49)*S*W:0,hi=offset<0?height.length:((Z-72)*S+1)*W;
+ const saved=[height,water,road,pad,maps,hydro,fields].map(buf=>{
+   const stride=buf.length/height.length;
+   return [buf,buf.slice(lo*stride,hi*stride),lo*stride]
+ });
+ return ()=>{for(const [buf,old,i] of saved)buf.set(old,i)}
+}
+let restoreOverlap=protectOverlap();
 edition.layout();
 for(let j=0;j<H;j++){
  const z=j/S-Z,keep=inherited(z);
@@ -53,6 +63,7 @@ for(let j=0;j<H;j++){
 envelope=height.slice();
 for(const r of roads)benchRoad(r);
 for(const patch of edition.plots)cultivate(...patch);
+restoreOverlap();restoreOverlap=null;
 layer='always';
 function farmstead(x,z,a=0,r=.38,raised=false){
  const y=ground(x,z);

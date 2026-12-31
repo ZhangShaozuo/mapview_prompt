@@ -1,3 +1,7 @@
+## [V3.6 · 北疆 · 河套与阴山](evidence/v36/north/README.md)
+
+[复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/north/HISTORY.md)
+
 ## [V3.6 · 三道 · 汉中与秦蜀诸道](evidence/v36/three/README.md)
 
 [复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/three/HISTORY.md)

@@ -17,7 +17,7 @@ function source(key){
  // Advance the same stream even outside the shared band. Omit the separate
  // rock scatter pass, which follows the last parent tree draw.
  let model=swap(read('model.js'),/scattering=true;[\s\S]*?connectPlains\(\);/,
-   'seed=2853643414; connectPlains();');
+   north?'seed=2853643414; connectPlains();':'seed=1756753699; connectPlains();');
  model='var newPlots;\n'+model.replace('wet=z>7||z>0&&x<47&&x>22','wet=newPlots?newPlots>0:z>7||z>0&&x<47&&x>22').replace('height[i]>(x>34','!newPlots&&height[i]>(x>34').replace('if((x+u>8','if(!newPlots&&((x+u>8').replace('abs(z+v-30)<5))','abs(z+v-30)<5)))');
  model=model.replace("name==='蒲坂津'||","['塬梁','津道'].includes(name)||name==='蒲坂津'||");
  if(!north)model=swap(model,"let type=['塬梁','津道'].includes(name)||",
@@ -28,7 +28,6 @@ function source(key){
  // elevation for open water. Only the southern lake needs a raised plane.
  let region=read('region.js');
  if(north)region=region.replace('edition.datum||(()=>0)','()=>0').replace('mix(y+head(x,z),','mix(y,');
- else region=region.replace(/const parentHeight=.*?;\n/,'');
  return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),region,read('detail.js')].join('\n')
 }
 function build(key){

@@ -1,7 +1,7 @@
 // Compare actual samples from the two independently built rasters, not a
 // hand-entered list of expected heights. z offsets are exact grid multiples.
 const fs=require('node:fs'),assert=require('node:assert/strict'),zone=process.argv[2];
-const parent=Function(['land','model','detail'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+';return {ground,head,water,road,at,chunks}')();
+const parent=Function(['land','model','stories','plains','passes','detail'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+';return {ground,head,water,road,at,chunks}')();
 const src=require('./editions.cjs').source(zone);
 const {roots,height,ground,head,water,road,at,roads,edition,chunks,crossings,sample}=Function(src+';return {roots,height,ground,head,water,road,at,roads,edition,chunks,crossings,sample}')();
 const places=zone==='north'?[
