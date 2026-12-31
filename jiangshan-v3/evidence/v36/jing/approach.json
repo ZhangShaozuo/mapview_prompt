@@ -1,0 +1,631 @@
+{
+ "widths": [
+  {
+   "width": 1366,
+   "height": 768,
+   "data": [
+    {
+     "c": 0,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 5,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 7,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 768,
+   "data": [
+    {
+     "c": 0,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 5,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 7,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    }
+   ]
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "data": [
+    {
+     "c": 0,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 5,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 7,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "name": "江陵南门",
+   "x": 47,
+   "z": 37.37,
+   "a": 0,
+   "k": "w",
+   "minGap": 0.115,
+   "frames": 82,
+   "offset": -0.46343696000010226,
+   "near": 0.004007360000052529,
+   "eye": [
+    47,
+    0.4635711861587364,
+    36.906563039999895
+   ],
+   "error": 0
+  },
+  {
+   "name": "江陵南门",
+   "x": 47,
+   "z": 37.37,
+   "a": 0,
+   "k": "s",
+   "minGap": 0.115,
+   "frames": 80,
+   "offset": 0.4558355200000008,
+   "near": 0.003800720000050717,
+   "eye": [
+    47,
+    0.4635711861587364,
+    37.82583552
+   ],
+   "error": 0
+  },
+  {
+   "name": "麦城北门",
+   "x": 22.6,
+   "z": -0.54,
+   "a": 3.141592653589793,
+   "k": "w",
+   "minGap": 0.115,
+   "frames": 83,
+   "offset": -0.46357472,
+   "near": 0.00407623999999962,
+   "eye": [
+    22.6,
+    0.4635711861587364,
+    -0.07642528000000004
+   ],
+   "error": 0
+  },
+  {
+   "name": "麦城北门",
+   "x": 22.6,
+   "z": -0.54,
+   "a": 3.141592653589793,
+   "k": "s",
+   "minGap": 0.115,
+   "frames": 80,
+   "offset": 0.45569776000000084,
+   "near": 0.0038695999999998065,
+   "eye": [
+    22.6,
+    0.4635711861587364,
+    -0.9956977600000009
+   ],
+   "error": 0
+  },
+  {
+   "name": "夷陵东门",
+   "x": -27.98,
+   "z": 5.07,
+   "a": 1.5707963267948966,
+   "k": "w",
+   "minGap": 0.09335703175235499,
+   "frames": 82,
+   "offset": -0.46371247999999454,
+   "near": 0.0040762399999962895,
+   "eye": [
+    -28.443712479999995,
+    0.4635711861587364,
+    5.07
+   ],
+   "error": 0
+  },
+  {
+   "name": "夷陵东门",
+   "x": -27.98,
+   "z": 5.07,
+   "a": 1.5707963267948966,
+   "k": "s",
+   "minGap": 0.09335896860218364,
+   "frames": 80,
+   "offset": 0.45542224000000786,
+   "near": 0.004145119999993341,
+   "eye": [
+    -27.524577759999993,
+    0.4635711861587364,
+    5.07
+   ],
+   "error": 0
+  }
+ ],
+ "errors": []
+}

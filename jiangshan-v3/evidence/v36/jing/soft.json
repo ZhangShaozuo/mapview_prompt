@@ -1,0 +1,357 @@
+{
+  "viewport": [
+    1920,
+    1080
+  ],
+  "full": [
+    1520,
+    856
+  ],
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "software": true,
+  "openMs": 7736.900000035763,
+  "labels": true,
+  "uncapped": false,
+  "idleFPS": 104.15723213477037,
+  "version": "159.0.8154.113",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "errors": [],
+  "runs": [
+    {
+      "name": "顺流出峡",
+      "firstFrame": 7.100000000000364,
+      "residency": {
+        "tiles": 154,
+        "loads": 1731,
+        "evicted": 1577,
+        "frame": 259,
+        "sceneLoads": 391,
+        "sceneDrops": 375,
+        "sceneBytes": 2506808,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 16,
+        "collisionPages": 9,
+        "collisionLoads": 9,
+        "collisionDrops": 0
+      },
+      "initial": 266.47807121276855,
+      "peak": 366.4102964401245,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 257,
+      "lo": -42.06,
+      "hi": 0,
+      "seconds": 30.021,
+      "frames": 258,
+      "fps": 8.593984211052263,
+      "p95": 132,
+      "over100": 253,
+      "worst": 139,
+      "cache": {
+        "made": 165,
+        "evicted": 117,
+        "bytes": 6935304,
+        "peak": 7724184,
+        "tiles": 48
+      },
+      "settleMs": 764.2999999523163,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 352.0532217025757,
+      "error": 0
+    },
+    {
+      "name": "双水环城",
+      "firstFrame": 7,
+      "residency": {
+        "tiles": 146,
+        "loads": 1951,
+        "evicted": 1805,
+        "frame": 472,
+        "sceneLoads": 433,
+        "sceneDrops": 410,
+        "sceneBytes": 3852584,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 23,
+        "collisionPages": 14,
+        "collisionLoads": 14,
+        "collisionDrops": 0
+      },
+      "initial": 382.77967739105225,
+      "peak": 388.3345603942871,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 211,
+      "lo": 33.52,
+      "hi": 47.26982052819333,
+      "seconds": 30.020900000000008,
+      "frames": 212,
+      "fps": 7.06174698293522,
+      "p95": 166.60000000000582,
+      "over100": 208,
+      "worst": 173.70000000000437,
+      "cache": {
+        "made": 208,
+        "evicted": 160,
+        "bytes": 7971184,
+        "peak": 11527528,
+        "tiles": 48
+      },
+      "settleMs": 770.4000000357628,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 380.6250915527344,
+      "error": 0
+    },
+    {
+      "name": "江陵缩放",
+      "firstFrame": 7,
+      "residency": {
+        "tiles": 127,
+        "loads": 3042,
+        "evicted": 2915,
+        "frame": 666,
+        "sceneLoads": 696,
+        "sceneDrops": 670,
+        "sceneBytes": 7240992,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 26,
+        "collisionPages": 16,
+        "collisionLoads": 19,
+        "collisionDrops": 3
+      },
+      "initial": 369.91436767578125,
+      "peak": 455.7921447753906,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 192,
+      "lo": 87.13,
+      "hi": 115.57060945763419,
+      "seconds": 30.034699999999997,
+      "frames": 193,
+      "fps": 6.425900708180872,
+      "p95": 194.5,
+      "over100": 189,
+      "worst": 215.3000000000029,
+      "cache": {
+        "made": 251,
+        "evicted": 203,
+        "bytes": 7354064,
+        "peak": 11831072,
+        "tiles": 48
+      },
+      "settleMs": 744.6000000238419,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 455.9431953430176,
+      "error": 0
+    },
+    {
+      "name": "舟行江上",
+      "firstFrame": 20.80000000000291,
+      "residency": {
+        "tiles": 159,
+        "loads": 3259,
+        "evicted": 3100,
+        "frame": 910,
+        "sceneLoads": 696,
+        "sceneDrops": 678,
+        "sceneBytes": 6445536,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 18,
+        "collisionPages": 16,
+        "collisionLoads": 21,
+        "collisionDrops": 5
+      },
+      "initial": 434.4878845214844,
+      "peak": 434.4878578186035,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 242,
+      "lo": 93.633,
+      "hi": 103.19999997377153,
+      "seconds": 30.006899999999995,
+      "frames": 243,
+      "fps": 8.098137428391471,
+      "p95": 145.90000000000873,
+      "over100": 239,
+      "worst": 159.6999999999971,
+      "cache": {
+        "made": 263,
+        "evicted": 215,
+        "bytes": 7164976,
+        "peak": 11831072,
+        "tiles": 48
+      },
+      "settleMs": 655.8000000119209,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 118.57879447937012,
+      "error": 0
+    },
+    {
+      "name": "跨区往返",
+      "firstFrame": 6.899999999994179,
+      "residency": {
+        "tiles": 114,
+        "loads": 4392,
+        "evicted": 4278,
+        "frame": 1166,
+        "sceneLoads": 938,
+        "sceneDrops": 923,
+        "sceneBytes": 2197496,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 15,
+        "collisionPages": 16,
+        "collisionLoads": 91,
+        "collisionDrops": 75
+      },
+      "initial": 113.93241596221924,
+      "peak": 161.2403974533081,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 255,
+      "lo": -18.04,
+      "hi": 92.99525867542158,
+      "seconds": 30.090300000000017,
+      "frames": 256,
+      "fps": 8.50772508084,
+      "p95": 145.80000000001746,
+      "over100": 244,
+      "worst": 159.69999999998254,
+      "cache": {
+        "made": 975,
+        "evicted": 927,
+        "bytes": 7185952,
+        "peak": 11831072,
+        "tiles": 48
+      },
+      "settleMs": 655.5,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 141.35813808441162,
+      "error": 0
+    },
+    {
+      "name": "长坂至沮水",
+      "firstFrame": 7,
+      "residency": {
+        "tiles": 182,
+        "loads": 5427,
+        "evicted": 5245,
+        "frame": 1398,
+        "sceneLoads": 976,
+        "sceneDrops": 954,
+        "sceneBytes": 3425032,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 22,
+        "collisionPages": 16,
+        "collisionLoads": 97,
+        "collisionDrops": 81
+      },
+      "initial": 139.02619552612305,
+      "peak": 155.9077033996582,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 230,
+      "lo": 6.960000000000001,
+      "hi": 24.709059805872208,
+      "seconds": 30,
+      "frames": 231,
+      "fps": 7.7,
+      "p95": 152.79999999998836,
+      "over100": 227,
+      "worst": 173.69999999998254,
+      "cache": {
+        "made": 1084,
+        "evicted": 1036,
+        "bytes": 8087312,
+        "peak": 11831072,
+        "tiles": 48
+      },
+      "settleMs": 716.0999999642372,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 116.83441925048828,
+      "error": 0
+    },
+    {
+      "name": "江陵仓市",
+      "firstFrame": 7,
+      "residency": {
+        "tiles": 118,
+        "loads": 5980,
+        "evicted": 5862,
+        "frame": 1655,
+        "sceneLoads": 994,
+        "sceneDrops": 976,
+        "sceneBytes": 6530128,
+        "scenePeak": 30915880,
+        "sunUpdates": 1,
+        "scenePages": 18,
+        "collisionPages": 16,
+        "collisionLoads": 102,
+        "collisionDrops": 86
+      },
+      "initial": 138.4701690673828,
+      "peak": 149.31328868865967,
+      "dims": [
+        536,
+        302
+      ],
+      "actual": 255,
+      "lo": 85.41999999999999,
+      "hi": 94.7349999744624,
+      "seconds": 30.000100000000007,
+      "frames": 256,
+      "fps": 8.533304888983702,
+      "p95": 132.09999999997672,
+      "over100": 252,
+      "worst": 145.89999999999418,
+      "cache": {
+        "made": 1122,
+        "evicted": 1074,
+        "bytes": 7200240,
+        "peak": 11831072,
+        "tiles": 48
+      },
+      "settleMs": 756.4000000357628,
+      "restored": [
+        1520,
+        856
+      ],
+      "endMiB": 119.9346227645874,
+      "error": 0
+    }
+  ]
+}

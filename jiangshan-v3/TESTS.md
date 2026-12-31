@@ -1,3 +1,7 @@
+## 独立扩图 · 荆江（219）
+
+[单文件](江山行-荆江.html) · [浏览器复测](evidence/v36/jing/README.md) · [史地与接边](evidence/v36/jing/HISTORY.md)。构建用 `node pack.cjs jing`，地形验证用 `node basin-check.cjs jing`。
+
 ## 独立扩图 · 汉沔（219）
 
 [单文件](江山行-汉沔.html) · [浏览器复测](evidence/v36/han/README.md) · [史地与接边](evidence/v36/han/HISTORY.md)。构建用 `node pack.cjs han`，地形验证用 `node basin-check.cjs han`。

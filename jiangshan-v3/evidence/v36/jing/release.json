@@ -1,0 +1,37 @@
+{
+  "jing": {
+    "name": "荆江",
+    "sha256": "70e8f25fe2b5dd263725f49e81d1c6e29cfa92bf19c1bc5cd657e4e7a6f71341",
+    "bytes": 1393732,
+    "poses": 21,
+    "seasons": 12,
+    "searches": 13,
+    "views": 24,
+    "images": 48,
+    "movies": [
+      "upstream",
+      "between",
+      "walk"
+    ],
+    "bench": {
+      "openMs": 3231.699999988079,
+      "fps": [
+        59.95067981871501,
+        59.95127917167926
+      ],
+      "worstP95": 16.89999999999418,
+      "over100": 0,
+      "target": 0
+    },
+    "soft": {
+      "openMs": 7736.900000035763,
+      "fps": [
+        6.425900708180872,
+        8.593984211052263
+      ],
+      "worstP95": 194.5,
+      "over100": 1612,
+      "target": 0
+    }
+  }
+}

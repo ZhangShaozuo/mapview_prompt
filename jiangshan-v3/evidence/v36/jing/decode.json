@@ -1,0 +1,20 @@
+{
+ "upstream": {
+  "width": 960,
+  "height": 540,
+  "duration": "21.750000",
+  "nb_read_frames": "522"
+ },
+ "between": {
+  "width": 960,
+  "height": 540,
+  "duration": "14.500000",
+  "nb_read_frames": "348"
+ },
+ "walk": {
+  "width": 960,
+  "height": 540,
+  "duration": "11.250000",
+  "nb_read_frames": "270"
+ }
+}

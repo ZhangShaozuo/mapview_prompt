@@ -248,3 +248,7 @@ V3 更新以上三条，另将江由、绵竹与蜀汉汉寿纳入剑阁分镜�
 ## 独立扩图 · 汉沔
 
 [219 年，从西城溯支谷至上庸，东看隔汉相对的襄阳与樊城](jiangshan-v3/evidence/v36/han/HISTORY.md) · [河洛南缘的汉水接边记录](jiangshan-v3/evidence/v36/han/JOINS.md)
+
+## 独立扩图 · 荆江
+
+[219 年，由江边屯候溯江至公安、江陵，另循沮漳看麦城](jiangshan-v3/evidence/v36/jing/HISTORY.md) · [汉沔东南的汉水接边记录](jiangshan-v3/evidence/v36/jing/JOINS.md)

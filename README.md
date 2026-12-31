@@ -18,6 +18,10 @@
 
 ![隔汉双城](jiangshan-v3/evidence/v36/han/front.jpg)
 
+[荆江 · 白衣渡江](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-荆江.html)　219 年，由江边屯候溯江至公安、江陵，另循沮漳看麦城。[实景、两段路线与性能](jiangshan-v3/evidence/v36/jing/README.md) · [史地与接边](jiangshan-v3/evidence/v36/jing/HISTORY.md)
+
+![江陵城南的三座栈埠](jiangshan-v3/evidence/v36/jing/front.jpg)
+
 左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**G** 切换界面，**Home** 看总览，**F3** 查看与导出性能。Z、X、C 切换各图的三组行程，空格换镜，1–4 换季，F 切换昼暮。
 
 [操作与构建](jiangshan-v3/README.md) · [地图接点](jiangshan-v3/LINKS.md) · [考据与争议](ATLAS.md) · [V3.6 三图验收](jiangshan-v3/evidence/v36/README.md) · [V3.5 三图验收](jiangshan-v3/evidence/v35/README.md) · [旧版性能基准](jiangshan-v3/evidence/retest/README.md)

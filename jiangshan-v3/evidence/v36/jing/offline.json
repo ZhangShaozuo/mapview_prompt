@@ -1,0 +1,260 @@
+{
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "大江东段"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "江陵",
+    "大江"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "江陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "江陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "公安",
+    "油口"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "公安",
+    "大江",
+    "油口"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "江陵",
+    "大江"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "当阳",
+    "长坂"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "当阳",
+    "长坂"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "当阳",
+    "长坂",
+    "沮水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "麦城",
+    "沮水",
+    "漳水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "麦城",
+    "当阳",
+    "漳水",
+    "沮水",
+    "长坂"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "临沮方向"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 7,
+   "clear": 0.115,
+   "labels": [
+    "汉津"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "秭归"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "西陵峡"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "夷陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "夷陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "江陵",
+  "大江",
+  "公安",
+  "油口",
+  "大江东段",
+  "当阳",
+  "长坂",
+  "麦城",
+  "沮水",
+  "漳水",
+  "临沮方向",
+  "汉津",
+  "汉水",
+  "秭归",
+  "西陵峡",
+  "夷陵"
+ ],
+ "search": [
+  {
+   "q": "江陵",
+   "s": "江陵",
+   "after": [
+    0,
+    2
+   ]
+  },
+  {
+   "q": "麦城",
+   "s": "麦城",
+   "after": [
+    1,
+    4
+   ]
+  },
+  {
+   "q": "汉津",
+   "s": "汉津",
+   "after": [
+    1,
+    7
+   ]
+  },
+  {
+   "q": "夷陵",
+   "s": "夷陵",
+   "after": [
+    2,
+    3
+   ]
+  }
+ ]
+}
