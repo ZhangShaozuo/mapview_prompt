@@ -1,0 +1,607 @@
+{
+ "widths": [
+  {
+   "width": 1366,
+   "height": 768,
+   "data": [
+    {
+     "c": 0,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 7,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 4,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 4,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 4,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 768,
+   "data": [
+    {
+     "c": 0,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 7,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 4,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    }
+   ]
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "data": [
+    {
+     "c": 0,
+     "i": 0,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 0,
+     "i": 7,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 5,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 4,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 3,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 5,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    },
+    {
+     "c": 1,
+     "i": 6,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 0,
+     "clear": 1,
+     "error": 0,
+     "count": 2,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 1,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 2,
+     "clear": 0.115,
+     "error": 0,
+     "count": 1,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 3,
+     "clear": 0.115,
+     "error": 0,
+     "count": 4,
+     "collisions": []
+    },
+    {
+     "c": 2,
+     "i": 4,
+     "clear": 0.115,
+     "error": 0,
+     "count": 0,
+     "collisions": []
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "name": "襄阳北门",
+   "x": 71,
+   "z": 26.184,
+   "a": 3.141592653589793,
+   "k": "w",
+   "minGap": 0.115,
+   "frames": 83,
+   "offset": -0.4635747200000395,
+   "near": 0.004007360000017002,
+   "eye": [
+    71,
+    0.4635711861587364,
+    26.64757472000004
+   ],
+   "error": 0
+  },
+  {
+   "name": "襄阳北门",
+   "x": 71,
+   "z": 26.184,
+   "a": 3.141592653589793,
+   "k": "s",
+   "minGap": 0.115,
+   "frames": 80,
+   "offset": 0.4556288800000132,
+   "near": 0.004007360000006344,
+   "eye": [
+    71,
+    0.4635711861587364,
+    25.728371119999988
+   ],
+   "error": 0
+  },
+  {
+   "name": "樊城南门",
+   "x": 74.105,
+   "z": 21.403,
+   "a": 0,
+   "k": "w",
+   "minGap": 0.053490021478151,
+   "frames": 87,
+   "offset": -0.4629452162922192,
+   "near": 0.004007359999999238,
+   "eye": [
+    74.105,
+    0.4635711861587364,
+    20.94005478370778
+   ],
+   "error": 0
+  },
+  {
+   "name": "樊城南门",
+   "x": 74.105,
+   "z": 21.403,
+   "a": 0,
+   "k": "s",
+   "minGap": 0.05351220879884743,
+   "frames": 84,
+   "offset": 0.46011240280719434,
+   "near": 0.000613922807197298,
+   "eye": [
+    74.105,
+    0.4635711861587364,
+    21.863112402807193
+   ],
+   "error": 0
+  },
+  {
+   "name": "上庸东门",
+   "x": -15.403,
+   "z": 23.29,
+   "a": 1.5707963267948966,
+   "k": "w",
+   "minGap": 0.115,
+   "frames": 83,
+   "offset": -0.4635747200000022,
+   "near": 0.0040073600000010146,
+   "eye": [
+    -15.866574720000003,
+    0.4635711861587364,
+    23.29
+   ],
+   "error": 0
+  },
+  {
+   "name": "上庸东门",
+   "x": -15.403,
+   "z": 23.29,
+   "a": 1.5707963267948966,
+   "k": "s",
+   "minGap": 0.115,
+   "frames": 80,
+   "offset": 0.4554911199999996,
+   "near": 0.004145120000002223,
+   "eye": [
+    -14.94750888,
+    0.4635711861587364,
+    23.29
+   ],
+   "error": 0
+  }
+ ],
+ "errors": []
+}

@@ -5,7 +5,11 @@ const [zone='three',job='shots',filter='']=process.argv.slice(2);
 const dir='evidence/v36/'+zone+'/'+(process.env.PHASE?process.env.PHASE+'/':''),book=require('./views36.cjs')(zone);
 fs.mkdirSync(dir,{recursive:true});
 const path=process.env.FILE||'江山行-'+book.name+'.html';
-if(process.env.PHASE==='before'&&zone==='heluo'){
+if(process.env.PHASE==='before'&&book.join){
+ const copy=require('node:path').join(require('node:os').tmpdir(),zone+'-land-'+process.pid+'.html');
+ const raw=fs.readFileSync(path,'utf8').replace('edition.life();','height.set(bareLand);fields.fill(0);for(let i=0;i<N;i++)maps[i*4+1]=0;');
+ fs.writeFileSync(copy,raw);process.on('exit',()=>fs.unlinkSync(copy));process.env.FILE=copy
+}else if(process.env.PHASE==='before'&&zone==='heluo'){
  const copy=require('node:path').join(require('node:os').tmpdir(),'heluo-'+process.pid+'.html');
  fs.writeFileSync(copy,fs.readFileSync(path,'utf8').replace('edition.life();','/* natural */ height.set(eastTerrain);fields.fill(0);for(let i=0;i<N;i++)maps[i*4+1]=0;'));
  process.on('exit',()=>fs.unlinkSync(copy));process.env.FILE=copy

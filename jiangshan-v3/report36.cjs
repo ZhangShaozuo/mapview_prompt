@@ -8,7 +8,7 @@ assert(audit.views.every(a=>!a[2])&&audit.views.length===12);
 assert(offline.trip.every(a=>a.clear>0&&!a.error));
 assert.deepEqual(walk.errors,[]);assert(walk.navigation.every(s=>!s.error&&!s.conflicts.length&&s.clear>0));
 const sheet=read('gallery');
-const links={gorge:'弘农过崤山至汉关',capital:'涧水入洛至故都',han:'汉水横穿五城',weir:'从岷江追到成都',walls:'绕行剑阁',jilu:'旧塞道内外',wind:'河套至草场',lu:'越巂渡泸',dian:'味县至滇池',walk:'带字操作与转向'};
+const links={...book.routes,gorge:'弘农过崤山至汉关',capital:'涧水入洛至故都',han:'汉水横穿五城',weir:'从岷江追到成都',walls:'绕行剑阁',jilu:'旧塞道内外',wind:'河套至草场',lu:'越巂渡泸',dian:'味县至滇池',walk:'带字操作与转向'};
 const out=['# '+book.name+' · 城郭山河','',
  '[下载地图](../../../江山行-'+book.name+'.html) · [史地与造型](HISTORY.md) · [复测步骤](../README.md) · [轨迹及视点](../../../views36.cjs)','',
  '## 实景对读','',
@@ -58,6 +58,18 @@ for(const k of ['bench','soft']){
  out.push('','[逐段统计]('+k+'.json)。按未取整的 60 FPS、P95 ≤ 33.3 ms、>100 ms 为零，三项同时达标 '+b.runs.filter(r=>r.fps>=60&&r.p95<=33.3&&!r.over100).length+'/7。','',
  '截至往返结束，地形现存 '+s.tiles+' 块，累计回收 '+s.evicted+'。主林与模型现存 '+s.scenePages+' 块，累计回收 '+s.sceneDrops+'，顶点与索引有效载荷 '+m(s.sceneBytes)+' MiB，峰值 '+m(s.scenePeak)+' MiB。近景 '+d.cache.tiles+' 块。碰撞细网 '+s.collisionPages+' 页，累计移除 '+s.collisionDrops+' 页，阴影刷新 '+s.sunUpdates+' 次。','')
 }
+if(book.join&&fs.existsSync(dir+'uncapped.json')){
+ const u=read('uncapped'),b=read('bench');
+ assert(u.uncapped&&!u.software&&!u.errors.length);assert.equal(u.device,b.device);assert.deepEqual(u.runs.map(r=>r.name),b.runs.map(r=>r.name));
+ out.push('## 帧率限制诊断','',
+ '默认设置空场回调 '+n(b.idleFPS)+' FPS，诊断设置空场回调 '+n(u.idleFPS)+' FPS。空场为暂停绘制时的浏览器回调频率。诊断设置向 Chrome 请求取消 GPU 垂直同步及帧率上限，是否生效仍受窗口系统影响。此项仅用于区分浏览器调度和场景开销，不计入默认成绩。下表记录 requestAnimationFrame 的推进频率，不能据此推算显示器实际呈现的帧数。可在 PowerShell 设置 `$env:UNCAPPED="1"` 且清空 SOFTWARE，输出到 [uncapped.json](uncapped.json)。','',
+ '| 轨迹 | FPS | P95 ms | 最慢 ms | >100 ms |','|---|---:|---:|---:|---:|');
+ for(const r of u.runs){
+  assert(r.seconds>=29.99&&r.error===0&&r.actual>0);assert.deepEqual(r.dims,[1920,1080]);
+  out.push('| '+[r.name,...[r.fps,r.p95,r.worst,r.over100].map(n)].join(' | ')+' |')
+ }
+ out.push('')
+}
 out.push('## 限制','','软件路径未达到流畅目标。硬件读数受刷新率与系统调度影响。其余设备、多人关字盲测、小时级稳定性及十三州一体加载待测。遗址界线、尺度及设施细节见本图史料清单。回退本图可从 09f44f0 另存 V3.5 单文件。','');
 const body=out.join('\n');
-fs.writeFileSync(dir+'README.md',zone==='heluo'?body.replace('[继承带逐格检查](seam.json) · ','').replace('城郭山河','崤函故都').replace('V3.5 与 V3.6','东延地形与成图').replace('回退本图可从 09f44f0 另存 V3.5 单文件。','扩图前版本见 2bc220e。'):body)
+fs.writeFileSync(dir+'README.md',book.join?body.replace('城郭山河',book.title).replace('V3.5 与 V3.6','原始地形与成图').replace('回退本图可从 09f44f0 另存 V3.5 单文件。','本图复测及回退见史地清单。'):zone==='heluo'?body.replace('[继承带逐格检查](seam.json) · ','').replace('城郭山河','崤函故都').replace('V3.5 与 V3.6','东延地形与成图').replace('回退本图可从 09f44f0 另存 V3.5 单文件。','扩图前版本见 2bc220e。'):body)

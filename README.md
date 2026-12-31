@@ -14,6 +14,10 @@
 
 ![汉函谷关](jiangshan-v3/evidence/v36/heluo/hang.jpg)
 
+[汉沔 · 山郡秋涨](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-汉沔.html)　219 年，从西城溯支谷至上庸，东看隔汉相对的襄阳与樊城。[实景、两段路线与性能](jiangshan-v3/evidence/v36/han/README.md) · [史地与接边](jiangshan-v3/evidence/v36/han/HISTORY.md)
+
+![隔汉双城](jiangshan-v3/evidence/v36/han/front.jpg)
+
 左键或 WASD 平移，右键或 Shift 拖动环绕和俯仰，滚轮围绕指针缩放。按 **/** 寻地，**N** 切换地名，**G** 切换界面，**Home** 看总览，**F3** 查看与导出性能。Z、X、C 切换各图的三组行程，空格换镜，1–4 换季，F 切换昼暮。
 
 [操作与构建](jiangshan-v3/README.md) · [地图接点](jiangshan-v3/LINKS.md) · [考据与争议](ATLAS.md) · [V3.6 三图验收](jiangshan-v3/evidence/v36/README.md) · [V3.5 三图验收](jiangshan-v3/evidence/v35/README.md) · [旧版性能基准](jiangshan-v3/evidence/retest/README.md)

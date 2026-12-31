@@ -24,6 +24,8 @@
 
 [河洛 · 崤函故都](heluo/README.md)沿三道向东展开。此图单独验收，不计入上表。与三图不同的复测步骤见[河洛附记](heluo/HISTORY.md)。
 
+[汉沔 · 山郡秋涨](han/README.md) 接河洛南缘的汉水。史料、取舍与复测见[汉沔附记](han/HISTORY.md)。
+
 ## 阅读材料
 
 每册 HTML 是单独的离线对照工具，可分册下载。在各图目录的 albums.json 记录离线解码、翻页、原始地貌切换与复位测试。原始截图已内嵌，照片目录是重建时的临时输出。分界两端对应整帧。三道部分机位另可切换未施工的高度场。记录由离线包实际绘制，比较时使用同一季节和视角参数。镜头侵入地表时只上调观察高度，差异见各册目录。影片中镜头匀步插值并避障，实际操作和帧时另录。
@@ -40,9 +42,13 @@ if ($map -eq 'three') {
   node audit.cjs "$d/geometry.json"
   node sections36.cjs
   node verify.cjs "$d/camera.json"
-} else {
+} elseif ($map -in 'north','south') {
   node joins.cjs $map
   node seam36.cjs $map
+} elseif ($map -eq 'heluo') {
+  node east-check.cjs
+} else {
+  node basin-check.cjs $map
 }
 $env:SOFTWARE=''
 node bench.cjs 30 "$d/bench.json" $map

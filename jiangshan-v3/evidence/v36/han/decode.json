@@ -1,0 +1,20 @@
+{
+ "branch": {
+  "width": 960,
+  "height": 540,
+  "duration": "21.750000",
+  "nb_read_frames": "522"
+ },
+ "siege": {
+  "width": 960,
+  "height": 540,
+  "duration": "16.916667",
+  "nb_read_frames": "406"
+ },
+ "walk": {
+  "width": 960,
+  "height": 540,
+  "duration": "11.958333",
+  "nb_read_frames": "287"
+ }
+}

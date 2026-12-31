@@ -1,0 +1,252 @@
+{
+ "start": [
+  1,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "西城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "西城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "汉水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "上庸",
+    "堵水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "上庸",
+    "堵水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "上庸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "房陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 7,
+   "clear": 0.115,
+   "labels": [
+    "房陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "襄阳",
+    "樊城",
+    "岘山",
+    "隆中"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "襄阳",
+    "樊城",
+    "樊北",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "襄阳"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "樊城",
+    "樊北",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "樊北",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "隆中"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "偃城",
+    "宛方向"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "樊城",
+    "襄阳",
+    "樊北",
+    "隆中"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "西城",
+  "汉水",
+  "堵水",
+  "上庸",
+  "房陵",
+  "秭归方向",
+  "丹水",
+  "襄阳",
+  "樊城",
+  "樊北",
+  "岘山",
+  "隆中",
+  "偃城",
+  "宛方向",
+  "汉水下游"
+ ],
+ "search": [
+  {
+   "q": "襄阳",
+   "s": "襄阳",
+   "after": [
+    1,
+    2
+   ]
+  },
+  {
+   "q": "上庸",
+   "s": "上庸",
+   "after": [
+    0,
+    5
+   ]
+  },
+  {
+   "q": "房陵",
+   "s": "房陵",
+   "after": [
+    0,
+    7
+   ]
+  },
+  {
+   "q": "樊北",
+   "s": "樊北",
+   "after": [
+    1,
+    4
+   ]
+  }
+ ]
+}

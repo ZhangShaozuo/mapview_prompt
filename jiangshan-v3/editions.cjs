@@ -8,6 +8,7 @@ function swap(src,needle,to){
  return result
 }
 function source(key){
+ if(require('./'+key+'.cjs').join)return require('./basin.cjs').source(read,key);
  if(key==='heluo')return require('./east.cjs').source(read);
  if(!['north','south'].includes(key))throw Error(key);
  const north=key==='north';
@@ -33,12 +34,12 @@ function source(key){
  return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),region,read('detail.js')].join('\n')
 }
 function build(key){
- const north=key==='north'||key==='heluo',src=source(key),edition=Function(src+';return edition')();
+ const local=require('./'+key+'.cjs').join,north=key==='north'||key==='heluo'||local,src=source(key),edition=Function(src+';return edition')();
  const {name,title,year,keys,shader,query}=edition;
  let page=read('index.html').replaceAll('三道',name).replace('V3.6 · 城郭山河','V3.6 · '+title)
    .replace('234 年',year+' 年').replace('葭萌、石门',query)
    .replace(/Z 褒斜.*?1–4/,'Z '+keys[0]+' · X '+keys[1]+' · C '+keys[2]+'　空格或方向键换镜<br>1–4');
- const cover=key==='heluo'?'evidence/v36/heluo/front.jpg':'evidence/'+key+'/first.jpg';
+ const cover=local?'evidence/v36/'+key+'/front.jpg':key==='heluo'?'evidence/v36/heluo/front.jpg':'evidence/'+key+'/first.jpg';
  page=page.replace('views/autumn.jpg',fs.existsSync(cover)?'data:image/jpeg;base64,'+fs.readFileSync(cover).toString('base64'):'data:,');
  let render=swap(read('render.js'),/const sequences=\[[\s\S]*?\n\];/,'const sequences=edition.trips;');
  render=swap(render,/const order=.*?;/,'const order=sequences.map(row=>row.map((_,i)=>i));');
@@ -65,6 +66,7 @@ function build(key){
     base=mix(base,laurel,wetSlope*(.59+.34*smoothstep(.32,.61,t)));
   }
   if(info.x>.5&&info.x<1.5)base=`);
+ if(local&&edition.start)render=swap(render,'else{select(0,1);changeSeason(2)','else{select('+edition.start.join(',')+');changeSeason(2)');
  const scripts=[src,shaders,motion,read('metrics.js'),render,guide];
  page=swap(page,/<script defer[\s\S]*?<\/body>/,scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
  fs.writeFileSync('江山行-'+name+'.html',page.replace(/[ \t]+$/gm,'').trimEnd()+'\n')

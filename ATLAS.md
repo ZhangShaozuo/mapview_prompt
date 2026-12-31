@@ -244,3 +244,7 @@ V3 更新以上三条，另将江由、绵竹与蜀汉汉寿纳入剑阁分镜�
 ## 独立扩图 · 河洛
 
 [211 年崤函大道、东西两关与故都](jiangshan-v3/evidence/v36/heluo/HISTORY.md) · [潼关、汉水与蒲坂津接边记录](jiangshan-v3/evidence/v36/heluo/JOINS.md)
+
+## 独立扩图 · 汉沔
+
+[219 年，从西城溯支谷至上庸，东看隔汉相对的襄阳与樊城](jiangshan-v3/evidence/v36/han/HISTORY.md) · [河洛南缘的汉水接边记录](jiangshan-v3/evidence/v36/han/JOINS.md)
