@@ -1,0 +1,20 @@
+{
+ "lu": {
+  "width": 960,
+  "height": 540,
+  "duration": "31.416667",
+  "nb_read_frames": "754"
+ },
+ "dian": {
+  "width": 960,
+  "height": 540,
+  "duration": "20.541667",
+  "nb_read_frames": "493"
+ },
+ "walk": {
+  "width": 960,
+  "height": 540,
+  "duration": "9.541667",
+  "nb_read_frames": "229"
+ }
+}

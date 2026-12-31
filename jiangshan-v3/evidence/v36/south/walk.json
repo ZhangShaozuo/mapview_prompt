@@ -1,0 +1,1363 @@
+{
+ "navigation": [
+  {
+   "name": "五月渡泸",
+   "v": [
+    -47,
+    25,
+    3.66,
+    1.98,
+    0.4,
+    0.42
+   ],
+   "eye": [
+    -43.90724028699811,
+    1.845271132849661,
+    23.65871719779238
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 463,
+      "y": 419,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 419,
+      "right": 512.671875,
+      "bottom": 443.828125,
+      "left": 463
+     }
+    },
+    {
+     "name": "南岸",
+     "x": -46.4,
+     "z": 27.18,
+     "rect": {
+      "x": 225,
+      "y": 312,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 312,
+      "right": 267.890625,
+      "bottom": 332.6875,
+      "left": 225
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 211,
+    "loads": 768,
+    "evicted": 557,
+    "frame": 4,
+    "sceneLoads": 365,
+    "sceneDrops": 0,
+    "sceneBytes": 32411344,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 365,
+    "collisionPages": 2,
+    "collisionLoads": 2,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "泸水",
+   "v": [
+    -47,
+    25.39,
+    8.6,
+    2.15,
+    0.52,
+    1.03
+   ],
+   "eye": [
+    -40.754019329905866,
+    5.303169185456136,
+    21.304935669872684
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 575,
+      "y": 405,
+      "width": 54.1875,
+      "height": 28.59375,
+      "top": 405,
+      "right": 629.1875,
+      "bottom": 433.59375,
+      "left": 575
+     }
+    },
+    {
+     "name": "南岸",
+     "x": -46.4,
+     "z": 27.18,
+     "rect": {
+      "x": 481,
+      "y": 351,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 351,
+      "right": 523.890625,
+      "bottom": 371.6875,
+      "left": 481
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 211,
+    "loads": 768,
+    "evicted": 557,
+    "frame": 9,
+    "sceneLoads": 365,
+    "sceneDrops": 0,
+    "sceneBytes": 32411344,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 365,
+    "collisionPages": 2,
+    "collisionLoads": 2,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "朱提",
+   "v": [
+    -5.74,
+    11.95,
+    13,
+    0,
+    1.06,
+    1.790032661914825
+   ],
+   "eye": [
+    -5.74,
+    13.130653932399646,
+    18.30533706418686
+   ],
+   "clear": 1,
+   "tags": [
+    {
+     "name": "朱提",
+     "x": -5.74,
+     "z": 11.95,
+     "rect": {
+      "x": 616,
+      "y": 281,
+      "width": 47.40625,
+      "height": 24.453125,
+      "top": 281,
+      "right": 663.40625,
+      "bottom": 305.453125,
+      "left": 616
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 191,
+    "loads": 775,
+    "evicted": 584,
+    "frame": 11,
+    "sceneLoads": 365,
+    "sceneDrops": 324,
+    "sceneBytes": 6013128,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 41,
+    "collisionPages": 2,
+    "collisionLoads": 2,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "味县",
+   "v": [
+    2,
+    54,
+    8,
+    0.1,
+    0.58,
+    3.84
+   ],
+   "eye": [
+    2.6680553939079426,
+    8.224191494334988,
+    60.65827056612085
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "味县",
+     "x": 2,
+     "z": 54,
+     "rect": {
+      "x": 613,
+      "y": 266,
+      "width": 54.1875,
+      "height": 28.59375,
+      "top": 266,
+      "right": 667.1875,
+      "bottom": 294.59375,
+      "left": 613
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 137,
+    "loads": 801,
+    "evicted": 664,
+    "frame": 15,
+    "sceneLoads": 375,
+    "sceneDrops": 324,
+    "sceneBytes": 7865968,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 51,
+    "collisionPages": 3,
+    "collisionLoads": 3,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "滇池",
+   "v": [
+    -38,
+    65,
+    33,
+    0.65,
+    0.77,
+    3.64
+   ],
+   "eye": [
+    -23.662497333213793,
+    26.61246287470277,
+    83.86006274513161
+   ],
+   "clear": 1,
+   "tags": [
+    {
+     "name": "滇池",
+     "x": -38,
+     "z": 65,
+     "rect": {
+      "x": 613,
+      "y": 335,
+      "width": 54.1875,
+      "height": 28.59375,
+      "top": 335,
+      "right": 667.1875,
+      "bottom": 363.59375,
+      "left": 613
+     }
+    },
+    {
+     "name": "滇池县",
+     "x": -34,
+     "z": 72,
+     "rect": {
+      "x": 583,
+      "y": 453,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 453,
+      "right": 642.84375,
+      "bottom": 473.6875,
+      "left": 583
+     }
+    },
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 804,
+      "y": 74,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 74,
+      "right": 853.671875,
+      "bottom": 98.828125,
+      "left": 804
+     }
+    },
+    {
+     "name": "湖埠",
+     "x": -34.7,
+     "z": 71,
+     "rect": {
+      "x": 593,
+      "y": 498,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 498,
+      "right": 635.890625,
+      "bottom": 518.6875,
+      "left": 593
+     }
+    },
+    {
+     "name": "永昌方向",
+     "x": -66,
+     "z": 64,
+     "rect": {
+      "x": 257,
+      "y": 113,
+      "width": 76.796875,
+      "height": 20.6875,
+      "top": 113,
+      "right": 333.796875,
+      "bottom": 133.6875,
+      "left": 257
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 293,
+    "loads": 963,
+    "evicted": 670,
+    "frame": 17,
+    "sceneLoads": 409,
+    "sceneDrops": 324,
+    "sceneBytes": 13100304,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 85,
+    "collisionPages": 3,
+    "collisionLoads": 3,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "start",
+   "v": [
+    -47,
+    25,
+    4,
+    2,
+    0.49,
+    0.6
+   ],
+   "eye": [
+    -43.79078800824827,
+    2.482503552684632,
+    23.531279888431204
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 480,
+      "y": 423,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 423,
+      "right": 529.671875,
+      "bottom": 447.828125,
+      "left": 480
+     }
+    },
+    {
+     "name": "南岸",
+     "x": -46.4,
+     "z": 27.18,
+     "rect": {
+      "x": 267,
+      "y": 330,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 330,
+      "right": 309.890625,
+      "bottom": 350.6875,
+      "left": 267
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 287,
+    "loads": 963,
+    "evicted": 676,
+    "frame": 20,
+    "sceneLoads": 409,
+    "sceneDrops": 338,
+    "sceneBytes": 11797264,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 71,
+    "collisionPages": 3,
+    "collisionLoads": 3,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "forward",
+   "v": [
+    -50.363207481031026,
+    26.53919731057489,
+    4,
+    2,
+    0.49,
+    0.6
+   ],
+   "eye": [
+    -47.153995489279296,
+    2.482503552684632,
+    25.070477199006096
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 193,
+    "loads": 965,
+    "evicted": 772,
+    "frame": 120,
+    "sceneLoads": 409,
+    "sceneDrops": 389,
+    "sceneBytes": 3549456,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 20,
+    "collisionPages": 4,
+    "collisionLoads": 4,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "right",
+   "v": [
+    -50.363207481031026,
+    26.53919731057489,
+    4,
+    0.6599999999999999,
+    0.30999999999999933,
+    0.6
+   ],
+   "eye": [
+    -48.027640439443225,
+    1.8202345457737716,
+    29.54854179859036
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 196,
+    "loads": 996,
+    "evicted": 800,
+    "frame": 150,
+    "sceneLoads": 409,
+    "sceneDrops": 390,
+    "sceneBytes": 3489504,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 19,
+    "collisionPages": 6,
+    "collisionLoads": 6,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "left",
+   "v": [
+    -50.15528090859526,
+    25.818616514773215,
+    4,
+    0.6599999999999999,
+    0.30999999999999933,
+    0.6
+   ],
+   "eye": [
+    -47.81971386700746,
+    1.8202345457737716,
+    28.827961002788683
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 193,
+    "loads": 997,
+    "evicted": 804,
+    "frame": 180,
+    "sceneLoads": 409,
+    "sceneDrops": 390,
+    "sceneBytes": 3489504,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 19,
+    "collisionPages": 6,
+    "collisionLoads": 6,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    -50.415580254777,
+    25.456531297610113,
+    2.8126422980697074,
+    0.6599999999999999,
+    0.30999999999999933,
+    0.42042422713731287
+   ],
+   "eye": [
+    -48.773301591990155,
+    1.2784450513896095,
+    27.57258369672392
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 191,
+    "loads": 997,
+    "evicted": 806,
+    "frame": 203,
+    "sceneLoads": 409,
+    "sceneDrops": 390,
+    "sceneBytes": 3489504,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 19,
+    "collisionPages": 7,
+    "collisionLoads": 7,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    -50.0357083690547,
+    25.984946103575453,
+    4.545439220435449,
+    0.6599999999999999,
+    0.30999999999999933,
+    0.6824911297934204
+   ],
+   "eye": [
+    -47.38166386085731,
+    2.069116620416004,
+    29.404644219482137
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 193,
+    "loads": 1000,
+    "evicted": 807,
+    "frame": 225,
+    "sceneLoads": 409,
+    "sceneDrops": 390,
+    "sceneBytes": 3489504,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 19,
+    "collisionPages": 7,
+    "collisionLoads": 7,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "right",
+   "v": [
+    -5.74,
+    11.95,
+    7,
+    -1.08,
+    0.630000000000001,
+    1.830032661914825
+   ],
+   "eye": [
+    -10.728523183935856,
+    5.954045967510718,
+    14.615923985901045
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "朱提",
+     "x": -5.74,
+     "z": 11.95,
+     "rect": {
+      "x": 619,
+      "y": 256,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 256,
+      "right": 661.890625,
+      "bottom": 276.6875,
+      "left": 619
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 199,
+    "loads": 1125,
+    "evicted": 926,
+    "frame": 256,
+    "sceneLoads": 422,
+    "sceneDrops": 405,
+    "sceneBytes": 2062984,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 10,
+    "collisionLoads": 10,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "left",
+   "v": [
+    -4.696157679424529,
+    12.594717426111597,
+    7,
+    -1.08,
+    0.630000000000001,
+    1.830032661914825
+   ],
+   "eye": [
+    -9.684680863360384,
+    5.954045967510718,
+    15.260641412012642
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "朱提",
+     "x": -5.74,
+     "z": 11.95,
+     "rect": {
+      "x": 504,
+      "y": 290,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 290,
+      "right": 546.890625,
+      "bottom": 310.6875,
+      "left": 504
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 190,
+    "loads": 1127,
+    "evicted": 937,
+    "frame": 286,
+    "sceneLoads": 422,
+    "sceneDrops": 405,
+    "sceneBytes": 2062984,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 10,
+    "collisionLoads": 10,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    -4.671362350491058,
+    12.605200681916742,
+    4.922124021621988,
+    -1.08,
+    0.630000000000001,
+    1.762178412700239
+   ],
+   "eye": [
+    -8.179095178500898,
+    4.662021977980559,
+    14.479773323462709
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "朱提",
+     "x": -5.74,
+     "z": 11.95,
+     "rect": {
+      "x": 447,
+      "y": 298,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 298,
+      "right": 489.890625,
+      "bottom": 318.6875,
+      "left": 447
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 184,
+    "loads": 1127,
+    "evicted": 943,
+    "frame": 309,
+    "sceneLoads": 422,
+    "sceneDrops": 405,
+    "sceneBytes": 2062984,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 11,
+    "collisionLoads": 11,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    -4.707548159493843,
+    12.589901809124175,
+    7.954518635762034,
+    -1.08,
+    0.630000000000001,
+    1.861203189175969
+   ],
+   "eye": [
+    -10.376305392572233,
+    6.54756614538927,
+    15.619350670177727
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "朱提",
+     "x": -5.74,
+     "z": 11.95,
+     "rect": {
+      "x": 520,
+      "y": 297,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 297,
+      "right": 562.890625,
+      "bottom": 317.6875,
+      "left": 520
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 194,
+    "loads": 1137,
+    "evicted": 943,
+    "frame": 331,
+    "sceneLoads": 423,
+    "sceneDrops": 405,
+    "sceneBytes": 2139000,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 11,
+    "collisionLoads": 11,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "right",
+   "v": [
+    2,
+    54,
+    6,
+    -1.1200000000000003,
+    0.2999999999999993,
+    4
+   ],
+   "eye": [
+    -3.1593927777358486,
+    5.773121239968034,
+    56.49734003159789
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "味县",
+     "x": 2,
+     "z": 54,
+     "rect": {
+      "x": 615,
+      "y": 273,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 273,
+      "right": 664.671875,
+      "bottom": 297.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 138,
+    "loads": 1212,
+    "evicted": 1074,
+    "frame": 362,
+    "sceneLoads": 436,
+    "sceneDrops": 421,
+    "sceneBytes": 2170792,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 15,
+    "collisionPages": 12,
+    "collisionLoads": 12,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "left",
+   "v": [
+    2.992530935839543,
+    54.529566013551104,
+    6,
+    -1.1200000000000003,
+    0.2999999999999993,
+    4
+   ],
+   "eye": [
+    -2.1668618418963055,
+    5.773121239968034,
+    57.026906045149
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "味县",
+     "x": 2,
+     "z": 54,
+     "rect": {
+      "x": 497,
+      "y": 300,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 300,
+      "right": 546.671875,
+      "bottom": 324.828125,
+      "left": 497
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 132,
+    "loads": 1212,
+    "evicted": 1080,
+    "frame": 392,
+    "sceneLoads": 436,
+    "sceneDrops": 421,
+    "sceneBytes": 2170792,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 15,
+    "collisionPages": 12,
+    "collisionLoads": 12,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    3.0066216142496027,
+    54.54238626781101,
+    4.218963447104561,
+    -1.1200000000000003,
+    0.2999999999999993,
+    3.9581507544648065
+   ],
+   "eye": [
+    -0.6212599755041994,
+    5.204939704249782,
+    56.298417319194755
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "味县",
+     "x": 2,
+     "z": 54,
+     "rect": {
+      "x": 437,
+      "y": 333,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 333,
+      "right": 486.671875,
+      "bottom": 357.828125,
+      "left": 437
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 130,
+    "loads": 1212,
+    "evicted": 1082,
+    "frame": 415,
+    "sceneLoads": 436,
+    "sceneDrops": 421,
+    "sceneBytes": 2170792,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 15,
+    "collisionPages": 13,
+    "collisionLoads": 13,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    2.986058068703637,
+    54.52367674405976,
+    6.818158830653172,
+    -1.1200000000000003,
+    0.2999999999999993,
+    4.019224383539535
+   ],
+   "eye": [
+    -2.8768685026843426,
+    6.034128090223993,
+    57.361553575656906
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "味县",
+     "x": 2,
+     "z": 54,
+     "rect": {
+      "x": 514,
+      "y": 299,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 299,
+      "right": 563.671875,
+      "bottom": 323.828125,
+      "left": 514
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 135,
+    "loads": 1217,
+    "evicted": 1082,
+    "frame": 437,
+    "sceneLoads": 438,
+    "sceneDrops": 421,
+    "sceneBytes": 2351192,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 13,
+    "collisionLoads": 13,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "right",
+   "v": [
+    -34,
+    71,
+    7,
+    -0.34000000000000025,
+    0.21999999999999947,
+    3.77
+   ],
+   "eye": [
+    -36.27814441823431,
+    5.297607361566081,
+    77.44022311403549
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "滇池县",
+     "x": -34,
+     "z": 72,
+     "rect": {
+      "x": 649,
+      "y": 286,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 286,
+      "right": 708.84375,
+      "bottom": 306.6875,
+      "left": 649
+     }
+    },
+    {
+     "name": "滇池",
+     "x": -38,
+     "z": 65,
+     "rect": {
+      "x": 251,
+      "y": 300,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 300,
+      "right": 300.671875,
+      "bottom": 324.828125,
+      "left": 251
+     }
+    },
+    {
+     "name": "湖埠",
+     "x": -34.7,
+     "z": 71,
+     "rect": {
+      "x": 550,
+      "y": 429,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 429,
+      "right": 592.890625,
+      "bottom": 449.6875,
+      "left": 550
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 136,
+    "loads": 1329,
+    "evicted": 1193,
+    "frame": 468,
+    "sceneLoads": 452,
+    "sceneDrops": 435,
+    "sceneBytes": 3622672,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 16,
+    "collisionLoads": 17,
+    "collisionDrops": 1
+   }
+  },
+  {
+   "name": "left",
+   "v": [
+    -32.74229068277341,
+    70.62485724624385,
+    7,
+    -0.34000000000000025,
+    0.21999999999999947,
+    3.77
+   ],
+   "eye": [
+    -35.02043510100772,
+    5.297607361566081,
+    77.06508036027934
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "滇池县",
+     "x": -34,
+     "z": 72,
+     "rect": {
+      "x": 514,
+      "y": 312,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 312,
+      "right": 573.84375,
+      "bottom": 332.6875,
+      "left": 514
+     }
+    },
+    {
+     "name": "滇池",
+     "x": -38,
+     "z": 65,
+     "rect": {
+      "x": 154,
+      "y": 309,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 309,
+      "right": 203.671875,
+      "bottom": 333.828125,
+      "left": 154
+     }
+    },
+    {
+     "name": "湖埠",
+     "x": -34.7,
+     "z": 71,
+     "rect": {
+      "x": 417,
+      "y": 456,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 456,
+      "right": 459.890625,
+      "bottom": 476.6875,
+      "left": 417
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 129,
+    "loads": 1330,
+    "evicted": 1201,
+    "frame": 498,
+    "sceneLoads": 452,
+    "sceneDrops": 436,
+    "sceneBytes": 3534304,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 16,
+    "collisionPages": 16,
+    "collisionLoads": 17,
+    "collisionDrops": 1
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    -32.72667141607883,
+    70.64185233091307,
+    4.922124021621988,
+    -0.34000000000000025,
+    0.21999999999999947,
+    3.7276400042303224
+   ],
+   "eye": [
+    -34.328572754038134,
+    4.801793274226179,
+    75.17036331579867
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "滇池县",
+     "x": -34,
+     "z": 72,
+     "rect": {
+      "x": 449,
+      "y": 358,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 358,
+      "right": 508.84375,
+      "bottom": 378.6875,
+      "left": 449
+     }
+    },
+    {
+     "name": "滇池",
+     "x": -38,
+     "z": 65,
+     "rect": {
+      "x": 39,
+      "y": 299,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 299,
+      "right": 88.671875,
+      "bottom": 323.828125,
+      "left": 39
+     }
+    },
+    {
+     "name": "湖埠",
+     "x": -34.7,
+     "z": 71,
+     "rect": {
+      "x": 309,
+      "y": 492,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 492,
+      "right": 351.890625,
+      "bottom": 512.6875,
+      "left": 309
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 125,
+    "loads": 1330,
+    "evicted": 1205,
+    "frame": 521,
+    "sceneLoads": 452,
+    "sceneDrops": 436,
+    "sceneBytes": 3534304,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 16,
+    "collisionPages": 16,
+    "collisionLoads": 19,
+    "collisionDrops": 3
+   }
+  },
+  {
+   "name": "wheel",
+   "v": [
+    -32.74946574100211,
+    70.61705017536863,
+    7.954518635762034,
+    -0.34000000000000025,
+    0.21999999999999947,
+    3.7894590080417228
+   ],
+   "eye": [
+    -35.338257488116696,
+    5.525370611713818,
+    77.93546085809159
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "滇池县",
+     "x": -34,
+     "z": 72,
+     "rect": {
+      "x": 529,
+      "y": 308,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 308,
+      "right": 588.84375,
+      "bottom": 328.6875,
+      "left": 529
+     }
+    },
+    {
+     "name": "滇池",
+     "x": -38,
+     "z": 65,
+     "rect": {
+      "x": 193,
+      "y": 312,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 312,
+      "right": 242.671875,
+      "bottom": 336.828125,
+      "left": 193
+     }
+    },
+    {
+     "name": "湖埠",
+     "x": -34.7,
+     "z": 71,
+     "rect": {
+      "x": 445,
+      "y": 446,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 446,
+      "right": 487.890625,
+      "bottom": 466.6875,
+      "left": 445
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 128,
+    "loads": 1335,
+    "evicted": 1207,
+    "frame": 543,
+    "sceneLoads": 453,
+    "sceneDrops": 436,
+    "sceneBytes": 3622672,
+    "scenePeak": 32411344,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 16,
+    "collisionLoads": 19,
+    "collisionDrops": 3
+   }
+  }
+ ],
+ "queries": [
+  {
+   "q": "五月渡泸",
+   "buttons": [
+    "五月渡泸"
+   ],
+   "title": "五月渡泸"
+  },
+  {
+   "q": "泸水",
+   "buttons": [
+    "泸水"
+   ],
+   "title": "泸水"
+  },
+  {
+   "q": "朱提",
+   "buttons": [
+    "朱提"
+   ],
+   "title": "朱提"
+  },
+  {
+   "q": "味县",
+   "buttons": [
+    "味县"
+   ],
+   "title": "味县"
+  },
+  {
+   "q": "滇池",
+   "buttons": [
+    "滇池",
+    "滇池县"
+   ],
+   "title": "滇池"
+  }
+ ],
+ "errors": [],
+ "frames": 261,
+ "duration": 9.524353981018066
+}
