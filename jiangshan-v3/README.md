@@ -1,3 +1,7 @@
+## [V3.6 · 三道 · 汉中与秦蜀诸道](evidence/v36/three/README.md)
+
+[复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/three/HISTORY.md)
+
 # V3.5 南中 · 越巂宽谷与湖滨县邑
 
 [单文件](江山行-南中.html) · [实景、考据与复验](evidence/v35/south/README.md) · [改前改后](evidence/v35/south/RESULTS.md)

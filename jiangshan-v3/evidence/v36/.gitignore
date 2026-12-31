@@ -1,0 +1,14 @@
+*/*.jpg
+*/before/*.jpg
+*/natural/*.jpg
+!*/search*.jpg
+!three/basin.jpg
+!three/nz.jpg
+!three/my.jpg
+!three/weir.jpg
+!north/jilu.jpg
+!north/first.jpg
+!north/camp.jpg
+!south/first.jpg
+!south/zt.jpg
+!south/wells.jpg

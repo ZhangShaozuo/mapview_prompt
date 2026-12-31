@@ -1,12 +1,12 @@
 // Read current finished pages without using the development index.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const out='evidence/v35/';
+const out='evidence/v36/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
  try{
  const audit={};
- for(const key of ['three','north','south']){
+ for(const key of (process.argv.length>2?process.argv.slice(2):['three','north','south'])){
   const file='江山行-'+require('./'+key+'.cjs').name+'.html';
   const p=await browser.newPage({viewport:{width:1280,height:720},offline:true});
   const errors=[];
@@ -40,7 +40,7 @@ fs.mkdirSync(out,{recursive:true});
     }
     if(key==='three'){
       log(!names.some(n=>n.includes('候选'))&&names.includes('街亭'),'jieting');
-      log(!document.querySelector('#areaRing'),'ring')
+      log(!document.querySelector('#areaRing'),'ring');log(!names.some(n=>/[①-⑳]/.test(n)),'serial suffix')
     }
     const tests=key==='three'?['郿','槐里','汉城','乐城','祁山堡','潼关','蒲坂津','大散关','阳平关','白水关','葭萌','街亭','汉中','汉水','南郑','傥骆道','子午道','陈仓道','褒斜道']:
       key==='north'?['渡仓','九原','朔方','西河','上郡','北地','鸡鹿塞','阴山','高阙','草原','戈壁']:[ '朱提','泸水','五月渡泸','安上','越巂','旄牛旧道','味县','建宁','滇池县','滇池','牂牁','永昌','锦里'];
@@ -62,7 +62,7 @@ fs.mkdirSync(out,{recursive:true});
   assert.deepEqual(errors,[]);assert(result.views.every(v=>!v[2]));
   await p.close()
  }
- fs.writeFileSync(out+'checks.json',JSON.stringify(audit,null,2));
+ for(const [k,v] of Object.entries(audit))fs.writeFileSync(out+k+'/checks.json',JSON.stringify(v,null,2));
  for(let result of Object.values(audit))assert.deepEqual(result.errors,[])
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

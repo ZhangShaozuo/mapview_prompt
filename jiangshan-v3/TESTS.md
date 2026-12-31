@@ -1,3 +1,7 @@
+## [V3.6 · 三道 · 汉中与秦蜀诸道](evidence/v36/three/README.md)
+
+[复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/three/HISTORY.md)
+
 ## V3.5 因地制宜
 
 [三道](evidence/v35/three/RESULTS.md) · [北疆](evidence/v35/north/RESULTS.md) · [南中](evidence/v35/south/RESULTS.md) · [三图地名与四季检查](evidence/v35/checks.json)

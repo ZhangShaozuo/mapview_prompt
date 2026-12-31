@@ -50,7 +50,7 @@ for(let j=0;j<H;j++){
    maps[m+3]=0
  }
 }
-natural.set(height);
+envelope=height.slice();
 for(const r of roads)benchRoad(r);
 for(const patch of edition.plots)cultivate(...patch);
 layer='always';

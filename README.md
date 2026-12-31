@@ -4,7 +4,7 @@
 
 | 离线下载 | 年代与首景 | 可检索地点 | 实景与实测 |
 |---|---|---|---|
-| [三道 · 山河形胜](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) | V3.5，234 年褒谷。另含 228、263 年 | 阳平关、街亭、葭萌、潼关 | [因地制宜 · 实景和实测](jiangshan-v3/evidence/v35/three/README.md) |
+| [三道 · 山河形胜](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-三道.html) | V3.6，234 年褒谷。另含 228、263 年 | 阳平关、街亭、葭萌、潼关 | [城郭山河 · 实景和实测](jiangshan-v3/evidence/v36/three/README.md) |
 | [北疆 · 塞上长风](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-北疆.html) | V3.5，188 年河套 | 高阙、九原、沙泽、牧地 | [因地制宜 · 实景和实测](jiangshan-v3/evidence/v35/north/README.md) |
 | [南中 · 泸水千山](https://github.com/ZhangShaozuo/mapview_prompt/raw/refs/heads/main/jiangshan-v3/江山行-南中.html) | V3.5，225 年泸水 | 五月渡泸、安上、滇池、味县 | [因地制宜 · 实景和实测](jiangshan-v3/evidence/v35/south/README.md) |
 

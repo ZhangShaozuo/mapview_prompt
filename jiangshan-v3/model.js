@@ -139,157 +139,208 @@ function banner(x,y,z){
     quad(...(side===1?q:q.reverse()),0xa52b18);
   }
 }
-function rampart(x,z,len,turn,scale){
-  base(x,.275,z,turn);
-  const h=.41*scale,w=.21*scale,g=.32*scale+.03;
-  for(let s of [-1,1]){
-    let l=len/2-g;
-    box(s*(g+l/2),-.065,0,l,h+.065,w,0xb7a581,3);
-    box(s*(g+l/2),-.065,0,l,.15,w+.092,0x84745d,3);
-    box(s*(g+l/2),h-.042,0,l,.042,w+.03,0x947751,3);
-    for(let i=1;i<l/.84;i++){
-      let x=s*(g+i*.84);
-      box(x,-.015,w*.45,.095,h,.115,0x988363,3);
-      box(x,h-.056,w*.5,.124,.045,.134,0x847561);
-    }
-    box(s*(g+l/2),h,0,l,.035,w+.032,0x72675a);
-    let steps=round(l/.142);
-    for(let i=0;i<steps;i++)box(s*(g+(i+.5)*l/steps),h+.028,w*.42,.083,.064,.052,0xc9af82);
+// Each section is shared by the two incident segments, including bends.
+// Width is the half-width at the toe. Carry the courses across sloping ground.
+const wallRecords=[];
+function battered(path,w,h,color,stonework=false){
+ let prev;
+ const levels=[0,.26,.57,.86,1],steps=[];
+ for(let i=0;i<path.length;i++){
+  const [x,z,y=ground(x,z)]=path[i];
+  const a=path[max(i-1,0)],b=path[min(i+1,path.length-1)],theta=atan2(b[1]-a[1],b[0]-a[0]);
+  const dx=-sin(theta)*w,dz=cos(theta)*w;
+  const low=min(...[-1,-.5,0,.5,1].map(s=>ground(x+s*dx,z+s*dz)))-.094;
+  const top=y+h+.009*n(x*6,z*6);
+  const side=s=>levels.map(t=>[x+dx*s*(1-.48*t),mix(low,top,t),z+dz*s*(1-.48*t)]);
+  const section=[...side(-1),...side(1).reverse()];
+  steps.push([x,z,low,top,dx,dz]);
+  base(x,0,z);
+  const local=([u,v,k])=>[u-x,v,k-z],r=section.map(local);
+  if(i===0||i===path.length-1)for(let j=0;j<4;j++){
+   const cap=[r[j],r[j+1],r[8-j],r[9-j]];
+   quad(...(i?cap:cap.reverse()),color,3)
   }
-  // Give even the small towns space for the .298-high loaded pack animal.
-  const lintel=.441+.022*scale;
-  for(let s of [-1,1]){
-    box(s*g,0,.076, .119,lintel*.92,.367,0xad9774,3);
-    box(s*g,0,.253,.072,lintel*.86,.056,red);
-    box(s*g,lintel*.81,.265,.109,.048,.086,0xb88443);
+  if(prev){
+   const l=prev.map(local);
+   for(let j=0;j<9;j++){
+    let k=min(j,8-j);
+    const tint=k===0?0x796852:k===4?0x998065:color-(k===2?0x090705:0)-(stonework&&i%3===1?0x080706:0);
+    quad(l[j],l[j+1],r[j+1],r[j],tint,3)
+   }
   }
-  box(0,lintel*.77,.239,g*2.26,.066,.061,wood,5);
-  for(let s of [-1,1]){
-    box(s*g*.87,.003,.163,.028,lintel*.763,.091,0x8e3622);
-    box(s*g*.82,lintel*.48,.285,.042,.073,.044,0xc13f1e);
-    box(s*g*.82,lintel*.48+.069,.285,.053,.011,.052,0xc69144);
-  }
-  box(0,lintel*.79,0,g*2.5,lintel*.34,w*1.56,stone,5);
-  // Open leaves lie against the jambs. Their outer faces clear the cart track.
-  for(let s of [-1,1]){
-    box(s*(g-.077),.012,-.026,.025,lintel*.707,.244,red,5);
-    for(let y of [.058,lintel*.59])box(s*(g-.091),y,-.026,.008,.019,.24,wood);
-  }
-  for(let s of [-1,1]){
-    box(s*g,0,0,.096,lintel*1.09,w*1.7,0x75634f);
-    banner(s*(g+.135),h+.03,.102);
-  }
-  house(0,lintel*1.12,0,.732*scale,.32*scale,.224*scale,2);
+  prev=section
+ }
+ wallRecords.push(steps)
 }
-function parapet(x,z,len,turn,scale){
-  base(x,.275,z,turn);
-  box(0,-.088,0,len,.088+.38*scale,.2*scale,0xb7a581,3);
-  box(0,.38*scale,0,len,.035,.24*scale,slate);
-  for(let k=.06;k<len;k+=.14)box(k-len/2,.38*scale+.034,0,.075,.054,.096,stone);
+function portal(x,z,a,type){
+ const grand=type==='court',watch=type==='watch',deep=type==='store',bare=type==='posts',open=type==='avenue';
+ const g=grand?.336:open?.311:deep?.28:.243,d=grand?.482:deep?.38:watch?.29:bare?.107:.211,h=grand?.54:deep?.424:.397;
+ base(x,.275,z,a);
+ for(let s of [-1,1]){
+  const u=s*(g+.024);
+  if(!bare&&!open){
+   box(s*(g+.074),-.079,0,.148,h+.079,d,deep?0xb28a5a:0x998261,3);
+   box(s*(g+.074),-.075,0,.176,.151,d+.045,0x806957,3);
+   box(s*(g-.015),0,-d*.09,.022,h*.95,d*.77,wood,6);
+   for(let y of [.082,h*.76])box(s*(g-.03),y,-d*.09,.01,.016,d*.78,0x422e22)
+  }
+  for(let t of [-1,1]){
+   box(u,-.064,t*d*.49,.05,h+.114,.048,grand?red:wood,6);
+   box(u,h-.038,t*d*.49,.082,.033,.084,0xaf783e,6)
+  }
+  if(open||bare)box(u,h+.047,0,.092,.04,d+.102,wood,6)
+ }
+ if(open)return g;
+ for(let t of [-1,1])box(0,h,t*d*.48,g*2+.18,.052,.046,wood,6);
+ if(bare)return g;
+ if(grand||watch){
+  box(0,h+.043,0,g*2+.32,.06,d+.126,0x61402d,5);
+  const width=grand?1.11:.7;
+  for(let t of [-1,1]){
+   for(let i=-2;i<=2;i++)box(i*width*.182,h+.095,t*d*.47,.026,.211,.03,grand?red:wood,6);
+   for(let y of [.126,.173,.295])box(0,h+y,t*d*.49,width*.84,.02,.022,wood,6)
+  }
+  if(grand)box(0,h+.111,0,.54,.19,.27,0x945239,5);
+  roof(0,h+.305,0,width,d+.253,grand?.228:.131,slate,true)
+ }else if(deep){
+  box(0,h+.05,0,.765,.081,d+.017,0x977954,3);
+  for(let i=-3;i<=3;i++)box(i*.111,h+.131,d*.41,.064,.093,.071,0xbb9b71,3)
+ }else roof(0,h+.082,0,.81,d+.215,.143,type==='shed'?0x967046:slate,false);
+ return g
 }
-function stakePost(x,z){base(x,.275,z);box(0,-.106,0,.075,.29,.067,wood,6)}
-function city({x,z,r,b,kind,gates}){
-  const market=x===5,edge=x===6||x===-20.8,landing=x===4;
-  let scale=r>2?1:edge?.76:market?.81:landing?.84:.87;
+// Compass-side access is fixed by the routed approach. Corners can retreat
+// independently, with open waterfronts and paddocks in place of circuits.
+function enclosure(site,plan){
+ const {x,z,r,b,gates}=site,{rise,cut,faces}=plan;
+ const pts=[[0,-b],[r,0],[0,b],[-r,0]],ends=[];
+ for(let i=0;i<4;i++){
+  const [u,v]=pts[i],side='NESW'[i],style=faces[i];
+  const gap=gates.has(side)?portal(x+u,z+v,PI-i*PI/2,style):0;
+  ends.push(gap);
+  if(gap){
+   base(x+u*.5,.275,z+v*.5,PI-i*PI/2);
+   box(0,-.016,0,min(.36,gap*1.24),.029,hypot(u,v)+.084,0xc7a478,5)
+  }
+ }
+ for(let i=0;i<4;i++){
+  const j=(i+1)%4,[a,c]=pts[i],[u,v]=pts[j],q=cut[i];
+  const arc=[[a+Math.sign(u)*ends[i],c+Math.sign(v)*ends[i]],[a+u*(1-q),c+v*(1-q)],[u+a*(1-q*.69),v+c*(1-q*.69)],[u+Math.sign(a)*ends[j],v+Math.sign(c)*ends[j]]];
+  const chain=[];
+  for(let l=0;l<3;l++){
+   const [m,p]=arc[l],[f,t]=arc[l+1],k=ceil(hypot(f-m,t-p)/.11);
+   for(let s=0;s<k;s++)chain.push([x+mix(m,f,s/k),z+mix(p,t,s/k)])
+  }
+  chain.push([x+arc[3][0],z+arc[3][1]]);
+  const style=plan.sides[i];if(style==='-')continue;
+  if(style==='p'){
+   for(let k=0;k<chain.length;k++){
+    const [m,p]=chain[k];base(m,ground(m,p),p);
+    box(0,-.077,0,.047,rise+.094+.018*sin(k),.049,wood,6);
+    if(k){
+     const [f,t]=chain[k-1];base((m+f)/2,.275,(p+t)/2,atan2(p-t,m-f));
+     box(0,rise*.54,0,hypot(m-f,p-t)+.02,.029,.026,wood,6)
+    }
+   }
+  }else{
+   battered(chain,rise*.24+.027,rise,style==='s'?0x958572:0xb69765,style==='s');
+   if(rise>.29)for(let k=1;k<chain.length-1;k+=2){
+    const [m,p]=chain[k];base(m,ground(m,p)+rise-.011,p,atan2(chain[k+1][1]-p,chain[k+1][0]-m));
+    box(0,0,0,.116,.066,.064,stone,3)
+   }
+  }
+  for(let k=0;k<chain.length;k+=2)shade(...chain[k],.187,.26)
+ }
+}
+function city(site){
+ const {x,z,r,b}=site;
+ const hall=(u,v,w,d,h,t=0,a=0)=>{base(x+u,.275,z+v,a);house(0,0,0,w,d,h,max(t,0),t<0);shade(x+u,z+v,w*.68,.44)};
+ const stack=(u,v,num=3)=>{base(x+u,.275,z+v);for(let j=0;j<num;j++){
+  const l=j*.093;box(l,0,0,.081,.095,.151,0xb08749,6);box(l,.064,0,.087,.012,.155,wood)
+ }};
+ const build=(rise,cut,sides,west,east='posts',north='posts',south='posts')=>enclosure(site,{rise,cut,sides,faces:[north,east,south,west]});
+ if(x===37&&z===2){
+  build(.337,[.22,.39,.09,.14],'eeee','court','tile');
+  hall(-.23,-.98,.975,.433,.294,2);
+  for(let s of [-1,1])hall(-.23+s*.719,-.78,.547,.211,.197,1,PI/2);
+  for(let i=0;i<3;i++){
+   hall(-1.48,.39+i*.38,.51,.21,.166,i===1?1:0);
+   hall(1.24,-.42-i*.35,.58,.205,.169);
+   hall(-.646+i*.61,1.07,.406,.232,.164,i===1?1:0);
+   stack(.9+i*.254,.375,2);
+   base(x,.275,z);box(-.94+i*.606,.003,.56,.482,.062,.19,wood,5);
+   roof(-.94+i*.606,.191,.56,.53,.31,.073,i===0?0x976246:0x746f58,false)
+  }
+  hall(1.095,.85,.532,.274,.203,1);
+  hall(-1.41,-.86,.612,.264,.19,0,PI/2);
+  base(x,.275,z);
+  for(let u of [-1.097,.655])box(u,-.02,-.87,.049,.142,1.11,0xb18d60,3);
+  box(-.19,.002,-.457,.57,.018,.44,0xd4b480,5);
+  return
+ }
+ if(x===26){
+  build(.152,[.33,.52,.41,.12],'p--e','shed','avenue');
+  hall(-.51,-.441,.458,.24,.166,-1);hall(.46,-.422,.428,.239,.153);
+  hall(-.56,.462,.482,.216,.127,-1,.19);stack(.237,.371,5);
+  for(let j=0;j<2;j++)hall(.28+j*.388,.754,.272,.152,.116,-1);
+  return
+ }
+ if(x===48){
+  build(.18,[.43,.13,.5,.28],'ee-p','avenue','posts','tile');
+  hall(.492,-.393,.31,.199,.151,1);hall(-.515,-.44,.363,.19,.152);
+  for(let i=0;i<4;i++)hall(-.64+.389*i,.418+.079*sin(i),.225,.202,.132,i%2?-1:0,.174*i);
+  return
+ }
+ if(x===29.2){
+  build(.284,[.21,.18,.24,.22],'eeee','store','posts');
+  for(let s of [-1,1]){stack(-.443,.323*s,5);hall(.316,.325*s,.342,.153,.146,-1)}
+  return
+ }
+ if(x===44){
+  build(.319,[.37,.15,.17,.39],'ssee','watch','store');
+  for(let s of [-1,1]){hall(s*.364,-.321,.243,.157,.145,-1);hall(s*.364,.317,.262,.137,.136)}
+  return
+ }
+ if(x===-12){
+  build(.365,[.36,.28,.3,.26],'ssss','posts','posts','store','watch');
+  for(let s of [-1,1]){hall(s*.41,-.188,.328,.172,.159,0,PI/2);stack(s*.39-.071,.207,2)}
+ }else if(x===5){
+  build(.197,[.35,.42,.1,.2],'ep-e','tile','posts','avenue');
+  hall(.578,-.579,.583,.258,.189,1);
+  for(let s of [-1,1])for(let i=0;i<3;i++){
+   hall(s*(.412+i*.238),.48,.167,.338,.126,i===1?0:-1);
+   stack(s*(.39+.237*i),.227,1)
+  }
+  hall(-.58,-.492,.381,.213,.179,-1,-.23)
+ }else if(x===37){
+  build(.249,[.33,.16,.37,.16],'espe','store');
   for(let s of [-1,1]){
-    if(edge&&x<0){
-      for(let u=-r;u<=r;u+=.082){
-        if(abs(u)>.235)stakePost(x+u,z+s*b);
-        if(abs(u)<=b)stakePost(x+s*r,z+u)
-      }
-      continue
-    }
-    if(gates.has(s>0?'S':'N'))rampart(x,z+s*b,2*r,s<0?PI:0,scale);
-    else parapet(x,z+s*b,2*r,0,scale);
-    if(gates.has(s>0?'E':'W'))rampart(x+s*r,z,2*b,-s*PI/2,scale);
-    else parapet(x+s*r,z,2*b,PI/2,scale);
+   hall(.421,.48*s,.73,.298,.19,s>0?-1:0);
+   stack(-.728,.432*s,6)
   }
-  base(x,.275,z);
-  for(let u of [-r,r])for(let v of [-b,b]){
-    if(edge&&v>0||market||landing&&u>0){box(u,-.09,v,.24,.42*scale+.08,.24,0x987b52,3);continue}
-    box(u,-.06,v,.39,.51*scale,.39,0x92816c,3);
-    house(u,.51*scale-.06,v,.358,.34,.211,1);
+  hall(.902,0,.438,.154,.149,0,PI/2)
+ }else if(x===4){
+  build(.18,[.48,.28,.21,.39],'--ep','posts','avenue','posts','shed');
+  for(let s of [-1,1]){
+   hall(-.55,.416*s,.417,.214,.157,-1,.13);
+   hall(.523,s*.489,.431,.214,.206,0,.15);stack(.292,s*.269)
   }
-  box(0,-.01,0,2*r,.021,.27,0xc6ac80);
-  box(0,-.009,0,.27,.023,2*b,0xc6ac80);
-  // Separate grain yards and barracks. Leave the axial supply lane open.
-  if(x===29.2||x===44||x===-12){
-    for(const s of [-1,1]){
-      if(x===44)house(s*.368,0,-.336,.29,.204,.163,0,true);
-      else for(let i=0;i<3;i++)box(s*(.236+i*.116),0,-.326,.092,.132,.218,0xb58747,6);
-      house(s*.376,0,.327,x===29.2?.36:.251,.194,x===-12?.208:.142,1)
-    }
-    return
+ }else if(x===-20.8){
+  build(.156,[.37,.22,.47,.29],'p-p-','posts','posts','shed','avenue');
+  for(let s of [-1,1])for(let t of [-1,1])hall(.51*s,.327*t,.373,.225,.144,-1,.22*s*t)
+ }else if(x===6){
+  build(.233,[.12,.43,.24,.22],'epee','posts','watch','posts','posts');
+  hall(.401,-.458,.508,.233,.176);
+  for(let s of [-1,1]){stack(.42*s-.09,.377);hall(.541*s,.569,.37,.151,.123,-1)}
+  hall(-.54,-.466,.416,.179,.159,-1)
+ }else{
+  const south=z>0,major=x===-10||x===-8||x===67;
+  build(major?.248:.174,south?[.37,.23,.32,.11]:[.21,.38,.14,.31],major?'eeep':south?'p-ep':'eppe',major?'tile':'posts',x===51?'shed':'posts',x===-8?'watch':'posts',south?'shed':'tile');
+  for(let s of [-1,1]){
+   hall(s*r*.486,-b*.52,r*.4,b*.236,s<0?.202:.153,major&&s<0?1:south?-1:0,south?.19:0);
+   if(s>0)stack(.273,b*.481,ceil(4*r));
+   else for(let j=0;j<2;j++)hall(-r*(.329+j*.293),b*.51,.195,b*.32,.139,j?-1:0,.1)
   }
-  if(x===45||x===67||x===-10){
-    const west=x===-10;
-    house(-r*.49,0,-b*.51,.4,.217,west?.198:.235,1);
-    for(let i=0;i<3;i++){
-      house(r*(.29+i*.213),0,-b*.58,.142,.239,.145,0,true);
-      box(-r*(.28+i*.226),0,b*.43,.117,.087,.146,0x926939)
-    }
-    if(west)box(.52,0,.47,.45,.047,.34,0xb49362);
-    else house(.425,0,.392,.345,.209,.149,0,true);
-    return
-  }
-  if(r<1.55){
-    for(let s of [-1,1])for(let t of [-1,1]){
-      if(market){
-        if(t<0)house(s*.55,0,-.59,.52,.24,.181,1);
-        else for(let j=0;j<3;j++)house(s*(.31+j*.248),0,.52,.191,.246,.12,0,j%2);
-      }else if(landing||x===37){
-        house(s*r*.55,0,t*b*.54,r*.49,b*.364,landing?.186:.212,0,!landing&&s<0);
-        for(let j=0;j<4;j++)box(s*(.39+j*.085),0,t*.229,.072,.082,.076,wood,6)
-      }else if(edge){
-        if(s*t<0)house(s*.478,0,t*.397,.32,.239,.144,0,x<0);
-        else box(s*.486,0,t*.392,.361,.062,.218,0xb09262)
-      }else house(s*r*.48,0,t*b*.49,r*.292,b*.25,.149)
-    }
-    return;
-  }
-  // Put the assembly hall opposite the main approach. Leave the gate axis open.
-  const flip=gates.has("N")&&!gates.has("S")?-1:1;
-  base(x,.275,z,flip<0?PI:0);
-  box(0,0,-.59,1.37*scale,.089,.79*scale,0xbca881);
-  house(0,.089,-.59,1.01*scale,.51*scale,.352*scale,2);
-  for(let j=0;j<4;j++)box(0,.021*j,-.088-.04*j,.58*scale,.024,.091,0xbda88a);
-  if(r>1.3)for(let a of [-1,1]){
-    let q=r*.51*a;
-    box(q,.004,0,r-.12,.013,.172,0x97836a);
-    for(let k=0;k<6;k++)box(a*.104,.015,.12+(b-.22)*k/6,.021,.009,.12,0xc5ad8a);
-  }
-  // Vary plot widths, courtyard depth and the direction of the wings.
-  for(let s of [-1,1])for(let t of [-1,1]){
-    let rows=max(1,round((b-.41)/.525)),dz=(b-.41)/rows;
-    for(let j=0;j<rows;j++){
-      let start=.197;
-      while(start<r-.46){
-        let end=min(r-.2,start+range(.41,.76));
-        if(r-.2-end<.34)end=r-.2;
-        let dx=end-start,u=s*(start+dx*.5),v=t*(.193+dz*(j+.5));start=end;
-        if(t<0&&abs(u)<1.25&&abs(v)<1.18)continue;
-        u*=flip;v*=flip;
-        if(dx<.33||rand()<.154){
-          chunk(x+u,z+v).trees.push(x+u,.235,z+v,range(.26,.53),0,rand(),rand()*.49+.21,rand());
-          shade(x+u,z+v,.26,.34);continue;
-        }
-        let turn=rand()<.237,large=dx>.591&&dz>.385;
-        base(x+u,.275,z+v,turn?PI/2:0);
-        let w=turn?dz:dx,l=turn?dx:dz;
-        let ht=range(.12,.201);
-        house(0,0,-l*.092,w*range(.54,.69),l*range(.41,.52),ht,large&&rand()<.28?1:0,rand()<.078);
-        if(large){
-          box(w*.42,-.012,l*.184,.026,.117,l*.574,0xbfa073);
-          box(w*.42,.104,l*.184,.045,.024,l*.574,slate);
-          box(w*.219,0,l*.451,w*.434,.086,.025,0xd4b88a);
-        }
-        shade(x+u,z+v,max(w,l)*.7,.45);
-      }
-    }
-  }
-  base(x,.275,z);
-  for(let u=-r;u<=r;u+=.29)for(let v of [b,-b])shade(x+u,z+v,.39,.42);
-  for(let v=-b;v<=b;v+=.29)for(let u of [r,-r])shade(x+u,z+v,.39,.42);
+ }
 }
 function village({x,z,kind}){
   for(let k=0;k<11;k++){
@@ -405,6 +456,7 @@ function clearing(x,z){
     (abs(x-38)<1.63&&abs(z+29.6)<1.28);
 }
 // Randomly sampled stands share climate and soil, never a fixed planting lattice.
+seed=253525473; // independent pre-forest stream, matching the V3.5 sample
 let treeCount=0;
 for(let k=0;k<1120000;k++){
   let x=range(-121,94),z=range(-89,85),i=at(x,z),y=height[i],m=4*i;

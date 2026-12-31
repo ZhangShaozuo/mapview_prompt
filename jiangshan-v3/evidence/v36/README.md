@@ -1,0 +1,49 @@
+# 城郭山河 · 复测入口
+
+- [三道 · 汉中五城、山口与岷江](three/README.md)
+
+## 阅读材料
+
+每册 HTML 是单独的离线对照工具，可分册下载。原始截图已内嵌，照片目录是重建时的临时输出。分界两端对应整帧。三道部分机位另可切换未施工的高度场。记录由离线包实际绘制，比较时使用同一季节和视角参数。镜头侵入地表时只上调观察高度，差异见各册目录。影片中镜头匀步插值并避障，实际操作和帧时另录。
+
+## 重建
+
+在保存有 09f44f0 历史的完整克隆中，进入 jiangshan-v3。需要 Node.js、可由 require 解析的 Playwright、本机 Chrome、ffmpeg 和 ffprobe。本机使用随运行环境提供的 Playwright，通过 NODE_PATH 指向其 node_modules 目录。PowerShell 例子如下，按地图替换 $map。测试期间单独运行基准，关闭其他显卡负载。
+
+```powershell
+$map='three'
+$d="evidence/v36/$map"
+node pack.cjs $map
+if ($map -eq 'three') {
+  node audit.cjs "$d/geometry.json"
+  node sections36.cjs
+  node verify.cjs "$d/camera.json"
+} else {
+  node joins.cjs $map
+}
+$env:SOFTWARE=''
+node bench.cjs 30 "$d/bench.json" $map
+$env:SOFTWARE='1'
+node bench.cjs 30 "$d/soft.json" $map
+$env:SOFTWARE=''
+node offline.cjs $map
+node recheck.cjs $map
+$env:PHASE='before'
+node capture36.cjs $map shots
+if ($map -eq 'three') {
+  $env:PHASE='natural'
+  node capture36.cjs three shots
+}
+$env:PHASE=''
+node capture36.cjs $map shots
+node walk36.cjs $map
+node capture36.cjs $map films
+node gallery36.cjs $map
+node report36.cjs $map
+```
+
+## 性能口径与边界
+
+首载受本地磁盘、浏览器缓存和着色器编译影响。帧率用实际间隔换算，不用导出影片的帧率。以未取整值核对 60 FPS，显示约 59.95 也会列为未达。软件渲染在运动中降低分辨率，停稳恢复，详见每图的原始数据。堆统计含浏览器垃圾回收波动，不能当作显存。地形、主林与模型的 GPU 缓冲按区回收，细节和精碰撞按页管理。阴影按可见范围更新，保留固定图集。生成阶段和 CPU 端仍保留基础网格、模型来源数据及索引。往返测试可检验换区开销，无法外推十三州常驻成本。
+
+每图保留旧版材料。若需回退，下载 [09f44f0 的单文件](https://github.com/ZhangShaozuo/mapview_prompt/tree/09f44f0/jiangshan-v3)，源码同时取对应版本，避免混用构建脚本。

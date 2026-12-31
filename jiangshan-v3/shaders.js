@@ -159,9 +159,9 @@ land:`
   grass=mix(grass,vec3(.726,.49,.307),dry*.78);
   grass=mix(grass,vec3(.223,.286,.147),.72*(1.-m.r));
   float rock=1.-smoothstep(.38,.85,N.y+mottled*.5-.018*P.y);
-  vec2 cliff=vec2(P.x*.89+P.z*.657,P.y*.415+P.z*.065);
+  vec2 cliff=vec2(P.x*.89+P.z*.657,P.y*.792+P.z*.104+P.x*.091);
   vec4 stone=texture(noiseTex,cliff*.54+a.r*.009);
-  vec4 fissure=texture(noiseTex,cliff*vec2(1.7,.53)+stone.r*.022);
+  vec4 fissure=texture(noiseTex,cliff*vec2(1.21,.89)+stone.r*.022);
   float crack=1.-smoothstep(.0,.067,abs(stone.r+.126*(fissure.r-.5)-.47));
   float strata=texture(noiseTex,vec2(cliff.x*.19,cliff.y*4.+cliff.x*.08)).r;
   vec3 rockColor=mix(vec3(.385,.321,.256),vec3(.738,.668,.543),stone.r*.82+a.r*.38);
@@ -174,10 +174,10 @@ land:`
   rockColor*=.81+.23*smoothstep(.02,.26,abs(vein-.52)+.08*strata);
   float moss=smoothstep(.38,.75,N.y+.31*(vein-.5)+.38*(b.r-.5));
   rockColor=mix(rockColor,grass*.71,moss*.68*(1.-dry));
-  vec2 scarp=vec2(P.x*.78-P.z*.885+.043*P.y,P.y*.071);
+  vec2 scarp=vec2(P.x*.78-P.z*.885+.078*P.y,P.y*.462+.12*P.x);
   vec4 flute=texture(noiseTex,scarp*.67+vec2((vein-.5)*.032,.1));
   float joint=1.-smoothstep(.007,.043,abs(flute.r-.50));
-  rockColor+=.249*(flute.r-.5)-.111*joint+.084*(flute.b-.5);
+  rockColor+=.152*(flute.r-.5)-.062*joint+.084*(flute.b-.5);
   rockColor+=dry*vec3(.17,.054,-.04);
   vec3 base=mix(grass,rockColor,rock);
   base=mix(vec3(.622,.531,.341),base,smoothstep(.03,.65,bank+mottled*.29));
@@ -276,6 +276,9 @@ water:`
     // Two overlapping flow phases keep the bends continuous over long sessions.
     float phase=fract(clock*.13);
     vec2 flow=dir*.347;
+    float spill=1.-smoothstep(.28,1.09,length(P.xz-vec2(-44.68,56.96)));
+    float intake=1.-smoothstep(.32,1.28,length(P.xz-vec2(-43.47,57.48)));
+    flow*=1.+1.25*spill+.89*intake;
     vec2 coord=P.xz*vec2(.089,.26);
     vec2 waveA=texture(noiseTex,coord-flow*phase).gb;
     vec2 waveB=texture(noiseTex,coord-flow*fract(phase+.5)).gb;
@@ -302,7 +305,7 @@ water:`
     vec3 goldLight=mix(vec3(1.,.931,.77),vec3(1.42,.782,.284),dusk);
     float foam=(1.-smoothstep(.0,.124,depth+.085*(swell.g-.5)))*smoothstep(.41,.762,swell.r+.26*micro.y);
     c+=sunlit*(goldLight*.89*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
-    c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
+    foam+=.39*(spill+intake)*smoothstep(.52,.77,swell.g+micro.y); c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
     if(P.x< -42. && P.y<.1 && abs(P.z-56.)<4.){
       vec2 p=P.xz-vec2(-44.76,56.89);
       float spill=1.-smoothstep(.12,.82,length(vec2(p.x+.54*p.y,p.y*.66)));

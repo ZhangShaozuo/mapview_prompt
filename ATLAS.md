@@ -228,3 +228,7 @@ V3 更新以上三条，另将江由、绵竹与蜀汉汉寿纳入剑阁分镜�
 | 同上及[曲靖建置沿革](https://www.qjdwgk.gov.cn/content/202302/13/c685091.html) | 味县、建宁郡 | 已建成。滇池东北，味县以桥市衔接东西通道。南中平定后改益州郡为建宁，郡署的样式、确切迁治时间待核。 |
 | [滇池区域考古访谈](https://www.cnmuseum.com/cn/report/2404/2404-1.htm)，汉代至蜀汉 | 滇池、滇池县、湖埠 | 已建成。县取晋宁河泊所附近，湖东南岸分布村田、仓院和舟埠。早期遗存不等于 225 年县城边界。 |
 | [《后主传》](https://zh.wikisource.org/wiki/三國志/卷33)、[《南中志》](https://zh.wikisource.org/wiki/華陽國志/卷四) | 云南郡、永昌郡、牂牁郡 | 西道指向新置云南郡，再往永昌。东道从味县通牂牁方向。通道和交易点已建成，远端郡治图外，古道走向待核。 |
+
+## V3.6 · 三道 · 汉中与秦蜀诸道
+
+[史地登记](jiangshan-v3/evidence/v36/three/HISTORY.md) · [实景与验收](jiangshan-v3/evidence/v36/three/README.md)

@@ -53,7 +53,7 @@ const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('no
    assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>gl.getError()),0);
    await p.close();fs.unlinkSync(target);fs.rmdirSync(folder);
    console.log(zone,report.trip.length,report.trip.filter(s=>s.clear<=0));
-   fs.writeFileSync('evidence/v35/'+zone+'/offline.json',JSON.stringify(report,null,1))
+   fs.writeFileSync('evidence/v36/'+zone+'/'+(process.env.BASELINE?'before/':'')+'offline.json',JSON.stringify(report,null,1))
  }
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

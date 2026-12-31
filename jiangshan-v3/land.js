@@ -209,10 +209,15 @@ function plateau(x,z){
   const distance=hypot((x-12.02)*.77,z+44.1);
   return 2.31*ease(4.52,1.51,distance+.17*n(x,z))+.19*ease(4.58,4.22,distance);
 }
-function localRelief(i,x,z){
+// Raw DEM is sampled without any building pads, saddle edits or road cuts.
+const natural=new Float32Array(N);
+const checkpoint=typeof heightAudit==='function'?heightAudit:()=>{};
+function localRelief(i,x,z,initial=false){
   let d=water[i],r=grade[i],p=pad[i],w=mount[i];
   let m=w>.01?sample(mount,x+1.6*fb(.21*x,z*.21),z+1.6*fb(.22*z,.22*x)):0;
-  let h=terrain(x,z,m,d,r,p);
+  const raw=terrain(x,z,m,d,r,80);
+  if(initial)natural[i]=raw+head(x,z);
+  let h=p<3.9?terrain(x,z,m,d,r,p):raw;
   // Broad saddles in the successive Qinling folds, independent of road width.
   const saddle=ease(5.4,1.8,abs(x-49.4+.231*z))*ease(0,-4,z)*ease(-31,-27,z);
   if(saddle>0){
@@ -241,7 +246,11 @@ function localRelief(i,x,z){
   }
   if(x>95&&x<111&&z> -31&&z< -22){
       const tab=ease(95.5,101,x)*ease(110,104,x)*ease(-30,-27.97,z)*ease(-22,-25,z);
-      h=mix(h,2.81+.14*fb(x,z),tab)
+      h=mix(h,2.81+.14*fb(x,z),tab);
+      const shoulder=abs(x-103.27+.27*(z+25));
+      h+=3.02*ease(2.47,.24,shoulder)*ease(-26.55,-25.39,z)*ease(-22,-24.7,z);
+      const apron=ease(.11,.46,d)*ease(1.2,.59,d)*ease(5,1,abs(x-103));
+      h=mix(h,.087+.064*n(4*x,z),apron)
     }
     if(x>19&&x<25&&z> -4&&z<3){
     h+=ease(3,0,abs(x-22.24))*ease(.63,-.62,z)*ease(-4,-1.28,z)*ease(0,.83,d)*1.56
@@ -277,9 +286,14 @@ function localRelief(i,x,z){
     let axis=z-30+.395*x+.32*sin(x*.88),v=abs(axis);
     let flank=ease(-.93,.06,axis+.16*f)*ease(5.95,.45,axis);
     let cliff=(4.54+1.1*n(x*.32,1.93)+.57*f+.33*n(x*2.48,z*.47))*flank;
-    let opening=ease(.355,.78+.12*f,abs(x+.14*axis));
+    const fault=x+.248*(z-30)+.108*sin(3.2*(z-30));
+    const rim=abs(fault)+.047*f+.018*sin(z*7);
+    let opening=ease(.358+.036*sin(2*z),.96+.18*f+(fault>0?.24:0),rim);
+    const pinch=ease(3.8,1.75,abs(z-30));
+    opening=mix(ease(.355,.78+.12*f,abs(x+.14*axis)),opening,pinch);
+    cliff*=mix(1,.84+.14*sin(x*2.1+z*.71)+.15*n(x*2.4,z*1.65),pinch);
     let field=.28+.064*f+.085*sin(z*.71)+ease(.44,2.52,abs(x))*(.37+.52*f);
-    let g=field+cliff*opening+.94*ease(.5,3,abs(x+.14*axis))*ease(3.3,1,v);
+    let g=field+cliff*opening+mix(.94*ease(.5,3,abs(x+.14*axis)),.81*ease(.53,2.35,rim),pinch)*ease(3.3,1,v);
     h=mix(h,g,ease(12,5,abs(x))*ease(7.3,3.61,v)*ease(.01,.71,d)*ease(.2,1.71,p));
   }
   if(z>30.8&&z<36&&abs(x)<3.4){
@@ -301,7 +315,7 @@ for(let j=0;j<H;j++)for(let k=0;k<W;k++){
   let i=j*W+k,x=k/S-X,z=j/S-Z;
   water[i]+=.124*fb(x*1.6,z*1.6)+.081*fb(x*.72,z*.72);
   hydro[4*i]=round(255*sat(.5+water[i]/12));
-  height[i]=localRelief(i,x,z);
+  height[i]=localRelief(i,x,z,true);
   let arid=.58*ease(-28,-56,z)*ease(28,13,x)+.14*ease(-28,-73,z);
   maps[4*i]=255;
   let mask=ease(.086,-.105,road[i]);
@@ -313,7 +327,10 @@ for(let j=0;j<H;j++)for(let k=0;k<W;k++){
 // Crossfall and grade are fitted on the sampled relief. Only a narrow bench
 // receives cut/fill. The unconstrained profile remains visible at the shoulders.
 // Absolute budget against the unbenched DEM, including repeated passes at junctions.
-const natural=height.slice();
+checkpoint('raw',natural);checkpoint('reliefAndPads',height);
+// Only the approved platform and drainage works may move the envelope.
+// Later road passes share a cumulative cut/fill allowance.
+let envelope=height.slice();
 function benchRoad({path,w,name}){
   const raw=path.map(v=>ground(...v)),profile=raw.slice(),touched=new Map();
   const length=path.map(([x,z],i)=>i?hypot(x-path[i-1][0],z-path[i-1][1]):0);
@@ -338,11 +355,13 @@ function benchRoad({path,w,name}){
     let f=ease(w+.59,w+.089,d)*ease(.17,.51,water[i])*ease(.39,.46,pad[i]);
     const target=mix(.275,y,ease(.475,.83,pad[i]));
     const cut=name==='金牛'||name==='子午'?.55:.78;
-    height[i]=max(natural[i]-cut,min(natural[i]+.36,mix(height[i],target,f)))
+    height[i]=max(envelope[i]-cut,min(envelope[i]+.36,mix(height[i],target,f)))
   }
 }
 for(const r of roads)if(!['栈','仓场','郊舍'].includes(r.name))benchRoad(r);
+checkpoint('roads',height);
 for(const r of roads)if(['祁山','冀城','陇右','来援','斜谷','金牛','阴平','子午','祁山'].includes(r.name))benchRoad(r);
+checkpoint('junctions',height);
 // Independently track the temporary western path and bare ground for the date layers.
 const westTrace=new Uint8Array(N);
 for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
@@ -351,6 +370,7 @@ for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
 // sampler sees the same inputs in the other valleys.
 const originalRoadCount=roads.length;
 function connectPlains(){
+  checkpoint('cultivation',height);
   way('渭东',.158,[[80,-30],[83,-30],[85,-30.4],[88,-31.6],[92,-31],[96,-30.4]]);
   way('子午北口',.131,[[80,-30],[80,-27.5],[79.7,-26.7],[78,-26],[77,-27.55],[75,-29.16]]);
   way('郫江',.146,[[-34,75],[-37,75],[-39.3,75],[-40,74],[-41.2,71],[-42.6,67],[-43.6,64],[-45.3,61]]);
@@ -382,18 +402,23 @@ function connectPlains(){
     }
     const lip=hypot((x+43.8)*1.38,z-57.91);
     const ridge=hypot((x+42.51)*1.14,z-56.48);
-    const spur=1.44*ease(1.13,.22,lip)+2.97*ease(2.29,.42,ridge);
+    const spur=1.78*ease(1.39,.16,lip)+2.3*ease(2.55,.38,ridge)
+      +.46*ease(1.76,.13,hypot(x+43.1,z-57.09))*(1+.39*n(x*2,z));
+    const bar=hypot((x+45.66-.54*(z-55.82))*1.8,(z-55.82)*.75);
     height[i]+=spur*(1+.26*fb(x*1.4,z*1.4))*ease(-.02,.45,d);
     if(x< -44&&z<57.8&&z>53&&d<1.24)
-      height[i]=mix(height[i],.139+.05*fb(x,z),ease(.01,.36,d)*ease(1.24,1,d));
+      height[i]=mix(height[i],.065+.086*ease(1.44,.12,bar)+.027*fb(x,z),ease(-.012,.19,d)*ease(1.24,1,d));
   });
+  checkpoint('fan',height);
   area(80,-30,9,6,(i,u,v)=>{
     const south=ease(1.93,4.51,v)*ease(6,4.65,v),north=ease(-1.96,-4.12,v);
     height[i]=mix(height[i],.275+.21*south-.152*north,ease(9,4,abs(u))*ease(.19,1,water[i])*ease(6,4.8,abs(v)))
   });
-  area(-34,67,16,17,i=>natural[i]=height[i]);
-  area(80,-30,9,6,i=>natural[i]=height[i]);
+  checkpoint('terrace',height);
+  for(const [x,z,w,d] of [[-34,67,16,17],[80,-30,9,6]])
+    area(x,z,w,d,i=>envelope[i]=height[i]);
   for(const route of roads)if(['子午','子午北口','郫江','渭东','蒲坂津','冶场'].includes(route.name))benchRoad(route);
+  checkpoint('approaches',height);
   for(const {path} of roads.slice(originalRoadCount))for(const [x,z] of path)
     area(x,z,.56,.56,i=>{
       maps[i*4+1]=round(255*ease(.086,-.105,road[i]));

@@ -78,9 +78,15 @@ const atlas=window.mapGuide=(()=>{
     if(name==='汉中'&&abs((p[0]+q[0])/2-31.9)<1){const b=points.find(s=>s.name==='褒水桥');b.x=(p[0]+q[0])/2;b.z=(p[1]+q[1])/2;b.y=max(ground(...p),ground(...q));continue}
     let x=(p[0]+q[0])/2,z=(p[1]+q[1])/2;
     const term=name+(type==='beam'?'桥':type==='ford'?'浅涉':'渡口');
-    const same=points.filter(s=>s.name.startsWith(term));
-    if(same.length===1){same[0].name=term+' ①';same[0].node.textContent=same[0].name}
-    add(same.length?term+' '+'①②③④'[same.length]:term,[x,z],'way',3,'沿'+name+'段道路过水。按地形示意，名称用于寻路。','',null,max(ground(...p),ground(...q)))
+    if(name==='蒲坂津'){
+      const ferry=points.find(s=>s.name===name);
+      if(!ferry.banks||abs(z+47)<abs(ferry.z+47)){
+        ferry.banks=x>0?[p,q].sort((a,b)=>a[0]-b[0]):[p,q];
+        Object.assign(ferry,{x,z,y:max(ground(...p),ground(...q))})
+      }
+      continue
+    }
+    add(term,[x,z],'way',3,'沿'+name+'段道路过水。按地形示意，名称用于寻路。','',null,max(ground(...p),ground(...q)))
   }
   function at(x,y){return boxes.find(b=>x>=b.l&&x<b.r&&y>=b.t&&y<b.b)?.s}
   const titles=[
@@ -99,6 +105,7 @@ const atlas=window.mapGuide=(()=>{
     const w=innerWidth,h=innerHeight;
     let options=[],keep=new Set();
     if(enabled&&!ui.hidden)for(let s of points){
+      if(s.kind==='event')continue;
       let {x,z,y,rank}=s;
       if(s.name==='汉中'){
         const alpha=ease(17,30,span);if(!alpha)continue;s.node.style.opacity=alpha
@@ -121,6 +128,7 @@ const atlas=window.mapGuide=(()=>{
     avoid.push({l:w-225,r:w,t:h-65,b:h});
     if(picked)avoid.push({l:0,r:min(w,380),t:h-278,b:h});
     for(let {s,u,v,d} of options.sort((a,b)=>b.priority-a.priority)){
+      if(boxes.some(b=>b.s.name===s.name))continue;
       let size=(w<760?13:15)+(s.rank===0?3:0)+(s===picked?2:0);
       let ww=(s.name==='汉中'?5:0)*size+size*s.name.length*(s.kind==='ridge'?1.31:1.13)+9,hh=size*1.48;
       let gap=s.kind==='city'?min(h*.16,11+h*.85/d):s.kind==='pass'||s.kind==='way'?min(66,11+h*.19/d):0;
@@ -174,7 +182,9 @@ const atlas=window.mapGuide=(()=>{
       ['褒谷','褒谷栈道','街亭','剑阁','阴平','南郑','长安','成都','都江堰','灌渠','锦里'].map(n=>points.find(s=>s.name===n));
     results.replaceChildren();
     for(let s of found){
-      let b=document.createElement('button');b.textContent=s.name;b.onclick=()=>visit(s);results.appendChild(b)
+      const result=(label,point)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>visit(point);results.appendChild(b)};
+      result(s.name,s);
+      s.banks?.forEach(([x,z],i)=>result(s.name+(i?' · 东岸':' · 西岸'),{...s,x,z,y:ground(x,z)}))
     }
     if(!found.length)results.textContent='本区域暂无此地名'
   }

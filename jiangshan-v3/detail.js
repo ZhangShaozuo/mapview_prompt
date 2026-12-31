@@ -45,10 +45,18 @@ function detailTile(i,j){
      if(typeof wildTuft!=='function'||!(heightScale=wildTuft(k,x,z)))continue
    }else if(fields[m+1]<64)continue;
    const cut=cropped&&fields[m]<76,green=cropped&&fields[m]<136;
-   const a=x+range(-.038,.038),d=z+range(-.036,.036),y=ground(a,d);
+   const a=x+range(-.056,.056),d=z+range(-.053,.053),y=ground(a,d);
    const w=cut?.022:range(.017,.031),h=heightScale*range(.77,1.22)*(cut?.038:wet?.089:.112);
    const color=!cropped?0xa6994f:cut?0xb4873e:green?0x98933b:wet?0xb7af51:0xd5aa47;
    // A common tillering base, offset culms and heavy, turned grain heads.
+   if(cropped){
+     const tip=h*(cut?.7:.68),sw=.036+.008*n(3*a,d),c=cut?0xaa7941:green?0x819036:0xc79437;
+     for(const s of [-1,1]){
+      const l=ground(a-sw,d-sw*s),r=ground(a+sw,d+sw*s);
+      quad([a-sw*.79,l-.02,d-sw*s],[a-sw*1.5,l+tip,d-sw*s],[a+.008,r+tip*.44,d+.01],[a+sw,r-.02,d+sw*s],c,7);
+      if(!cut)quad([a-.01,y,d],[a+.05*s,y+h*.9,d+.033],[a+.063*s,y+h*.92,d+.036],[a+.011,y,d],s===1?0xf7cc77:c,7)
+     }
+   }
    const bend=.018*n(6*a,5*d),phase=rand()*PI;
    for(let k=0;k<3;k++){
      let dx=w*cos(phase+k*2.1),dz=w*sin(phase+k*2.1);

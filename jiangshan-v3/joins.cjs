@@ -7,7 +7,7 @@ const {roots,height,ground,head,water,road,at,roads,edition,chunks,crossings,sam
 const places=zone==='north'?[
  ['街亭西路',4,-49.5,'东至街亭'],['谷道',16,-49.8,'沿梁向东'],['北侧水道',7,-52.58,'向西南'],['山前分水',21,-58,'西北至东南'],['陇西渭源',-46,-52,'向东南'],['河水',101,-64,'南下'],['河水北段',101.75,-83,'南偏西']
 ]:[
- ['成都南门',-34,77.4,'南行'],['锦里',-35.09,78.84,'城南桥市'],['南道',-32,82,'东南出城'],['锦江',-31,78.13,'东南'],['岷江',-37.9,79,'南下'],['东汊',-18,86,'南偏西'],['平原西缘',-48,79,'东北至西南'],['涪水',3,86,'东南']
+ ['西部山地',-99,77,'水陆分类'],['西部林缘',-98,81,'水陆分类'],['成都南门',-34,77.4,'南行'],['锦里',-35.09,78.84,'城南桥市'],['南道',-32,82,'东南出城'],['锦江',-31,78.13,'东南'],['岷江',-37.9,79,'南下'],['东汊',-18,86,'南偏西'],['平原西缘',-48,79,'东北至西南'],['涪水',3,86,'东南']
 ];
 const result={offset:edition.offset,roots,sites:[],grades:{},crossings:crossings.map(({name,p,q,type})=>({name,p,q,type}))};
 for(let [name,x,z,bearing] of places){
@@ -56,11 +56,11 @@ for(const r of roads){
  result.grades[r.name]=[slopes.length,slopes[Math.floor(.95*slopes.length)],slopes.at(-1)]
 }
 console.log(roots,result.grades,crossings.length);
-fs.writeFileSync('evidence/v35/'+zone+'/joins.json',JSON.stringify(result,null,2));
+fs.writeFileSync('evidence/v36/'+zone+'/joins.json',JSON.stringify(result,null,2));
 const fmt=n=>n.toFixed(3);
 const lines=['# '+edition.name+' · 接边样本','',
  '全局 z = 本图 z '+(edition.offset<0?'− ':'+ ')+Math.abs(edition.offset)+'，x、y 沿用三道。按河水、通道与山前地貌分段定位，局部距离压缩程度不同。方向描述控制线趋势。水位只对水面有意义，水下为床面高程。','',
  '| 地点 | x | 三道 z | 分图 z | 地表 y（旧 / 新） | 水位 y | 方向 |','|---|---:|---:|---:|---|---|---|',
  ...result.sites.map(p=>'| '+[p.name,p.x,p.z,p.local,p.height.map(fmt).join(' / '),p.water[0]>0?'—':p.level.map(fmt).join(' / '),p.bearing].join(' | ')+' |'),'',
  '[采样原值与树根、路段检查](joins.json)。water、road 为到岸、到路缘的有符号距离，负数在内。grades 依次为离水超过 0.3 的路段数、压缩地形纵坡 P95 和峰值。',''];
-fs.writeFileSync('evidence/v35/'+zone+'/JOINS.md',[...lines,'| 世界 z | 最高差 | 水系异点 | 道路异点 | 树型数量 三道 / 分图 | 林缘异格 |','|---|---|---|---|---|---|',...result.bands.map(r=>'| '+[r.z,fmt(r.height),r.water,r.road,r.species.map(s=>s.join('·')).join(' / '),r.edges].join(' | ')+' |'),'','每条剖面横采 235 点，按宽约 4 的带内 x 单位格有无树木比较林缘。'].join('\n'))
+fs.writeFileSync('evidence/v36/'+zone+'/JOINS.md',[...lines,'| 世界 z | 最高差 | 水系异点 | 道路异点 | 树型数量 三道 / 分图 | 林缘异格 |','|---|---|---|---|---|---|',...result.bands.map(r=>'| '+[r.z,fmt(r.height),r.water,r.road,r.species.map(s=>s.join('·')).join(' / '),r.edges].join(' | ')+' |'),'','每条剖面横采 235 点，按宽约 4 的带内 x 单位格有无树木比较林缘。'].join('\n'))

@@ -1,26 +1,60 @@
 'use strict';
-// Index substantial faces once, before render.js releases CPU mesh data.
-// Keep both triangles of each face for exact roof picking and near-plane clearance.
-const surfaces=new Map(), cellKey=(x,z)=>floor(x*2)+1024*floor(z*2);
-for(const {v,layer} of chunks.values()){
-  for(let i=0;i<v.length;i+=32){
-    const kind=v[i+7];
-    if(kind===1&&layer!=='gate'&&layer!=='span'&&layer!=='always')continue;
-    let x=Infinity,z=x,y=x,X=-x,Y=X,Z=X;
-    for(let j=i;j<i+32;j+=8){
-      x=min(x,v[j]);X=max(X,v[j]);y=min(y,v[j+1]);Y=max(Y,v[j+1]);z=min(z,v[j+2]);Z=max(Z,v[j+2])
-    }
-    if(kind===1&&max(X-x,Y-y,Z-z)<.09)continue;
-    const p=new Float32Array(12);
-    for(let j=0;j<4;j++)for(let k=0;k<3;k++)p[3*j+k]=v[i+j*8+k];
-    const f={layer,x,X,y,Y,z,Z,p};
-    for(let u=floor(2*x);u<=floor(2*X);u++)for(let w=floor(2*z);w<=floor(2*Z);w++){
-      let key=u+1024*w;
-      if(!surfaces.has(key))surfaces.set(key,[]);
-      surfaces.get(key).push(f)
-    }
+// A coarse page holds references into the packed vertex stream. Construct
+// exact triangle bounds and the half-unit collision grid only near a query.
+const cellKey=(x,z)=>floor(x*2)+1024*floor(z*2);
+const pageKey=(i,j)=>floor(i/8)+1024*floor(j/8);
+const facePages=new Map(),livePages=new Map(),contactStats={loads:0,drops:0};
+for(const c of chunks.values()){
+ const v=c.v=Float32Array.from(c.v);
+ for(let i=0;i<v.length;i+=32){
+  const kind=v[i+7];
+  if(kind===1&&!['gate','span','always'].includes(c.layer))continue;
+  let x=Infinity,z=x,y=x,X=-x,Y=X,Z=X;
+  for(let j=i;j<i+32;j+=8){
+   x=min(x,v[j]);X=max(X,v[j]);y=min(y,v[j+1]);Y=max(Y,v[j+1]);z=min(z,v[j+2]);Z=max(Z,v[j+2])
   }
+  if(kind===1&&max(X-x,Y-y,Z-z)<.09)continue;
+  for(let u=floor(x/4);u<=floor(X/4);u++)for(let w=floor(z/4);w<=floor(Z/4);w++){
+   const id=u+1024*w;
+   if(!facePages.has(id))facePages.set(id,new Map());
+   const bucket=facePages.get(id);
+   if(!bucket.has(c))bucket.set(c,[]);
+   bucket.get(c).push(i)
+  }
+ }
 }
+const surfaces={
+ get size(){return livePages.size},
+ get(key){
+  const i=((key+512)&1023)-512,j=(key-i)/1024,id=pageKey(i,j);
+  let cells=livePages.get(id);
+  if(!cells){
+   const source=facePages.get(id);
+   if(!source)return;
+   contactStats.loads++;
+   cells=new Map();
+   for(const [c,ids] of source)for(const offset of ids){
+    const p=new Float32Array(12),v=c.v;
+    let x=Infinity,z=x,y=x,X=-x,Y=X,Z=X;
+    for(let k=0;k<4;k++){
+     const a=offset+k*8;
+     p.set(v.subarray(a,a+3),3*k);
+     x=min(x,v[a]);X=max(X,v[a]);y=min(y,v[a+1]);Y=max(Y,v[a+1]);z=min(z,v[a+2]);Z=max(Z,v[a+2])
+    }
+    const f={layer:c.layer,x,X,y,Y,z,Z,p};
+    for(let u=floor(2*x);u<=floor(2*X);u++)for(let w=floor(2*z);w<=floor(2*Z);w++){
+     if(pageKey(u,w)!==id)continue;
+     const bin=u+1024*w;
+     if(!cells.has(bin))cells.set(bin,[]);
+     cells.get(bin).push(f)
+    }
+   }
+   if(livePages.size>=16){livePages.delete(livePages.keys().next().value);contactStats.drops++}
+   livePages.set(id,cells)
+  }
+  return cells.get(key)
+ }
+};
 const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function faceTest(p,x,y,z,ray,limit){

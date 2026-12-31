@@ -1,0 +1,26 @@
+{
+ "han": {
+  "width": 960,
+  "height": 540,
+  "duration": "12.083333",
+  "nb_read_frames": "290"
+ },
+ "weir": {
+  "width": 960,
+  "height": 540,
+  "duration": "14.500000",
+  "nb_read_frames": "348"
+ },
+ "walls": {
+  "width": 960,
+  "height": 540,
+  "duration": "10.875000",
+  "nb_read_frames": "261"
+ },
+ "walk": {
+  "width": 960,
+  "height": 540,
+  "duration": "9.291667",
+  "nb_read_frames": "223"
+ }
+}

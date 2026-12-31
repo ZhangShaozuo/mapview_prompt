@@ -22,34 +22,19 @@ function stall(x,z,a,i){
   for(let k=-1;k<=1;k++)jar(.078*k,.09,0);
   shade(x,z,.24,.6)
 }
-function walls(name,corners){
-  const [x,z,r]=places[name],b=r*.8;
-  const {gates}=sites.find(s=>s.x===x&&s.z===z);
-  const p=corners.map(([u,v])=>[x+u*r,z+v*b]);
-  for(let i=0;i<p.length;i++){
-    const [u,v]=p[i],[a,t]=p[(i+1)%p.length];
-    const dx=a-u,dz=t-v,l=hypot(dx,dz);
-    const angle=atan2(dz,dx)+PI;
-    if((u-x)*(a-x)<0&&(v===t&&gates.has(v<z?'N':'S'))||
-       (v-z)*(t-z)<0&&u===a&&gates.has(u<x?'W':'E')){
-      const cx=dx?x:u,cz=dz?z:v;
-      rampart(cx,cz,1.72,angle,1);
-      for(const [m,n] of [[a,t],[u,v]]){
-        const len=hypot(m-cx,n-cz)-.845;
-        if(len>0)parapet(m-(m-cx)*len/(2*(len+.845)),n-(n-cz)*len/(2*(len+.845)),len,angle,1)
-      }
-    }else parapet((u+a)/2,(v+t)/2,l+.06,angle,1);
-    if(l>1.2){
-      base(u,.275,v);
-      box(0,-.092,0,.332,.565,.332,0x987451,3);
-      house(0,.47,0,.287,.245,.169,1)
-    }
-    for(let j=0;j<l;j+=.26)shade(u+dx*j/l,v+dz*j/l,.31,.42)
-  }
+function walls(name){
+ const [x,z]=places[name],old=name==='长安';
+ const site=sites.find(s=>s.x===x&&s.z===z);
+ if(old)enclosure(site,{rise:.414,cut:[.081,.157,.08,.49],sides:'eeee',faces:['tile','court','store','watch']});
+ else{
+  enclosure(site,{rise:.309,cut:[.157,.19,.354,.269],sides:'eepe',faces:['court','posts','tile','shed']});
+  // Lower divider of the western market. Leave its cart street open.
+  for(const s of [-1,1])battered([.22,.47,.87,1.28,1.57].map(d=>[x-.823,z+s*d]),.075,.213,0xb5986c)
+ }
 }
 // Northwest bend of the old circuit, broad traffic axes on the Wei terrace.
 // Leave the old southwestern palace platforms open to the sky.
-walls('长安',[[-1,-.54],[-.69,-1],[1,-1],[1,1],[-1,1]]);
+walls('长安');
 line(77.5,-30,82.5,-30,.43,.018,0xd0b283);
 line(80,-31.95,80,-28.15,.36,.016,0xc9aa78);
 for(let s of [-1,1]){
@@ -92,12 +77,11 @@ for(let j=0;j<3;j++){
 for(let j=0;j<5;j++)tree(82.92+j*.324,-30.54,.37+rand()*.39);
 // The lower western market enclosure shares a through street with the taller
 // administrative courtyards. Silk and wet work are south of the bridge.
-walls('成都',[[-1,-.77],[-.35,-.77],[-.35,-1],[1,-1],[1,1],[-.35,1],[-.35,.76],[-1,.76]]);
+walls('成都');
 line(-36.42,75,-31.94,75,.335,.019,0xccaa71);
 line(-34,73,-34,77.01,.336,.021,0xd0ae7f);
 for(let s of [-1,1]){
-  line(-34.81,75+s*.269,-34.81,75+s*1.39,.074,.241,0xb69867);
-  line(-34.81,75+s*.269,-34.81,75+s*1.39,.112,.027,slate,.51);
+
   for(let j=0;j<3;j++){
     stall(-36+j*.38,75+s*.32,s<0?0:PI,j+(s+1));
     hall(-35.95+j*.38,75+s*.927,.25,.32,.15);
@@ -194,12 +178,17 @@ for(let i=0;i<428;i++){
   const x=range(-47.8,-42),z=range(53.9,58.96),d=sample(water,x,z);
   if(d<-.21||d>.29)continue;
   if(ground(x,z)>.48||x< -45.4&&z>54.8&&z<56)continue;
-  const r=range(.019,.108);
+  const r=range(.013,.067);
   block(x,ground(x,z)-r*.15,z,r,r*.76,r*.87,rand()*PI,pick(granite))
 }
-for(let i=0;i<9;i++){
-  const x=-42.9+i*.192,z=56.82+i*.171;
-  block(x,ground(x,z)-.19,z,.271,range(.42,.985),.36,.45,pick(granite))
+// Buried old bank above the spill, gravel grades down into the overflow.
+for(let j=0;j<5;j++){
+ const path=[];
+ for(let k=0;k<=12;k++){
+  const x=-46.73+j*.164+k*.092,z=55.49+j*.18+k*.081+.028*sin(k);
+  if(sample(water,x,z)>.052)path.push([x,z])
+ }
+ if(path.length>2)battered(path,.049,.038+.011*j,0x988365,true)
 }
 for(let i=0;i<72;i++){
   const x=range(-49,-42.4),z=range(52.3,59.3),y=ground(x,z);

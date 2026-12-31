@@ -147,8 +147,16 @@ function mesh(verts,indices,tree=false,terrain=false){
   if(terrain&&indices===tileIndices)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
   return {vao,vertex,elements,count:tree?verts.length/8:indices.length};
 }
-const objects=[...chunks.values()];
-for(let c of objects){
+const objects=[...chunks.values()],liveObjects=new Set();
+for(const c of objects){
+ c.index=Uint32Array.from(c.index);c.far=Uint32Array.from(c.far);c.trees=Float32Array.from(c.trees)
+}
+function mountObject(c){
+  c.last=residency.frame;
+  if(liveObjects.has(c))return;
+  liveObjects.add(c);residency.sceneLoads++;
+  residency.sceneBytes+=c.v.byteLength+c.index.byteLength+c.far.byteLength+c.trees.byteLength;
+  residency.scenePeak=max(residency.scenePeak,residency.sceneBytes);
   if(c.v.length){
     c.mesh=mesh(c.v,c.index);
     // Software spends significant time transforming hidden faces. Split the
@@ -178,7 +186,20 @@ for(let c of objects){
     c.forest=mesh(c.trees,null,true);
     if(software)c.samples=Float32Array.from(c.trees);
   }
-  delete c.v;delete c.index;delete c.far;delete c.trees;
+  }
+function retireScenery(){
+ for(const c of liveObjects){
+  if(residency.frame-c.last<9||hypot(c.x-eye[0],c.z-eye[2])<32)continue;
+  for(const m of [c.mesh,c.forest])if(m){
+   gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.vertex);if(m.elements)gl.deleteBuffer(m.elements)
+  }
+  if(c.proxy)gl.deleteBuffer(c.proxy.elements);
+  if(c.cellIndices)gl.deleteBuffer(c.cellIndices);
+  c.mesh=c.forest=c.proxy=c.cells=c.cellIndices=c.samples=null;
+  liveObjects.delete(c);residency.sceneDrops++;
+  residency.sceneBytes-=c.v.byteLength+c.index.byteLength+c.far.byteLength+c.trees.byteLength
+ }
+ Object.assign(residency,{scenePages:liveObjects.size,collisionPages:surfaces.size,collisionLoads:contactStats.loads,collisionDrops:contactStats.drops})
 }
 const land=[],side=48,levels={},tileIndices=[];
 // Tiles share index buffers. Boundary fans retain every sample of the adjacent
@@ -234,7 +255,7 @@ function drawWater(){
   gl.depthMask(true)
 }
 // Keep the shared DEM. Rebuild evicted vertex buffers from it on demand.
-const residency={tiles:0,loads:0,evicted:0,frame:0};
+const residency={tiles:0,loads:0,evicted:0,frame:0,sceneLoads:0,sceneDrops:0,sceneBytes:0,scenePeak:0,sunUpdates:0};
 function reliefTile(x,z){
   const v=new Float32Array(6*(side+1)**2);
   let k=0,low=30,high=-10;
@@ -374,13 +395,36 @@ function spatial(list){
   }
 }
 const scenery=spatial(objects),terrainBins=spatial(land);
+// Fixed texel scale, moving valid rectangle. The halo includes offscreen
+// casters and the sun's displacement of high ridges on the receiving plane.
+let sunWindow=null;
+function sunCaster(c){
+ const [x,z,r]=sunWindow;
+ return abs(c.x-x)<r+26&&abs(c.z-z)<r+26
+}
+function refreshSun(){
+ const reach=ceil(1.56*(span*2.6+36))+17;
+ if(!dirtyShadow&&sunWindow){
+  const [x,z,r]=sunWindow;
+  if(r===512||reach+max(abs(x-eye[0]),abs(z-eye[2]))<r)return
+ }
+ const x=eye[0],z=eye[2],r=reach>92?512:reach+24;
+ sunWindow=[x,z,r];residency.sunUpdates++;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFbo);gl.viewport(0,0,shadowSize,shadowSize);
+ const px=(u,d)=>floor((u/d+.5)*shadowSize);
+ gl.enable(gl.SCISSOR_TEST);
+ gl.scissor(px(x-r,258),px(z-r,196),ceil(2*r*shadowSize/258)+2,ceil(2*r*shadowSize/196)+2);
+ gl.clear(gl.DEPTH_BUFFER_BIT);scene(0);gl.disable(gl.SCISSOR_TEST);
+ dirtyShadow=false
+}
 function scene(mirror){
   const reflecting=mirror===-1,shadow=mirror===0;
   let range=span*(reflecting?1.85:2.4)+14;
   const distance=c=>hypot(eye[0]-c.x,eye[2]-c.z,eye[1]);
-  const blocks=(shadow?objects:scenery(range)).filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
+  const blocks=(shadow?objects.filter(sunCaster):scenery(range)).filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
+  for(const c of blocks)mountObject(c);
   bind('land',mirror);
-  let tiles=shadow?land.filter(c=>!c.ext):terrainBins(1.65*(span*2.6+54)).filter(c=>visible(c,mirror)).sort((a,b)=>distance(a)-distance(b));
+  let tiles=shadow?land.filter(c=>!c.ext&&sunCaster(c)):terrainBins(1.65*(span*2.6+54)).filter(c=>visible(c,mirror)).sort((a,b)=>distance(a)-distance(b));
   if(software&&!shadow){
     gl.enable(gl.CULL_FACE);gl.cullFace(reflecting?gl.FRONT:gl.BACK)
   }
@@ -511,17 +555,14 @@ function render(){
     if(!low)drawWater();return;
   }
   lastScene=key;waterVisibility();
-  if(dirtyShadow){
-    gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFbo);gl.viewport(0,0,shadowSize,shadowSize);
-    gl.clear(gl.DEPTH_BUFFER_BIT);scene(0);dirtyShadow=false;
-  }
+  refreshSun();
   gl.clearColor(mix(.758,.745,dusk),mix(.793,.738,dusk),mix(.808,.731,dusk),1);
   if(wetRanges.length){
     gl.bindFramebuffer(gl.FRAMEBUFFER,reflectFbo);gl.viewport(0,0,viewWidth/2,viewHeight/2);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(-1);
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER,low?motionTarget.fbo:null);gl.viewport(0,0,viewWidth,viewHeight);
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);retireTiles();
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(1);retireTiles();retireScenery();
   drawWater();
   if(low){
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);

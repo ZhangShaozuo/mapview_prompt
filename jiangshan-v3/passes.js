@@ -10,20 +10,19 @@ function saddle(route,x,z,angle,left,right,style,scale){
  layer='pass';
  for(const sign of [-1,1]){
    const reach=sign<0?left:right,run=[];
-   // Hook back across the plateau to the rim instead of ending on its crown.
-   const toe=d=>atWall(sign*d,.08*max(0,d-.66)+(tall&&sign>0?.68*max(0,d-2.3):0));
-   const limit=tall&&sign>0?5.5:reach;
-   for(let d=.193;d<=limit;d+=.064){
+   const toe=d=>atWall(sign*d,tall?0:.06*max(0,d-.66));
+   const limit=tall&&sign>0?2.46:reach;
+   for(let d=.204;d<=limit;d+=.064){
      const [a,b]=toe(d),y=ground(a,b);
      if(sample(water,a,b)<-.052)break;
      const cliff=y-floorY>h*.9&&y-ground(...toe(d-.128))>.115;
-     if(cliff&&run.length)break;
+     if(cliff&&run.length){run.push([a,b,run.at(-1)[2]]);break}
      run.push([a,b,y]);
      if(tall&&d>2.8&&y<floorY-.81)break
    }
    if(run.length>1){
      const color=tall?0xab8559:timber?0x795339:0x91816d;
-     revet(run,timber?.073:.129,timber?.114:h,color);
+     battered(run,timber?.068:tall?.158:.121,timber?.115:h,color,!tall&&!timber);
      for(let j=1;j<run.length;j++){
        let [a,b,y]=run[j],[u,v,g]=run[j-1];
        const tilt=atan2(b-v,a-u);
@@ -47,9 +46,11 @@ function saddle(route,x,z,angle,left,right,style,scale){
    for(let u of [-1,1])for(let v of [-1,1])box(.204*u,.53,.117*v,.03,.188,.03,wood);
    roof(0,.69,0,.708,.478,.138,tall?slate:0x826044,true)
  }
- for(const [u,v] of (tall?[[.57,0],[.72,-.75]]:timber?[[.96,-.04],[-.71,.73]]:[[-.56,0],[.82,.5]])){
+ for(const [u,v] of (tall?[[.8,-.41]]:timber?[[1.264,-.37],[-.86,.67]]:[[-.56,0],[.82,.5]])){
    let [a,b]=atWall(u,v);
-   if(sample(water,a,b)<.24||sample(road,a,b)<.19)continue;
+   if(sample(water,a,b)<.33||sample(road,a,b)<.33)continue;
+   const foot=[-.215,.215].flatMap(dx=>[-.207,.207].map(dz=>ground(a+dx,b+dz)));
+   if(max(...foot)-min(...foot)>.245)continue;
    base(a,ground(a,b),b,angle);
    box(0,-.36,0,.409,h+.35,.366,tall?0x9d734a:0x91745a,3);
    house(0,h-.01,0,.389,.355,.199,tall?1:0,timber);
@@ -87,6 +88,23 @@ train('金牛',13.7,10.6,11,.41);
 train('白水',-8.32,16.82,8,.43);
 train('潼关',99,-30.56,6,.49);
 
+// Down from the Mianyang threshing yards to the Han.
+{
+ const x=25.88;
+ let z=1.94;
+ while(z<4&&sample(water,x,z)>.08)z+=.02;
+ for(let v=1.82;v<z;v+=.064){
+  const u=x+.26*sin((v-1.82)*2.85);
+  area(u,v,.158,.16,(i,a,b)=>{if(a*a+b*b<.021){maps[4*i+1]=211;fields[4*i+3]=0}});
+ }
+ for(let i=0;i<10;i++){
+  const v=z-.17+i*.079;base(x,.162,v);
+  box(0,-.044,0,.306,.05,.076,0x906137,6);
+  if(i%4===0)for(let s of [-1,1])box(.113*s,-.64,0,.029,.767,.029,wood)
+ }
+ boat(x+.36,z+.441,.137,.68);
+ for(let j=0;j<3;j++)figure(x-.32-.125*j,z-.22-j*.12,hemp,.85,undefined,true)
+}
 // Extra-mural loading yards leave a cart-width in front of each gate.
 function yard(x,z,angle,kind){
   base(x,ground(x,z),z,angle);
