@@ -1,3 +1,7 @@
+## [V3.6 · 南中 · 越巂、朱提与滇池](evidence/v36/south/README.md)
+
+[复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/south/HISTORY.md)
+
 ## [V3.6 · 北疆 · 河套与阴山](evidence/v36/north/README.md)
 
 [复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/north/HISTORY.md)

@@ -1,3 +1,11 @@
+## V3.6 整版复验
+
+先完成[三份独立复测](evidence/v36/README.md)，然后运行 `node offline.cjs three north south`、`node recheck.cjs` 与 `node release36.cjs`。最后一项比对成品 SHA-256、离线记录、各图对照册和相对链接。
+
+## [V3.6 · 南中 · 越巂、朱提与滇池](evidence/v36/south/README.md)
+
+[复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/south/HISTORY.md)
+
 ## [V3.6 · 北疆 · 河套与阴山](evidence/v36/north/README.md)
 
 [复测与回退](evidence/v36/README.md) · [史地与推定](evidence/v36/north/HISTORY.md)

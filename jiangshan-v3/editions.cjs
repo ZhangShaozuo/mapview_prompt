@@ -27,6 +27,7 @@ function source(key){
  // Keep the released northern page byte-reproducible. It has a single
  // elevation for open water. Only the southern lake needs a raised plane.
  let region=read('region.js');
+ if(!north)region=swap(region,'if(water[k]<.54||road[k]<.24','if(pad[k]<.28||water[k]<.54||road[k]<.24');
  if(north)region=region.replace('edition.datum||(()=>0)','()=>0').replace('mix(y+head(x,z),','mix(y,');
  return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),region,read('detail.js')].join('\n')
 }
