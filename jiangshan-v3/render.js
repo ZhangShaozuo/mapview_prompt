@@ -249,6 +249,7 @@ function waterVisibility(){
   }
 }
 function drawWater(){
+ if(reviewMode==="forms")return;
   if(!wetRanges.length)return;
   gl.depthMask(false);bind('water',1);gl.bindVertexArray(waterMesh.vao);
   for(let r of wetRanges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_INT,r.start*4);
@@ -428,6 +429,7 @@ function scene(mirror){
   if(software&&!shadow){
     gl.enable(gl.CULL_FACE);gl.cullFace(reflecting?gl.FRONT:gl.BACK)
   }
+  if(reviewMode==="forms")tiles=[];
   for(let c of tiles){
     let d=distance(c);
     let step=shadow?2:reflecting?d<38?4:6:c.ext?6:
@@ -442,7 +444,7 @@ function scene(mirror){
   }
   if(software&&!shadow)gl.disable(gl.CULL_FACE);
   bind('model',mirror);
-  if(mirror===1&&span<18){
+  if(reviewMode!=="forms"&&mirror===1&&span<18){
     for(const c of prepareDetail(eye[0],eye[2]))if(visible(c,1))draw(c.m)
   }
   for(let c of blocks)if(c.mesh){
@@ -462,6 +464,7 @@ function scene(mirror){
   }
   bind('tree',mirror);
 
+  if(reviewMode==="forms")return;
   if(software&&!shadow)return fullTrees(blocks,mirror,distance);
   let compact=reflecting;
   for(let c of blocks)if(c.forest){

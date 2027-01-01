@@ -220,6 +220,10 @@ model:`
     base=mix(base,vec3(.27,.32,.35),.141);
     base+=.071*pow(max(0.,dot(normalize(eye-P),reflect(-normalize(sun),N))),6.);
     if(season>2.5)base=mix(base,vec3(.819,.854,.88),snow(P,N,tex.r)*.89);
+  }else if(info.x>3.1&&info.x<3.5){
+    float lift=P.y*19.+.128*tex.r;
+    float seam=smoothstep(.017,.127,abs(fract(lift)-.5));
+    base*=(.82+.17*tex.r+.075*seam)*(.75+.25*smoothstep(.26,.49,P.y));
   }else if(info.x>2.5&&info.x<3.5){
     vec2 p=vec2((P.x+P.z)*10.,P.y*25.);
     p.x+=.5*mod(floor(p.y),2.);

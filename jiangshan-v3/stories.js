@@ -109,6 +109,7 @@ function stakes(x,z,u,v,h=.221,c=0x69442a){
   }
 }
 function standard(x,z,c=shu,h=.73){
+  if(reviewMode==='quiet'||reviewMode==='forms')return;
   base(x,ground(x,z),z,.27);
   box(0,-.04,0,.018,h+.11,.018,wood);
   for(let s of [-1,1]){

@@ -128,21 +128,29 @@ function lift(x,z,a){
 function southBank(){
  // Jiangling. Set back the south-west corner for a landing and open
  // the south-east quarter to an exterior row of drying sheds.
- enclosure({x:47,z:35.7,r:2.217,b:1.67,gates:new Set('NESW')},
-  {rise:.454,cut:[.21,.086,.14,.365],faces:['watch','store','court','posts'],sides:'eese'});
+ circuit37('江陵',{x:47,z:35.7,r:2.217,b:1.67,gates:new Set('NESW')},.421,['watch','store','court','tile'],[.21,.086,.14,.265]);
+ drawing37='江陵';
  // Segregated granary and cart yard to the west.
  for(const z of [34.54,35.21])binRow(45.35,z,0,3);
  stakes(46.73,34.28,46.73,35.42,.26);
- stakes(45.06,35.54,45.59,35.54,.22);bags(46.13,35.54,.016,4);
- wagon(45.72,35.73,1.54);figure(46.12,35.68,hemp,1.5);
+ stakes(45.06,35.438,45.59,35.438,.22);bags(46.13,35.54,.016,4);
+ wagon(45.89,35.881,1.54);figure(46.183,35.478,hemp,1.5);
  court(48.11,34.59,1.34,.607,.38,.015,1);
  court(47.53,35.21,.54,.233,.194,.03);
  court(48.67,35.21,.53,.256,.18,0,-1);
  stakes(47.271,34.28,47.271,35.392);stakes(48.985,34.29,48.985,35.493);
- court(45.81,36.26,.762,.37,.242,0,-1);
- court(46.452,36.592,.756,.35,.221,PI/2);
- court(47.69,36.163,.75,.334,.24);court(48.581,36.164,.713,.331,.21);
- staple(47.53,36.84,0,3);staple(45.73,37.685,.074,2,1);
+ const street=district37('江陵',47,35.7);
+ street.lane(-1.97,.825,1.999,.825,.145);
+ for(const s of [-1,1]){
+   for(let i=0;i<3;i++){
+     const u=s*(.53+i*.566);
+     street.room(u,.461,.412,.269,.193,i===1?'porch':'home');
+     street.room(u,1.191,.435,.314,.213,s<0?'barn':i===1?'stall':'shed',2);
+   }
+ }
+ for(let i=0;i<7;i++)rand();
+ drawing37='';
+ staple(45.73,37.685,.074,2,1);
  court(48.77,37.57,.876,.418,.206,-.11,-1);
  rack(49.57,37.473,-.07);bags(47.32,37.692,.08,5);
  jetty(47,37.6,PI/2);jetty(45.622,37.49,PI/2);jetty(49.356,37.57,PI/2);

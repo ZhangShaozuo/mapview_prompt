@@ -113,8 +113,14 @@ function domains(){
  for(let j=0;j<3;j++)wing(.07+j*.61,52.68,.03,.389,true);
  // Dian: a narrow quay-side row, raised stores, a kiln yard inland.
  reserve(-32.01,72.1,1.38,1.33);
- wing(-31.56,71.55,.04,.8);wing(-32.6,72.63,-1.91,.51,true);
- wing(-32.1,72.89,-1.94,.48,true);
+ block37('滇池',()=>{
+   const d=district37('滇池',-32,72);
+   d.room(.42,-.444,.836,.341,.269,'home');
+   d.room(-.676,-.233,.675,.355,.229,'lake',1.04);
+   d.room(-.51,.639,.68,.376,.222,'lake',1.04);
+   d.room(.598,.587,.51,.254,.215,'porch');
+ });
+ for(let j=0;j<4;j++)rand();
  bank(-32.8,71.17,-30.91,71.17,.176);bank(-30.91,71.17,-30.91,72.53,.17);
  for(let j=0;j<7;j++){
    const x=-31.77+.176*(j%4),z=72.12+.164*floor(j/4);

@@ -27,7 +27,7 @@ function walls(name){
  const site=sites.find(s=>s.x===x&&s.z===z);
  if(old)enclosure(site,{rise:.414,cut:[.081,.157,.08,.49],sides:'eeee',faces:['tile','court','store','watch']});
  else{
-  enclosure(site,{rise:.309,cut:[.157,.19,.354,.269],sides:'eepe',faces:['court','posts','tile','shed']});
+  circuit37(name,site,.354,['court','tile','store','tile'],[.157,.19,.22,.187]);
   // Lower divider of the western market. Leave its cart street open.
   for(const s of [-1,1])battered([.22,.47,.87,1.28,1.57].map(d=>[x-.823,z+s*d]),.075,.213,0xb5986c)
  }
@@ -77,14 +77,39 @@ for(let j=0;j<3;j++){
 for(let j=0;j<5;j++)tree(82.92+j*.324,-30.54,.37+rand()*.39);
 // The lower western market enclosure shares a through street with the taller
 // administrative courtyards. Silk and wet work are south of the bridge.
+// Load carriers stay on the verges, clear of the axial cart tracks.
+block37('traffic',()=>{
+ // Keep the scatter stream unchanged. Clear only the footprint of the ramp.
+ for(const c of chunks.values())if(abs(c.x-26)<7&&abs(c.z-3)<7){
+  const a=c.trees;
+  for(let i=a.length-8;i>=0;i-=8)if(abs(a[i]-26)<.54&&a[i+2]>2.39&&a[i+2]<3.31){
+    a.splice(i,8);treeCount--
+  }
+ }
+ line(26,1.814,26,2.544,.265,.027,0xc5a06a,.264);
+ for(let i=0;i<=10;i++){
+  const z=2.54+.094*i,y=.284-.014*min(i,7);
+  base(26,y,z);box(0,-.033,0,i>6?.676:.368,.04,.096,0xac7546,6);
+  if(i%3===1)for(const s of [-1,1])box(s*(i>6?.301:.173),-.536,0,.031,.65,.033,wood,6)
+ }
+ boat(26.75,3.5,.127,.784);
+ figure(26.29,2.47,hemp,1.303,undefined,true);
+ district37('沔阳',26,1).stack(-.308,1.439,3);
+ for(const [x,z,a] of [[35.92,2.675,1.48],[36.66,2.7,.21],[38.14,2.268,-1.56],[37.967,1.27,.03],[26.72,1.226,.095],[-33.58,75.787,-.34]]){
+  figure(x,z,hemp,a,undefined,true)
+ }
+ figure(43.907,.424,iron,.37);
+ for(const [x,z,h] of [[35.95,1.716,.428],[38.69,2.924,.392],[36.08,3.22,.39],[37.998,1.628,.488],[25.25,1.629,.331]])tree(x,z,h)
+});
 walls('成都');
+drawing37='成都';
 line(-36.42,75,-31.94,75,.335,.019,0xccaa71);
 line(-34,73,-34,77.01,.336,.021,0xd0ae7f);
 for(let s of [-1,1]){
 
   for(let j=0;j<3;j++){
     stall(-36+j*.38,75+s*.32,s<0?0:PI,j+(s+1));
-    hall(-35.95+j*.38,75+s*.927,.25,.32,.15);
+    district37('成都',-34,75).room(-1.95+j*.38,s*1.083,.282,.334,.228,j===1?'loom':'home',s<0?0:2);rand();rand();
     figure(-35.925+j*.391,75+s*.18,hemp,s<0?0:PI)
   }
   for(let j=0;j<3;j++){
@@ -95,8 +120,15 @@ for(let s of [-1,1]){
 }
 hall(-32.95,73.74,.927,.4,.321,2);
 for(let s of [-1,1])hall(-32.95+s*.487,74.432,.485,.197,.164,1,PI/2);
-for(let j=0;j<3;j++)for(let k=0;k<2;k++)hall(-33.44+.506*j,75.53+k*.639,.33,.273,.174,k);
-for(let [x,z] of [[-33.72,73.52],[-32.32,74.19],[-33.1,75.81],[-33.68,76.382],[-35.77,73.88],[-35.39,76.14]]){
+const cd=district37('成都',-34,75);
+cd.lane(.14,.816,1.82,.816,.124);
+for(let j=0;j<3;j++)for(let k=0;k<2;k++){
+ cd.room(.55+.519*j,.47+k*.792,.392,.232,k?.213:.176,k?'home':'loom',k?2:0);rand();rand()
+}
+cd.fence(.273,1.7,1.734,1.7);
+cd.well(.796,1.54);
+drawing37='';
+for(let [x,z] of [[-33.72,73.52],[-32.32,74.19],[-32.23,75.97],[-33.736,76.456],[-36.08,74.388],[-35.526,75.692]]){
   tree(x,z,.51,true);tree(x+.128,z+.047,.41,true)
 }
 for(let s of [-1,1])for(let i=0;i<4;i++){
