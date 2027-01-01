@@ -124,3 +124,43 @@ function shoal(x,z,r,qty){
    }
  }
 }
+
+// A riverside gallery. Raised floor and linked upper guard room suggested
+// by the Yunmeng mingqi, without reconstructing a whole estate from it.
+function loft37(id,x,z,a=0){
+ const y=ground(x,z);
+ buildings37.push([id,x,z,.247,.171,'loft',y]);
+ base(x,y,z,a);
+ box(0,-.157,0,.477,.219,.309,0x8b7458,3);
+ for(const i of [-1,0,1])for(const s of [-1,1]){
+  box(.192*i,0,.119*s,.028,.584,.029,wood,6);
+  if(i)limb([.192*i,.19,s*.119],[.117*i,.29,s*.119],.017,.016,wood,6)
+ }
+ box(0,.286,0,.49,.044,.344,0x835734,6);
+ box(0,.329,-.054,.309,.201,.152,0xb8966c,5);
+ for(const j of [-1,1]){
+  box(j*.213,.328,0,.018,.091,.308,wood,6);
+  box(j*.105,.363,.028,.052,.129,.019,0x523c2d,6)
+ }
+ for(let i=-3;i<=3;i++)box(i*.068,.327,.146,.019,.107,.018,wood,6);
+ box(0,.429,.146,.455,.014,.02,wood,6);
+ roof(0,.56,0,.575,.446,.139,slate,true);
+ shade(x,z,.37,.53)
+}
+function riverHouse37(x,z,a,w,raised,id){
+ const bank=sample(water,x,z)<1.32;
+ block37(id,()=>{
+  const d=district37(id,x,z);
+  d.room(0,0,w,.67*w,.208,raised||bank?'barn':n(x,z)>.16?'home':'shed',2*a/PI);
+  if(bank){
+   base(x,ground(x,z),z,a);
+   for(let i of [-1,1])box(i*w*.32,-.097,w*.462,.02,.347,.02,wood,6);
+   box(0,.24,w*.462,w*.763,.016,.025,wood);
+   for(let j=-2;j<=2;j++)limb([.048*j,.231,w*.46],[.048*j+.01,.146,w*.45],.008,.016,j%2?hemp:ochre)
+  }
+ })
+}
+function bankTown37([id,x,z,r,b,routes,rise,styles,cuts],build){
+ circuit37(id,{x,z,r,b,gates:new Set(Object.keys(routes)),routes},rise,styles,cuts);
+ block37(id,()=>build(district37(id,x,z),x,z,id))
+}

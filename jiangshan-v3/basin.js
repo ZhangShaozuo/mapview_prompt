@@ -46,20 +46,29 @@ for(const patch of edition.plots)cultivate(...patch);
 const bankTrees=attachBank();
 transplant(bankTrees,false);
 layer='always';
+let priorLots=Uint8Array.from(pad,(v,i)=>v<.16||fields[i*4+3]>62?1:0);
+for(const k of standHistory.taken)priorLots[k]=1;
 edition.life();
+let scatterRoad=edition.oldRoad||road;
 seed=edition.seed+73478;
 for(let j=0;j<edition.scatter;j++){
  const x=range(-126,126),z=range(-95,95),i=at(x,z),y=height[i];
- if(tie(x,z)>=1||water[i]<.17||pad[i]<.16||road[i]<.142||fields[i*4+3]>62||y>8.4)continue;
+ if(tie(x,z)>=1||water[i]<.17||priorLots[i]||scatterRoad[i]<.142||y>8.4)continue;
  const slope=abs(height[i+1]-height[i-1])+abs(height[i+W]-height[i-W]);
  if(slope>.43)continue;
  const density=edition.forest(x,z,y,i),stand=.26+n(.41*x,z*.44)+.49*n(x*.14,z*.13);
  if(rand()<density*ease(-.47,.57,stand)){
    const h=range(.34,.83)*mix(1,.64,ease(2,6,y));
-   treeAt(x,z,h,rand()<.1+.45*ease(1,5,y)?1:0);
-   if(rand()<.28&&slope<.19&&road[i]>.35&&water[i]>.4)treeAt(x+.21,z+.17,h*.65)
+   const plant=(u,v,h,t=0)=>{
+    const k=at(u,v);
+    if(pad[k]<.16||fields[4*k+3]>62){rand();rand();rand();return}
+    treeAt(u,v,h,t)
+   };
+   plant(x,z,h,rand()<.1+.45*ease(1,5,y)?1:0);
+   if(rand()<.28&&slope<.19&&scatterRoad[i]>.35&&water[i]>.4)plant(x+.21,z+.17,h*.65)
  }
 }
+priorLots=null;scatterRoad=null;edition.oldRoad=null;
 for(let j=0;j<12200;j++){
  const x=range(-123,123),z=range(-93,93),i=at(x,z),d=water[i];
  if(tie(x,z)>=1||d<-.18||pad[i]<.21||road[i]<.2||fields[4*i+3]>54)continue;

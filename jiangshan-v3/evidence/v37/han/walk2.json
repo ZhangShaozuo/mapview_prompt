@@ -1,0 +1,781 @@
+{
+ "navigation": [
+  {
+   "name": "start",
+   "season": 2,
+   "dusk": 0,
+   "now": 43.8774,
+   "v": [
+    71,
+    26.42,
+    1.189,
+    3.141592653589793,
+    0.075,
+    0.381
+   ],
+   "eye": [
+    71,
+    0.47009142194729064,
+    25.23434249526459
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 615,
+      "y": 215,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 215,
+      "right": 664.671875,
+      "bottom": 239.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 83,
+    "loads": 1978,
+    "evicted": 1895,
+    "frame": 1898,
+    "sceneLoads": 431,
+    "sceneDrops": 427,
+    "sceneBytes": 4660360,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 4,
+    "collisionPages": 16,
+    "collisionLoads": 20,
+    "collisionDrops": 4
+   }
+  },
+  {
+   "name": "forward",
+   "season": 2,
+   "dusk": 0,
+   "now": 46.6462,
+   "v": [
+    71,
+    27.84150181599997,
+    1.189,
+    3.141592653589793,
+    0.075,
+    0.381
+   ],
+   "eye": [
+    71,
+    0.47009142194729064,
+    26.655844311264556
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 615,
+      "y": 267,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 267,
+      "right": 664.671875,
+      "bottom": 291.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 94,
+    "loads": 1989,
+    "evicted": 1895,
+    "frame": 2045,
+    "sceneLoads": 432,
+    "sceneDrops": 427,
+    "sceneBytes": 4732632,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 5,
+    "collisionPages": 16,
+    "collisionLoads": 20,
+    "collisionDrops": 4
+   }
+  },
+  {
+   "name": "reverse",
+   "season": 2,
+   "dusk": 0,
+   "now": 48.231,
+   "v": [
+    71,
+    26.78627858399999,
+    1.189,
+    3.141592653589793,
+    0.075,
+    0.381
+   ],
+   "eye": [
+    71,
+    0.47009142194729064,
+    25.600621079264577
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 615,
+      "y": 222,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 222,
+      "right": 664.671875,
+      "bottom": 246.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 94,
+    "loads": 1989,
+    "evicted": 1895,
+    "frame": 2140,
+    "sceneLoads": 432,
+    "sceneDrops": 427,
+    "sceneBytes": 4732632,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 5,
+    "collisionPages": 16,
+    "collisionLoads": 20,
+    "collisionDrops": 4
+   }
+  },
+  {
+   "name": "back",
+   "season": 2,
+   "dusk": 0,
+   "now": 51.733900000000006,
+   "v": [
+    70.98686664130652,
+    26.247664006049988,
+    2.5158296194073033,
+    3.725392653589799,
+    0.08726646259971647,
+    0.49259207522408055
+   ],
+   "eye": [
+    69.60542194645114,
+    0.7118610743300822,
+    24.156508742810534
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 786,
+      "y": 234,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 234,
+      "right": 835.671875,
+      "bottom": 258.828125,
+      "left": 786
+     }
+    },
+    {
+     "name": "岘山",
+     "x": 71.83,
+     "z": 34.2,
+     "rect": {
+      "x": 873,
+      "y": 62,
+      "width": 48.296875,
+      "height": 20.6875,
+      "top": 62,
+      "right": 921.296875,
+      "bottom": 82.6875,
+      "left": 873
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 153,
+    "loads": 2050,
+    "evicted": 1897,
+    "frame": 2346,
+    "sceneLoads": 435,
+    "sceneDrops": 427,
+    "sceneBytes": 5382512,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 8,
+    "collisionPages": 16,
+    "collisionLoads": 21,
+    "collisionDrops": 5
+   }
+  },
+  {
+   "name": "襄阳",
+   "season": 2,
+   "dusk": 0,
+   "now": 52.6847,
+   "v": [
+    71,
+    26.04,
+    2.4,
+    3.11,
+    0.35,
+    0.45
+   ],
+   "eye": [
+    71.0712136163865,
+    1.2729547378930832,
+    23.786630496296606
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 605,
+      "y": 134,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 134,
+      "right": 654.671875,
+      "bottom": 158.828125,
+      "left": 605
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 155,
+    "loads": 2052,
+    "evicted": 1897,
+    "frame": 2374,
+    "sceneLoads": 436,
+    "sceneDrops": 427,
+    "sceneBytes": 5416608,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 9,
+    "collisionPages": 16,
+    "collisionLoads": 21,
+    "collisionDrops": 5
+   }
+  },
+  {
+   "name": "zoom",
+   "season": 2,
+   "dusk": 0,
+   "now": 60.0572,
+   "v": [
+    70.69528322666197,
+    25.691298789659584,
+    3.138637339303331,
+    1.8699999999999983,
+    0.10599999999999996,
+    0.49482275797025227
+   ],
+   "eye": [
+    73.67764197749189,
+    0.8268956379782946,
+    24.77134866526128
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 293,
+      "y": 382,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 382,
+      "right": 342.671875,
+      "bottom": 406.828125,
+      "left": 293
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 152,
+    "loads": 2056,
+    "evicted": 1904,
+    "frame": 2674,
+    "sceneLoads": 437,
+    "sceneDrops": 427,
+    "sceneBytes": 5456584,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 10,
+    "collisionPages": 16,
+    "collisionLoads": 23,
+    "collisionDrops": 7
+   }
+  },
+  {
+   "name": "樊城",
+   "season": 2,
+   "dusk": 0,
+   "now": 64.7611,
+   "v": [
+    74,
+    20.44,
+    5.77,
+    -0.39,
+    0.59,
+    0.46
+   ],
+   "eye": [
+    72.17717610547442,
+    3.670203102206762,
+    24.874502124492523
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "樊城",
+     "x": 74,
+     "z": 20.44,
+     "rect": {
+      "x": 615,
+      "y": 237,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 237,
+      "right": 664.671875,
+      "bottom": 261.828125,
+      "left": 615
+     }
+    },
+    {
+     "name": "樊北",
+     "x": 73,
+     "z": 15.68,
+     "rect": {
+      "x": 406,
+      "y": 185,
+      "width": 48.296875,
+      "height": 20.6875,
+      "top": 185,
+      "right": 454.296875,
+      "bottom": 205.6875,
+      "left": 406
+     }
+    },
+    {
+     "name": "偃城",
+     "x": 77,
+     "z": 5,
+     "rect": {
+      "x": 500,
+      "y": 57,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 57,
+      "right": 542.890625,
+      "bottom": 77.6875,
+      "left": 500
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 196,
+    "loads": 2116,
+    "evicted": 1920,
+    "frame": 2897,
+    "sceneLoads": 441,
+    "sceneDrops": 427,
+    "sceneBytes": 6021440,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 14,
+    "collisionPages": 16,
+    "collisionLoads": 23,
+    "collisionDrops": 7
+   }
+  },
+  {
+   "name": "turn",
+   "season": 2,
+   "dusk": 0,
+   "now": 68.44760000000001,
+   "v": [
+    74.03691772436878,
+    20.446861233013244,
+    4.099323993655911,
+    1.7049999999999994,
+    0.642,
+    0.40751683044092674
+   ],
+   "eye": [
+    77.29054391828231,
+    2.8621856323130843,
+    20.007572184255725
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "樊城",
+     "x": 74,
+     "z": 20.44,
+     "rect": {
+      "x": 617,
+      "y": 233,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 233,
+      "right": 666.671875,
+      "bottom": 257.828125,
+      "left": 617
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 185,
+    "loads": 2202,
+    "evicted": 2017,
+    "frame": 3038,
+    "sceneLoads": 441,
+    "sceneDrops": 427,
+    "sceneBytes": 6021440,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 14,
+    "collisionPages": 16,
+    "collisionLoads": 26,
+    "collisionDrops": 10
+   }
+  },
+  {
+   "name": "finish",
+   "season": 2,
+   "dusk": 0,
+   "now": 78.8225,
+   "v": [
+    74.06244246054915,
+    20.635912042415494,
+    4.099323993655911,
+    3.456200000000001,
+    0.642,
+    0.40751683044092674
+   ],
+   "eye": [
+    73.04649503892362,
+    2.8621856323130843,
+    17.513908020225422
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "樊城",
+     "x": 74,
+     "z": 20.44,
+     "rect": {
+      "x": 615,
+      "y": 259,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 259,
+      "right": 664.671875,
+      "bottom": 283.828125,
+      "left": 615
+     }
+    },
+    {
+     "name": "襄阳",
+     "x": 71,
+     "z": 28.01,
+     "rect": {
+      "x": 921,
+      "y": 69,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 69,
+      "right": 970.671875,
+      "bottom": 93.828125,
+      "left": 921
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 181,
+    "loads": 2390,
+    "evicted": 2209,
+    "frame": 3660,
+    "sceneLoads": 441,
+    "sceneDrops": 427,
+    "sceneBytes": 6021440,
+    "scenePeak": 30173776,
+    "sunUpdates": 1,
+    "scenePages": 14,
+    "collisionPages": 16,
+    "collisionLoads": 28,
+    "collisionDrops": 12
+   }
+  }
+ ],
+ "queries": [
+  {
+   "q": "上庸",
+   "buttons": [
+    "上庸"
+   ],
+   "title": "上庸"
+  },
+  {
+   "q": "房陵",
+   "buttons": [
+    "房陵"
+   ],
+   "title": "房陵"
+  },
+  {
+   "q": "襄阳",
+   "buttons": [
+    "襄阳"
+   ],
+   "title": "襄阳"
+  },
+  {
+   "q": "樊城",
+   "buttons": [
+    "樊城"
+   ],
+   "title": "樊城"
+  },
+  {
+   "q": "偃城",
+   "buttons": [
+    "偃城"
+   ],
+   "title": "偃城"
+  },
+  {
+   "q": "隆中",
+   "buttons": [
+    "隆中"
+   ],
+   "title": "隆中"
+  }
+ ],
+ "errors": [],
+ "sha256": "357a6f35db6fbc45e35bfe0e7d6f94c27d694110bc87ad6438bcd4d91eb23f3d",
+ "size": [
+  1280,
+  720
+ ],
+ "season": 2,
+ "events": [
+  [
+   "w down",
+   625
+  ],
+  [
+   "w up",
+   2760
+  ],
+  [
+   "s down",
+   2761
+  ],
+  [
+   "s up",
+   4334
+  ],
+  [
+   "wheel 83 × 7",
+   4336
+  ],
+  [
+   "e down",
+   5750
+  ],
+  [
+   "e up",
+   7093
+  ],
+  [
+   "q down",
+   7093
+  ],
+  [
+   "q up",
+   7848
+  ],
+  [
+   "search",
+   7850
+  ],
+  [
+   [
+    "right",
+    248,
+    -61
+   ],
+   8805
+  ],
+  [
+   [
+    "left",
+    -126,
+    43
+   ],
+   10787
+  ],
+  [
+   "wheel -64 × 6",
+   12855
+  ],
+  [
+   "wheel 74 × 8",
+   14584
+  ],
+  [
+   "q down",
+   16163
+  ],
+  [
+   "q up",
+   18704
+  ],
+  [
+   "e down",
+   18704
+  ],
+  [
+   "e up",
+   19881
+  ],
+  [
+   "search",
+   19885
+  ],
+  [
+   [
+    "right",
+    -419,
+    13
+   ],
+   20866
+  ],
+  [
+   "wheel -53 × 5",
+   22797
+  ],
+  [
+   "a down",
+   24562
+  ],
+  [
+   "a up",
+   25304
+  ],
+  [
+   "d down",
+   25304
+  ],
+  [
+   "d up",
+   25976
+  ],
+  [
+   "e down",
+   25976
+  ],
+  [
+   "e up",
+   27319
+  ],
+  [
+   "q down",
+   27319
+  ],
+  [
+   "q up",
+   28219
+  ],
+  [
+   "e down",
+   28219
+  ],
+  [
+   "e up",
+   29560
+  ],
+  [
+   "q down",
+   29560
+  ],
+  [
+   "q up",
+   30457
+  ],
+  [
+   "e down",
+   30457
+  ],
+  [
+   "e up",
+   31793
+  ],
+  [
+   "q down",
+   31793
+  ],
+  [
+   "q up",
+   32697
+  ],
+  [
+   "e down",
+   32697
+  ],
+  [
+   "e up",
+   34035
+  ],
+  [
+   "q down",
+   34035
+  ],
+  [
+   "q up",
+   34934
+  ]
+ ],
+ "frames": 882,
+ "duration": 34.89534115791321
+}

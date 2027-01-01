@@ -20,10 +20,10 @@ exports.source=(read,key)=>{
  between(m,'function port(','\nport('),between(m,'function boat(','\n}').concat('\n}'),
  story.split('const granite=')[0],
  between(read('passes.js'),'const passChecks','\nsaddle('),
- between(r,'function farmstead','edition.life();').replace('if(water[k]<.54','if(pad[k]<.37||water[k]<.54'),
+ between(r,'function farmstead','// The old mask').replace('if(water[k]<.54','if(pad[k]<.37||water[k]<.54'),
  read('riparian.js')
  ];
  const conf=require('./'+key+'.cjs');
  if(!includes.has(key))includes.set(key,require('./bank.cjs').extract(read,conf));
- return kernel.concat(read(key+'.js'),'const inheritedBank='+JSON.stringify(includes.get(key))+';',read('basin.js'),read('detail.js').replace('if(sample(road,u,v)', 'if(tie(u,v)>=2||sample(road,u,v)'),'transplant(bankTrees,true);').join('\n')
+ return kernel.concat(read(key+'.js'),'const inheritedBank='+JSON.stringify(includes.get(key))+';','const standHistory='+read('trees-'+key+'.json')+';',read('basin.js'),read('detail.js').replace('if(sample(road,u,v)', 'if(tie(u,v)>=2||sample(road,u,v)'),'transplant(bankTrees,true);').join('\n')
 }

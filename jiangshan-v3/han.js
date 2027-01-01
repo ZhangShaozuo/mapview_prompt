@@ -104,6 +104,7 @@ const edition={
  scatter:645000,forest(x,z,y,i){return (.092+.36*ease(.67,2.9,y)+.231*ease(1.67,.2,water[i]))*ease(7,4.2,y)},
  tuft(k,x,z){return rand()<.58?.61:0},
  shader:`grass=mix(grass,vec3(.51,.489,.258)+.12*(a.r-.4),smoothstep(.44,.69,dry)*.66);`,
+ dwelling:riverHouse37,
  life(){hanTraffic()}
 };
 function hanTraffic(){
@@ -112,63 +113,68 @@ function hanTraffic(){
 }
 
 function hanTowns(){
- // South bank. A long waterfront ward with a wide north gate, raised
- // administrative court east of the cart street, workshops on the west.
- enclosure({x:71,z:28.01,r:1.981,b:1.826,gates:new Set("NESW")},
-  {rise:.438,cut:[.088,.316,.21,.078],faces:['court','watch','store','watch'],sides:'sees'});
- court(71.92,26.92,1.13,.511,.314,.01,1);
- for(const s of [-1,1]){
-   court(71.99+s*.457,27.48,.424,.27,.18,s*PI/2);
-   court(70.01,27.43+s*.229,.783,.292,.193,0,-1);
-   const x=71+s*1.54;
-   base(x,.275,26.261);
-   box(0,-.051,0,.529,.547,.404,0x967451,3);
-   house(0,.475,0,.413,.318,.194,1);
-   shade(x,26.26,.448,.58)
- }
- court(70.11,26.592,.816,.35,.251,0,-1);
- court(70.08,29.366,.812,.38,.2);
- court(72.21,28.99,.943,.408,.226,PI/2);
- staple(69.83,28.53,.03,2);staple(71.42,28.41,PI/2,2,1);
- bags(69.641,27.01,.02);wagon(70.947,27.53,-.03);
- for(const s of [-1,1])rack(70.17+s*.292,29.006,.11,false);
+ // The south bank has separate cargo, government, textile and residential lanes.
+ bankTown37(['襄阳',71,28.01,1.981,1.826,{N:'汉水港',E:'东郊',S:'南街',W:'隆中'},.438,
+   ['court','watch','store','watch'],[.13,.244,.207,.131]],
+  ({room:R,lane:L,stack:S,well:W,fence:F},x,z,id)=>{
+   R(1,-1.266,1.067,.449,.319,'office');
+   R(.52,-.617,.438,.225,.217,'porch',-1);R(1.513,-.618,.511,.241,.22,'home',1);
+   F(.303,-1.506,.303,-.414);F(.303,-.308,.811,-.308);F(1.174,-.308,1.644,-.308);
+   L(1,0,1,-.906,.154);
+   loft37(id,x-1.435,z-1.302);
+   R(-.716,-1.288,.611,.372,.234,'barn');R(-.713,-.544,.645,.302,.229,'barn',2);
+   R(-1.523,-.567,.396,.262,.218,'porch',-1);S(-1.132,-.924,3);
+   L(-1.191,0,-1.191,-.925,.162);L(-1.62,-.92,0,-.92,.161);
+   for(const s of [-1,1]){
+    L(s*.204,.9,s*1.591,.9,.154);
+    R(.664*s,.489,.599,.287,.222,s<0?'loom':'stall');
+    R(1.383*s,.511,.54,.302,.212,s<0?'porch':'home');
+    R(.677*s,1.318,.594,.356,.213,'home',2)
+   }
+   R(1.38,1.336,.524,.344,.225,'shed',2);W(-1.409,1.301);
+   rack(69.592,29.521,.014,false)
+  });
  staple(72,25.81,.04,3,2);
- bags(70.03,25.94,0,4);figure(71.38,25.939,hemp,2,undefined,true);
- // The surviving shelf at Fan constrains the corners and the south exit.
- enclosure({x:74,z:20.44,r:1.065,b:.963,gates:new Set('NS')},
-  {rise:.477,cut:[.35,.17,.16,.32],faces:['store','posts','watch','posts'],sides:'esss'});
- court(73.413,20.45,.817,.4,.235,PI/2);
- court(74.53,20.04,.558,.279,.215);
- court(74.54,20.86,.57,.313,.196,0,-1);
- bags(74.356,20.405,.07,4);
- for(let j=0;j<4;j++)figure(73.44+.266*j,21.214,wei,-.42);
- standard(73.225,20.96,wei,.858);standard(74.756,19.888,wei,.713);
- // West town faces the river, its stores look down on the timber jetty.
- enclosure({x:-55,z:-39.51,r:1.115,b:.786,gates:new Set('EWS')},
-  {rise:.276,cut:[.16,.48,.28,.23],faces:['posts','store','avenue','watch'],sides:'es-p'});
- court(-55,-39.953,.86,.321,.216);
- court(-55.646,-39.104,.503,.28,.186,0,-1);
- bags(-54.631,-39.103,.15,3);
+ bags(70.03,25.94,0,4);figure(71.48,25.874,hemp,2,undefined,true);
+ // Fan holds the dry crest. Its central gate line must stay free of infantry.
+ bankTown37(['樊城',74,20.44,1.065,.963,{N:'水淹旧岸',S:'汉水'},.437,['store','','watch',''],[.246,.171,.165,.283]],
+  ({room:R,stack:S})=>{
+   R(-.574,.061,.928,.351,.238,'barrack',-1);
+   R(.553,-.491,.478,.305,.217,'barn');
+   R(.558,.486,.497,.301,.207,'porch',2);
+   S(.578,-.111);figure(74.39,20.57,wei,-.42);
+   standard(73.21,21.022,wei,.858);standard(74.798,20.407,wei,.713)
+  });
+ bankTown37(['西城',-55,-39.51,1.115,.786,{E:'沔水下游',W:'汉中方向',S:'汉水栈埠'},.276,['','store','tile','watch']],
+  ({room:R,stack:S,lane:L})=>{
+   R(-.267,-.42,.886,.284,.256,'office');
+   R(.612,-.432,.464,.303,.217,'barn');L(.339,0,.339,-.406);
+   R(-.641,.417,.429,.265,.182,'shed',2);
+   R(.628,.401,.454,.243,.208,'porch',2);S(.33,.521,2,PI/2)
+  });
  staple(-57,-38.86,-.03,2);
- // A short low uphill perimeter, bends to open a transfer yard at the river.
- enclosure({x:-16.37,z:23.29,r:.967,b:.717,gates:new Set('NE')},
-  {rise:.281,cut:[.24,.093,.31,.37],faces:['posts','store','posts','posts'],sides:'pees'});
- court(-16.43,23.612,.832,.296,.23);
- court(-17.004,23.14,.52,.265,.196,-1.62);
- bags(-16.04,22.991,0,3);
- staple(-15.083,23.648,.01,3);
+ bankTown37(['上庸',-16.37,23.29,.967,.717,{N:'堵水北埠',E:'房陵'},.281,['tile','store','',''],[.172,.157,.234,.219]],
+  ({room:R,stack:S,lane:L})=>{
+   R(.121,.377,.843,.249,.267,'office',2);
+   R(-.577,.147,.531,.241,.207,'home',-1);
+   R(.529,-.363,.386,.215,.222,'barn');S(-.514,-.354);
+   L(-.357,0,0,0);L(0,0,0,.236)
+  });
+ staple(-15.026,23.758,.01,3);
  rack(-15.018,24.15,-.16);
  court(-14.342,22.826,.657,.311,.211,-.15,-1);
- // Fangling is an open basin town, with state offices to one side of
- // the southbound line and a drying street on the approach to the bridge.
- court(6.731,30.49,.834,.392,.269);
- court(7.294,30.97,.561,.258,.207,PI/2);
- court(6.8,31.715,.797,.34,.194,0,-1);
- court(5.014,30.512,.592,.349,.223,0,-1);
- stakes(6.192,29.992,7.607,29.992,.254);
- stakes(7.607,29.992,7.607,30.768,.243);
+ // Fangling is an open basin market with a separate public yard.
+ block37('房陵',()=>{
+  const {room:R,stack:S,lane:L,fence:F}=district37('房陵',6,31.1);
+  R(.685,-.601,.79,.366,.256,'office');
+  R(.989,.495,.417,.343,.233,'barn',1);
+  R(.448,.577,.373,.238,.223,'home',2);
+  R(-.956,-.581,.51,.32,.21,'shed');
+  F(.236,-.89,1.258,-.89);F(1.25,-.878,1.25,-.252);F(.23,-.89,.23,-.246);
+  L(.674,-.349,.674,0,.136);S(.932,.214);
+  rack(5.402,30.814,.04)
+ });
  staple(4.432,31.668,.014,3);staple(6.502,32.229,.08,2,2);
- rack(5.42,30.61,.06);wagon(5.34,31.084,1.57);
  // An ordinary working farm near Longzhong, deliberately without a shrine.
  court(57.83,30.432,.767,.365,.241,-.14,-1);
  court(58.419,30.445,.425,.318,.17,1.28,-1);

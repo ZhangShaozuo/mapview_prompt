@@ -1,7 +1,7 @@
 // Run on the packed HTML as delivered. Read the world inputs before WebGL;
 // all sampling, tree contact repair and structure placement has already run.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const key=process.argv[2],book=require('./'+key+'.cjs'),dir='evidence/v36/'+key+'/';
+const key=process.argv[2],book=require('./'+key+'.cjs'),dir=(process.env.RESULT_DIR||'evidence/v36/')+key+'/';
 const {parent,dx,dz,box}=book.join;
 function open(k){
  const page=fs.readFileSync('江山行-'+require('./'+k+'.cjs').name+'.html','utf8');
