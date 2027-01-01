@@ -85,7 +85,8 @@ const edition={
  scatter:532000,forest(x,z,y,i){return (.064+.35*ease(.5,2.7,y)+.23*ease(1.84,.16,water[i]))*ease(8,5,y)},
  tuft(){return rand()<.68?.68:0},
  shader:`grass=mix(grass,vec3(.43,.463,.221)+.128*(a.r-.4),smoothstep(.17,.49,dry)*.49);`,
- life(){southBank();twoRivers();westBreak();shipping();marshLife()}
+ dwelling:riverHouse37,
+ life(){gateBend37();southBank();twoRivers();westBreak();shipping();marshLife()}
 };
 
 // A granary stands on two sill beams, above damp soil and the cart lanes.
@@ -125,21 +126,86 @@ function lift(x,z,a){
  }
  figure(x-.17*c,z-.17*s,hemp,PI/2-a,undefined,true);reserveLot(x,z,.38,.38)
 }
+// Dress the last approach *after* the terrain has been frozen. Never
+// regrade the gorge itself. Keep the original road mask for seeded scatter.
+function gateBend37(){
+ const {path,w}=roads.find(o=>o.name==='峡路');
+ const old=road.slice();
+ for(const p of path){
+  const t=abs(p[0]+29);
+  if(t<2.78)p[1]=mix(5.07,p[1],ease(1.238,2.78,t))
+ }
+ area(-29,5.07,3.04,3.15,(i,u,v)=>{road[i]=max(road[i],.91)});
+ for(let j=1;j<path.length;j++){
+  if(abs(path[j][0]+29)>5)continue;
+  strip(path[j-1],path[j],w,1.61,(i,d)=>{road[i]=min(road[i],d-w)})
+ }
+ area(-29,5.07,3.04,3.15,i=>{
+  maps[4*i+1]=round(255*ease(.103,-.121,road[i]));
+  if(road[i]<.18){pad[i]=0;fields[4*i+3]=0}
+ });
+ edition.oldRoad=old
+}
+// A low, battered bank carries a continuous timber breastwork at Gong'an.
+// Each run starts and ends at a real jamb or the next run.
+function oilCamp37(){
+ const id='公安',x=53,z=45.59,r=1.24,b=.928,rise=.166;
+ const ports=[],edges=[],mid=[[0,-b],[r,0],[0,b],[-r,0]];
+ circuits.push({id,x,z,r,b,rise,ports,edges});
+ block37('wall',()=>{
+  for(const [i,[u,v]] of mid.entries()){
+   if(i===1){ports.push(null);continue}
+   const style=i===0?'tile':'posts',side='NESW'[i];
+   const half=portal(x+u,z+v,PI-i*PI/2,style);
+   ports.push({x:x+u,z:z+v,style,side,half,to:({N:'江埠',S:'南岸援道',W:'油水小埠'})[side]})
+  }
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[u,v]=mid[i],[p,q]=mid[j],g=ports[i]?.half||0,h=ports[j]?.half||0;
+   const knots=[[u+Math.sign(p)*g,v+Math.sign(q)*g],[u+.89*p,v+.89*q],[.89*u+p,.89*v+q],[p+Math.sign(u)*h,q+Math.sign(v)*h]];
+   const path=[];
+   for(let t=1;t<4;t++){
+    const [a,c]=knots[t-1],[d,f]=knots[t],m=ceil(hypot(a-d,c-f)/.071);
+    base(x+(a+d)/2,.275,z+(c+f)/2,atan2(f-c,d-a));
+    box(0,.232,0,hypot(a-d,c-f)+.023,.036,.047,wood,6);
+    for(let k=0;k<m;k++)path.push([x+mix(a,d,k/m),z+mix(c,f,k/m),.275])
+   }
+   path.push([x+knots[3][0],z+knots[3][1],.275]);
+   battered(path,.095,rise,0x9c7758);edges.push(wallRecords.length-1);
+   for(const [X,Z] of path){
+    base(X,.275,Z);
+    limb([0,.081,0],[0,.339,0],.039,.036,wood,6);
+    limb([0,.339,0],[0,.393,0],.037,.005,ochre,6)
+   }
+  }
+ });
+ block37(id,()=>{
+  const {room:R,lane:L,stack:S}=district37(id,x,z);
+  L(0,-b,0,b,.207);L(-r,0,0,0,.188);
+  R(-.674,-.471,.637,.302,.196,'shed');
+  R(-.711,.474,.539,.285,.218,'barn',2);
+  for(const t of [-1,1])tent(53.748,z+t*.371,.012);
+  S(.362,.461,3,PI/2);standard(53.392,45.477,shu,.742)
+ })
+}
 function southBank(){
  // Jiangling. Set back the south-west corner for a landing and open
  // the south-east quarter to an exterior row of drying sheds.
- circuit37('江陵',{x:47,z:35.7,r:2.217,b:1.67,gates:new Set('NESW')},.421,['watch','store','court','tile'],[.21,.086,.14,.265]);
+ circuit37('江陵',{x:47,z:35.7,r:2.217,b:1.67,gates:new Set('NESW'),routes:{N:'当阳',E:'官街',S:'江津三埠',W:'郊田'}},.421,['watch','store','court','tile'],[.21,.086,.14,.265]);
  drawing37='江陵';
  // Segregated granary and cart yard to the west.
- for(const z of [34.54,35.21])binRow(45.35,z,0,3);
- stakes(46.73,34.28,46.73,35.42,.26);
- stakes(45.06,35.438,45.59,35.438,.22);bags(46.13,35.54,.016,4);
- wagon(45.89,35.881,1.54);figure(46.183,35.478,hemp,1.5);
- court(48.11,34.59,1.34,.607,.38,.015,1);
- court(47.53,35.21,.54,.233,.194,.03);
- court(48.67,35.21,.53,.256,.18,0,-1);
- stakes(47.271,34.28,47.271,35.392);stakes(48.985,34.29,48.985,35.493);
  const street=district37('江陵',47,35.7);
+ for(const z of [34.54,35.206])binRow(45.389,z,0,2);
+ street.fence(-.336,-1.382,-.336,-.578,.203);
+ street.fence(-1.873,-.253,-1.421,-.253,.157);
+ street.lane(-.737,-1.385,-.737,0,.197);
+ street.stack(-.506,-.928,3,PI/2);street.stack(-1.094,-.166);
+ loft37('江陵',48.695,34.542);
+ street.room(.858,-1.142,.828,.447,.322,'office');
+ street.room(.557,-.467,.427,.224,.216,'porch',-1);
+ street.room(1.567,-.5,.509,.257,.205,'home',1);
+ street.lane(1.038,0,1.038,-.849,.147);
+ street.fence(.292,-1.388,.292,-.299,.194);
+ street.fence(.321,-.198,.785,-.198);street.fence(1.269,-.198,1.899,-.198);
  street.lane(-1.97,.825,1.999,.825,.145);
  for(const s of [-1,1]){
    for(let i=0;i<3;i++){
@@ -156,15 +222,9 @@ function southBank(){
  jetty(47,37.6,PI/2);jetty(45.622,37.49,PI/2);jetty(49.356,37.57,PI/2);
  // Gong'an. Ditch bank, timber screens, inward facing quarters and an
  // oblique harbour. Leave a passage between the sentries and supply yard.
- stakes(51.95,44.85,52.71,44.68,.319);stakes(53.29,44.68,54.392,44.83,.317);
- stakes(54.392,44.83,54.463,46.41,.314);stakes(54.463,46.41,53.28,46.55,.31);
- stakes(52.71,46.55,51.99,46.43,.31);stakes(51.99,46.43,51.91,45.91,.314);
- portal(53,44.68,PI,'shed');portal(53,46.55,0,'posts');
- for(const z of [45.1,45.74,46.23])tent(53.727,z,.017);
- court(52.41,45.163,.673,.362,.207,0,-1);binRow(52.32,45.957,0,1);
- standard(53.355,45.52,shu,.73);wagon(52.535,45.559,-1.52);
- jetty(53,44.49,-PI/2);jetty(52.03,45.59,PI);
- staple(53.35,44.16,.061,2);bags(52.328,44.36,-.03);
+ oilCamp37();
+ jetty(53,44.49,-PI/2);jetty(51.83,45.59,PI);
+ staple(53.619,44.21,.041,1);bags(52.319,44.367,-.03);
  // Riverside watch post. A raised platform with a slit between stockades.
  const x=69.13,z=52.63;base(x,ground(x,z),z,.123);
  for(const s of [-1,1])for(const t of [-1,1]){
@@ -178,16 +238,19 @@ function southBank(){
  standard(68.91,53.27,shu,.81);
 }
 function twoRivers(){
- enclosure({x:22.6,z:1,r:1.062,b:1.54,gates:new Set("NSW")},
-  {rise:.348,cut:[.483,.146,.34,.198],faces:['store','posts','watch','posts'],sides:'eees'});
- // Banners on braces, not a group of infantry.
- for(const [x,z] of [[21.71,.05],[22.05,-.25],[23.13,-.21],[23.45,.21],[23.43,.75],[23.49,1.32],[23.37,1.94],[22.98,2.31],[22.14,2.22],[21.81,1.75]]){
-  standard(x,z,shu,.81+rand()*.23);
-  base(x,.275,z);
-  box(0,.35,0,.187,.016,.019,wood,6);box(0,.273,0,.105,.228,.046,0x967343,6)
- }
- court(22.047,.438,.618,.319,.185,0,-1);court(22.043,1.6,.69,.341,.205);
- binRow(23.073,.48,PI/2,2);tent(23.06,1.736,.17);
+ bankTown37(['麦城',22.6,1,1.062,1.54,{N:'麦道',S:'两水合流',W:'沮水岸'},.348,['store','','watch','tile'],[.275,.163,.212,.173]],
+  ({room:R,lane:L,stack:S})=>{
+   R(-.525,-.691,.504,.397,.226,'barrack',-1);R(-.535,.678,.613,.364,.232,'barrack',-1);
+   R(.542,-.832,.578,.34,.21,'barn',1);R(.569,.763,.619,.318,.217,'shed',1);
+   L(0,0,.691,0);S(.542,-.243);
+   // Empty tunics and crossbars, not ranks of live men.
+   for(const [x,z] of [[21.77,.66],[22.075,-.196],[23.086,-.251],[23.413,.421],[23.462,1.243],[23.119,2.214],[22.123,2.227],[21.775,1.43]]){
+    standard(x,z,shu,.81+rand()*.23);
+    base(x,.275,z);box(0,.35,0,.187,.016,.019,wood,6);box(0,.273,0,.105,.228,.046,0x967343,6)
+   }
+  });
+ // Keep incidental scree and shrubs out of the west sally.
+ area(21.191,1,.531,.343,i=>{pad[i]=0});
  wagon(22.063,3.168,.41);
  for(let k=0;k<3;k++)rack(21.32,3.21+k*.583,PI/2);
  // Dangyang. An open crossroad of farm courtyards on a low terrace.
@@ -199,17 +262,22 @@ function twoRivers(){
  lift(90.18,-3,0);lift(19.1,1.27,0);
 }
 function westBreak(){
- // Yiling guards the exit. Only two faces have earthen walls.
- enclosure({x:-29,z:5.07,r:1.02,b:.769,gates:new Set('EWS')},
-  {rise:.299,cut:[.267,.46,.19,.14],faces:['posts','watch','posts','store'],sides:'espp'});
- court(-29.19,4.683,.853,.315,.221,.016);
- tent(-28.448,5.46,-.11);bags(-29.758,5.451,.07);
- jetty(-29,5.983,PI/2);standard(-29.81,4.728,iron,.71);
- court(-82.42,-15.636,.623,.315,.187,-.08,-1);
- binRow(-81.617,-15.41,0,1);jetty(-82,-15,PI/2);
+ bankTown37(['夷陵',-29,5.07,1.02,.769,{E:'东出平原',W:'西陵峡',S:'江埠'},.298,['','watch','tile','store']],
+  ({room:R,stack:S})=>{
+   R(-.297,-.411,.755,.312,.245,'office');
+   R(.556,-.409,.376,.287,.211,'home');
+   R(-.542,.403,.377,.232,.212,'barn',2);
+   R(.571,.412,.393,.226,.211,'porch',2);S(.292,-.331,2,PI/2)
+  });
+ jetty(-29,5.983,PI/2);standard(-29.785,4.776,iron,.71);
+ block37('秭归',()=>{
+  loft37('秭归',-82.519,-15.563);binRow(-81.578,-15.42,0,1);
+  district37('秭归',-82,-15.38).stack(-.415,.197)
+ });
+ jetty(-82,-15,PI/2);
  for(const [x,z,k] of [[43,35,9],[50,34,12],[49,32,7],[54,35,9],[56,49,9],[52,49,6],[33,2,10],[28,0,8],[21,-3,7],[11,-15,10],[15,-12,9],[88,-5,9],[-26,5,6],[-31,3,5],[-80,-16,4],[1,28,7],[45,22,6],[69,34,7],[64,21,6]])hamlet(x,z,k);
  buildCrossings(roads.filter(r=>['当阳','荆道','峡路'].includes(r.name)));
- for(const [name,i,k] of [['荆道',140,8],['当阳',27,6],['麦道',21,5],['汉津',87,5],['油水',32,6],['峡路',33,5],['汉西',62,6],['官街',25,7]])convoy(name,i,k)
+ for(const [name,i,k] of [['荆道',140,8],['当阳',27,6],['麦道',21,5],['汉津',87,5],['油水',53,6],['峡路',33,5],['汉西',62,6],['官街',12,6]])convoy(name,i,k)
 }
 function shipping(){
  // Covered merchant craft approach upstream without a war pennant.
@@ -242,9 +310,26 @@ function marshLife(){
    }
   }
  }
+ // Bedded outcrops at the toe of alternating spurs. Leave the channel
+ // and all hill and road samples untouched.
+ block37('',()=>{
+  for(const [x,z] of [[-46,3],[-48,1],[-37,5],[-43,7],[-53,-5],[-63,-3]]){
+   for(let j=0;j<160;j++){
+    const u=x+range(-3,3),v=z+range(-3,3),d=sample(water,u,v);
+    if(d<.195||d>1.38||sample(road,u,v)<.517||sample(pad,u,v)<.49)continue;
+    const dx=ground(u+.25,v)-ground(u-.25,v),dz=ground(u,v+.25)-ground(u,v-.25);
+    if(hypot(dx,dz)<.39||n(.88*u,v)<.18)continue;
+    const a=atan2(-dx,dz),length=range(.29,.668);
+    for(let i=0;i<3;i++){
+     const k=i*.048;
+     stoneAt(u-k*sin(a),v+k*cos(a),length*(1-.12*i),.132+i*.058,.157,a,i===1?0x756b5d:0x948775)
+    }
+   }
+  }
+ });
  for(const [x,z,a] of [[67,23.41,.68],[68,24.27,.66],[69,24.78,.54],[66.31,23.98,.48],[66.04,24.81,.81],[70.31,25.56,.76],[71.42,26.1,.1]]){
   if(sample(water,x,z)<.53)continue;
-  farmstead(x,z,a,.494,true);reserveLot(x,z,.51,.49);
+  farmstead(x,z,a,.494,true,'陂泽渔舍');reserveLot(x,z,.51,.49);
   rack(x-.246,z+.382,a,false)
  }
  for(const [x,z,a] of [[67.28,24.36,1.22],[69.25,25.38,1.59],[66,27.4,-.86],[68.63,28.79,-1.41]])lift(x,z,a);

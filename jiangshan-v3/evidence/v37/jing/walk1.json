@@ -1,0 +1,780 @@
+{
+ "navigation": [
+  {
+   "name": "start",
+   "season": 2,
+   "dusk": 0,
+   "now": 4.9767,
+   "v": [
+    47,
+    36.91,
+    1.23,
+    0,
+    0.099,
+    0.342
+   ],
+   "eye": [
+    47,
+    0.4635711861587364,
+    38.13397730644647
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "江陵",
+     "x": 47,
+     "z": 35.7,
+     "rect": {
+      "x": 615,
+      "y": 203,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 203,
+      "right": 664.671875,
+      "bottom": 227.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 130,
+    "loads": 981,
+    "evicted": 851,
+    "frame": 34,
+    "sceneLoads": 399,
+    "sceneDrops": 384,
+    "sceneBytes": 6825232,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 15,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "forward",
+   "season": 2,
+   "dusk": 0,
+   "now": 8.396,
+   "v": [
+    47,
+    35.002781679999785,
+    1.23,
+    0,
+    0.099,
+    0.342
+   ],
+   "eye": [
+    47,
+    0.4635711861587364,
+    36.22675898644626
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "江陵",
+     "x": 47,
+     "z": 35.7,
+     "rect": {
+      "x": 615,
+      "y": 396,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 396,
+      "right": 664.671875,
+      "bottom": 420.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 116,
+    "loads": 988,
+    "evicted": 872,
+    "frame": 219,
+    "sceneLoads": 399,
+    "sceneDrops": 390,
+    "sceneBytes": 6264016,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 9,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "reverse",
+   "season": 2,
+   "dusk": 0,
+   "now": 10.347700000000001,
+   "v": [
+    47,
+    36.335678559999934,
+    1.23,
+    0,
+    0.099,
+    0.342
+   ],
+   "eye": [
+    47,
+    0.4635711861587364,
+    37.559655866446406
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "江陵",
+     "x": 47,
+     "z": 35.7,
+     "rect": {
+      "x": 615,
+      "y": 220,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 220,
+      "right": 664.671875,
+      "bottom": 244.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 116,
+    "loads": 988,
+    "evicted": 872,
+    "frame": 335,
+    "sceneLoads": 399,
+    "sceneDrops": 390,
+    "sceneBytes": 6264016,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 9,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "back",
+   "season": 2,
+   "dusk": 0,
+   "now": 13.8338,
+   "v": [
+    47.01046729481446,
+    36.44914127078086,
+    2.6025823649041073,
+    0.617838113878162,
+    0.099,
+    0.41007117097102286
+   ],
+   "eye": [
+    48.51069434450558,
+    0.667306150789886,
+    38.5602035461869
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "江陵",
+     "x": 47,
+     "z": 35.7,
+     "rect": {
+      "x": 709,
+      "y": 234,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 234,
+      "right": 758.671875,
+      "bottom": 258.828125,
+      "left": 709
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 149,
+    "loads": 1025,
+    "evicted": 876,
+    "frame": 540,
+    "sceneLoads": 404,
+    "sceneDrops": 390,
+    "sceneBytes": 7767344,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 14,
+    "collisionPages": 9,
+    "collisionLoads": 9,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "江陵",
+   "season": 2,
+   "dusk": 0,
+   "now": 14.8013,
+   "v": [
+    46.13,
+    35.12,
+    4.73,
+    -0.56,
+    0.54,
+    0.51
+   ],
+   "eye": [
+    43.97499774672497,
+    2.9418632405192255,
+    38.55728184293795
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "江陵",
+     "x": 47,
+     "z": 35.7,
+     "rect": {
+      "x": 770,
+      "y": 250,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 250,
+      "right": 819.671875,
+      "bottom": 274.828125,
+      "left": 770
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 159,
+    "loads": 1041,
+    "evicted": 882,
+    "frame": 569,
+    "sceneLoads": 406,
+    "sceneDrops": 391,
+    "sceneBytes": 8190304,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 15,
+    "collisionPages": 9,
+    "collisionLoads": 9,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "zoom",
+   "season": 2,
+   "dusk": 0,
+   "now": 22.1906,
+   "v": [
+    46.50995684765427,
+    36.06328526473361,
+    6.185731089543651,
+    -1.7999999999999996,
+    0.2960000000000001,
+    0.5726317957103941
+   ],
+   "eye": [
+    40.74797371556143,
+    2.37698794614216,
+    34.71899423224716
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "江陵",
+     "x": 47,
+     "z": 35.7,
+     "rect": {
+      "x": 565,
+      "y": 249,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 249,
+      "right": 614.671875,
+      "bottom": 273.828125,
+      "left": 565
+     }
+    },
+    {
+     "name": "公安",
+     "x": 53,
+     "z": 45.59,
+     "rect": {
+      "x": 923,
+      "y": 238,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 238,
+      "right": 972.671875,
+      "bottom": 262.828125,
+      "left": 923
+     }
+    },
+    {
+     "name": "大江",
+     "x": 47.1,
+     "z": 40,
+     "rect": {
+      "x": 931,
+      "y": 351,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 351,
+      "right": 980.671875,
+      "bottom": 375.828125,
+      "left": 931
+     }
+    },
+    {
+     "name": "油口",
+     "x": 51,
+     "z": 42.96,
+     "rect": {
+      "x": 957,
+      "y": 285,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 285,
+      "right": 999.890625,
+      "bottom": 305.6875,
+      "left": 957
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 158,
+    "loads": 1083,
+    "evicted": 925,
+    "frame": 872,
+    "sceneLoads": 406,
+    "sceneDrops": 392,
+    "sceneBytes": 8152960,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 14,
+    "collisionPages": 11,
+    "collisionLoads": 11,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "公安",
+   "season": 2,
+   "dusk": 0,
+   "now": 26.8944,
+   "v": [
+    53,
+    45.59,
+    7,
+    2.38,
+    0.66,
+    0.45
+   ],
+   "eye": [
+    56.816077133124566,
+    4.741817963814037,
+    41.58776888729212
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "公安",
+     "x": 53,
+     "z": 45.59,
+     "rect": {
+      "x": 493,
+      "y": 361,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 361,
+      "right": 542.671875,
+      "bottom": 385.828125,
+      "left": 493
+     }
+    },
+    {
+     "name": "油口",
+     "x": 51,
+     "z": 42.96,
+     "rect": {
+      "x": 960,
+      "y": 423,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 423,
+      "right": 1002.890625,
+      "bottom": 443.6875,
+      "left": 960
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 177,
+    "loads": 1205,
+    "evicted": 1028,
+    "frame": 1124,
+    "sceneLoads": 412,
+    "sceneDrops": 394,
+    "sceneBytes": 8626064,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 16,
+    "collisionLoads": 16,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "turn",
+   "season": 2,
+   "dusk": 0,
+   "now": 30.5642,
+   "v": [
+    52.94679655648141,
+    45.562578698849755,
+    4.973183354521904,
+    4.475000000000002,
+    0.7120000000000001,
+    0.3993290046160031
+   ],
+   "eye": [
+    49.287402562670955,
+    3.6485543214881235,
+    44.677184370905984
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "公安",
+     "x": 53,
+     "z": 45.59,
+     "rect": {
+      "x": 477,
+      "y": 355,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 355,
+      "right": 526.671875,
+      "bottom": 379.828125,
+      "left": 477
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 178,
+    "loads": 1258,
+    "evicted": 1080,
+    "frame": 1266,
+    "sceneLoads": 414,
+    "sceneDrops": 394,
+    "sceneBytes": 8857424,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 20,
+    "collisionPages": 16,
+    "collisionLoads": 22,
+    "collisionDrops": 6
+   }
+  },
+  {
+   "name": "finish",
+   "season": 2,
+   "dusk": 0,
+   "now": 38.737500000000004,
+   "v": [
+    53.01209329925023,
+    45.29270289237314,
+    4.973183354521904,
+    5.792400000000001,
+    0.7120000000000001,
+    0.3993290046160031
+   ],
+   "eye": [
+    51.23758720497764,
+    3.6485543214881235,
+    48.61327748712033
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "公安",
+     "x": 53,
+     "z": 45.59,
+     "rect": {
+      "x": 494,
+      "y": 386,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 386,
+      "right": 543.671875,
+      "bottom": 410.828125,
+      "left": 494
+     }
+    },
+    {
+     "name": "油口",
+     "x": 51,
+     "z": 42.96,
+     "rect": {
+      "x": 278,
+      "y": 280,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 280,
+      "right": 320.890625,
+      "bottom": 300.6875,
+      "left": 278
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 178,
+    "loads": 1343,
+    "evicted": 1165,
+    "frame": 1755,
+    "sceneLoads": 414,
+    "sceneDrops": 396,
+    "sceneBytes": 8081408,
+    "scenePeak": 36209008,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 16,
+    "collisionLoads": 24,
+    "collisionDrops": 8
+   }
+  }
+ ],
+ "queries": [
+  {
+   "q": "江陵",
+   "buttons": [
+    "江陵"
+   ],
+   "title": "江陵"
+  },
+  {
+   "q": "公安",
+   "buttons": [
+    "公安"
+   ],
+   "title": "公安"
+  },
+  {
+   "q": "麦城",
+   "buttons": [
+    "麦城"
+   ],
+   "title": "麦城"
+  },
+  {
+   "q": "长坂",
+   "buttons": [
+    "长坂"
+   ],
+   "title": "长坂"
+  },
+  {
+   "q": "夷陵",
+   "buttons": [
+    "夷陵"
+   ],
+   "title": "夷陵"
+  },
+  {
+   "q": "白衣渡江",
+   "buttons": [
+    "大江东段"
+   ],
+   "title": "大江东段"
+  }
+ ],
+ "errors": [],
+ "sha256": "f4eaa5324276a3dba1c1f860bba2228c7035b592da1453c4cea684a6d825673f",
+ "size": [
+  1280,
+  720
+ ],
+ "season": 2,
+ "events": [
+  [
+   "w down",
+   620
+  ],
+  [
+   "w up",
+   3397
+  ],
+  [
+   "s down",
+   3401
+  ],
+  [
+   "s up",
+   5341
+  ],
+  [
+   "wheel 83 × 7",
+   5343
+  ],
+  [
+   "e down",
+   6753
+  ],
+  [
+   "e up",
+   8087
+  ],
+  [
+   "q down",
+   8087
+  ],
+  [
+   "q up",
+   8836
+  ],
+  [
+   "search",
+   8841
+  ],
+  [
+   [
+    "right",
+    248,
+    -61
+   ],
+   9811
+  ],
+  [
+   [
+    "left",
+    -126,
+    43
+   ],
+   11756
+  ],
+  [
+   "wheel -64 × 6",
+   13825
+  ],
+  [
+   "wheel 74 × 8",
+   15590
+  ],
+  [
+   "q down",
+   17187
+  ],
+  [
+   "q up",
+   19725
+  ],
+  [
+   "e down",
+   19725
+  ],
+  [
+   "e up",
+   20909
+  ],
+  [
+   "search",
+   20910
+  ],
+  [
+   [
+    "right",
+    -419,
+    13
+   ],
+   21886
+  ],
+  [
+   "wheel -53 × 5",
+   23799
+  ],
+  [
+   "a down",
+   25565
+  ],
+  [
+   "a up",
+   26322
+  ],
+  [
+   "d down",
+   26322
+  ],
+  [
+   "d up",
+   26994
+  ],
+  [
+   "e down",
+   26994
+  ],
+  [
+   "e up",
+   28340
+  ],
+  [
+   "q down",
+   28340
+  ],
+  [
+   "q up",
+   29242
+  ],
+  [
+   "e down",
+   29242
+  ],
+  [
+   "e up",
+   30583
+  ],
+  [
+   "q down",
+   30583
+  ],
+  [
+   "q up",
+   31482
+  ],
+  [
+   "e down",
+   31482
+  ],
+  [
+   "e up",
+   32821
+  ],
+  [
+   "q down",
+   32821
+  ],
+  [
+   "q up",
+   33728
+  ]
+ ],
+ "frames": 860,
+ "duration": 33.644033908843994
+}

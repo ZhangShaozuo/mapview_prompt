@@ -1,7 +1,7 @@
 // Confirm topology directly on the final offline grid. Sandbars may split
 // the current, so do not insist that the original spline remain submerged.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const html=fs.readFileSync('江山行-荆江.html','utf8'),dest='evidence/v36/jing/';
+const html=fs.readFileSync('江山行-荆江.html','utf8'),dest=(process.env.RESULT_DIR||'evidence/v36/')+'jing/';
 const src=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('const chunks='));
 const {W,H,S,water,at,sample,landings,hulls}=Function(src+';return {W,H,S,water,at,sample,landings,hulls}')();
 const points={秭归:[-82,-13],峡口:[-29,8.47],洲滩北汊:[8,29.38],洲滩南汊:[8,32.3],江陵:[47,40.53],油口:[51,43],公安:[51,46],屯候:[71.3,53],下游:[119,77],沮水:[20,1],漳水:[25.3,2],合流:[23,9],当阳:[12,-11],汉津:[92.64,-4],襄樊来水:[68,-64]};
