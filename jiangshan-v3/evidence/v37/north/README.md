@@ -1,5 +1,7 @@
 # 北疆 · 188 年的旧塞、渡仓与草场
 
+[当前离线包性能与回归](../fast/README.md) · [首载对照](performance/paired.json) · [显卡复测](../fast/north/repeat.json)。原图、逐点对照及下方实录保留 4784e72 的版本。
+
 开发自检，独立评审待测。原版 47af2e3，上次本地提交 c7d2cf9。保留 V3.6 页名。
 
 [离线试用](../../../江山行-北疆.html) · [逐点对照](compare.html) · [清册](inventory.json) · [实测](records.md) · [无提示题集](review/exam/index.html) · [单独答案](review/key.json)

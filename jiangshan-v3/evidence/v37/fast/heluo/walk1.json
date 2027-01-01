@@ -1,0 +1,727 @@
+{
+ "navigation": [
+  {
+   "name": "start",
+   "season": 2,
+   "dusk": 0,
+   "now": 4.2895,
+   "v": [
+    -65,
+    -31,
+    7,
+    0.3,
+    0.65,
+    0.47
+   ],
+   "eye": [
+    -63.35318805933127,
+    4.706304840152277,
+    -25.67630469191058
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "弘农",
+     "x": -65,
+     "z": -31,
+     "rect": {
+      "x": 615,
+      "y": 252,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 252,
+      "right": 664.671875,
+      "bottom": 276.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 148,
+    "loads": 979,
+    "evicted": 831,
+    "frame": 21,
+    "sceneLoads": 364,
+    "sceneDrops": 319,
+    "sceneBytes": 11369544,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 45,
+    "collisionPages": 4,
+    "collisionLoads": 4,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "forward",
+   "season": 2,
+   "dusk": 0,
+   "now": 7.6911000000000005,
+   "v": [
+    -68.20227350851387,
+    -41.35207969500848,
+    7,
+    0.3,
+    0.65,
+    0.47
+   ],
+   "eye": [
+    -66.55546156784514,
+    4.706304840152277,
+    -36.02838438691906
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 100,
+    "loads": 999,
+    "evicted": 899,
+    "frame": 195,
+    "sceneLoads": 368,
+    "sceneDrops": 350,
+    "sceneBytes": 4319336,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "reverse",
+   "season": 2,
+   "dusk": 0,
+   "now": 9.641399999999999,
+   "v": [
+    -65.9429695170315,
+    -34.0483640964211,
+    7,
+    0.3,
+    0.65,
+    0.47
+   ],
+   "eye": [
+    -64.29615757636277,
+    4.706304840152277,
+    -28.724668788331684
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "弘农",
+     "x": -65,
+     "z": -31,
+     "rect": {
+      "x": 615,
+      "y": 543,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 543,
+      "right": 664.671875,
+      "bottom": 567.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 94,
+    "loads": 1000,
+    "evicted": 906,
+    "frame": 305,
+    "sceneLoads": 368,
+    "sceneDrops": 352,
+    "sceneBytes": 4190008,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 16,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "back",
+   "season": 2,
+   "dusk": 0,
+   "now": 13.177700000000002,
+   "v": [
+    -65.90080993181418,
+    -34.101801969824734,
+    14.811444353112805,
+    0.8868000000000004,
+    0.65,
+    0.820986659418455
+   ],
+   "eye": [
+    -56.76203535684191,
+    9.784671431238152,
+    -26.65102762049397
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "秦函谷关",
+     "x": -73,
+     "z": -29,
+     "rect": {
+      "x": 290,
+      "y": 269,
+      "width": 76.796875,
+      "height": 20.6875,
+      "top": 269,
+      "right": 366.796875,
+      "bottom": 289.6875,
+      "left": 290
+     }
+    },
+    {
+     "name": "弘农",
+     "x": -65,
+     "z": -31,
+     "rect": {
+      "x": 515,
+      "y": 387,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 387,
+      "right": 564.671875,
+      "bottom": 411.828125,
+      "left": 515
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 138,
+    "loads": 1079,
+    "evicted": 941,
+    "frame": 501,
+    "sceneLoads": 383,
+    "sceneDrops": 356,
+    "sceneBytes": 5273768,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 27,
+    "collisionPages": 14,
+    "collisionLoads": 14,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "弘农",
+   "season": 2,
+   "dusk": 0,
+   "now": 14.1029,
+   "v": [
+    -65,
+    -31,
+    7,
+    0.3,
+    0.65,
+    0.47
+   ],
+   "eye": [
+    -63.35318805933127,
+    4.706304840152277,
+    -25.67630469191058
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "弘农",
+     "x": -65,
+     "z": -31,
+     "rect": {
+      "x": 615,
+      "y": 252,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 252,
+      "right": 664.671875,
+      "bottom": 276.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 131,
+    "loads": 1084,
+    "evicted": 953,
+    "frame": 527,
+    "sceneLoads": 383,
+    "sceneDrops": 362,
+    "sceneBytes": 4823880,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 21,
+    "collisionPages": 14,
+    "collisionLoads": 14,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "zoom",
+   "season": 2,
+   "dusk": 0,
+   "now": 21.5428,
+   "v": [
+    -63.276885119083744,
+    -30.736685451674596,
+    9.154358906301384,
+    -0.9400000000000003,
+    0.4059999999999998,
+    0.3924143729749893
+   ],
+   "eye": [
+    -70.06859573509838,
+    4.007815509543647,
+    -25.776460808032784
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "弘农",
+     "x": -65,
+     "z": -31,
+     "rect": {
+      "x": 507,
+      "y": 299,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 299,
+      "right": 556.671875,
+      "bottom": 323.828125,
+      "left": 507
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 156,
+    "loads": 1167,
+    "evicted": 1011,
+    "frame": 819,
+    "sceneLoads": 383,
+    "sceneDrops": 362,
+    "sceneBytes": 4823880,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 21,
+    "collisionPages": 15,
+    "collisionLoads": 15,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "汉函谷关",
+   "season": 2,
+   "dusk": 0,
+   "now": 26.220299999999998,
+   "v": [
+    38,
+    -19,
+    5,
+    -1.52,
+    0.38,
+    0.52
+   ],
+   "eye": [
+    33.36266604049175,
+    2.374602347064913,
+    -18.764237657262864
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "函谷关",
+     "x": 38,
+     "z": -19,
+     "rect": {
+      "x": 605,
+      "y": 338,
+      "width": 70.015625,
+      "height": 24.828125,
+      "top": 338,
+      "right": 675.015625,
+      "bottom": 362.828125,
+      "left": 605
+     }
+    },
+    {
+     "name": "新安",
+     "x": 49,
+     "z": -16,
+     "rect": {
+      "x": 786,
+      "y": 108,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 108,
+      "right": 828.890625,
+      "bottom": 128.6875,
+      "left": 786
+     }
+    },
+    {
+     "name": "涧水",
+     "x": 42,
+     "z": -16.4,
+     "rect": {
+      "x": 844,
+      "y": 272,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 272,
+      "right": 886.890625,
+      "bottom": 292.6875,
+      "left": 844
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 98,
+    "loads": 1482,
+    "evicted": 1384,
+    "frame": 1056,
+    "sceneLoads": 398,
+    "sceneDrops": 386,
+    "sceneBytes": 1969416,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 12,
+    "collisionPages": 16,
+    "collisionLoads": 20,
+    "collisionDrops": 4
+   }
+  },
+  {
+   "name": "turn",
+   "season": 2,
+   "dusk": 0,
+   "now": 29.891099999999998,
+   "v": [
+    38.18862701958523,
+    -18.695105718023093,
+    3.5522738246585033,
+    0.575,
+    0.43199999999999994,
+    0.6405569226338772
+   ],
+   "eye": [
+    39.942998411922055,
+    2.127850986865026,
+    -15.987932522675795
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "函谷关",
+     "x": 38,
+     "z": -19,
+     "rect": {
+      "x": 606,
+      "y": 334,
+      "width": 70.015625,
+      "height": 24.828125,
+      "top": 334,
+      "right": 676.015625,
+      "bottom": 358.828125,
+      "left": 606
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 142,
+    "loads": 1587,
+    "evicted": 1445,
+    "frame": 1195,
+    "sceneLoads": 402,
+    "sceneDrops": 386,
+    "sceneBytes": 2160712,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 16,
+    "collisionPages": 16,
+    "collisionLoads": 24,
+    "collisionDrops": 8
+   }
+  },
+  {
+   "name": "finish",
+   "season": 2,
+   "dusk": 0,
+   "now": 38.042699999999996,
+   "v": [
+    38.070935526837324,
+    -18.618836276395513,
+    3.5522738246585033,
+    1.5665087007858947,
+    0.43199999999999994,
+    0.6405569226338772
+   ],
+   "eye": [
+    41.29683298037318,
+    2.127850986865026,
+    -18.605004749812874
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "函谷关",
+     "x": 38,
+     "z": -19,
+     "rect": {
+      "x": 676,
+      "y": 357,
+      "width": 70.015625,
+      "height": 24.828125,
+      "top": 357,
+      "right": 746.015625,
+      "bottom": 381.828125,
+      "left": 676
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 182,
+    "loads": 1728,
+    "evicted": 1546,
+    "frame": 1647,
+    "sceneLoads": 402,
+    "sceneDrops": 386,
+    "sceneBytes": 2160712,
+    "scenePeak": 36757560,
+    "sunUpdates": 1,
+    "scenePages": 16,
+    "collisionPages": 16,
+    "collisionLoads": 26,
+    "collisionDrops": 10
+   }
+  }
+ ],
+ "queries": [
+  {
+   "q": "弘农",
+   "buttons": [
+    "弘农"
+   ],
+   "title": "弘农"
+  },
+  {
+   "q": "秦函谷关",
+   "buttons": [
+    "秦函谷关"
+   ],
+   "title": "秦函谷关"
+  },
+  {
+   "q": "汉函谷关",
+   "buttons": [
+    "函谷关"
+   ],
+   "title": "函谷关"
+  },
+  {
+   "q": "洛阳",
+   "buttons": [
+    "洛阳"
+   ],
+   "title": "洛阳"
+  },
+  {
+   "q": "孟津",
+   "buttons": [
+    "孟津"
+   ],
+   "title": "孟津"
+  }
+ ],
+ "errors": [],
+ "sha256": "050a5f1ab406a439453c5a91da1903adc99036698d02a2812ce8cc682eb12687",
+ "size": [
+  1280,
+  720
+ ],
+ "season": 2,
+ "events": [
+  [
+   "w down",
+   623
+  ],
+  [
+   "w up",
+   3397
+  ],
+  [
+   "s down",
+   3399
+  ],
+  [
+   "s up",
+   5340
+  ],
+  [
+   "wheel 83 × 7",
+   5342
+  ],
+  [
+   "e down",
+   6769
+  ],
+  [
+   "e up",
+   8115
+  ],
+  [
+   "q down",
+   8115
+  ],
+  [
+   "q up",
+   8873
+  ],
+  [
+   "search",
+   8876
+  ],
+  [
+   [
+    "right",
+    248,
+    -61
+   ],
+   9817
+  ],
+  [
+   [
+    "left",
+    -126,
+    43
+   ],
+   11745
+  ],
+  [
+   "wheel -64 × 6",
+   13887
+  ],
+  [
+   "wheel 74 × 8",
+   15639
+  ],
+  [
+   "q down",
+   17241
+  ],
+  [
+   "q up",
+   19776
+  ],
+  [
+   "e down",
+   19776
+  ],
+  [
+   "e up",
+   20954
+  ],
+  [
+   "search",
+   20957
+  ],
+  [
+   [
+    "right",
+    -419,
+    13
+   ],
+   21918
+  ],
+  [
+   "wheel -53 × 5",
+   23794
+  ],
+  [
+   "a down",
+   25589
+  ],
+  [
+   "a up",
+   26333
+  ],
+  [
+   "d down",
+   26333
+  ],
+  [
+   "d up",
+   27000
+  ],
+  [
+   "e down",
+   27000
+  ],
+  [
+   "e up",
+   28349
+  ],
+  [
+   "q down",
+   28349
+  ],
+  [
+   "q up",
+   29250
+  ],
+  [
+   "e down",
+   29250
+  ],
+  [
+   "e up",
+   30587
+  ],
+  [
+   "q down",
+   30587
+  ],
+  [
+   "q up",
+   31487
+  ],
+  [
+   "e down",
+   31487
+  ],
+  [
+   "e up",
+   32833
+  ],
+  [
+   "q down",
+   32833
+  ],
+  [
+   "q up",
+   33736
+  ]
+ ],
+ "frames": 813,
+ "duration": 33.64634084701538
+}

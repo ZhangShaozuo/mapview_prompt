@@ -1,5 +1,5 @@
-// Use the same drawing code for the three self-contained pages. Evaluate the full parent
-// DEM so the same seeded forest candidates survive on both sides of a join.
+// Build independent regional pages from the shared generators. Only the
+// packer visits every parent stand for the clipped north and east strips.
 const fs=require('node:fs');
 const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r\n','\n');
 function swap(src,needle,to){
@@ -8,6 +8,11 @@ function swap(src,needle,to){
  return result
 }
 function source(key){
+ const src=fullSource(key);
+ if(key==='heluo'||key==='north')return require('./regional37.cjs').compileStrip(src,key==='heluo');
+ return src
+}
+function fullSource(key){
  if(require('./'+key+'.cjs').join)return require('./basin.cjs').source(read,key);
  if(key==='heluo')return require('./east.cjs').source(read);
  if(!['north','south'].includes(key))throw Error(key);
@@ -34,7 +39,9 @@ function source(key){
  return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),'const standHistory='+read('trees-'+key+'.json')+';',region,read('detail.js')].join('\n')
 }
 function build(key){
- const local=require('./'+key+'.cjs').join,north=key==='north'||key==='heluo'||local,src=source(key),edition=Function(src+';return edition')();
+ const local=require('./'+key+'.cjs').join,north=key==='north'||key==='heluo'||local;
+ let src=source(key);
+ const {edition,chunks}=Function(src+';return {edition,chunks}')();
  const {name,title,year,keys,shader,query}=edition;
  let page=read('index.html').replaceAll('三道',name).replace('V3.6 · 城郭山河','V3.6 · '+title)
    .replace('234 年',year+' 年').replace('葭萌、石门',query)
@@ -48,7 +55,7 @@ function build(key){
    .replace('x< -76||x>119||z< -86||z>83','x< -121||x>121||z< -91||z>91')
    .replace('setView([8,10,distance','setView([0,0,Math.max(196,distance)')
    .replace(/  if\(e.code==='Key[VHT]'\).*\n/g,'');
- const motion=read('motion.js').replace('-76,119','-121,121').replace('-86,83','-91,91');
+ let motion=read('motion.js').replace('-76,119','-121,121').replace('-86,83','-91,91');
  let guide=swap(read('guide.js'),/  const cities=[\s\S]*?  function at\(x,y\)/,'  for(const point of edition.points)add(...point);\n  function at(x,y)');
  guide=swap(guide,/const titles=\[[\s\S]*?\n  \];/,'const titles=edition.names;');
  guide=guide.replaceAll('[234,228,263][chapter]','edition.year').replaceAll('[234,228,263][a]','edition.year')
@@ -67,6 +74,7 @@ function build(key){
   }
   if(info.x>.5&&info.x<1.5)base=`);
  if(local&&edition.start)render=swap(render,'else{select(0,1);changeSeason(2)','else{select('+edition.start.join(',')+');changeSeason(2)');
+ if(key==='north'||key==='heluo')({src,render,motion}=require('./regional37.cjs').prepare(read,src,chunks,render,motion));
  const scripts=[src,shaders,motion,read('metrics.js'),render,guide];
  page=swap(page,/<script defer[\s\S]*?<\/body>/,scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
  fs.writeFileSync('江山行-'+name+'.html',page.replace(/[ \t]+$/gm,'').trimEnd()+'\n')

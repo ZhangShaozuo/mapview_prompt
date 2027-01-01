@@ -1,0 +1,158 @@
+{
+ "summary": {
+  "before": {
+   "ms": 5429.599999964237,
+   "heap": 237.58963012695312,
+   "postGC": 103.4188871383667
+  },
+  "after": {
+   "ms": 3758.5,
+   "heap": 158.82475566864014,
+   "postGC": 76.59304428100586
+  }
+ },
+ "before": [
+  {
+   "ms": 5515.599999964237,
+   "heap": 237.58963012695312,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 440823,
+   "sha": "a34e611f6d4238768944ef2afa7962764dfd5c7609fdb2a9017c1348e3254513",
+   "postGC": 103.41873455047607
+  },
+  {
+   "ms": 5550,
+   "heap": 244.29734134674072,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 440823,
+   "sha": "a34e611f6d4238768944ef2afa7962764dfd5c7609fdb2a9017c1348e3254513",
+   "postGC": 103.40061855316162
+  },
+  {
+   "ms": 5340.599999964237,
+   "heap": 236.45907592773438,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 440823,
+   "sha": "a34e611f6d4238768944ef2afa7962764dfd5c7609fdb2a9017c1348e3254513",
+   "postGC": 103.4188871383667
+  },
+  {
+   "ms": 5357.199999988079,
+   "heap": 233.74583435058594,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 440823,
+   "sha": "a34e611f6d4238768944ef2afa7962764dfd5c7609fdb2a9017c1348e3254513",
+   "postGC": 103.42605495452881
+  },
+  {
+   "ms": 5429.599999964237,
+   "heap": 263.2086191177368,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 440823,
+   "sha": "a34e611f6d4238768944ef2afa7962764dfd5c7609fdb2a9017c1348e3254513",
+   "postGC": 103.42422771453857
+  }
+ ],
+ "after": [
+  {
+   "ms": 3814.300000011921,
+   "heap": 165.13458156585693,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 622273,
+   "sha": "02da24613331e119c89df03c13e3177a8eac7984758c4b7ab5b14225d527e798",
+   "postGC": 76.59403991699219
+  },
+  {
+   "ms": 3580,
+   "heap": 150.36829662322998,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 622273,
+   "sha": "02da24613331e119c89df03c13e3177a8eac7984758c4b7ab5b14225d527e798",
+   "postGC": 76.59304428100586
+  },
+  {
+   "ms": 3749.199999988079,
+   "heap": 158.82475566864014,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 622273,
+   "sha": "02da24613331e119c89df03c13e3177a8eac7984758c4b7ab5b14225d527e798",
+   "postGC": 76.58924102783203
+  },
+  {
+   "ms": 3940.7999999523163,
+   "heap": 169.4675703048706,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 622273,
+   "sha": "02da24613331e119c89df03c13e3177a8eac7984758c4b7ab5b14225d527e798",
+   "postGC": 76.58733367919922
+  },
+  {
+   "ms": 3758.5,
+   "heap": 145.25782680511475,
+   "software": false,
+   "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "size": [
+    1920,
+    1080
+   ],
+   "version": "159.0.8154.113",
+   "bytes": 622273,
+   "sha": "02da24613331e119c89df03c13e3177a8eac7984758c4b7ab5b14225d527e798",
+   "postGC": 76.61477756500244
+  }
+ ]
+}

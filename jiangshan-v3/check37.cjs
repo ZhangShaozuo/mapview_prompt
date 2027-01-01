@@ -12,12 +12,15 @@ const checkLinks=f=>{
   if(!fs.existsSync(p))missing.push([f,url])
  }
 };
-for(const {key:k,sha,file,unchanged} of read(root+'packed.json')){
+for(const {key:k,sha:current,file,unchanged} of read(root+'packed.json')){
+ // Never relabel the original art review or feedback as new captures.
+ const optimized=k==='heluo'||k==='north';
+ const sha=optimized?read(root+k+'/performance/equal.json').before:current;
  const dir=root+k+'/',get=f=>read(dir+f+'.json'),off=get('offline'),delta=get('delta'),def=get('defense/'+k+'-check'),inv=get('inventory'),cargo=get('cargo/'+k+'-cargo'),bench=get('bench');
  const attached=[off,get('checks'),def,get('review/'+k+'-forms'),get('review/'+k+'-quiet'),get('walk1'),get('walk2'),delta,inv,cargo,bench,get('streets/'+k+'-detail')];
  const more=fs.existsSync(dir+'verify.json')&&fs.existsSync(dir+'soft.json');
  if(more)attached.push(get('verify'),get('soft'));
- assert(unchanged);assert.equal(hash(file),sha);
+ assert(unchanged);assert.equal(hash(file),current);
  for(const data of attached)assert.equal(data.sha||data.sha256,sha,k);
  assert.equal(delta.height.count+delta.water.count,0);if(k!=='jing')assert.equal(delta.road.count,0);
  assert.equal(inv.rows.length,read(root+'base/'+k+'/survey.json').rows.length);
@@ -46,10 +49,16 @@ for(const {key:k,sha,file,unchanged} of read(root+'packed.json')){
  if(fs.existsSync(dir+'opening.json')){
   const o=get('opening');assert.deepEqual(o.sha,[delta.base,sha]);line.median=o.median
  }
+ if(optimized){
+  const fast=require('./fast-check37.cjs').check(k,current,sha);
+  assert.deepEqual(fast,read(root+'fast/'+k+'/verify.json'));
+  line.original={sha,gpu:line.gpu,soft:line.soft,median:line.median};
+  Object.assign(line,{sha:current,gpu:fast.gpu,soft:fast.soft,median:fast.paired,comparison:fast.comparison,imagesCompared:fast.frames,controlledIdenticalImages:fast.controlledIdentical,nativeIdenticalImages:fast.nativeIdentical,archivalJPEG:fast.archivalJPEG})
+ }
  report.push(line);
  for(const f of ['records.md','README.md','JOINS.md'])if(fs.existsSync(dir+f))checkLinks(dir+f)
 }
-for(const f of ['README.md','BASE.md','PROTOTYPES.md'])if(fs.existsSync(root+f))checkLinks(root+f);
+for(const f of ['README.md','BASE.md','PROTOTYPES.md','fast/README.md'])if(fs.existsSync(root+f))checkLinks(root+f);
 if(missing.length)console.log(missing.slice(0,20));
 assert.equal(missing.length,0);assert.equal(report.length,6);
 if(!process.argv.includes('--draft')){

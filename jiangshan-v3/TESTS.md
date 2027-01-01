@@ -1,3 +1,51 @@
+## V3.7 河洛与北疆性能复验
+
+[新旧对照和原始记录](evidence/v37/fast/README.md)。测试基准为 4784e72，须能在本地 Git 读取该提交。先按原有说明准备 Node、Playwright、桌面 Chrome、FFmpeg 和 ffprobe。用独立副本复跑，保留 evidence/v37 旧版记录和图像用于逐项对比。在副本中先将已有的 fast/north 和 fast/heluo 两个结果目录移到别处，防止覆盖重测数据。以下各段顺序执行，浏览器测试不要并发。
+
+归档 JPEG 的 PSNR 低于 60 dB 时 frames37 会返回非零，默认 pixels37 在原始像素有差异时也会返回非零。先确认记录完整并排查差异，再做树冠纹理和固定 Canvas 2D 光栅化的对照。该开关只用于像素复验，保留 WebGL 硬件加速。两版受控画面须全部一致，默认画面的差异另计。
+
+~~~powershell
+$env:V37='1'
+$env:RESULT_DIR='evidence/v37/fast/'
+node profile37.cjs before north heluo
+node pack.cjs north
+node pack.cjs heluo
+node repack37.cjs
+node equal37.cjs north heluo
+node profile37.cjs after north heluo
+node paired37.cjs heluo north
+foreach ($k in 'north','heluo') {
+  New-Item -ItemType Directory -Force "evidence/v37/fast/$k"
+  node bench.cjs 30 "evidence/v37/fast/$k/bench.json" $k
+}
+node offline.cjs north heluo
+node recheck.cjs north heluo
+node walk36.cjs north
+node walk36.cjs heluo
+$env:SOFTWARE='1'
+foreach ($k in 'north','heluo') {
+  node bench.cjs 30 "evidence/v37/fast/$k/soft.json" $k
+}
+Remove-Item Env:SOFTWARE
+node seam36.cjs north
+node east-check.cjs
+node ramparts37.cjs north all
+node ramparts37.cjs heluo all
+node cargo37.cjs north heluo
+node frames37.cjs north heluo
+node repeat37.cjs north
+node repeat37.cjs heluo
+node pixels37.cjs north heluo
+node atlas-pair37.cjs north heluo
+$env:STABLE_2D='1'
+node pixels37.cjs north heluo
+Remove-Item Env:STABLE_2D
+node fast-check37.cjs
+node check37.cjs
+~~~
+
+profile37 在临时副本中插入标记，阶段耗时用于定位。paired37 直接运行两份原始离线包，各五次，首次可操作后才显式回收。bench 的全程峰值独立测量，不做强制回收。repeat37 在同一轮环境中按旧、新顺序复跑八段。frames37 对存档 JPEG 的像素差异低于 60 dB 发出警报并返回非零状态，出现警报要保留原图和差异记录，并用 pixels37 对照当次渲染。旧题本及其答案仍与 4784e72 绑定。下方的六图原始复测命令对应优化前的副本。
+
 ## V3.7 城邑重构 · 本地复验
 
 [六图记录](evidence/v37/README.md) · [阶段 A](evidence/v37/BASE.md) · [阶段 B](evidence/v37/PROTOTYPES.md)。准备 Node、Playwright、桌面 Chrome 和 FFmpeg 含 ffprobe，基线 47af2e3 须在本地 Git 中。原始文件只读，重跑请用独立工作副本。review37 会随机出题，复拍旧题时设置 REPLATE=1 只更新逐点图册。

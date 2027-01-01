@@ -1,5 +1,7 @@
 # 河洛 · 211 年的故都与谷道
 
+[当前离线包性能与回归](../fast/README.md) · [首载对照](performance/paired.json) · [显卡复测](../fast/heluo/repeat.json)。原图、逐点对照及下方实录保留 4784e72 的版本。
+
 本地开发自检，独立评审待测。原版 47af2e3。进入本图前的回退点 decb77f。
 
 [离线试用](../../../江山行-河洛.html) · [同机位对照](compare.html) · [清册](inventory.json) · [实测](records.md) · [无提示题集](review/exam/index.html) · [单独答案](review/key.json)

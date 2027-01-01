@@ -10,7 +10,7 @@ const routes={
  jing:['江津中埠到江陵仓门',.466,[[47,37.96],[47,35.7],[46.263,35.7],[46.263,34.62]]]
 };
 run(async b=>{
- for(const key of process.argv.slice(2))await plate(b,key,'cargo','evidence/v37/'+key+'/cargo',async(p,shot,log)=>{
+ for(const key of process.argv.slice(2))await plate(b,key,'cargo',(process.env.RESULT_DIR||'evidence/v37/')+key+'/cargo',async(p,shot,log)=>{
   const [name,y,route]=routes[key];Object.assign(log,{name,y,route});
   log.runs=await p.evaluate(({y,route})=>[1,-1].map(sign=>{
    const stops=sign<0?route.slice().reverse():route,poses=[],samples=[];

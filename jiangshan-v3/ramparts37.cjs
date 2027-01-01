@@ -64,7 +64,7 @@ function tour(){
  }
  return out
 }
-const [key='three',job='probe',ids='']=process.argv.slice(2),folder='evidence/v37/'+(job==='prototype'?'prototypes/check':key+'/defense');
+const [key='three',job='probe',ids='']=process.argv.slice(2),folder=(process.env.RESULT_DIR||'evidence/v37/')+(job==='prototype'?'prototypes/check':key+'/defense');
 run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
  const rows=await p.evaluate(tour);
  if(key==='heluo'){
