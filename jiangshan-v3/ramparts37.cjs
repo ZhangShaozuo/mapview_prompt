@@ -3,7 +3,8 @@
 const {plate,run}=require('./plates37.cjs'),fs=require('node:fs');
 function tour(){
  const out=[];
- for(const {id,x,z,r,b,rise,ports,edges} of circuits){
+ for(const {id,x,z,r,b,rise,ports,edges,datum=.275,phase} of circuits){
+  if(phase==="settled")select(2,6);
   const flaws=[],seams=[],gates=[],orbit=[];
   let depth=Infinity,maxStep=0,samples=0;
   const arcs=edges.map(j=>wallRecords[j]);
@@ -25,7 +26,7 @@ function tour(){
     const a=PI-j*PI/2,dx=sin(a),dz=cos(a);
     const sweeps=[];
     for(const sign of [1,-1])for(const offset of [-.09,0,.09]){
-     const pos=d=>[g.x+dx*(d-.49)*sign+dz*offset,g.z+dz*(d-.49)*sign-dx*offset,.49,a+(sign<0?PI:0),0,.466];
+     const pos=d=>[g.x+dx*(d-.49)*sign+dz*offset,g.z+dz*(d-.49)*sign-dx*offset,.49,a+(sign<0?PI:0),0,(g.y??datum)+.191];
      setView(pos(.425));let gap=1,done=true;
      for(let k=0;k<=34;k++){
       const v=pos(.425-k*.025);
@@ -43,10 +44,10 @@ function tour(){
   let pitch=.495;
   const attempts=[];
   for(;pitch<1.51;pitch+=.087){
-   orbit.length=0;setView([x,z,d,0,pitch,.462]);
+   orbit.length=0;setView([x,z,d,0,pitch,datum+.187]);
    let step=1;
    for(;step<=72;step++){
-    if(!travel([x,z,d,PI*step/36,pitch],.462))break;
+    if(!travel([x,z,d,PI*step/36,pitch],datum+.187))break;
     orbit.push(+clearance(eyeAt(cam,cameraY)).toFixed(4))
    }
    attempts.push([pitch,step-1,clearance(eyeAt(cam,cameraY))]);
@@ -58,7 +59,7 @@ function tour(){
    if(abs(a[1]-x)+a[3]>r-.117||abs(a[2]-z)+a[4]>b-.117)flaws.push('wall footprint '+i);
    for(const c of units.slice(i+1))if(abs(a[1]-c[1])<a[3]+c[3]&&abs(a[2]-c[2])<a[4]+c[4])flaws.push('house overlap '+i)
   }
-  out.push({id,x,z,r,b,rise,flaws,depth,maxStep,samples,seams,gates,orbit,pitch,attempts,
+  out.push({id,x,z,r,b,rise,datum,phase,flaws,depth,maxStep,samples,seams,gates,orbit,pitch,attempts,
    units,paths:arcs.map(path=>path.map(p=>p.map(n=>+n.toFixed(5))))})
  }
  return out
@@ -66,16 +67,37 @@ function tour(){
 const [key='three',job='probe',ids='']=process.argv.slice(2),folder='evidence/v37/'+(job==='prototype'?'prototypes/check':key+'/defense');
 run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
  const rows=await p.evaluate(tour);
+ if(key==='north'){
+  // Walk the opening on the travelled surface. This ruined pass has two
+  // open returns, not a town circuit. Keep its checks separate.
+  log.pass=await p.evaluate(()=>{
+   const x=-54.9,z=-30;
+   const tracks=[];
+   for(const sign of [-1,1])for(const hand of [-1,0,1]){
+    const points=[];
+    for(let i=0;i<=64;i++){
+     const v=z+sign*(.8-i*.025),u=x+hand*.071;
+     const y=ground(u,v)+.176,pose=[u,v-sign*.23,.23,sign>0?0:PI,0];
+     if(i===0)setView([...pose,y]);
+     const done=travel(pose,y),eye=eyeAt(cam,cameraY);
+     points.push([u,v,done,clearance(eye),hypot(eye[0]-u,eye[2]-v)])
+    }
+    tracks.push({sign,hand,points})
+   }
+   return tracks
+  });
+  for(const r of log.pass)if(r.points.some(([, ,ok,d,e])=>!ok||d<.043||e>.005))throw Error('鸡鹿塞 '+r.sign+' '+r.hand+' blocked')
+ }
  log.defenses=rows.filter(r=>!ids||ids.split(',').includes(r.id));
  for(const t of log.defenses){
-  const {id,x,z,r,b,rise,flaws,gates}=t;
+  const {id,x,z,r,b,rise,flaws,gates,datum}=t;
   console.log(id,gates.length,flaws.length,flaws.slice(0,3));
   if(job==='probe')continue;
-  await shot(id+'-top',[x,z,b*2.67+1.04,0,1.459,.406]);
-  for(let j=0;j<4;j++)await shot(id+'-'+'NESW'[j],[x,z,Math.hypot(r,b)+1.63,Math.PI-j*Math.PI/2,t.pitch,.462]);
+  await shot(id+'-top',[x,z,b*2.67+1.04,0,1.459,datum+.131]);
+  for(let j=0;j<4;j++)await shot(id+'-'+'NESW'[j],[x,z,Math.hypot(r,b)+1.63,Math.PI-j*Math.PI/2,t.pitch,datum+.187]);
   for(const g of gates){
    const a=Math.PI-'NESW'.indexOf(g.side)*Math.PI/2;
-   const tag=id+'-'+g.side+'-gate',v=[g.x,g.z,1.774,a+.275,.242,.288+rise*.91];
+   const tag=id+'-'+g.side+'-gate',v=[g.x,g.z,1.774,a+.275,.242,(g.y??datum)+.013+rise*.91];
    const changes=await p.evaluate(v=>{
     const attempts=[];
     for(const angle of [0,-.21,.124,-.439])for(const pitch of [0,.122,.246,.42,.598]){

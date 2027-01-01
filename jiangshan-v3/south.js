@@ -35,8 +35,8 @@ function hall(x,z,a,length=.77){
  house(0,.064,0,length,.448,.287,1);
  for(let j=0;j<3;j++)box(0,.022*j,.379-.04*j,.29,.025,.075,stone)
 }
-function market(x,z,turn){
- for(let j=0;j<3;j++){
+function market(x,z,turn,count=3){
+ for(let j=0;j<count;j++){
    const u=x+.61*j*cos(turn),v=z+.61*j*sin(turn);
    if(sample(water,u,v)<.36||sample(road,u,v)<.14)continue;
    base(u,ground(u,v),v,turn);
@@ -71,6 +71,7 @@ function reedBed(x,z){
 // Each centre follows its own approach. Reserve yards before the village
 // sampler and keep temporary grain administration out of the May crossing.
 function domains(){
+ drawing37="南中";
  const reserve=(x,z,w,d)=>area(x,z,w,d,i=>{pad[i]=0;fields[4*i+3]=0});
  const wing=(x,z,a,w=.52,raised=false)=>{
    const y=ground(x,z),foot=min(ground(x-w*.5,z),ground(x+w*.5,z),ground(x,z-.27),ground(x,z+.27));
@@ -88,44 +89,9 @@ function domains(){
    }
    if(path.length>1)revet(path,.084,high,0xa07b53)
  }
- // Qiongdu: an elongated riverside court and two granaries on piles.
- reserve(-55.26,-8.4,.9,1.83);
- wing(-55.23,-9.51,.031,1.04);
- wing(-55.83,-8.52,PI/2,.56);wing(-54.64,-8.55,-PI/2,.51);
- for(const z of [-7.61,-6.93])wing(-55.24,z,.12,.61,true);
- bank(-56,-9.98,-54.43,-9.98);bank(-54.39,-9.98,-54.39,-8.04);
- bank(-56.08,-9.98,-56.08,-6.54);bank(-56.08,-6.54,-54.45,-6.54);
- bank(-54.45,-6.54,-54.45,-7.42);
- // Wei: the eastern compound opens south onto the road. Market across it.
- reserve(3.41,53.61,1.05,1.26);
- layer='settled';
- wing(3.32,52.82,-.06,1.11);
- wing(2.69,53.82,PI/2,.62);wing(3.95,53.78,-PI/2,.66);
- bank(2.37,52.36,4.38,52.36,.33);bank(4.38,52.36,4.38,54.58,.32);
- bank(2.37,52.36,2.37,54.55,.34);
- for(const s of [-1,1]){
-   const x=3.35+s*.27;
-   bank(x,54.55,x+.73*s,54.55,.29);
-   base(x,ground(x,54.55),54.55);box(0,-.12,0,.08,.62,.12,wood,6)
- }
- base(3.35,ground(3.35,54.55),54.55);roof(0,.46,0,.873,.412,.144,slate,true);
- layer='always';
+ for(const site of compounds)terrace37(site);
+ for(const [x,z,w,d] of [[-52.93,-8.16,1.11,1.21],[-33.75,71.56,.84,.68],[-32.47,70.25,.59,.49],[1.28,53.17,.59,.48],[.89,54.37,1.03,.46],[-31,-48,.63,.5]])reserve(x,z,w,d);
  for(let j=0;j<3;j++)wing(.07+j*.61,52.68,.03,.389,true);
- // Dian: a narrow quay-side row, raised stores, a kiln yard inland.
- reserve(-32.01,72.1,1.38,1.33);
- block37('滇池',()=>{
-   const d=district37('滇池',-32,72);
-   d.room(.42,-.444,.836,.341,.269,'home');
-   d.room(-.676,-.233,.675,.355,.229,'lake',1.04);
-   d.room(-.51,.639,.68,.376,.222,'lake',1.04);
-   d.room(.598,.587,.51,.254,.215,'porch');
- });
- for(let j=0;j<4;j++)rand();
- bank(-32.8,71.17,-30.91,71.17,.176);bank(-30.91,71.17,-30.91,72.53,.17);
- for(let j=0;j<7;j++){
-   const x=-31.77+.176*(j%4),z=72.12+.164*floor(j/4);
-   base(x,ground(x,z),z);jar(0,0,0)
- }
  // Split-level storehouses. The stack rests on four posts and
  // horizontal beams. A vent and slatted sides keep the floor dry.
  function store(x,z,a,r){
@@ -145,19 +111,20 @@ function domains(){
    box(0,.247,0,r*1.1,.037,l*1.14,ochre);
    box(0,.302,l*.51,.19,.182,.027,wood);
    roof(0,.538,0,r+.185,l+.18,.178,0x855533,false);
+   for(const s of [-1,1]){
+    limb([s*.067,.261,l*.525],[s*.067,-.079,l*.55+.204],.012,.013,wood);
+    limb([s*.39*r,depth,.39*l],[0,.221,.39*l],.012,.01,wood)
+   }
+   for(let j=0;j<6;j++)box(0,.26-j*.047,l*.525+.032*j,.148,.014,.033,wood);
+   buildings37.push(['仓廪',x,z,r/2,l/2,'板仓',h]);
    reserve(x,z,r*.72,.49);shade(x,z,.62,.46)
  }
  // The Zhutí court faces a lane on the south. The goods yard faces the pass.
- reserve(-5.86,11.96,1.18,.81);
- wing(-5.99,11.57,.026,1.02);
- wing(-6.48,12.18,1.39,.43);wing(-5.58,12.21,-1.61,.43);
- bank(-6.75,11.08,-6.67,12.57,.208);bank(-6.75,11.08,-5.52,11.14,.2);
- bank(-6.69,12.56,-6.22,12.66,.14);bank(-5.85,12.67,-5.32,12.62,.15);
  store(-4.34,12.05,-.31,.64);store(-5.13,9.96,-.28,.61);
  market(-6.43,13.55,-.04);market(-7.72,10.87,1.77);
  wing(-7.78,12.83,1.31,.57,true);wing(-7.61,13.66,1.31,.45,true);
  wing(-6.31,9.36,.57,.56,true);
- freight(-4.31,12.43,.04,3);figure(-6.12,12.35,hemp,1,undefined,true);
+ freight(-4.31,12.43,.04,3);figure(-6.39,12.81,hemp,1);
  // Separate the main bridge market, rural lanes, and the quay.
  store(5.63,53.13,-1.42,.81);store(5.54,54.46,-1.3,.65);
  bank(6.09,52.47,6.09,54.97,.14);bank(6.09,52.47,5.45,52.47,.14);
@@ -166,7 +133,7 @@ function domains(){
  animal(5.51,55.04,ground(5.51,55.04)-.014,.38,0x754332);
  reserve(5.56,54.04,.58,1.26);
  // Trellises for drying and sorting threshed grain in the valley yards.
- for(const [x,z,a] of [[-5.91,13.94,.11],[-51.4,-7.06,.34],[5.89,55.17,1.36],[-31.5,72.6,-.17]]){
+ for(const [x,z,a] of [[-5.91,13.94,.11],[-51.4,-7.06,.34],[5.89,55.17,1.36],[-31.53,73.37,-.17]]){
    base(x,ground(x,z),z,a);
    for(const s of [-1,1])box(.214*s,-.097,0,.023,.41,.026,wood);
    box(0,.267,0,.54,.03,.031,wood);
@@ -178,12 +145,12 @@ function domains(){
  }
  market(4.04,52.01,.31);wing(3.32,51.15,.03,.69,true);
  wing(2.47,50.98,-.14,.54,true);wing(-.6,53.46,1.36,.52,true);
- store(-52.64,-7.97,-.18,.66);wing(-51.34,-8.45,-1.24,.59);
+ store(-52.22,-8.09,-.18,.55);wing(-51.34,-8.45,-1.24,.59);
  wing(-51.42,-7.6,-1.19,.52,true);market(-53.64,-6.25,.08);
  store(-29.54,71.94,-1.46,.74);store(-29.72,70.94,-1.21,.64);
  wing(-31.12,69.64,-.33,.5,true);
  bank(-29.12,70.47,-29.01,72.46,.162);
- freight(-30.07,72.58,.05,4)
+ freight(-30.07,72.58,.05,4);drawing37=""
 }
 function southForest(x,z,y,i){
  if(abs(x+47)<4&&abs(z-26)<2.7)return .014;
@@ -191,7 +158,110 @@ function southForest(x,z,y,i){
  const edge=.71+.29*ease(-.16,.24,northFacing);
  return edge*((.14+.95*ease(3.2,6.2,y))*ease(10.25,6.95,y)+.29*ease(2.1,.4,water[i]))*(1-1.16*maps[i*4+2]/255)
 }
+// Four compact precincts. The outer hamlets, landing and roadside stalls
+// stay outside. Heights are local to the actual floor, not the parent plain.
+const compounds=[
+ {id:'邛都',x:-55.23,z:-8.24,r:.84,b:1.68,rise:.246,side:'E',to:'安宁河谷道',rooms:[
+  [0,-1.22,1.02,.376,.318,'office'],[-.46,-.614,.46,.204,.224,'porch',-1],[.45,-.59,.48,.19,.24,'home',1],
+  [-.342,.67,.73,.31,.252,'lake',-1],[.304,1.1,.565,.29,.227,'barn',2],[.372,.486,.422,.184,.214,'stall']]},
+ {id:'朱提',x:-6,z:11.97,r:.756,b:.715,rise:.209,side:'S',to:'朱提市',rooms:[
+  [0,-.34,.897,.27,.267,'office'],[-.422,.143,.477,.202,.23,'home',-1],[.431,.149,.442,.183,.215,'porch',1]]},
+ {id:'味县',x:3.36,z:53.49,r:.998,b:1.074,rise:.267,side:'S',to:'桥市',phase:'settled',rooms:[
+  [0,-.651,1.145,.365,.333,'office'],[-.629,.005,.537,.235,.261,'home',-1],[.62,-.026,.523,.239,.234,'porch',1],
+  [-.605,.545,.375,.207,.235,'barn'],[.614,.542,.372,.19,.219,'home',2]]},
+ {id:'滇池县',x:-31.9,z:72,r:1.137,b:.943,rise:.307,side:'WE',to:'湖埠',rooms:[
+  [-.474,-.53,.59,.301,.252,'lake'],[.405,-.521,.765,.29,.297,'office'],
+  [-.493,.527,.536,.29,.231,'lake',2],[.39,.49,.781,.266,.225,'porch',2]]}
+];
+function terrace37(t){
+ const {id,x,z,r,b,rise,side,rooms}=t;
+ const datum=ground(x,z),ports=[],edges=[],dirs='NESW';
+ const rim=[[0,-b],[r,0],[0,b],[-r,0]];
+ const half=.228;
+ layer=t.phase||'always';
+ area(x,z,r+.115,b+.115,i=>{pad[i]=0;fields[4*i+3]=0});
+ block37('wall',()=>{
+  for(let j=0;j<4;j++){
+   const [u,v]=rim[j],a=PI-j*PI/2,X=x+u,Z=z+v;
+   if(!side.includes(dirs[j])){ports.push(null);continue}
+   const y=ground(X,Z);
+   ports.push({x:X,z:Z,y,side:dirs[j],half,style:'廊门',to:dirs[j]==='E'&&id==='滇池县'?'湖仓巷':t.to});
+   base(X,y,Z,a);
+   for(const s of [-1,1]){
+    box(s*(half+.049),-.212,0,.105,.212+max(rise+datum-y,.266),.248,0xad8051,3);
+    box(s*(half+.023),-.166,0,.046,.588,.297,wood,6);
+    box(s*(half-.009),0,-.033,.02,.36,.211,0x753b21,6);
+    for(const k of [-1,1]){
+     box(s*(half+.012),-.138,k*.139,.037,.552,.034,wood,6);
+     box(s*(half+.012),.351,k*.139,.071,.041,.06,0xa26842);
+    }
+    box(0,.382,s*.136,.686,.051,.046,wood,6)
+   }
+   roof(0,.428,0,.774,.464,.148,id==='邛都'?0x72533e:slate,true);
+  }
+  for(let j=0;j<4;j++){
+   const k=(j+1)%4,[u,v]=rim[j],[a,c]=rim[k],path=[];
+   const pts=[[u+Math.sign(a)*(ports[j]?.half||0),v+Math.sign(c)*(ports[j]?.half||0)],
+    [u+.82*a,v+.82*c],[a+.82*u,c+.82*v],[a+Math.sign(u)*(ports[k]?.half||0),c+Math.sign(v)*(ports[k]?.half||0)]];
+   for(let i=1;i<4;i++){
+    const [l,m]=pts[i-1],[p,q]=pts[i],n=ceil(hypot(p-l,q-m)/.078);
+    for(let h=i===1?0:1;h<=n;h++)path.push([x+mix(l,p,h/n),z+mix(m,q,h/n),datum])
+   }
+   battered(path,.087,rise,0xaf865c);edges.push(wallRecords.length-1);
+   for(let i=1;i<path.length;i++){
+    const [l,m]=path[i-1],[p,q]=path[i];
+    base((l+p)*.5,datum+rise,(m+q)*.5,atan2(q-m,p-l));
+    box(0,-.014,0,hypot(p-l,q-m)+.006,.032,.103,0x806047,3);
+    shade(l,m,.125,.36)
+   }
+  }
+ });
+ circuits.push({id,x,z,r,b,rise,datum,ports,edges,phase:layer});
+ block37(id,()=>{
+  const d=district37(id,x,z);
+  for(const part of rooms)d.room(...part);
+  if(id==='滇池县'){
+    d.stack(-.542,.222,3);
+    base(x+.19,ground(x+.19,z+.476),z+.476);
+    for(let i=0;i<4;i++)jar(i*.137,0,0);
+  }
+  if(id==='邛都')d.stack(.323,.811);
+  if(id==='味县')d.stack(-.58,.336);
+ });
+ // Footpaths follow the slope grid without a new terrain cut.
+ for(const g of ports)if(g){
+  const d=hypot(g.x-x,g.z-z),u=(g.x-x)/d,v=(g.z-z)/d;
+  const end=d+(id==='滇池县'&&u<0?.95:id==='味县'?.83:.55);
+  for(let i=0;i<end;i+=.049)area(x+i*u,z+i*v,.165,.165,(k,a,c)=>{
+    maps[4*k+1]=max(maps[4*k+1],round(235*ease(.159,.082,hypot(a,c))));fields[4*k+3]=0
+  })
+ }
+ layer='always'
+}
+function hillHouse(x,z,a,w,raised,id='谷居'){
+ const d=w*.632;
+ block37(id,()=>{
+  const mode=raised?'lake':w>.42?'home':'shed';
+  district37(id,x,z).room(0,0,w,d,.209+.045*n(x,z),mode,2*a/PI);
+  if(!raised)return;
+  base(x,ground(x,z),z,a);
+  const foot=(u,v)=>ground(x+cos(a)*u-sin(a)*v,z+sin(a)*u+cos(a)*v)-ground(x,z);
+  for(const s of [-1,1]){
+   const u=w*.396*s,v=d*.376;
+   for(const t of [-1,1]){
+    const h=foot(u,t*v);
+    box(u,h-.051,t*v,.052,.084,.056,stone,3);
+    limb([u,h+.022,v*t],[0,.171,t*v],.011,.01,wood)
+   }
+   const ex=.085*w+s*.053;
+   limb([ex,foot(ex,d*.5+.18)-.028,d*.5+.18],[ex,.21,d*.5+.02],.011,.011,wood);
+   for(const k of [-1,1])limb([s*w*.47,.39,k*d*.53],[s*(w*.52+.024),.421+min(.169,d*.477),0],.01,.012,wood)
+  }
+ });
+ rand(); // old thatched house chose one plaster tint
+}
 const edition={
+ dwelling:hillHouse,
  name:'南中',title:'泸水千山',year:225,offset:160,keys:['越巂','五月渡泸','湖盆'],seasons:[2,1,2],when:['','五月 · ',''],
  query:'泸水、滇池',
  menu:['朱提','泸水','五月渡泸','滇池','味县','安上','邛都','旄牛旧道','成都','锦里','犍为','永昌方向','牂牁方向'],
@@ -213,7 +283,7 @@ const edition={
  ['安宁河',[-59,1],'river',2,'沿纵谷南下汇入雅砻水系。以今名辅助识别。','孙水'],
  ['滇池',[-38,65],'river',0,'高原湖泊。东南岸另有同名县。可沿湖田和船埠寻找聚落。','滇池湖盆、昆明、滇海',[2,1],3.35],
  ['湖埠',[-34.7,71],'way',1,'木舟短驳，湖边可见架高的茅屋和晾晒架。器物与装束均为推想。','船埠、湿地',[2,4]],
- ['滇池县',[-34,72],'city',1,'按晋宁河泊所一带示意，县与湖同名。此处取原益州郡治方向，汉代遗址不能直接确定蜀汉城墙。','晋宁、河泊所、益州郡旧治',[2,5]],
+ ['滇池县',[-34,72],'city',1,'按晋宁河泊所一带示意，县与湖同名。此处取原益州郡治方向，河泊所见汉至魏晋墙壕和道路。图示湖埠外市与内城，225 年的门位和使用范围属推定。','晋宁、河泊所、益州郡旧治',[2,5]],
  ['味县',[2,54],'city',0,'今曲靖一带。南中平定后，益州郡改建宁郡。参照《华阳国志》在东侧设郡署院，五月行程隐藏。治所迁移的确日待考。','味縣、建宁、建寧、曲靖',[2,6]],
  ['永昌方向',[-66,64],'way',1,'沿西道先往云南郡方向，再向西通永昌。永昌腹地在画外。','永昌郡、云南郡、巂唐',[2,7]],
  ['牂牁方向',[33,50],'way',1,'从味县向东循山谷至牂牁方向。示意山中交换往来，不与渡泸串成同一路军。','牂柯、牂牁、东道',[2,8]],
@@ -319,8 +389,8 @@ const edition={
      }
    }
    for(let [x,z,count,raised] of [[-32,-49,10],[-12,-30,9],[-19.8,-21.6,6],[-52.36,-9.36,8],[-56,4,6],[-45,-13,6,true],[-39,38,3,true],[-32,55,9,true],[-31,65,7,true],[-33.1,73.61,6,true],[-31,69,7,true],[.38,53.57,8],[-66,65,5,true],[32,51,7,true],[54,43,4,true],[-94,63,4,true],[-9.38,14.36,3,true]])hamlet(x,z,count,raised);
-   for(let [x,z,a] of [[-31,-48,.08],[-53.1,-7.43,.1],[-32.47,70.43,-.12],[1.28,53.17,0]])hall(x,z,a);
-   market(-31.6,-46.7,.06);market(-53.56,-8.37,.03);market(-33.97,71.61,.07);market(.29,54.37,.14);market(-66.2,63.2,.49);market(32.73,50.64,.14);
+   for(let [x,z,a] of [[-31,-48,.08],[-53.16,-7.53,.1],[-32.47,70.25,-.12],[1.28,53.17,0]])hall(x,z,a);
+   market(-31.6,-46.7,.06);market(-53.52,-8.86,.03,2);market(-34.21,71.46,.09,2);market(.29,54.37,.14);market(-66.2,63.2,.49);market(32.73,50.64,.14);
    for(let p of [[-34.72,-47.86,1.53],[-34.94,-49.1,1.44],[-10.1,-26.99,.75],[-8,-26,1.21],[-38,71,.38],[-37.8,66,-.47],[-35,62,1.7],[-39,57,.81],[-37.5,70.47,.21],[-39,69,.06]])canoe(...p);
    for(let [x,z] of [[-35,71],[-34,69],[-35,67],[-39,74],[-41,71],[-38,74],[-34.5,64],[-42,62],[-39,55],[-41,59],[-34.78,68.28],[-37.04,71.82],[-42.8,65.3],[-57.2,-6.5]])reedBed(x,z);
    convoy('安上',174,9);convoy('犍为',72,6);convoy('邛都',29,6);convoy('越岭',118,9);convoy('味县',62,7);
@@ -333,7 +403,7 @@ const edition={
    freight(-34.69,71.39,0,6);
    for(let i=0;i<5;i++){
      let x=-34.28+.387*i,z=70.59-.26*sin(i*1.74);
-     if(sample(water,x,z)<.19)continue;
+     if(sample(water,x,z)<.19||x> -33.08)continue;
      figure(x,z,pick([0x494b55,0x854836,0xbd844c]),.2*i,undefined,true)
    }
    for(let j=0;j<3;j++){

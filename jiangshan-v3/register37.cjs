@@ -27,8 +27,21 @@ const rows=survey.rows.map((r,i)=>{
   if(r.name==='沔阳河埠')site.pier=[26,3.15];
   if(['汉城','乐城'].includes(r.name))site.years='263 年军事功能，其他年共用建筑底图';
  }
- const result=wall?{isEnclosed:true,body:'收分夯土，分层压实，木构门道。图面推定',size:[2*wall.r,2*wall.b,wall.rise],openings:wall.gates.map(({style,x,z,side,half,to})=>({side,x,z,width:2*half,style,to})),sections:'defense/'+k+'-check.json#'+wall.id}:previous;
- const scope=wall?'重建街区及城防':units.length?'独立院落或村屋':r.name==='沔阳河埠'?'合并栈埠并接门街':'按原布景复核，参见前后图';
+ if(k==='south'){
+  if(r.name==='朱提')site.kind='郡县治所推定';
+  if(r.name==='味县'){site.years='225 年平定后显署，五月仅桥市';site.fabric='瓦顶署院、桥头摊棚、东侧板仓'}
+  if(r.name==='滇池县'){site.fabric='湖埠西市、穿城巷、仓屋与陶作';site.form='河泊所汉晋墙壕与道路，225 年范围及两门位置推定'}
+  if(r.name==='邛都')site.fabric='沿河院落，北署与南仓，东门出谷';
+  if(wall&&r.name!=='成都')site.center=[wall.x,wall.z];
+ }
+ if(k==='north'){
+  if(['北地故地','朔方故地','美稷','肤施','九原'].includes(r.name)){site.kind='旧址';site.state='残垣，局部使用范围推定'}
+  if(r.name==='渡仓'||id==='station--22.46--18.31'){site.center=[-22.397,-19.27];site.fabric='道路北侧院仓，廊下装卸，敞口向渡口';site.kind='仓运院场'}
+  if(r.name==='鸡鹿塞'){site.state='缺楣残障，188 年实守未定';site.material='石垒';site.fabric='南向门道、两侧倚坡，回墙减层'}
+  if(id.startsWith('encamp-'))site.state='临时牧营';
+ }
+ const result=wall?{isEnclosed:true,extent:k==='south'&&!['成都','滇池县'].includes(r.name)?'院墙，非全城外围':'城防',body:'收分夯土，分层压实，木构门道。图面推定',size:[2*wall.r,2*wall.b,wall.rise],openings:wall.gates.map(({style,x,z,side,half,to})=>({side,x,z,width:2*half,style,to})),sections:'defense/'+k+'-check.json#'+wall.id}:previous;
+ const scope=site.center&&k==='north'?'路北新仓与装卸场':wall?(k==='south'&&r.name==='成都'?'继承三道接边':k==='south'&&r.name!=='滇池县'?'重建院落与出入口':'重建街区及城防'):units.length?'独立院落或村屋':r.name==='沔阳河埠'?'合并栈埠并接门街':'按原布景复核，参见前后图';
  return {...site,scope,defense:result,material:wall?'夯土、木架、瓦或草顶':r.material,units,
   evidence:'../../v36/'+k+'/HISTORY.md',before:'reference/'+idx+'.jpg',after:'streets/'+idx+'.jpg',pose:p.shots[idx].pose,clear:p.shots[idx].clear,
   review:'开发自检，独立评审待测'}

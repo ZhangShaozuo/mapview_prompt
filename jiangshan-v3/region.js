@@ -2,7 +2,19 @@
 // Local z + offset = three-map z. Copy the adjoining rows before filling
 // independent relief. Overlap keeps terrain, not the old military layers.
 const {offset}=edition;
-const inherited=z=>offset<0?ease(40,49,z):ease(-64,-72,z);
+// These records use local scene coordinates, just like the translated vertices.
+for(const list of [circuits,buildings37]){
+ for(let i=list.length-1;i>=0;i--){
+  const t=list[i],z=(list===circuits?t.z:t[2])-offset;
+  if(abs(z)>95||inheritedRow(z)<.5){list.splice(i,1);continue}
+  if(list===buildings37){t[2]=z;continue}
+  t.z=z;
+  for(const g of t.ports)if(g)g.z-=offset;
+  for(const edge of t.edges)for(const p of wallRecords[edge])p[1]-=offset
+ }
+}
+function inheritedRow(z){return offset<0?ease(40,49,z):ease(-64,-72,z)}
+const inherited=inheritedRow;
 for(const [buf,stride,blank] of [[height,1,0],[water,1,80],[road,1,80],[pad,1,80],[maps,4,0],[hydro,4,0],[fields,4,0]]){
  const from=max(0,offset*S)*W*stride,to=max(0,-offset*S)*W*stride;
  const size=(H-abs(offset)*S)*W*stride;
@@ -65,7 +77,8 @@ for(const r of roads)benchRoad(r);
 for(const patch of edition.plots)cultivate(...patch);
 restoreOverlap();restoreOverlap=null;
 layer='always';
-function farmstead(x,z,a=0,r=.38,raised=false){
+function farmstead(x,z,a=0,r=.38,raised=false,id){
+ if(edition.dwelling)return edition.dwelling(x,z,a,r,raised,id);
  const y=ground(x,z);
  base(x,y,z,a);
  if(raised){
@@ -85,7 +98,7 @@ function hamlet(x,z,number,raised=false){
    const dir=atan2(road[k-W]-road[k+W],road[k-1]-road[k+1]);
    const r=range(.3,.49);
    if(ground(u,v)-min(ground(u+r*.48,v),ground(u-r*.48,v),ground(u,v+r*.48),ground(u,v-r*.48))>.14)continue;
-   farmstead(u,v,dir-PI/2+range(-.18,.19),r,raised&&i%3!==0);
+   farmstead(u,v,dir-PI/2+range(-.18,.19),r,raised&&i%3!==0,'hamlet-'+x+'-'+z);
    area(u,v,.47,.43,k=>{pad[k]=0;fields[k*4+3]=0});
    if(count%4===0)figure(u+.285,v,hemp,.68,undefined,true);
    count++
@@ -109,19 +122,31 @@ function stoneAt(x,z,r,h,d,a,c){
  block(x,ground(x,z)-.16*h,z,r,h,d,a,c);
  shade(x,z,r,.33)
 }
+// The old mask controls draws only. Current footprints control placement.
+// This keeps a new warehouse from moving every later tree in the valley.
+const prior37=typeof standHistory==='undefined'?null:standHistory;
+let blocked37=prior37?Uint8Array.from(pad,(v,i)=>v<.12||fields[4*i+3]>65?1:0):null;
+if(prior37)for(const k of prior37.taken)blocked37[k]=1;
 edition.life();
+if(prior37)seed=prior37.seed;
 for(let j=0;j<edition.scatter;j++){
  const x=range(-126,126),z=range(-95,95),i=at(x,z),y=height[i];
- if(inherited(z)>=.5||water[i]<.14||pad[i]<.12||road[i]<.124||fields[i*4+3]>65||y>7.7)continue;
+ if(inherited(z)>=.5||water[i]<.14||(blocked37?blocked37[i]:pad[i]<.12||fields[i*4+3]>65)||road[i]<.124||y>7.7)continue;
  const slope=abs(height[i+1]-height[i-1])+abs(height[i+W]-height[i-W]);
  if(slope>.57)continue;
  const density=edition.forest(x,z,y,i),stand=.21+n(.41*x,z*.44)+.55*n(x*.14,z*.13);
  if(rand()<density*ease(-.51,.52,stand)){
    const h=range(.32,.79)*mix(1,.66,ease(2,6,y));
-   treeAt(x,z,h,rand()<.12+.47*ease(1,5,y)?1:0);
-   if(rand()<.34&&slope<.23)treeAt(x+.22,z+.18,h*.62)
+   const place=(u,v,h,t=0)=>{
+     const k=at(u,v);
+     if(blocked37&&(pad[k]<.12||fields[4*k+3]>65)){rand();rand();rand();return}
+     treeAt(u,v,h,t)
+   };
+   place(x,z,h,rand()<.12+.47*ease(1,5,y)?1:0);
+   if(rand()<.34&&slope<.23)place(x+.22,z+.18,h*.62)
  }
 }
+blocked37=null;
 for(let j=0;j<13200;j++){
  const x=range(-121,121),z=range(-93,93),i=at(x,z),d=water[i];
  if(d<-.07||pad[i]<.21||road[i]<.19||fields[4*i+3]>54||inherited(z)>.6)continue;

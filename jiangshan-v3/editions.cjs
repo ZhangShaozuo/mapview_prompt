@@ -31,7 +31,7 @@ function source(key){
  let region=read('region.js');
  if(!north)region=swap(region,'if(water[k]<.54||road[k]<.24','if(pad[k]<.28||water[k]<.54||road[k]<.24');
  if(north)region=region.replace('edition.datum||(()=>0)','()=>0').replace('mix(y+head(x,z),','mix(y,');
- return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),region,read('detail.js')].join('\n')
+ return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),'const standHistory='+read('trees-'+key+'.json')+';',region,read('detail.js')].join('\n')
 }
 function build(key){
  const local=require('./'+key+'.cjs').join,north=key==='north'||key==='heluo'||local,src=source(key),edition=Function(src+';return edition')();
