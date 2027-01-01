@@ -89,13 +89,40 @@ const edition={
  gravel(x,z,i){return .18+.33*ease(1.2,4.7,height[i])},
  tuft(k,x,z){return rand()<.52?.72:0},
  shader:`grass=mix(grass,vec3(.715,.523,.29)+.09*(a.r-.51),smoothstep(.34,.78,dry)*.59);`,
+ dwelling(x,z,a,r,raised,id){
+  block37(id,()=>{
+   const d=district37(id,x,z),grain=n(x*3,z*4)>.26;
+   d.room(0,0,r,r*.64,.213,grain?'barn':n(x,z)>.03?'home':'shed',a*2/PI);
+   if(grain)d.stack(.232*sin(-a),.232*cos(a),2,a)
+  })
+ },
  life(){eastLife()}
 };
 function eastLife(){
  // These four routes end at docks. A bridge belongs only at through crossings.
  buildCrossings(roads.filter(r=>['崤函','洛谷'].includes(r.name)));
  buildCrossings(roads.filter(r=>r.name==='河内').map(r=>({...r,path:r.path.slice(12)})));
- saddle('崤函',38,-19,1.56,2.2,1.46,'earth',1.17);eastTowns();eastRoad();
+ saddle('崤函',38,-19,1.56,2.2,1.46,'earth',1.17);
+ for(const {sign,run} of passChecks.filter(t=>t.route==='崤函')){
+  // The flood side has a continuous stone toe under the earth.
+  if(sign>0){
+   const ledge=run.map(([x,z,y])=>[x,z,max(y+.117,.113)]);
+   battered(ledge,.196,0,0x88745a,true);
+   for(const [x,z,h] of ledge.slice(1)){
+    base(x,h,z,1.56);
+    for(const side of [-1,1])box(0,-.113,side*.151,.066,.114,.068,stone,3)
+   }
+  }else{
+   const [x,z,h]=run.at(-1),wing=[[x,z,h]];
+   for(let i=1;i<=19;i++){
+    const u=x-i*.013,v=z-i*.058;
+    if(ground(u,v)>h+.575)break;
+    wing.push([u,v,h-.008*i])
+   }
+   if(wing.length>1)battered(wing,.157,.561,0xab8559)
+  }
+ }
+ eastTowns();eastRoad();
 }
 
 function eastHouse(x,z,w,d,h,a=0,rank=0){
@@ -129,34 +156,74 @@ function remnant(x,z,w,d,h,repair=false){
  else for(let i=0;i<16;i++)box(range(-w*.4,w*.4),h,range(-d*.31,d*.31),.126,range(.014,.084),.068,0x535047,3);
  shade(x,z,w*.72,.42)
 }
-function eastTowns(){
- // Two quarters on either side of a broad through street. Broken walls
- // contain gaps distinct from the regulated approaches to the city gates.
- enclosure({x:73,z:-11,r:3.46,b:4.51,gates:new Set('NESW')},
- {rise:.334,cut:[.095,.19,.21,.073],faces:['posts','watch','court','store'],sides:'ee-e'});
- for(const s of [-1,1]){
-  let path=[];
-  for(let j=0;j<=25;j++){
-   const x=71.14+s*.046*j;
-   path.push([x,-6.49,.39-.005*j+.024*sin(j*.76)])
+// The old capital has a continuous footprint, not a serviceable curtain.
+// Low crests and scree are tied to specific stretches of the old street plan.
+function capital211(){
+ const id='洛阳',x=73,z=-11,r=3.46,b=4.51,rise=.334,ports=[],edges=[];
+ const mid=[[0,-b],[r,0],[0,b],[-r,0]];
+ const scars=[[.26,.31,.07],[.62,.21,.03],[.18,.22,.015],[.34,.29,.045]];
+ circuits.push({id,x,z,r,b,rise,ports,edges});
+ block37('wall',()=>{
+  mid.forEach(([u,v],i)=>{
+   const style=['avenue','watch','store','posts'][i],half=portal(x+u,z+v,PI-i*PI/2,style);
+   ports.push({side:'NESW'[i],x:x+u,z:z+v,half,style,to:['邙山南麓','东郊','津市','崤函道'][i]})
+  });
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[u,v]=mid[i],[p,q]=mid[j],g=ports[i].half,h=ports[j].half;
+   const turns=[[u+Math.sign(p)*g,v+Math.sign(q)*g],[u+.94*p,v+.94*q],[p+.93*u,q+.93*v],[p+Math.sign(u)*h,q+Math.sign(v)*h]];
+   const path=[],[where,width,heel]=scars[i];
+   for(let k=0;k<3;k++){
+    const [a,c]=turns[k],[e,f]=turns[k+1],m=ceil(hypot(e-a,f-c)/.058);
+    for(let l=0;l<m;l++){
+     const U=mix(a,e,l/m),V=mix(c,f,l/m),t=(hypot(U-u,V-v)+abs(U-u)+abs(V-v))/2/(r+b);
+     const erosion=ease(width,.021,abs(t-where));
+     const y=.275+mix(rise-.024*(1+sin(t*23)),heel,erosion);
+     path.push([x+U,z+V,y]);
+     if(erosion>.44&&l%2===0){
+      const X=x+U+range(-.22,.22),Z=z+V+range(-.25,.25);
+      base(X,ground(X,Z),Z,range(-.62,.62));
+      box(0,-.027,0,range(.075,.17),range(.043,.116),.108,l%3?0x947153:0x765f48,3)
+     }
+    }
+   }
+   path.push([x+turns[3][0],z+turns[3][1],.275+rise-.024]);
+   // Ease the surviving shoulders into both cheeks.
+   for(let k=path.length-2;k>=0;k--)path[k][2]=max(path[k][2],path[k+1][2]-.019);
+   battered(path,.136,0,0x9f7c5a);edges.push(wallRecords.length-1)
   }
-  battered(path,.13,.145,0x987558)
- }
- remnant(71.42,-13.47,2.28,1.62,.267);
- remnant(74.71,-13.78,2.16,1.21,.209,true);
- remnant(71.39,-9.37,2.23,1.47,.187);
- for(const s of [-1,1]){
+ });
+ block37(id,()=>{
+  const {room:R,lane:L,fence:F,stack:S,well:W}=district37(id,x,z);
+  remnant(71.42,-13.47,2.28,1.62,.267);
+  remnant(74.71,-13.78,2.16,1.21,.209,true);
+  remnant(71.39,-9.37,2.23,1.47,.187);
+  L(-r,0,r,0,.33);L(0,-b,0,b,.43);
+  for(const t of [-3.75,-1.49,1.63,2.83,3.99])L(-3.09,t,3.16,t,.127);
+  for(const s of [-1,1]){
+   L(s*2.96,-3.97,s*2.96,4.14,.15);
    for(let j=0;j<4;j++){
-    const z=-14.65+j*.88;
-    base(73+s*.52,.275,z);
+    base(73+s*.52,.275,-14.65+j*.88);
     box(0,-.03,0,.104,.093,.68,stone,3);
     if(j!==1)box(0,.057,0,.051,.164,.063,wood,6)
    }
-   for(let j=0;j<3;j++)eastHouse(74.05+j*.81,-9.25+s*.97,.61,.38,.21,.026*j,j===1?1:0);
-   eastHouse(71.51+.63*s,-7.57,.82,.468,.21,0,-1)
- }
- for(let j=0;j<3;j++)eastHouse(70.77+j*.74,-11.84,.52,.36,.186,0,-1);
- eastMarket(73.78,-9.31,.02,4);
+   for(let j=0;j<3;j++){
+    R(.83+j*.81,1.63+s*.753,.647,.386,.217,(j===1&&s<0)?'barn':s>0?'home':'stall',s<0?0:2)
+   }
+   F(.45,1.64+.432*s,.96,1.64+.432*s,.106);
+   F(1.35,1.64+.432*s,2.76,1.64+.432*s,.106)
+  }
+  for(let j=0;j<3;j++)R(-2.49+j*.74,-.79,.541,.336,.187,'shed');
+  R(1.34,-.85,1.14,.432,.274,'office');R(2.43,-.82,.57,.38,.22,'porch');
+  F(.62,-1.35,.62,-.33);F(.62,-.33,1.07,-.33);F(1.62,-.33,2.76,-.33);
+  R(-2.31,3.39,.831,.42,.215,'shed');R(-1.26,3.39,.794,.417,.205);
+  R(.94,3.49,.82,.38,.23,'barn');R(2.58,3.46,.67,.34,.21,'porch',1);S(1.74,3.56,4);
+  W(2.71,1.65);W(-.54,3.37);
+  for(let j=0;j<6;j++){
+   base(70.4+j*.39,.275,-14.97);
+   box(0,-.02,0,.291,.052,.18,stone,3);
+   if(j%3)box(0,.03,0,.057,.137,.063,wood)
+  }
+ });
  eastMarket(74.12,-5.96,.06,3);
  for(const [u,v] of [[73,-8],[73.29,-11.54],[72.82,-12.7],[72.8,-5.8]])wagon(u,v,.04);
  for(const s of [-1,1]){
@@ -164,22 +231,44 @@ function eastTowns(){
   for(let j=0;j<5;j++)box(0,.079*j,0,.227-.022*j,.086,.22-.018*j,0x857961,3);
   roof(0,.395,0,.312,.34,.098,slate,true)
  }
- // Commandery, cliffside relay and market county have different frontages.
- enclosure({x:-65,z:-31,r:1.48,b:1.39,gates:new Set('NEW')},
- {rise:.331,cut:[.47,.21,.09,.22],faces:['store','watch','posts','court'],sides:'eepe'});
- eastHouse(-65,-30.2,1.03,.54,.291,0,1);
- for(const s of [-1,1]){
-  eastHouse(-65+.93*s,-30.32,.51,.288,.19,PI/2);
-  eastHouse(-65+.77*s,-31.83,.83,.453,.236,0,-1);
+}
+const eastWard37=[
+ ['弘农',-65,-31,1.48,1.39,{N:'关仓',E:'陕县',W:'秦关'},.345,['store','court','','watch']],
+ ['陕县',-42,-38,1.04,1.02,{N:'陕津',E:'崤山',W:'弘农'},.271,['store','watch','','tile']],
+ ['新安',49,-16,1.12,1,{E:'洛阳',W:'汉关'},.255,['','tile','','watch']],
+ ['宜阳',14,9,1.06,1,{E:'洛水',W:'西谷'},.241,['','store','','tile']]
+];
+function eastTowns(){
+ capital211();
+ for(const [id,x,z,r,b,routes,rise,styles] of eastWard37){
+  circuit37(id,{x,z,r,b,routes,gates:new Set(Object.keys(routes))},rise,styles);
+  block37(id,()=>{
+   const {room:R,lane:L,fence:F,stack:S,well:W}=district37(id,x,z);
+   if(id==='弘农'){
+    R(0,.946,1.028,.398,.312,'office',2);
+    for(const s of [-1,1]){
+     R(.972*s,.745,.682,.267,.216,'porch',s);
+     F(.284*s,.281,1.17*s,.281);L(.785*s,-.567,.78*s,0);
+     R(.746*s,-.94,.789,.387,.235,s<0?'barn':'home');
+     R(.83*s,-.394,.498,.215,.206,s<0?'stall':'shed',2)
+    }
+    W(-.46,.48);S(-.352,-.739,3,PI/2);L(0,0,0,.694,.178)
+   }else if(id==='陕县'){
+    R(-.537,-.574,.441,.348,.248,'barn');R(.537,-.56,.457,.332,.222,'porch');
+    R(-.24,.603,.916,.31,.24,'home',2);R(.566,.538,.36,.292,.178,'shed',1);
+    L(-.44,0,-.44,.37);S(.57,-.234)
+   }else if(id==='新安'){
+    R(-.456,-.588,.747,.325,.208,'home');R(.521,-.55,.59,.317,.217,'barn');
+    R(-.631,.529,.403,.342,.19,'shed',-1);R(.354,.59,.948,.334,.219,'stall',2);
+    W(-.236,.582);L(-.09,.29,-.09,-.47)
+   }else{
+    R(.01,-.579,.939,.334,.241,'office');F(-.733,-.277,-.18,-.277);F(.18,-.277,.707,-.277);
+    R(-.483,.523,.547,.278,.216,'home',2);R(.419,.56,.605,.31,.218,'porch',2);
+    S(.408,.286);L(0,-.3,0,.67)
+   }
+  })
  }
- eastMarket(-63.08,-31.47,.01,3);
- eastHouse(-42.71,-38.57,.57,.43,.25);
- eastHouse(-42,-37.39,1.16,.48,.22,0,-1);
- eastMarket(-41.48,-38.54,.036,3);
- stakes(-43,-37.81,-43,-36.98);stakes(-43,-36.98,-41.05,-36.98);
- eastMarket(48.21,-16.53,0,4);eastHouse(48.67,-15.27,1.21,.48,.229);
- eastHouse(49.79,-15.3,.48,.46,.177,0,-1);
- eastHouse(14,8.37,1.03,.41,.223);eastMarket(13.23,9.44,.04,3);
+ eastMarket(-63.08,-31.47,.01,3);eastMarket(-40.47,-38.54,.036,2);
  for(const [x,z,k] of [[-65,-28,8],[-61,-32.5,5],[-43,-40.6,7],[-20,-26,4],[49,-18,7],[61,-12,6],[65,-34,8],[77.8,-7.69,7],[67,-10,11],[88,-60,11],[13,7,7],[32,1,6],[45,6,5],[86,-9,6]])hamlet(x,z,k);
 }
 function eastRoad(){
@@ -201,7 +290,7 @@ function eastRoad(){
     if(j%4===0&&n(.58*x,.82*z)>.01)stoneAt(x,z-.54-.33*rand(),.16+.14*rand(),.14+.3*rand(),.19,a,0x917b63);
    }
  }
- for(const x of [-72,-62,-40,-23,-14,33,40,56,68]){
+ for(const x of [-72,-62,-40,-23,-14,33,40,56,64.75]){
    const start=p.findIndex(v=>v[0]>=x);convoy('崤函',start,5)
  }
  for(const [x,z,s] of [[63,-36.29,-1],[63.4,-39.77,1],[-42.4,-41.65,-1],[-63.58,-34.04,-1],[73,-5.57,1]]){

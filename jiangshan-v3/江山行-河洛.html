@@ -549,7 +549,11 @@ function chunk(x,z){
   if(!chunks.has(id))chunks.set(id,{layer,x:i*12+6,z:j*12+6,v:[],index:[],far:[],trees:[]});
   return chunks.get(id);
 }
+// Trees consumed the pre-settlement light map in the legacy scatter loop.
+// Defer new architectural occlusion until the independent forest has run.
+let pendingShade37=[];
 function shade(x,z,r,amt){
+  if(pendingShade37&&drawing37){pendingShade37.push([x,z,r,amt]);return}
   area(x,z,r,r,(i,u,v)=>{
     let t=1-(u*u+v*v)/(r*r);
     if(t>0)maps[4*i]=max(52,maps[4*i]*(1-amt*t));
@@ -561,6 +565,8 @@ function base(x,y,z,a=0){
   batch=chunk(x,z);ox=x;oy=y;oz=z;cs=cos(a);sn=sin(a);
 }
 function quad(a,b,c,d,color,kind=1){
+  if(reviewMode==="forms"&&(!drawing37||drawing37==="wall"||drawing37==="street"))return;
+  if(kind===3&&drawing37==="wall")kind=3.25;
   if(kind===4&&scattering&&((ox< -19&&ox> -49&&oz>52&&oz<83)||(ox>70&&oz< -24&&oz> -35)))return;
   let ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2];
   let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx,l=hypot(x,y,z)||1;
@@ -570,7 +576,7 @@ function quad(a,b,c,d,color,kind=1){
     batch.v.push(ox+u*cs-v*sn,oy+h,oz+u*sn+v*cs,nx,ny,nz,color,kind);
   }
   batch.index.push(k,k+1,k+2,k,k+2,k+3);
-  if(kind===3||kind===5||kind===6||kind===2&&max(abs(ax),abs(az),abs(bx),abs(bz))>.115)
+  if(kind===3||kind===3.25||kind===5||kind===6||kind===2&&max(abs(ax),abs(az),abs(bx),abs(bz))>.115)
     batch.far.push(k,k+1,k+2,k,k+2,k+3);
 }
 function box(x,y,z,w,h,d,color,kind=1){
@@ -636,6 +642,7 @@ function house(x,y,z,w,d,h,rank=0,thatch=false){
   }
 }
 function banner(x,y,z){
+  if(reviewMode==='quiet'||reviewMode==='forms')return;
   box(x,y,z,.012,.52,.012,wood);
   for(let side of [1,-1]){
     let q=[[x,y+.51,z],[x+.168,y+.47,z+.024],[x+.14,y+.24,z+.04],[x,y+.27,z]];
@@ -653,7 +660,7 @@ function battered(path,w,h,color,stonework=false){
   const a=path[max(i-1,0)],b=path[min(i+1,path.length-1)],theta=atan2(b[1]-a[1],b[0]-a[0]);
   const dx=-sin(theta)*w,dz=cos(theta)*w;
   const low=min(...[-1,-.5,0,.5,1].map(s=>ground(x+s*dx,z+s*dz)))-.094;
-  const top=y+h+.009*n(x*6,z*6);
+  const top=drawing37==="wall"?y+h:y+h+.009*n(x*6,z*6);
   const side=s=>levels.map(t=>[x+dx*s*(1-.48*t),mix(low,top,t),z+dz*s*(1-.48*t)]);
   const section=[...side(-1),...side(1).reverse()];
   steps.push([x,z,low,top,dx,dz]);
@@ -708,7 +715,11 @@ function portal(x,z,a,type){
  }else if(deep){
   box(0,h+.05,0,.765,.081,d+.017,0x977954,3);
   for(let i=-3;i<=3;i++)box(i*.111,h+.131,d*.41,.064,.093,.071,0xbb9b71,3)
- }else roof(0,h+.082,0,.81,d+.215,.143,type==='shed'?0x967046:slate,false);
+ }else {
+  box(0,h+.046,0,g*2+.182,.049,d+.025,wood,6);
+  for(let k=-2;k<=2;k++)box(.123*k,h+.049,0,.034,.034,d+.156,0x956240);
+  roof(0,h+.082,0,.81,d+.215,.143,type==='shed'?0x967046:slate,false)
+ }
  return g
 }
 // Compass-side access is fixed by the routed approach. Corners can retreat
@@ -754,104 +765,335 @@ function enclosure(site,plan){
   for(let k=0;k<chain.length;k+=2)shade(...chain[k],.187,.26)
  }
 }
+// V3.7. Coordinates in a block are local to the street intersection.
+// Layer switches are for the unpublished review plates, never tied to zoom.
+const reviewMode=typeof location==='undefined'?'':new URLSearchParams(location.search).get('plate');
+let drawing37='';
+const circuits=[],buildings37=[];
+function block37(id,fn){
+ const before=drawing37,s=seed;
+ drawing37=id;
+ try{fn()}finally{drawing37=before;seed=s}
+}
+function district37(id,x,z){
+ const baseY=(u,v)=>ground(x+u,z+v);
+ function lane(u,v,p,q,w=.102,color=0xc8a675){
+  const d=hypot(p-u,q-v);
+  base(x+(u+p)/2,.275,z+(v+q)/2,atan2(q-v,p-u));
+  box(0,-.009,0,d+.005,.015,w,color,5)
+ }
+ function fence(u,v,p,q,h=.139){
+  const d=hypot(p-u,q-v);
+  base(x+(u+p)/2,.275,z+(v+q)/2,atan2(q-v,p-u));
+  box(0,-.061,0,d+.018,h+.061,.038,0xad835a,3);
+  box(0,h,0,d+.022,.021,.058,0x75604c,6)
+ }
+ function room(u,v,w,d,h,mode='home',turn=0){
+   const X=x+u,Z=z+v,foot=baseY(u,v),a=turn*PI/2;
+   const raised=mode==='barn'||mode==='lake',open=['stall','loom','porch'].includes(mode);
+   const state=mode==='office',shed=mode==='shed'||mode==='stall'||mode==='lake';
+   if(!raised&&!state&&mode!=='shed')h=max(h,.216);
+   const y=raised?(mode==='lake'?.208:.098):state?.062:.025;
+   const f=w/2,g=d/2,post=state?.025:.016;
+   const woodwork=state?0x833920:0x68412c;
+   const l=abs(cos(a))*f+abs(sin(a))*g,t=abs(cos(a))*g+abs(sin(a))*f;
+   buildings37.push([id,X,Z,l,t,mode,foot]);
+   const bottom=min(...[-1,1].flatMap(i=>[-1,1].map(j=>ground(X+i*l,Z+j*t))))-foot-.053;
+   base(X,foot,Z,a);
+   if(raised){
+    for(let i of [-1,0,1]){
+      for(const j of [-1,1])box(f*.79*i,bottom,g*.74*j,.026,y-bottom,.026,wood,6);
+      box(f*.79*i,y-.043,0,.042,.039,d+.046,wood,6)
+    }
+    box(0,y-.018,.019,w+.023,.022,d+.064,0x996339,6);
+    if(mode==='lake')for(const s of [-1,1]){
+     if(s<0)for(let k=0;k<5;k++)box(f*.17,.041*k,g+.154-.029*k,.124,.037,.045,wood);
+     for(let k of [-1,1])box(s*f*.8,y,g*k,.016,.138,.016,wood);
+     box(s*f*.8,y+.122,0,.023,.022,d+.022,wood);
+     for(let k=0;k<6;k++)box(s*f*.84,.019+k*.027,0,.016,.017,d*.68,wood);
+     box(s*f*.62,y+.038,g+.04,w*.31,.019,.02,wood)
+    }
+   }else box(0,bottom,0,w+.023,y-bottom,d+.013,0x9a7958,3);
+   if(!open){
+    box(0,y,-d*.089,w-.012,h,d*.78,raised?0x99613a:mode==='barrack'?0xb49068:0xd3b181,5);
+    box(0,y,g*.622,min(.126,w*.27),h*.927,.016,0x503324,6);
+    if(raised)for(let j=0;j<4;j++)box(0,y+.028+j*h*.225,-.012,w+.011,.011,d*.823,0x683d25,6);
+    if(w>.29)for(const s of [-1,1]){
+      box(s*f*.56,y+h*.436,g*.624,w*.187,h*.287,.012,0x37291f,6);
+      for(let k=-1;k<=1;k++)box(s*f*.56+k*w*.053,y+h*.425,g*.655,.006,h*.308,.012,0xcf9d67)
+    }
+   }
+   for(const s of [-1,1]){
+    box(0,y+h-.024,g*s*.89,w+.013,.022,.023,woodwork,6);
+    for(let i=0,m=state?5:w>.53?3:1;i<=m;i++){
+     const p=w*(i/m-.5)*.93;
+     box(p,y-.006,g*s*.89,post,h+.018,post,woodwork,6);
+     if(state||open)box(p,y+h-.038,g*s*.89,.038,.029,.045,0xa56535)
+    }
+   }
+   if(mode==='barrack'){
+    for(let s of [-1,1])box(s*f*.67,.01,g+.048,.018,h+.012,.018,wood);
+    box(0,.112,g+.048,w*.81,.016,.02,wood);
+    for(let i=-2;i<=2;i++)box(i*w*.116,.014,g+.058,.008,.196,.009,0x644226)
+   }
+   if(state)for(let i=0;i<3;i++)box(0,.019*i,g+.052-i*.021,w*.39,.024,.035,stone,3);
+   const tile=shed?0x996c3d:mode==='loom'?0x5b5447:state?0x34393b:mode==='home'?0x63594b:0x534a40;
+   const rise=min(.169,d*.477);
+   if(state)roof(0,y+h,0,w+.114,d+.131,rise,tile,true);
+   else{
+    // Through ridge and exposed gable rafters. Open eaves over the working side.
+    const r=f+.033,top=y+h+rise;
+    for(let s of [-1,1]){
+     const e=(g+(s>0?.054:.032))*s,b=y+h;
+     const row=[[-r,b,e],[r,b,e],[r,top,0],[-r,top,0]];
+     quad(...(s<0?row.reverse():row),tile,2);
+     quad([s*f,b,s*g],[s*f,b,-s*g],[s*f,top,0],[s*f,top,0],woodwork,6);
+     if(!open)box(0,b-.022,-d*.068,w+.015,.031,d*.885,woodwork,6);
+     box(0,b-.009,e,w+.069,.018,.017,woodwork,6);
+     for(let j=-2;j<=2;j++)box(f*j*.447,b-.018,e*.94,.013,.014,.045,0xa36e46)
+    }
+    box(0,top,0,w+.106,.021,.026,shed?wood:0x776859,6)
+   }
+   if(mode==='stall'||mode==='loom'){
+    box(0,.078,0,w*.85,.022,d*.64,wood,6);
+    for(let j=-3;j<=3;j++){
+     const p=w*j/10;
+     if(mode==='loom')box(p,.085,0,w*.086,.097,.041,j%2?0xa34c2f:0xd1ae69,6);
+     else box(p,.099,0,w*.084,.027+.015*cos(j),d*.47,j%2?0xb08040:0xd6af6c,6)
+    }
+   }
+   shade(X,Z,max(w,d)*.84,.49)
+ }
+ function well(u,v){
+  base(x+u,.275,z+v);
+  box(0,0,0,.136,.047,.143,0x4c402c,6);
+  for(const s of [-1,1]){
+   box(s*.073,.002,0,.025,.073,.161,stone,3);box(0,.002,s*.073,.14,.073,.023,stone,3);
+   box(s*.087,0,0,.018,.233,.018,wood)
+  }
+  box(0,.214,0,.243,.025,.028,wood);box(0,.07,0,.008,.145,.008,wood)
+ }
+ function stack(u,v,n=3,a=0){
+  base(x+u,baseY(u,v),z+v,a);
+  for(let j=0;j<2;j++)for(let i=0;i<n-j;i++){
+   let p=(i+.5*j-(n-1)*.5)*.081;
+   box(p,j*.064,0,.078,.066,.118,0xbd8d4a,6);
+   for(let s of [-1,1])box(p,j*.064,.032*s,.081,.07,.01,wood)
+  }
+ }
+ return {room,fence,lane,well,stack}
+}
+// One earth circuit. Roads fix openings. Corners, wall toes and gate
+// returns are generated from the same ordered boundary.
+function circuit37(id,site,rise,styles,cuts=[.198,.213,.172,.22]){
+ const {x,z,r,b,gates}=site,edges=[],ports=[];
+ const dirs='NESW',mid=[[0,-b],[r,0],[0,b],[-r,0]];
+ const rec={id,x,z,r,b,rise,ports,edges};
+ circuits.push(rec);
+ block37('wall',()=>{
+  for(let i=0;i<4;i++){
+   const side=dirs[i],style=styles[i],a=PI-i*PI/2,[u,v]=mid[i];
+   if(!gates.has(side)){ports.push(null);continue}
+   const half=portal(x+u,z+v,a,style);
+   const deep=style==='court'?.49:style==='store'?.404:.314;
+   for(const k of [-1,1]){
+    box(k*(half+.065),-.126,0,.132,rise+.126,deep,0xad8356,3);
+    box(k*(half+.064),rise,0,.149,.021,deep+.009,0x88704c,3);
+    box(k*(half+.057),-.096,0,.156,.153,deep+.037,0x886244,3)
+   }
+   ports.push({side,x:x+u,z:z+v,half,style,to:site.routes?.[side]||'既有通路'})
+  }
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[u,v]=mid[i],[p,q]=mid[j],g=ports[i]?.half||0,h=ports[j]?.half||0;
+   const t=cuts[i],knots=[[u+Math.sign(p)*g,v+Math.sign(q)*g],[u+p*(1-t),v+q*(1-t)],[p+u*(1-t*.81),q+v*(1-t*.81)],[p+Math.sign(u)*h,q+Math.sign(v)*h]];
+   const path=[];
+   for(let k=0;k<3;k++){
+    const [a,b]=knots[k],[c,d]=knots[k+1],m=ceil(hypot(a-c,b-d)/.093);
+    for(let s=0;s<m;s++)path.push([x+mix(a,c,s/m),z+mix(b,d,s/m),.275])
+   }
+   path.push([x+knots[3][0],z+knots[3][1],.275]);
+   battered(path,.066+rise*.198,rise,0xb18b60,false);
+   edges.push(wallRecords.length-1);
+   for(let k=1;k<path.length;k++){
+    const [a,b]=path[k-1],[c,d]=path[k],length=hypot(c-a,d-b);
+    base((a+c)/2,.275+rise,(b+d)/2,atan2(d-b,c-a));
+    box(0,-.024,0,length+.017,.051,.082+rise*.216,0x99734d,3);
+    if(k%2===0&&k<path.length-1)box(0,.021,-.027,.114,.051,.063,0xb18a5c,3);
+    shade(a,b,.184,.23)
+   }
+  }
+ });
+ block37('street',()=>{
+  const {lane}=district37(id,x,z);
+  for(const g of ports)if(g)lane(0,0,g.x-x,g.z-z,g.style==='court'?.34:.255)
+ });
+}
+function county37(site,id){
+ const {x,z}=site;
+ const {room:R,lane:L,fence:F,well:W,stack:S}=district37(id,x,z);
+ if(id==='南郑'){
+  block37(id,()=>{
+   L(0,-1.22,0,1.347,.173);L(-1.65,.792,1.64,.792);
+   L(-1,-1.31,-1,.06);L(.98,-1.26,.98,.12);
+   R(0,-1.065,.948,.382,.302,'office');
+   for(let s of [-1,1]){
+    R(.71*s,-.79,.64,.191,.177,'porch',s);
+    F(s*.871,-1.31,s*.871,-.335);F(s*.871,-.335,s*.196,-.335);
+    R(s*1.372,-1.127,.49,.216,.18,s<0?'barn':'home');
+    R(s*1.39,-.565,.482,.236,.182,s<0?'barn':'shed',2);
+    R(s*1.371,1.113,.468,.199,.163,'home',2);
+    R(s*.626,1.082,.546,.223,.176,'home',2);
+    F(s*1.048,.925,s*1.048,1.373);
+   }
+   R(-1.241,.468,.694,.186,.186,'stall');R(-.426,.468,.487,.202,.162,'stall');
+   R(1.326,.478,.576,.215,.2,'barn');R(.667,.475,.517,.208,.182,'barn');W(.226,.462);
+   S(-1.41,-.829,4);S(1.63,.72,2);
+   F(-1.015,-1.26,-1.015,-.93);F(-1.015,-.674,-1.015,-.348);
+   F(.372,1.339,1.53,1.339);F(-.37,1.34,-1.42,1.34);
+   R(1.44,-.836,.354,.097,.138,'porch');
+   R(-.449,-.552,.262,.138,.149,'home',1);
+  });
+  circuit37(id,site,.352,['tile','store','tile','court'],[.148,.18,.184,.163]);return true
+ }
+ if(id==='沔阳'){
+  block37(id,()=>{
+   L(0,.027,0,.885,.228);
+   R(-.478,-.433,.497,.218,.18,'home');
+   R(.499,-.439,.498,.199,.195,'shed');
+   R(.498,.431,.433,.203,.182,'barn',2);
+   R(-.616,.429,.226,.198,.164,'stall',2);
+   W(-.326,.454);S(.324,.61,2);
+   F(-.763,-.613,-.235,-.613);F(-.235,-.613,-.235,-.291);
+  });
+  circuit37(id,{...site,gates:new Set([...site.gates,'S']),routes:{S:'晒场、汉水埠'}},.254,['shed','tile','store','tile']);return true
+ }
+ if(id==='乐城'){
+  block37(id,()=>{
+   for(let s of [-1,1]){
+    R(.258*s,-.336,.363,.139,.166,'barrack');
+    R(.254*s,.346,.366,.156,.142,s>0?'barn':'shed',2);S(.407*s,.203,2)
+   }
+  });
+  circuit37(id,site,.312,['tile','store','tile','watch'],[.114,.13,.165,.115]);return true
+ }
+ // Road axes are reserved first. These lots use the sign of the existing
+ // approaches but do not consume random numbers from the terrain generator.
+ const {r,b}=site;
+ const plan={
+  汉城:['fort',.325],祁山堡:['ridge',.356],成固:['fork',.264],陈仓:['supply',.326],
+  郿:['court',.246],武功:['fair',.247],槐里:['county',.29],
+  冀城:['post',.295],上邽:['county',.315],街亭:['relay',.267],
+  汉寿:['transfer',.274],梓潼:['weave',.293],涪:['quay',.258],
+  绵竹:['loom',.253],江由:['valley',.247]
+ }[id];
+ if(!plan)throw Error('missing building plan '+id);
+ const [type,rise]=plan;
+ block37(id,()=>{
+  if(type==='fort'){
+   // Long paired supply ranges facing the artery from Yangping.
+   R(-.225,-.354,.466,.173,.163,'barn');R(.318,-.351,.344,.169,.166,'barn');
+   R(.218,.372,.495,.167,.168,'barrack',2);
+   S(-.307,.328,4);S(-.311,.472,3);
+  }else if(type==='ridge'){
+   for(const s of [-1,1]){
+    R(.399*s,-.169,.521,.184,.18,s<0?'barrack':'barn',s);
+    S(.404*s,.26,3,s*PI/2)
+   }
+  }else if(type==='fork'){
+   // A T junction feeds a market lane along the south side.
+   R(-.518,-.483,.51,.232,.218,'office');F(-.818,-.637,-.818,-.258);
+   R(.544,-.463,.48,.236,.203,'barn');S(.439,-.241,3);
+   L(-.834,.31,.814,.31,.126);
+   R(-.654,.523,.301,.166,.208,'home',2);R(-.238,.512,.35,.18,.193,'porch',2);
+   R(.223,.508,.397,.174,.199,'stall',2);R(.676,.505,.321,.171,.196,'shed',2)
+  }else if(type==='supply'){
+   L(.197,0,.922,0,.22);
+   for(const s of [-1,1]){
+    R(-.56,.532*s,.683,.265,.217,'barn',s>0?2:0);
+    S(-.58,s*.265,5);F(-.117,.312*s,-.117,.762*s)
+   }
+   R(.51,-.537,.719,.249,.231,'office');
+   R(.42,.55,.601,.246,.211,'barrack',2);R(.898,.435,.509,.16,.181,'porch',1);
+  }else if(['court','county','post','fair'].includes(type)){
+   // Enclosed rear yard and front work ranges on the dry terraces.
+   const seat=type==='county'||type==='post',small=type==='court';
+   const c=type==='post'?-1:1;
+   R(-.505*r,-.557*b,.497*r,.251*b,seat?.247:.213,seat?'office':'home');
+   R(.544*r,-.546*b,.471*r,.248*b,.201,type==='post'?'barrack':'barn');
+   F(-.816*r,-.702*b,-.816*r,-.357*b);F(-.816*r,-.357*b,-.648*r,-.357*b);
+   if(!small){
+    F(-.236*r,-.72*b,-.236*r,-.313*b);
+    L(0,-.695*b,0,.621*b);
+    S(.49*r,-.253*b,3);
+   }
+   if(type==='fair'){
+    for(let i=0;i<4;i++)R(-.701+i*.47,.477,.342,.256,.207,i%3?'stall':'home',2)
+   }else{
+    R((id==='上邽'?.429:.513)*r*c,.521*b,(id==='上邽'?.37:.508)*r,.244*b,.208,type==='post'?'shed':'home',2);
+    R(-.67*r*c,.496*b,.251*r,.289*b,.192,'home',2);
+    R(-.291*r*c,.501*b,.282*r,.276*b,.192,small?'shed':'porch',2);
+    if(!small)F(.253*r*c,.761*b,.728*r*c,.761*b)
+   }
+   if(id==='上邽'){
+    R(.959,.476,.39,.136,.216,'stall',1);
+    F(-.896,.805,-.232,.805)
+   }
+  }else if(type==='relay'){
+   // A staging yard, with frontage for pack animals south of the cross road.
+   R(-.554,-.492,.534,.228,.208,'barn');
+   R(.461,-.459,.596,.232,.224,'home');F(.829,-.698,.829,-.3);
+   R(.601,.462,.411,.215,.173,'porch',2);
+   R(-.592,.483,.437,.195,.191,'shed',2);S(-.361,.285,2);
+   F(-.794,.657,-.226,.657);F(.26,.659,.736,.659)
+  }else if(type==='valley'){
+   // The only through route is longitudinal.
+   R(-.564,-.126,.821,.233,.217,'barn',-1);R(.536,-.304,.451,.221,.215,'home',1);
+   R(.532,.277,.492,.189,.192,'porch',1);S(-.487,.434,3)
+  }else{
+   const textile=type==='weave'||type==='loom',port=type==='transfer'||type==='quay';
+   R(-.55*r,-.516*b,.516*r,.288*b,.215,port?'barn':'home');
+   R(.51*r,-.543*b,.495*r,.286*b,.221,type==='weave'?'office':'home');
+   if(type==='transfer')S(-.47,-.224,4);
+   F(.847*r,-.674*b,.847*r,-.328*b);
+   L(-.74*r,.298*b,-.099,.298*b,.111);
+   R(-.668*r,.558*b,.278*r,.266*b,.2,textile?'loom':'porch',2);
+   R(-.319*r,.562*b,.269*r,.257*b,.204,textile?'loom':'shed',2);
+   R(.51*r,.539*b,.468*r,.269*b,.215,type==='quay'?'barn':'stall',2);
+   if(textile)F(-.766*r,.766*b,-.198*r,.766*b);
+   if(type==='weave')W(.907,.51);
+   if(type==='quay')S(.419,.675,4)
+  }
+ });
+ const guard=['relay','ridge','fort'].includes(type);
+ const doors=guard?['store','watch','tile','store']:['tile','tile','store',type==='supply'?'watch':'tile'];
+ circuit37(id,site,rise,doors,guard?[.144,.159,.129,.154]:undefined);
+ return true
+}
+
 function city(site){
- const {x,z,r,b}=site;
- const hall=(u,v,w,d,h,t=0,a=0)=>{base(x+u,.275,z+v,a);house(0,0,0,w,d,h,max(t,0),t<0);shade(x+u,z+v,w*.68,.44)};
- const stack=(u,v,num=3)=>{base(x+u,.275,z+v);for(let j=0;j<num;j++){
-  const l=j*.093;box(l,0,0,.081,.095,.151,0xb08749,6);box(l,.064,0,.087,.012,.155,wood)
- }};
- const build=(rise,cut,sides,west,east='posts',north='posts',south='posts')=>enclosure(site,{rise,cut,sides,faces:[north,east,south,west]});
- if(x===37&&z===2){
-  build(.337,[.22,.39,.09,.14],'eeee','court','tile');
-  hall(-.23,-.98,.975,.433,.294,2);
-  for(let s of [-1,1])hall(-.23+s*.719,-.78,.547,.211,.197,1,PI/2);
-  for(let i=0;i<3;i++){
-   hall(-1.48,.39+i*.38,.51,.21,.166,i===1?1:0);
-   hall(1.24,-.42-i*.35,.58,.205,.169);
-   hall(-.646+i*.61,1.07,.406,.232,.164,i===1?1:0);
-   stack(.9+i*.254,.375,2);
-   base(x,.275,z);box(-.94+i*.606,.003,.56,.482,.062,.19,wood,5);
-   roof(-.94+i*.606,.191,.56,.53,.31,.073,i===0?0x976246:0x746f58,false)
-  }
-  hall(1.095,.85,.532,.274,.203,1);
-  hall(-1.41,-.86,.612,.264,.19,0,PI/2);
-  base(x,.275,z);
-  for(let u of [-1.097,.655])box(u,-.02,-.87,.049,.142,1.11,0xb18d60,3);
-  box(-.19,.002,-.457,.57,.018,.44,0xd4b480,5);
-  return
- }
- if(x===26){
-  build(.152,[.33,.52,.41,.12],'p--e','shed','avenue');
-  hall(-.51,-.441,.458,.24,.166,-1);hall(.46,-.422,.428,.239,.153);
-  hall(-.56,.462,.482,.216,.127,-1,.19);stack(.237,.371,5);
-  for(let j=0;j<2;j++)hall(.28+j*.388,.754,.272,.152,.116,-1);
-  return
- }
- if(x===48){
-  build(.18,[.43,.13,.5,.28],'ee-p','avenue','posts','tile');
-  hall(.492,-.393,.31,.199,.151,1);hall(-.515,-.44,.363,.19,.152);
-  for(let i=0;i<4;i++)hall(-.64+.389*i,.418+.079*sin(i),.225,.202,.132,i%2?-1:0,.174*i);
-  return
- }
- if(x===29.2){
-  build(.284,[.21,.18,.24,.22],'eeee','store','posts');
-  for(let s of [-1,1]){stack(-.443,.323*s,5);hall(.316,.325*s,.342,.153,.146,-1)}
-  return
- }
- if(x===44){
-  build(.319,[.37,.15,.17,.39],'ssee','watch','store');
-  for(let s of [-1,1]){hall(s*.364,-.321,.243,.157,.145,-1);hall(s*.364,.317,.262,.137,.136)}
-  return
- }
- if(x===-12){
-  build(.365,[.36,.28,.3,.26],'ssss','posts','posts','store','watch');
-  for(let s of [-1,1]){hall(s*.41,-.188,.328,.172,.159,0,PI/2);stack(s*.39-.071,.207,2)}
- }else if(x===5){
-  build(.197,[.35,.42,.1,.2],'ep-e','tile','posts','avenue');
-  hall(.578,-.579,.583,.258,.189,1);
-  for(let s of [-1,1])for(let i=0;i<3;i++){
-   hall(s*(.412+i*.238),.48,.167,.338,.126,i===1?0:-1);
-   stack(s*(.39+.237*i),.227,1)
-  }
-  hall(-.58,-.492,.381,.213,.179,-1,-.23)
- }else if(x===37){
-  build(.249,[.33,.16,.37,.16],'espe','store');
-  for(let s of [-1,1]){
-   hall(.421,.48*s,.73,.298,.19,s>0?-1:0);
-   stack(-.728,.432*s,6)
-  }
-  hall(.902,0,.438,.154,.149,0,PI/2)
- }else if(x===4){
-  build(.18,[.48,.28,.21,.39],'--ep','posts','avenue','posts','shed');
-  for(let s of [-1,1]){
-   hall(-.55,.416*s,.417,.214,.157,-1,.13);
-   hall(.523,s*.489,.431,.214,.206,0,.15);stack(.292,s*.269)
-  }
- }else if(x===-20.8){
-  build(.156,[.37,.22,.47,.29],'p-p-','posts','posts','shed','avenue');
-  for(let s of [-1,1])for(let t of [-1,1])hall(.51*s,.327*t,.373,.225,.144,-1,.22*s*t)
- }else if(x===6){
-  build(.233,[.12,.43,.24,.22],'epee','posts','watch','posts','posts');
-  hall(.401,-.458,.508,.233,.176);
-  for(let s of [-1,1]){stack(.42*s-.09,.377);hall(.541*s,.569,.37,.151,.123,-1)}
-  hall(-.54,-.466,.416,.179,.159,-1)
- }else{
-  const south=z>0,major=x===-10||x===-8||x===67;
-  build(major?.248:.174,south?[.37,.23,.32,.11]:[.21,.38,.14,.31],major?'eeep':south?'p-ep':'eppe',major?'tile':'posts',x===51?'shed':'posts',x===-8?'watch':'posts',south?'shed':'tile');
-  for(let s of [-1,1]){
-   hall(s*r*.486,-b*.52,r*.4,b*.236,s<0?.202:.153,major&&s<0?1:south?-1:0,south?.19:0);
-   if(s>0)stack(.273,b*.481,ceil(4*r));
-   else for(let j=0;j<2;j++)hall(-r*(.329+j*.293),b*.51,.195,b*.32,.139,j?-1:0,.1)
-  }
- }
+ const id=Object.keys(places).find(k=>places[k][0]===site.x&&places[k][1]===site.z);
+ county37(site,id);
+ // V3.6 exit states, in lieu of advancing a global stream inside each block.
+ seed={"郿":441024134,"槐里":971406603,"汉城":2899356021,"乐城":326270483,"祁山堡":1083236599,"武功":3576242507,"陈仓":3841119554,"南郑":1515432398,"沔阳":4042631268,"成固":3886549406,"上邽":3696269159,"冀城":604413648,"街亭":2192119443,"汉寿":448177345,"梓潼":3694743551,"涪":3039531132,"绵竹":1274298895,"江由":3624224435}[id]
 }
 function village({x,z,kind}){
+  const id='hamlet-'+x+'-'+z,d=district37(id,x,z),lots=[];
+  const fieldsouth=z>6;
+  drawing37=id;
   for(let k=0;k<11;k++){
     let a=k*2.4,l=range(.48,1.19),u=x+l*cos(a),v=z+l*sin(a);
     if(sample(road,u,v)<.15||sample(water,u,v)<.25)continue;
-    base(u,ground(u,v)-.02,v,range(-.49,.49));
-    house(0,0,0,range(.26,.46),.25,range(.125,.19),0,rand()<.54);
-    shade(u,v,.48,.52);
+    const turn=range(-.49,.49),w=range(.26,.46),h=range(.125,.19),reed=rand()<.54;
+    // Original wall and roof colour draws. Rejected sites advance too.
+    rand();if(!reed)rand();
+    if(lots.some(([p,q,f])=>hypot(p-u,q-v)<.13+(w+f)*.5))continue;
+    if(sites.some(s=>s.r&&abs(u-s.x)<s.r+.345&&abs(v-s.z)<s.b+.341))continue;
+    if(sample(road,u,v)<.208||sample(water,u,v)<.283)continue;
+    if(kind==='mine'&&u<x+.32&&v<z+.11||kind==='timber'&&u>x-.062&&v>z+.11&&v<z+.773)continue;
+    const use=lots.length===1?'barn':lots.length===3&&fieldsouth?'loom':reed?'shed':'home';
+    const face=(v>z?2:0)+turn*.483;
+    d.room(u-x,v-z,w,.231,.084+h*.742,use,face);
+    lots.push([u,v,w]);
   }
   base(x,.275,z);
   if(kind==='timber'){
@@ -863,6 +1105,7 @@ function village({x,z,kind}){
     for(let k of [-.65,-.28])box(k,0,-.11,.057,.396,.06,wood);
     box(-.46,.37,-.11,.52,.056,.075,wood);
   }
+  drawing37='';
 }
 for(let site of sites){
   // Separate random streams at the two redesigned sites. These are the
@@ -959,6 +1202,9 @@ function clearing(x,z){
     (abs(x-38)<1.63&&abs(z+29.6)<1.28);
 }
 // Randomly sampled stands share climate and soil, never a fixed planting lattice.
+// 47af2e3: the only eligible grid samples once darkened by old house lots.
+const legacyShade37=[[420461,249],[420462,235],[420463,252],[421995,222],[421996,221],[421997,225],[421998,180],[421999,166],[422000,183],[422001,232],[423531,192],[423532,160],[423533,159],[425067,227],[425068,162],[426604,228],[434286,232],[434287,171],[435824,191],[437361,200],[438898,211],[440435,251],[440436,139],[441973,187],[441974,143],[443510,230],[443511,187],[443512,176],[445049,250],[445051,216],[451102,223],[452639,198],[455713,242],[612712,242],[614248,253],[614249,187],[615785,230],[615803,222],[617322,239],[617340,193],[618877,196],[620396,254],[620414,211],[621933,235],[621934,166],[621951,227],[623470,248],[623471,179],[623486,154],[623487,188],[623488,254],[625008,224],[625009,187],[625022,179],[625023,212],[625024,246],[626548,214],[626558,178],[626559,240],[628087,186],[628094,203],[628095,233],[629625,198],[629626,191],[629627,216],[921502,221],[921503,188],[921504,186],[921505,217],[923036,206],[923037,182],[923038,178],[923039,157],[923041,140],[923042,170],[923043,233],[924572,217],[924573,161],[930732,201],[930733,227],[932270,172],[932271,230],[933807,150],[933808,208],[935344,160],[935345,218],[936881,201],[938403,126],[938417,249],[941478,113],[943016,148],[944553,205],[944554,219],[1256417,244],[1257954,218],[1257955,156],[1257969,127],[1257970,155],[1257971,216],[1259491,225],[1259492,146],[1259506,130],[1259507,158],[1259508,219],[1261029,156],[1261043,164],[1261044,193],[1261045,253],[1262566,198],[1262567,138],[1262579,207],[1262580,231],[1264103,231],[1264104,179],[1264105,159],[1264115,191],[1265641,244],[1265642,224],[1265643,217],[1265644,172],[1265645,143],[1265649,253],[1265650,221],[1265651,221],[1265652,253],[1267181,223],[1267182,194],[1267183,197],[1267184,232]];
+for(const [i,light] of legacyShade37)maps[4*i]=light;
 seed=253525473; // independent pre-forest stream, matching the V3.5 sample
 let treeCount=0;
 for(let k=0;k<1120000;k++){
@@ -985,6 +1231,8 @@ for(let k=0;k<1120000;k++){
     }
   }
 }
+const deferred37=pendingShade37;pendingShade37=null;
+for(const args of deferred37)shade(...args);
 scattering=true;
 // Exposed weathered boulders at the waterline and on talus.
 for(let j=0;j<46000;j++){
@@ -1007,6 +1255,7 @@ for(let j=0;j<46000;j++){
   shade(x,z,1.43*r,.49);
 }
 scattering=false;
+seed=1756753699; // Sichuan field strips get their own V3.6 draw sequence.
 connectPlains();
 const approach=roads.find(r=>r.name==='成都');
 buildCrossings([...roads.slice(originalRoadCount),{...approach,path:approach.path.filter(p=>p[1]>61)}]);
@@ -1142,6 +1391,7 @@ function stakes(x,z,u,v,h=.221,c=0x69442a){
   }
 }
 function standard(x,z,c=shu,h=.73){
+  if(reviewMode==='quiet'||reviewMode==='forms')return;
   base(x,ground(x,z),z,.27);
   box(0,-.04,0,.018,h+.11,.018,wood);
   for(let s of [-1,1]){
@@ -1369,9 +1619,9 @@ function stall(x,z,a,i){
 function walls(name){
  const [x,z]=places[name],old=name==='长安';
  const site=sites.find(s=>s.x===x&&s.z===z);
- if(old)enclosure(site,{rise:.414,cut:[.081,.157,.08,.49],sides:'eeee',faces:['tile','court','store','watch']});
+ if(old)circuit37(name,site,.414,['tile','court','store','watch'],[.081,.157,.08,.43]);
  else{
-  enclosure(site,{rise:.309,cut:[.157,.19,.354,.269],sides:'eepe',faces:['court','posts','tile','shed']});
+  circuit37(name,site,.354,['court','tile','store','tile'],[.157,.19,.22,.187]);
   // Lower divider of the western market. Leave its cart street open.
   for(const s of [-1,1])battered([.22,.47,.87,1.28,1.57].map(d=>[x-.823,z+s*d]),.075,.213,0xb5986c)
  }
@@ -1379,6 +1629,8 @@ function walls(name){
 // Northwest bend of the old circuit, broad traffic axes on the Wei terrace.
 // Leave the old southwestern palace platforms open to the sky.
 walls('长安');
+drawing37='长安';
+const weiCourt=district37('长安',80,-30);
 line(77.5,-30,82.5,-30,.43,.018,0xd0b283);
 line(80,-31.95,80,-28.15,.36,.016,0xc9aa78);
 for(let s of [-1,1]){
@@ -1400,13 +1652,30 @@ tree(78.04,-29.43,.49);tree(79.45,-28.72,.32);
 // Working courtyards and stores cluster to the north and east.
 for(let j=0;j<2;j++){
   line(78.48,-30.88+j*.56,81.98,-30.88+j*.56,.112,.013,0xc7a474);
-  for(let i=0;i<3;i++)hall(80.53+.566*i,-31.27+j*.666,.396,.266,.192,j===0?1:0);
-  for(let i=0;i<2;i++)hall(78.79+.57*i,-31.31+j*.671,.37,.229,.169)
+  for(let i=0;i<3;i++){
+   weiCourt.room(.53+.566*i,-1.27+j*.666,.397,.256,.209,j===0?'barn':i===1?'porch':'home');
+   rand();rand()
+  }
+  for(let i=0;i<2;i++){
+   weiCourt.room(-1.21+.57*i,-1.31+j*.626,.382,.213,.202,j?'stall':'home');
+   rand();rand()
+  }
 }
 for(let i=0;i<4;i++)stall(78.24+.395*i,-30.342,0,i);
 line(80.29,-29.71,82,-29.71,.058,.118,0xb29972);
 hall(81.1,-28.93,.89,.45,.267,1);
 for(let s of [-1,1])hall(81.14+s*.717,-29.039,.625,.216,.181,0,PI/2);
+weiCourt.fence(.261,-1.572,1.814,-1.572);
+weiCourt.fence(.239,-1.558,.239,-1.056);
+weiCourt.fence(.239,-.762,.239,-.325);
+weiCourt.stack(.731,-.934,4);
+weiCourt.stack(1.568,-.934,4);
+weiCourt.room(-1.717,-.933,.571,.198,.183,'shed',-1);
+weiCourt.well(-.314,-1.125);
+weiCourt.fence(.248,.424,.248,1.353);
+weiCourt.fence(.248,1.378,1.928,1.378);
+weiCourt.room(1.137,.492,.653,.141,.19,'porch',2);
+drawing37='';
 for(let i=0;i<4;i++){
   // Eroded outer wall, stepped footprint rather than a second gate line.
   let u=77.14-i*.86,v=-31.92+i*.085;
@@ -1421,26 +1690,66 @@ for(let j=0;j<3;j++){
 for(let j=0;j<5;j++)tree(82.92+j*.324,-30.54,.37+rand()*.39);
 // The lower western market enclosure shares a through street with the taller
 // administrative courtyards. Silk and wet work are south of the bridge.
+// Load carriers stay on the verges, clear of the axial cart tracks.
+block37('traffic',()=>{
+ // Keep the scatter stream unchanged. Clear only the footprint of the ramp.
+ for(const c of chunks.values())if(abs(c.x-26)<7&&abs(c.z-3)<7){
+  const a=c.trees;
+  for(let i=a.length-8;i>=0;i-=8)if(abs(a[i]-26)<.54&&a[i+2]>2.39&&a[i+2]<3.31){
+    a.splice(i,8);treeCount--
+  }
+ }
+ line(26,1.814,26,2.544,.265,.027,0xc5a06a,.264);
+ for(let i=0;i<=10;i++){
+  const z=2.54+.094*i,y=.284-.014*min(i,7);
+  base(26,y,z);box(0,-.033,0,i>6?.676:.368,.04,.096,0xac7546,6);
+  if(i%3===1)for(const s of [-1,1])box(s*(i>6?.301:.173),-.536,0,.031,.65,.033,wood,6)
+ }
+ boat(26.493,3.358,.041,.64);
+ figure(26.316,2.488,hemp,1.36,undefined,true);
+ district37('沔阳',26,1).stack(-.308,1.439,3);
+ for(const [x,z,a] of [[35.92,2.675,1.48],[36.66,2.7,.21],[38.14,2.268,-1.56],[37.967,1.27,.03],[26.72,1.226,.095],[-33.58,75.787,-.34]]){
+  figure(x,z,hemp,a,undefined,true)
+ }
+ figure(43.907,.424,iron,.37);
+ for(const [x,z,h] of [[35.95,1.716,.428],[38.69,2.924,.392],[36.08,3.22,.39],[37.998,1.628,.488],[25.25,1.629,.331]])tree(x,z,h)
+});
 walls('成都');
+drawing37='成都';
 line(-36.42,75,-31.94,75,.335,.019,0xccaa71);
 line(-34,73,-34,77.01,.336,.021,0xd0ae7f);
 for(let s of [-1,1]){
 
   for(let j=0;j<3;j++){
     stall(-36+j*.38,75+s*.32,s<0?0:PI,j+(s+1));
-    hall(-35.95+j*.38,75+s*.927,.25,.32,.15);
+    district37('成都',-34,75).room(-1.95+j*.38,s*1.083,.282,.334,.228,j===1?'loom':'home',s<0?0:2);rand();rand();
     figure(-35.925+j*.391,75+s*.18,hemp,s<0?0:PI)
   }
   for(let j=0;j<3;j++){
     const v=75+s*(.48+j*.46);
-    hall(-34.48,v,.31,.181,.159,0,PI/2);
-    hall(-32.1,v,.29,.224,.171,0,PI/2)
+    district37('成都',-34,75).room(-.48,v-75,.306,.181,.204,j===0?'porch':'home',1);rand();rand();
+    district37('成都',-34,75).room(1.948,v-75,.304,.164,.198,j===0?'shed':'barn',1);rand();rand()
   }
 }
 hall(-32.95,73.74,.927,.4,.321,2);
 for(let s of [-1,1])hall(-32.95+s*.487,74.432,.485,.197,.164,1,PI/2);
-for(let j=0;j<3;j++)for(let k=0;k<2;k++)hall(-33.44+.506*j,75.53+k*.639,.33,.273,.174,k);
-for(let [x,z] of [[-33.72,73.52],[-32.32,74.19],[-33.1,75.81],[-33.68,76.382],[-35.77,73.88],[-35.39,76.14]]){
+const cd=district37('成都',-34,75);
+cd.lane(.14,.816,1.82,.816,.124);
+for(let j=0;j<3;j++)for(let k=0;k<2;k++){
+ cd.room(.55+.519*j,.47+k*.792,.392,.232,k?.213:.176,k?'home':'loom',k?2:0);rand();rand()
+}
+cd.fence(.273,1.7,1.734,1.7);
+cd.well(.817,1.545);
+cd.fence(.265,-1.616,1.647,-1.616);
+cd.fence(.265,-1.616,.265,-.317);
+cd.fence(1.694,-1.616,1.694,-.317);
+for(let s of [-1,1]){
+ cd.lane(-2.084,.663*s,-.91,.663*s,.137);
+ cd.fence(-2.088,1.45*s,-1.025,1.45*s);
+ cd.stack(-1.103,.748*s,2)
+}
+drawing37='';
+for(let [x,z] of [[-33.72,73.52],[-32.32,74.19],[-32.23,75.97],[-33.736,76.456],[-36.08,74.388],[-35.526,75.692]]){
   tree(x,z,.51,true);tree(x+.128,z+.047,.41,true)
 }
 for(let s of [-1,1])for(let i=0;i<4;i++){
@@ -1539,6 +1848,31 @@ for(let i=0;i<72;i++){
   if(y<.24||sample(water,x,z)<.32||y>2.8||x< -44.25&&z>53.54&&z<57.7)continue;
   tree(x,z,range(.29,.7),i%3===0)
 }
+// Small encounters away from the carriageway. Carrying yokes turn parallel
+// to the street where room is scarce. This stream stops at the district edge.
+block37('traffic',()=>{
+ for(const [name,u,v,a,carry] of [
+  ['成固',-.441,.302,.04,true],['汉城',.331,-.219,1.37,false],
+  ['陈仓',.21,.228,0,true],['上邽',.663,.262,.16,true],['街亭',.322,-.34,.13,false],
+  ['汉寿',-.422,.307,.04,true],['梓潼',-.493,.291,.13,true],['江由',.309,.115,1.42,true],
+  ['涪',-.608,.241,.121,true],['武功',.176,.236,.05,true],
+  ['长安',-.882,.216,.08,true],['长安',.856,-.316,1.043,false],['成都',-1.86,.659,.08,true]
+ ]){
+  const [x,z]=places[name];figure(x+u,z+v,carry?hemp:iron,a,undefined,carry)
+ }
+ for(const [name,u,v,a] of [['街亭',.547,.266,1.571],['冀城',-.531,.239,-1.55],['陈仓',.91,.034,.08]]){
+  const [x,z]=places[name];animal(x+u,z+v,.275,a,0x794327)
+ }
+});
+for(const [name,u,v,h] of [
+ ['梓潼',.913,-.573,.384],['汉寿',.258,.679,.41],['涪',.879,-.279,.446],
+ ['绵竹',.309,.659,.336],['江由',-.341,.551,.346],['梓潼',-.793,-.259,.484],
+ ['成固',-.918,.25,.306],['郿',.146,-.412,.345],
+ ['槐里',-.796,.576,.32],['冀城',.832,-.225,.306],['武功',-.922,-.285,.347],
+ ['上邽',-.251,.753,.321],['长安',1.954,-.718,.445],['长安',-.288,.672,.478]
+]){
+ const [x,z]=places[name];tree(x+u,z+v,h,z>5)
+}
 seed=saved
 }
 
@@ -1634,20 +1968,12 @@ train('潼关',99,-30.56,6,.49);
 
 // Down from the Mianyang threshing yards to the Han.
 {
- const x=25.88;
- let z=1.94;
- while(z<4&&sample(water,x,z)>.08)z+=.02;
- for(let v=1.82;v<z;v+=.064){
-  const u=x+.26*sin((v-1.82)*2.85);
-  area(u,v,.158,.16,(i,a,b)=>{if(a*a+b*b<.021){maps[4*i+1]=211;fields[4*i+3]=0}});
+ // The single pier is now built with the ramp in plains.js.
+ for(let v=1.82;v<2.67;v+=.064){
+  area(26,v,.158,.16,(i,a,b)=>{if(a*a+b*b<.021){maps[4*i+1]=211;fields[4*i+3]=0}})
  }
- for(let i=0;i<10;i++){
-  const v=z-.17+i*.079;base(x,.162,v);
-  box(0,-.044,0,.306,.05,.076,0x906137,6);
-  if(i%4===0)for(let s of [-1,1])box(.113*s,-.64,0,.029,.767,.029,wood)
- }
- boat(x+.36,z+.441,.137,.68);
- for(let j=0;j<3;j++)figure(x-.32-.125*j,z-.22-j*.12,hemp,.85,undefined,true)
+ figure(25.61,2.247,hemp,.18,undefined,true);
+ figure(26.54,2.365,hemp,-.37,undefined,true);
 }
 // Extra-mural loading yards leave a cart-width in front of each gate.
 function yard(x,z,angle,kind){
@@ -1807,13 +2133,40 @@ const edition={
  gravel(x,z,i){return .18+.33*ease(1.2,4.7,height[i])},
  tuft(k,x,z){return rand()<.52?.72:0},
  shader:`grass=mix(grass,vec3(.715,.523,.29)+.09*(a.r-.51),smoothstep(.34,.78,dry)*.59);`,
+ dwelling(x,z,a,r,raised,id){
+  block37(id,()=>{
+   const d=district37(id,x,z),grain=n(x*3,z*4)>.26;
+   d.room(0,0,r,r*.64,.213,grain?'barn':n(x,z)>.03?'home':'shed',a*2/PI);
+   if(grain)d.stack(.232*sin(-a),.232*cos(a),2,a)
+  })
+ },
  life(){eastLife()}
 };
 function eastLife(){
  // These four routes end at docks. A bridge belongs only at through crossings.
  buildCrossings(roads.filter(r=>['崤函','洛谷'].includes(r.name)));
  buildCrossings(roads.filter(r=>r.name==='河内').map(r=>({...r,path:r.path.slice(12)})));
- saddle('崤函',38,-19,1.56,2.2,1.46,'earth',1.17);eastTowns();eastRoad();
+ saddle('崤函',38,-19,1.56,2.2,1.46,'earth',1.17);
+ for(const {sign,run} of passChecks.filter(t=>t.route==='崤函')){
+  // The flood side has a continuous stone toe under the earth.
+  if(sign>0){
+   const ledge=run.map(([x,z,y])=>[x,z,max(y+.117,.113)]);
+   battered(ledge,.196,0,0x88745a,true);
+   for(const [x,z,h] of ledge.slice(1)){
+    base(x,h,z,1.56);
+    for(const side of [-1,1])box(0,-.113,side*.151,.066,.114,.068,stone,3)
+   }
+  }else{
+   const [x,z,h]=run.at(-1),wing=[[x,z,h]];
+   for(let i=1;i<=19;i++){
+    const u=x-i*.013,v=z-i*.058;
+    if(ground(u,v)>h+.575)break;
+    wing.push([u,v,h-.008*i])
+   }
+   if(wing.length>1)battered(wing,.157,.561,0xab8559)
+  }
+ }
+ eastTowns();eastRoad();
 }
 
 function eastHouse(x,z,w,d,h,a=0,rank=0){
@@ -1847,34 +2200,74 @@ function remnant(x,z,w,d,h,repair=false){
  else for(let i=0;i<16;i++)box(range(-w*.4,w*.4),h,range(-d*.31,d*.31),.126,range(.014,.084),.068,0x535047,3);
  shade(x,z,w*.72,.42)
 }
-function eastTowns(){
- // Two quarters on either side of a broad through street. Broken walls
- // contain gaps distinct from the regulated approaches to the city gates.
- enclosure({x:73,z:-11,r:3.46,b:4.51,gates:new Set('NESW')},
- {rise:.334,cut:[.095,.19,.21,.073],faces:['posts','watch','court','store'],sides:'ee-e'});
- for(const s of [-1,1]){
-  let path=[];
-  for(let j=0;j<=25;j++){
-   const x=71.14+s*.046*j;
-   path.push([x,-6.49,.39-.005*j+.024*sin(j*.76)])
+// The old capital has a continuous footprint, not a serviceable curtain.
+// Low crests and scree are tied to specific stretches of the old street plan.
+function capital211(){
+ const id='洛阳',x=73,z=-11,r=3.46,b=4.51,rise=.334,ports=[],edges=[];
+ const mid=[[0,-b],[r,0],[0,b],[-r,0]];
+ const scars=[[.26,.31,.07],[.62,.21,.03],[.18,.22,.015],[.34,.29,.045]];
+ circuits.push({id,x,z,r,b,rise,ports,edges});
+ block37('wall',()=>{
+  mid.forEach(([u,v],i)=>{
+   const style=['avenue','watch','store','posts'][i],half=portal(x+u,z+v,PI-i*PI/2,style);
+   ports.push({side:'NESW'[i],x:x+u,z:z+v,half,style,to:['邙山南麓','东郊','津市','崤函道'][i]})
+  });
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[u,v]=mid[i],[p,q]=mid[j],g=ports[i].half,h=ports[j].half;
+   const turns=[[u+Math.sign(p)*g,v+Math.sign(q)*g],[u+.94*p,v+.94*q],[p+.93*u,q+.93*v],[p+Math.sign(u)*h,q+Math.sign(v)*h]];
+   const path=[],[where,width,heel]=scars[i];
+   for(let k=0;k<3;k++){
+    const [a,c]=turns[k],[e,f]=turns[k+1],m=ceil(hypot(e-a,f-c)/.058);
+    for(let l=0;l<m;l++){
+     const U=mix(a,e,l/m),V=mix(c,f,l/m),t=(hypot(U-u,V-v)+abs(U-u)+abs(V-v))/2/(r+b);
+     const erosion=ease(width,.021,abs(t-where));
+     const y=.275+mix(rise-.024*(1+sin(t*23)),heel,erosion);
+     path.push([x+U,z+V,y]);
+     if(erosion>.44&&l%2===0){
+      const X=x+U+range(-.22,.22),Z=z+V+range(-.25,.25);
+      base(X,ground(X,Z),Z,range(-.62,.62));
+      box(0,-.027,0,range(.075,.17),range(.043,.116),.108,l%3?0x947153:0x765f48,3)
+     }
+    }
+   }
+   path.push([x+turns[3][0],z+turns[3][1],.275+rise-.024]);
+   // Ease the surviving shoulders into both cheeks.
+   for(let k=path.length-2;k>=0;k--)path[k][2]=max(path[k][2],path[k+1][2]-.019);
+   battered(path,.136,0,0x9f7c5a);edges.push(wallRecords.length-1)
   }
-  battered(path,.13,.145,0x987558)
- }
- remnant(71.42,-13.47,2.28,1.62,.267);
- remnant(74.71,-13.78,2.16,1.21,.209,true);
- remnant(71.39,-9.37,2.23,1.47,.187);
- for(const s of [-1,1]){
+ });
+ block37(id,()=>{
+  const {room:R,lane:L,fence:F,stack:S,well:W}=district37(id,x,z);
+  remnant(71.42,-13.47,2.28,1.62,.267);
+  remnant(74.71,-13.78,2.16,1.21,.209,true);
+  remnant(71.39,-9.37,2.23,1.47,.187);
+  L(-r,0,r,0,.33);L(0,-b,0,b,.43);
+  for(const t of [-3.75,-1.49,1.63,2.83,3.99])L(-3.09,t,3.16,t,.127);
+  for(const s of [-1,1]){
+   L(s*2.96,-3.97,s*2.96,4.14,.15);
    for(let j=0;j<4;j++){
-    const z=-14.65+j*.88;
-    base(73+s*.52,.275,z);
+    base(73+s*.52,.275,-14.65+j*.88);
     box(0,-.03,0,.104,.093,.68,stone,3);
     if(j!==1)box(0,.057,0,.051,.164,.063,wood,6)
    }
-   for(let j=0;j<3;j++)eastHouse(74.05+j*.81,-9.25+s*.97,.61,.38,.21,.026*j,j===1?1:0);
-   eastHouse(71.51+.63*s,-7.57,.82,.468,.21,0,-1)
- }
- for(let j=0;j<3;j++)eastHouse(70.77+j*.74,-11.84,.52,.36,.186,0,-1);
- eastMarket(73.78,-9.31,.02,4);
+   for(let j=0;j<3;j++){
+    R(.83+j*.81,1.63+s*.753,.647,.386,.217,(j===1&&s<0)?'barn':s>0?'home':'stall',s<0?0:2)
+   }
+   F(.45,1.64+.432*s,.96,1.64+.432*s,.106);
+   F(1.35,1.64+.432*s,2.76,1.64+.432*s,.106)
+  }
+  for(let j=0;j<3;j++)R(-2.49+j*.74,-.79,.541,.336,.187,'shed');
+  R(1.34,-.85,1.14,.432,.274,'office');R(2.43,-.82,.57,.38,.22,'porch');
+  F(.62,-1.35,.62,-.33);F(.62,-.33,1.07,-.33);F(1.62,-.33,2.76,-.33);
+  R(-2.31,3.39,.831,.42,.215,'shed');R(-1.26,3.39,.794,.417,.205);
+  R(.94,3.49,.82,.38,.23,'barn');R(2.58,3.46,.67,.34,.21,'porch',1);S(1.74,3.56,4);
+  W(2.71,1.65);W(-.54,3.37);
+  for(let j=0;j<6;j++){
+   base(70.4+j*.39,.275,-14.97);
+   box(0,-.02,0,.291,.052,.18,stone,3);
+   if(j%3)box(0,.03,0,.057,.137,.063,wood)
+  }
+ });
  eastMarket(74.12,-5.96,.06,3);
  for(const [u,v] of [[73,-8],[73.29,-11.54],[72.82,-12.7],[72.8,-5.8]])wagon(u,v,.04);
  for(const s of [-1,1]){
@@ -1882,22 +2275,44 @@ function eastTowns(){
   for(let j=0;j<5;j++)box(0,.079*j,0,.227-.022*j,.086,.22-.018*j,0x857961,3);
   roof(0,.395,0,.312,.34,.098,slate,true)
  }
- // Commandery, cliffside relay and market county have different frontages.
- enclosure({x:-65,z:-31,r:1.48,b:1.39,gates:new Set('NEW')},
- {rise:.331,cut:[.47,.21,.09,.22],faces:['store','watch','posts','court'],sides:'eepe'});
- eastHouse(-65,-30.2,1.03,.54,.291,0,1);
- for(const s of [-1,1]){
-  eastHouse(-65+.93*s,-30.32,.51,.288,.19,PI/2);
-  eastHouse(-65+.77*s,-31.83,.83,.453,.236,0,-1);
+}
+const eastWard37=[
+ ['弘农',-65,-31,1.48,1.39,{N:'关仓',E:'陕县',W:'秦关'},.345,['store','court','','watch']],
+ ['陕县',-42,-38,1.04,1.02,{N:'陕津',E:'崤山',W:'弘农'},.271,['store','watch','','tile']],
+ ['新安',49,-16,1.12,1,{E:'洛阳',W:'汉关'},.255,['','tile','','watch']],
+ ['宜阳',14,9,1.06,1,{E:'洛水',W:'西谷'},.241,['','store','','tile']]
+];
+function eastTowns(){
+ capital211();
+ for(const [id,x,z,r,b,routes,rise,styles] of eastWard37){
+  circuit37(id,{x,z,r,b,routes,gates:new Set(Object.keys(routes))},rise,styles);
+  block37(id,()=>{
+   const {room:R,lane:L,fence:F,stack:S,well:W}=district37(id,x,z);
+   if(id==='弘农'){
+    R(0,.946,1.028,.398,.312,'office',2);
+    for(const s of [-1,1]){
+     R(.972*s,.745,.682,.267,.216,'porch',s);
+     F(.284*s,.281,1.17*s,.281);L(.785*s,-.567,.78*s,0);
+     R(.746*s,-.94,.789,.387,.235,s<0?'barn':'home');
+     R(.83*s,-.394,.498,.215,.206,s<0?'stall':'shed',2)
+    }
+    W(-.46,.48);S(-.352,-.739,3,PI/2);L(0,0,0,.694,.178)
+   }else if(id==='陕县'){
+    R(-.537,-.574,.441,.348,.248,'barn');R(.537,-.56,.457,.332,.222,'porch');
+    R(-.24,.603,.916,.31,.24,'home',2);R(.566,.538,.36,.292,.178,'shed',1);
+    L(-.44,0,-.44,.37);S(.57,-.234)
+   }else if(id==='新安'){
+    R(-.456,-.588,.747,.325,.208,'home');R(.521,-.55,.59,.317,.217,'barn');
+    R(-.631,.529,.403,.342,.19,'shed',-1);R(.354,.59,.948,.334,.219,'stall',2);
+    W(-.236,.582);L(-.09,.29,-.09,-.47)
+   }else{
+    R(.01,-.579,.939,.334,.241,'office');F(-.733,-.277,-.18,-.277);F(.18,-.277,.707,-.277);
+    R(-.483,.523,.547,.278,.216,'home',2);R(.419,.56,.605,.31,.218,'porch',2);
+    S(.408,.286);L(0,-.3,0,.67)
+   }
+  })
  }
- eastMarket(-63.08,-31.47,.01,3);
- eastHouse(-42.71,-38.57,.57,.43,.25);
- eastHouse(-42,-37.39,1.16,.48,.22,0,-1);
- eastMarket(-41.48,-38.54,.036,3);
- stakes(-43,-37.81,-43,-36.98);stakes(-43,-36.98,-41.05,-36.98);
- eastMarket(48.21,-16.53,0,4);eastHouse(48.67,-15.27,1.21,.48,.229);
- eastHouse(49.79,-15.3,.48,.46,.177,0,-1);
- eastHouse(14,8.37,1.03,.41,.223);eastMarket(13.23,9.44,.04,3);
+ eastMarket(-63.08,-31.47,.01,3);eastMarket(-40.47,-38.54,.036,2);
  for(const [x,z,k] of [[-65,-28,8],[-61,-32.5,5],[-43,-40.6,7],[-20,-26,4],[49,-18,7],[61,-12,6],[65,-34,8],[77.8,-7.69,7],[67,-10,11],[88,-60,11],[13,7,7],[32,1,6],[45,6,5],[86,-9,6]])hamlet(x,z,k);
 }
 function eastRoad(){
@@ -1919,7 +2334,7 @@ function eastRoad(){
     if(j%4===0&&n(.58*x,.82*z)>.01)stoneAt(x,z-.54-.33*rand(),.16+.14*rand(),.14+.3*rand(),.19,a,0x917b63);
    }
  }
- for(const x of [-72,-62,-40,-23,-14,33,40,56,68]){
+ for(const x of [-72,-62,-40,-23,-14,33,40,56,64.75]){
    const start=p.findIndex(v=>v[0]>=x);convoy('崤函',start,5)
  }
  for(const [x,z,s] of [[63,-36.29,-1],[63.4,-39.77,1],[-42.4,-41.65,-1],[-63.58,-34.04,-1],[73,-5.57,1]]){
@@ -1973,7 +2388,7 @@ for(const [key,c] of [...chunks]){
  for(const list of [t,c.v])for(let j=0;j<list.length;j+=8)list[j]-=dxEast;
  chunks.set('west:'+key,c)
 }
-wallRecords.length=0;
+wallRecords.length=circuits.length=buildings37.length=0;
 passChecks.length=0;
 mount.fill(0);grade.fill(80);
 sites.length=rivers.length=roads.length=crossings.length=0;
@@ -2001,7 +2416,10 @@ for(const p of edition.plots)cultivate(...p);
 eastRestore();eastRestore=null;
 layer='always';
 
-function farmstead(x,z,a=0,r=.38,raised=false){
+const standHistory={"seed":3907666195,"taken":[311768,311769,311770,311771,311772,311773,311774,313305,313306,313307,313308,313309,313310,313311,314842,314843,314844,314845,314846,314847,314848,316379,316380,316381,316382,316383,316384,316385,317916,317917,317918,317919,317920,317921,317922,319453,319454,319455,319456,319457,319458,319459,320990,320991,320992,320993,320994,320995,320996,327140,327141,327142,327143,327144,327145,327146,327147,327148,327149,327150,327151,328677,328678,328679,328680,328681,328682,328683,328684,328685,328686,328687,328688,330214,330215,330216,330217,330218,330219,330220,330221,330222,330223,330224,330225,331751,331752,331753,331754,331755,331756,331757,331758,331759,331760,331761,331762,333288,333289,333290,333291,333292,333293,333294,333295,333296,333297,333298,333299,334812,334813,334814,334815,334816,334817,334818,334825,334826,334827,334828,334829,334830,334831,334832,334833,334834,334835,334836,336349,336350,336351,336352,336353,336354,336355,336356,336357,336358,336359,336360,337886,337887,337888,337889,337890,337891,337892,337893,337894,337895,337896,337897,339423,339424,339425,339426,339427,339428,339429,339430,339431,339432,339433,339434,339448,339449,339450,339451,339452,339453,339454,340959,340960,340961,340962,340963,340964,340965,340966,340967,340968,340969,340970,340971,340973,340974,340975,340976,340977,340978,340979,340985,340986,340987,340988,340989,340990,340991,342496,342497,342498,342499,342500,342501,342502,342503,342504,342505,342506,342507,342508,342510,342511,342512,342513,342514,342515,342516,342517,342518,342519,342520,342521,342522,342523,342524,342525,342526,342527,342528,344033,344034,344035,344036,344037,344038,344039,344040,344041,344042,344043,344044,344045,344046,344047,344048,344049,344050,344051,344052,344053,344054,344055,344056,344057,344058,344059,344060,344061,344062,344063,344064,344065,345570,345571,345572,345573,345574,345575,345576,345577,345578,345579,345580,345581,345582,345583,345584,345585,345586,345587,345588,345589,345590,345591,345592,345593,345594,345595,345596,345597,345598,345599,345600,345601,345602,347107,347108,347109,347110,347111,347112,347113,347115,347116,347117,347118,347119,347120,347121,347122,347123,347124,347125,347126,347127,347128,347129,347130,347131,347132,347133,347134,347135,347136,347137,347138,347139,348644,348645,348646,348647,348648,348649,348650,348651,348652,348653,348654,348655,348656,348657,348658,348659,348660,348661,348662,348663,348664,348665,348666,348667,348668,348669,348670,348671,348672,348673,348674,348675,348676,350184,350185,350186,350187,350188,350189,350190,350191,350192,350193,350194,350195,350201,350202,350203,350204,350205,350206,350207,351721,351722,351723,351724,351725,351726,351727,351728,351729,351730,351731,351732,353258,353259,353260,353261,353262,353263,353264,354795,354796,354797,354798,354799,354800,354801,356332,356333,356334,356335,356336,356337,356338,506171,506172,506173,506174,506175,506176,506177,506192,506193,506194,506195,506196,506197,506198,507708,507709,507710,507711,507712,507713,507714,507717,507718,507719,507720,507721,507722,507723,507729,507730,507731,507732,507733,507734,507735,509245,509246,509247,509248,509249,509250,509251,509252,509253,509254,509255,509256,509257,509258,509259,509260,509266,509267,509268,509269,509270,509271,509272,510778,510779,510780,510781,510782,510783,510784,510785,510786,510787,510788,510789,510790,510791,510792,510793,510794,510795,510796,510797,510803,510804,510805,510806,510807,510808,510809,512315,512316,512317,512318,512319,512320,512321,512322,512323,512324,512325,512326,512327,512328,512329,512330,512331,512332,512333,512334,512340,512341,512342,512343,512344,512345,512346,513852,513853,513854,513855,513856,513857,513858,513859,513860,513861,513862,513863,513864,513865,513866,513867,513868,513869,513870,513871,513877,513878,513879,513880,513881,513882,513883,515389,515390,515391,515392,515393,515394,515398,515399,515400,515401,515402,515403,515404,515405,515406,515407,515408,515414,515415,515416,515417,515418,515419,515420,516926,516927,516928,516929,516930,516931,516932,516933,516934,516935,516936,516937,516938,516939,516940,516941,516942,516943,518463,518464,518465,518466,518467,518468,518469,518470,518471,518472,518473,518474,518475,518476,518477,518478,518479,518480,520005,520006,520007,520008,520009,520010,520011,520012,520013,520014,520015,520016,520017,521542,521543,521544,521545,521546,521547,521548,521549,521550,521551,521552,521553,521554,523079,523080,523081,523082,523083,523084,523085,523086,523087,523088,523089,523090,523091,524616,524617,524618,524619,524620,524621,524622,524623,524624,524625,527715,527716,527717,527718,527719,529252,529253,529254,529255,529256,530789,530790,530791,530792,530793,532326,532327,532328,532329,532330,533863,533864,533865,533866,533867,551393,551394,551395,551396,551397,551398,551399,551400,552918,552919,552920,552921,552922,552923,552924,552925,552930,552931,552932,552933,552934,552935,552936,552937,554455,554456,554457,554458,554459,554460,554461,554462,554467,554468,554469,554470,554471,554472,554473,554474,555992,555993,555994,555995,555996,555997,555998,555999,556004,556005,556006,556007,556008,556009,556010,556011,557529,557530,557531,557532,557533,557534,557535,557536,557541,557542,557543,557544,557545,557546,557547,557548,559066,559067,559068,559069,559070,559071,559072,559073,560624,560625,560626,560627,560628,560629,562153,562154,562155,562156,562157,562158,562159,562161,562162,562163,562164,562165,562166,563690,563691,563692,563693,563694,563695,563696,563698,563699,563700,563701,563702,563703,565227,565228,565229,565230,565231,565232,565233,565235,565236,565237,565238,565239,565240,566764,566765,566766,566767,566768,566769,566770,566772,566773,566774,566775,566776,566777,568301,568302,568303,568304,568305,568306,568307,568308,568309,568310,568311,568312,568313,568314,568317,568318,568319,568320,568321,568322,569838,569839,569840,569841,569842,569843,569844,569845,569846,569847,569848,569849,569850,569851,569854,569855,569856,569857,569858,569859,571377,571378,571379,571380,571381,571382,571383,571384,571385,571386,571387,571388,571391,571392,571393,571394,571395,571396,572914,572915,572916,572917,572918,572919,572920,572921,572922,572923,572924,572925,572928,572929,572930,572931,572932,572933,573699,573700,573701,573702,573703,573704,573705,574451,574452,574453,574454,574455,574456,574457,574458,574459,574460,574461,574462,574463,574464,574465,574466,574467,574468,574469,574470,575236,575237,575238,575239,575240,575241,575242,575988,575989,575990,575991,575992,575993,575994,575995,575996,575997,575998,575999,576000,576001,576002,576003,576004,576005,576006,576007,576773,576774,576775,576776,576777,576778,576779,577525,577526,577527,577528,577529,577530,577531,577532,577533,577534,577535,577536,577537,577538,577539,577540,578310,578311,578312,578313,578314,578315,578316,579062,579063,579064,579065,579066,579067,579071,579072,579073,579074,579075,579076,579077,579847,579848,579849,579850,579851,579852,579853,579857,579858,579859,579860,579861,579862,580599,580600,580601,580602,580603,580604,580605,580606,580607,580608,580609,580610,580611,580612,580613,580614,581384,581385,581386,581387,581388,581389,581390,581391,581394,581395,581396,581397,581398,581399,582136,582137,582138,582139,582140,582141,582142,582143,582144,582145,582146,582147,582148,582149,582150,582151,582917,582918,582919,582920,582921,582922,582923,582924,582925,582926,582927,582928,582931,582932,582933,582934,582935,582936,583673,583674,583675,583676,583677,583678,583679,583680,583681,583682,583683,583684,583685,584454,584455,584456,584457,584458,584459,584460,584461,584462,584463,584464,584465,584468,584469,584470,584471,584472,584473,585216,585217,585218,585219,585220,585221,585222,585991,585992,585993,585994,585995,585996,585997,585998,585999,586000,586001,586002,586003,586004,586005,586006,586007,586008,586009,586010,586753,586754,586755,586756,586757,586758,586759,587528,587529,587530,587531,587532,587533,587534,587535,587536,587537,587538,587539,587540,587541,587542,587543,587544,587545,587546,587547,588290,588291,588292,588293,588294,588295,588296,589065,589066,589067,589068,589069,589070,589071,589072,589073,589074,589075,589076,589077,589078,589079,589080,589081,590602,590603,590604,590605,590606,590607,590608,590609,590610,590611,590612,590613,590614,590615,590616,590617,590618,592134,592135,592136,592137,592138,592139,592140,592141,592142,592143,592149,592150,592151,592152,592153,592154,592155,593671,593672,593673,593674,593675,593676,593677,593678,593679,593680,593686,593687,593688,593689,593690,593691,593692,595208,595209,595210,595211,595212,595213,595214,595215,595216,595217,596745,596746,596747,596748,596749,596750,596751,596752,596753,596754,598282,598283,598284,598285,598286,598287,598288,598289,598290,598291,616711,616712,616713,616714,616715,616716,616717,616718,616719,616720,616721,616722,616723,618241,618242,618243,618244,618245,618246,618247,618248,618249,618250,618251,618252,618253,618254,618255,618256,618257,618258,618259,618260,619778,619779,619780,619781,619782,619783,619784,619785,619786,619787,619788,619789,619790,619791,619792,619793,619794,619795,619796,619797,621315,621316,621317,621318,621319,621320,621321,621322,621323,621324,621325,621326,621327,621328,621332,621333,621334,621335,621336,621337,622852,622853,622854,622855,622856,622857,622858,622859,622860,622861,622862,622863,622864,622865,622866,622869,622870,622871,622872,622873,622874,624389,624390,624391,624392,624393,624394,624395,624396,624397,624398,624399,624400,624401,624402,624403,624406,624407,624408,624409,624410,624411,625926,625927,625928,625929,625930,625931,625932,625933,625934,625935,625936,625937,625938,625939,625940,625943,625944,625945,625946,625947,625948,627466,627467,627468,627469,627470,627471,627472,627473,627474,627475,627476,627477,627480,627481,627482,627483,627484,627485,629003,629004,629005,629006,629007,629008,629009,629010,629011,629012,629013,629014,629015,629016,629017,629018,629019,629020,629021,629022,630540,630541,630542,630543,630544,630545,630546,630547,630548,630549,630550,630551,630552,630553,630554,630555,632077,632078,632079,632080,632081,632082,632083,632084,632085,632086,632087,632088,632089,632090,632091,632092,633614,633615,633616,633617,633618,633619,633620,633624,633625,633626,633627,633628,633629,635151,635152,635153,635154,635155,635156,635157,635161,635162,635163,635164,635165,635166,636688,636689,636690,636691,636692,636693,636694,636698,636699,636700,636701,636702,636703,638225,638226,638227,638228,638229,638230,638231,656936,656937,656938,656939,656940,656941,658467,658468,658469,658470,658471,658472,658473,658474,658475,658476,658477,658478,660004,660005,660006,660007,660008,660009,660010,660011,660012,660013,660014,660015,660023,660024,660025,660026,660027,660028,660029,661541,661542,661543,661544,661545,661546,661547,661548,661549,661550,661551,661552,661560,661561,661562,661563,661564,661565,661566,663078,663079,663080,663081,663082,663083,663084,663085,663086,663087,663088,663089,663097,663098,663099,663100,663101,663102,663103,664615,664616,664617,664618,664619,664620,664621,664622,664623,664624,664625,664626,664634,664635,664636,664637,664638,664639,664640,666152,666153,666154,666155,666156,666157,666168,666169,666170,666171,666172,666173,666174,666175,666176,666177,667705,667706,667707,667708,667709,667710,667711,667712,667713,667714,669242,669243,669244,669245,669246,669247,669248,670779,670780,670781,670782,670783,670784,670785,672316,672317,672318,672319,672320,672321,672322,673853,673854,673855,673856,673857,673858,673859,703468,703469,703470,703471,703472,703473,705005,705006,705007,705008,705009,705010,706542,706543,706544,706545,706546,706547,708079,708080,708081,708082,708083,708084,709612,709613,709614,709615,709616,709617,709618,709619,709620,709621,709623,709624,709625,709626,709627,709628,709629,711149,711150,711151,711152,711153,711154,711155,711156,711157,711158,711160,711161,711162,711163,711164,711165,711166,712686,712687,712688,712689,712690,712691,712692,712693,712694,712695,712697,712698,712699,712700,712701,712702,712703,714223,714224,714225,714226,714227,714228,714229,714234,714235,714236,714237,714238,714239,714240,715755,715756,715757,715758,715759,715760,715761,715762,715763,715764,715765,715766,715767,715768,715769,715770,715771,715772,715773,715774,715775,715776,715777,717292,717293,717294,717295,717296,717297,717298,717299,717300,717301,717302,717303,717304,717305,717306,717307,717308,717309,717310,717311,717312,717313,717314,718829,718830,718831,718832,718833,718834,718835,718836,718837,718838,718839,718840,718841,718842,718843,718844,718845,718846,718847,718848,718849,718850,720366,720367,720368,720369,720370,720371,720372,720373,720374,720375,720376,720377,720378,720379,720380,720381,720382,720383,720384,720385,720386,720387,721903,721904,721905,721906,721907,721908,721909,721910,721911,721912,721913,721914,721915,721916,721917,721918,721919,721920,721921,721922,721923,721924,723440,723441,723442,723443,723444,723445,723446,723447,723448,723449,723450,723451,723452,723453,723454,723455,723456,723457,723458,723459,723460,723461,724982,724983,724984,724985,724986,724987,724988,724989,724990,724991,724992,724993,724994,724995,724996,724997,724998,726519,726520,726521,726522,726523,726524,726529,726530,726531,726532,726533,726534,726535,763482,763483,763484,763485,763486,763487,763488,765019,765020,765021,765022,765023,765024,765025,766556,766557,766558,766559,766560,766561,766562,768093,768094,768095,768096,768097,768098,768099,769630,769631,769632,769633,769634,769635,769636,769640,769641,769642,769643,769644,769645,771167,771168,771169,771170,771171,771172,771173,771174,771177,771178,771179,771180,771181,771182,772700,772701,772702,772703,772704,772705,772706,772707,772708,772709,772710,772711,772714,772715,772716,772717,772718,772719,774237,774238,774239,774240,774241,774242,774243,774244,774245,774246,774247,774248,774251,774252,774253,774254,774255,774256,775774,775775,775776,775777,775778,775779,775780,775781,775782,775783,775784,775785,775786,775787,775788,775789,775790,775791,775792,775793,777311,777312,777313,777314,777315,777316,777317,777318,777319,777320,777321,777322,777323,777324,777325,777326,777327,777328,777329,777330,778848,778849,778850,778851,778852,778853,778854,778855,778856,778857,778858,778859,778860,778861,778862,778863,778864,780385,780386,780387,780388,780389,780390,780391,780392,780393,780394,780395,780396,780397,780398,780399,780400,780401,781923,781924,781925,781926,781927,781928,781929,781932,781933,781934,781935,781936,781937,781938,781962,781963,781964,781965,781966,781967,781968,783460,783461,783462,783463,783464,783465,783466,783469,783470,783471,783472,783473,783474,783475,783499,783500,783501,783502,783503,783504,783505,784997,784998,784999,785000,785001,785002,785003,785029,785030,785031,785032,785033,785034,785036,785037,785038,785039,785040,785041,785042,786534,786535,786536,786537,786538,786539,786540,786566,786567,786568,786569,786570,786571,786573,786574,786575,786576,786577,786578,786579,788071,788072,788073,788074,788075,788076,788077,788103,788104,788105,788106,788107,788108,788110,788111,788112,788113,788114,788115,788116,788120,788121,788122,788123,788124,788125,789640,789641,789642,789643,789644,789645,789647,789648,789649,789650,789651,789652,789653,789654,789657,789658,789659,789660,789661,789662,791177,791178,791179,791180,791181,791182,791183,791184,791185,791186,791187,791188,791189,791190,791191,791194,791195,791196,791197,791198,791199,791298,791299,791300,791301,791302,791303,791304,792714,792715,792716,792717,792718,792719,792720,792721,792722,792723,792724,792725,792726,792727,792728,792731,792732,792733,792734,792735,792736,792835,792836,792837,792838,792839,792840,792841,794254,794255,794256,794257,794258,794259,794260,794261,794262,794263,794264,794265,794266,794267,794268,794269,794270,794271,794272,794273,794274,794275,794372,794373,794374,794375,794376,794377,794378,795786,795787,795788,795789,795790,795791,795792,795793,795794,795795,795796,795797,795798,795799,795800,795801,795802,795803,795804,795805,795806,795807,795808,795809,795810,795811,795812,795909,795910,795911,795912,795913,795914,795915,797323,797324,797325,797326,797327,797328,797329,797330,797331,797332,797333,797334,797335,797336,797337,797338,797339,797340,797341,797342,797343,797344,797345,797346,797347,797348,797349,797446,797447,797448,797449,797450,797451,797452,797456,797457,797458,797459,797460,797461,798860,798861,798862,798863,798864,798865,798866,798867,798868,798869,798870,798871,798872,798873,798874,798875,798876,798877,798878,798879,798880,798881,798882,798883,798884,798885,798886,798983,798984,798985,798986,798987,798988,798989,798990,798993,798994,798995,798996,798997,798998,800397,800398,800399,800400,800401,800402,800403,800404,800405,800406,800407,800408,800409,800412,800413,800414,800415,800416,800417,800418,800419,800420,800421,800422,800423,800516,800517,800518,800519,800520,800521,800522,800523,800524,800525,800526,800527,800530,800531,800532,800533,800534,800535,801934,801935,801936,801937,801938,801939,801940,801941,801942,801943,801944,801945,801946,801948,801949,801950,801951,801952,801953,801954,801955,801956,801957,801958,801959,801960,802053,802054,802055,802056,802057,802058,802059,802060,802061,802062,802063,802064,802067,802068,802069,802070,802071,802072,803471,803472,803473,803474,803475,803476,803477,803478,803479,803480,803481,803482,803483,803485,803486,803487,803488,803489,803490,803552,803553,803554,803555,803556,803557,803558,803590,803591,803592,803593,803594,803595,803596,803597,803598,803599,803600,803601,803602,803603,803604,803605,803606,803607,803608,803609,805014,805015,805016,805017,805018,805019,805020,805021,805022,805023,805024,805025,805026,805027,805080,805081,805082,805083,805084,805089,805090,805091,805092,805093,805094,805095,805127,805128,805129,805130,805131,805132,805133,805134,805135,805136,805137,805138,805139,805140,805141,805142,805143,805144,805145,805146,806551,806552,806553,806554,806555,806556,806557,806558,806559,806560,806561,806562,806563,806564,806617,806618,806619,806620,806621,806626,806627,806628,806629,806630,806631,806632,806664,806665,806666,806667,806668,806669,806670,806671,806672,806673,806674,806675,806676,806677,806678,806679,806680,808090,808091,808092,808093,808094,808095,808096,808097,808098,808099,808100,808101,808154,808155,808156,808157,808158,808163,808164,808165,808166,808167,808168,808169,808201,808202,808203,808204,808205,808206,808207,808208,808209,808210,808211,808212,808213,808214,808215,808216,808217,809627,809628,809629,809630,809631,809632,809633,809634,809635,809636,809637,809638,809691,809692,809693,809694,809695,809700,809701,809702,809703,809704,809705,809706,809739,809740,809741,809742,809743,809744,809748,809749,809750,809751,809752,809753,809754,811164,811165,811166,811167,811168,811169,811228,811229,811230,811231,811232,811233,811234,811235,811236,811237,811238,811239,811240,811241,811242,811243,811276,811277,811278,811279,811280,811281,811285,811286,811287,811288,811289,811290,811291,812701,812702,812703,812704,812705,812706,812765,812766,812767,812768,812769,812770,812771,812772,812773,812774,812775,812776,812777,812778,812779,812780,812813,812814,812815,812816,812817,812818,812822,812823,812824,812825,812826,812827,812828,814305,814306,814307,814308,814309,814310,814311,814312,814313,814314,814315,814316,814317,814350,814351,814352,814353,814354,814355,815839,815840,815841,815842,815843,815844,815845,815846,815847,815848,815849,815850,815851,815852,815853,815854,815887,815888,815889,815890,815891,815892,817376,817377,817378,817379,817380,817381,817382,817383,817384,817385,817386,817387,817388,817389,817390,817391,818913,818914,818915,818916,818917,818918,818919,818920,818921,818922,818923,818924,818925,818926,818927,818928,818929,820450,820451,820452,820453,820454,820455,820456,820457,820458,820459,820460,820461,820462,820463,820464,820465,820466,821987,821988,821989,821990,821991,821992,821993,821994,821995,821998,821999,822000,822001,822002,822003,823524,823525,823526,823527,823528,823529,823530,823531,823532,823535,823536,823537,823538,823539,823540,825064,825065,825066,825067,825068,825069,825072,825073,825074,825075,825076,825077,826601,826602,826603,826604,826605,826606,826609,826610,826611,826612,826613,826614,828138,828139,828140,828141,828142,828143,832728,832729,832730,832731,832732,832733,832734,832735,832736,832737,832738,834265,834266,834267,834268,834269,834270,834271,834272,834273,834274,834275,835808,835809,835810,835811,835812,883195,883196,883197,883198,883199,883200,884732,884733,884734,884735,884736,884737,886269,886270,886271,886272,886273,886274,887806,887807,887808,887809,887810,887811,889343,889344,889345,889346,889347,889348,889352,889353,889354,889355,889356,889357,890875,890876,890877,890878,890879,890880,890881,890882,890883,890884,890885,890886,890889,890890,890891,890892,890893,890894,892412,892413,892414,892415,892416,892417,892418,892419,892420,892421,892422,892423,892426,892427,892428,892429,892430,892431,893949,893950,893951,893952,893953,893954,893955,893956,893957,893958,893959,893960,893963,893964,893965,893966,893967,893968,895486,895487,895488,895489,895490,895491,895492,895493,895494,895495,895496,895497,895500,895501,895502,895503,895504,895505,897023,897024,897025,897026,897027,897028,897029,897030,897031,897032,897033,897034,897035,897036,897037,897038,897039,897040,897041,897042,898560,898561,898562,898563,898564,898565,898566,898567,898568,898569,898570,898571,898572,898573,898574,898575,898576,898577,898578,898579,900097,900098,900099,900100,900101,900102,900103,900104,900105,900106,900107,900108,900109,900110,900111,900112,901634,901635,901636,901637,901638,901639,901640,901644,901645,901646,901647,901648,901649,903171,903172,903173,903174,903175,903176,903177,903181,903182,903183,903184,903185,903186,904708,904709,904710,904711,904712,904713,904714,904718,904719,904720,904721,904722,904723,906245,906246,906247,906248,906249,906250,906251,926302,926303,926304,926305,926306,926307,926308,927839,927840,927841,927842,927843,927844,927845,929376,929377,929378,929379,929380,929381,929382,930913,930914,930915,930916,930917,930918,930919,932450,932451,932452,932453,932454,932455,932456,933987,933988,933989,933990,933991,933992,933993,938410,938411,938412,938413,938414,938415,938416,939947,939948,939949,939950,939951,939952,939953,940154,940155,940156,940157,940158,940159,941484,941485,941486,941487,941488,941489,941490,941495,941496,941497,941498,941499,941500,941691,941692,941693,941694,941695,941696,943021,943022,943023,943024,943025,943026,943027,943032,943033,943034,943035,943036,943037,943228,943229,943230,943231,943232,943233,944552,944553,944554,944555,944556,944557,944558,944559,944560,944561,944562,944563,944564,944569,944570,944571,944572,944573,944574,944765,944766,944767,944768,944769,944770,946089,946090,946091,946092,946093,946094,946095,946096,946097,946098,946099,946100,946101,946102,946103,946104,946106,946107,946108,946109,946110,946111,946302,946303,946304,946305,946306,946307,947626,947627,947628,947629,947630,947631,947632,947633,947634,947635,947636,947637,947638,947639,947640,947641,947643,947644,947645,947646,947647,947648,947831,947832,947833,947834,947835,947836,947837,947839,947840,947841,947842,947843,947844,949163,949164,949165,949166,949167,949168,949169,949170,949171,949172,949173,949174,949175,949176,949177,949178,949179,949180,949181,949182,949183,949184,949185,949368,949369,949370,949371,949372,949373,949374,949375,949376,949377,949378,949379,949380,949381,950700,950701,950702,950703,950704,950705,950706,950707,950708,950709,950710,950711,950712,950713,950714,950715,950716,950717,950718,950719,950720,950905,950906,950907,950908,950909,950910,950911,950912,950913,950914,950915,950916,950917,952237,952238,952239,952240,952241,952242,952243,952244,952245,952246,952247,952248,952249,952250,952251,952252,952253,952254,952255,952256,952257,952436,952437,952438,952439,952440,952441,952442,952443,952444,952445,952446,952447,952448,952449,952450,952451,952452,952453,952454,953778,953779,953780,953781,953782,953783,953784,953785,953786,953787,953788,953789,953790,953791,953792,953793,953794,953973,953974,953975,953976,953977,953978,953979,953980,953981,953982,953983,953984,953985,953986,953987,953988,953989,953990,953991,955315,955316,955317,955318,955319,955320,955321,955322,955323,955324,955325,955326,955327,955328,955329,955330,955331,955510,955511,955512,955513,955514,955515,955516,955517,955518,955519,955520,955521,955522,955523,955524,955525,955526,955527,955528,956852,956853,956854,956855,956856,956857,956858,956859,956860,956863,956864,956865,956866,956867,956868,957047,957048,957049,957050,957051,957052,957053,957059,957060,957061,957062,957063,957064,957065,958392,958393,958394,958584,958585,958586,958587,958588,958589,958590,959929,959930,959931,960121,960122,960123,960124,960125,960126,960127,961466,961467,961468,963003,963004,963005]}
+;
+function farmstead(x,z,a=0,r=.38,raised=false,id){
+ if(edition.dwelling)return edition.dwelling(x,z,a,r,raised,id);
  const y=ground(x,z);
  base(x,y,z,a);
  if(raised){
@@ -2021,7 +2439,7 @@ function hamlet(x,z,number,raised=false){
    const dir=atan2(road[k-W]-road[k+W],road[k-1]-road[k+1]);
    const r=range(.3,.49);
    if(ground(u,v)-min(ground(u+r*.48,v),ground(u-r*.48,v),ground(u,v+r*.48),ground(u,v-r*.48))>.14)continue;
-   farmstead(u,v,dir-PI/2+range(-.18,.19),r,raised&&i%3!==0);
+   farmstead(u,v,dir-PI/2+range(-.18,.19),r,raised&&i%3!==0,'hamlet-'+x+'-'+z);
    area(u,v,.47,.43,k=>{pad[k]=0;fields[k*4+3]=0});
    if(count%4===0)figure(u+.285,v,hemp,.68,undefined,true);
    count++
@@ -2045,19 +2463,31 @@ function stoneAt(x,z,r,h,d,a,c){
  block(x,ground(x,z)-.16*h,z,r,h,d,a,c);
  shade(x,z,r,.33)
 }
+// The old mask controls draws only. Current footprints control placement.
+// This keeps a new warehouse from moving every later tree in the valley.
+const prior37=typeof standHistory==='undefined'?null:standHistory;
+let blocked37=prior37?Uint8Array.from(pad,(v,i)=>v<.12||fields[4*i+3]>65?1:0):null;
+if(prior37)for(const k of prior37.taken)blocked37[k]=1;
 edition.life();
+if(prior37)seed=prior37.seed;
 for(let j=0;j<edition.scatter;j++){
  const x=range(-126,126),z=range(-95,95),i=at(x,z),y=height[i];
- if(eastKeep(x)>=.5||water[i]<.14||pad[i]<.12||road[i]<.124||fields[i*4+3]>65||y>7.7)continue;
+ if(eastKeep(x)>=.5||water[i]<.14||(blocked37?blocked37[i]:pad[i]<.12||fields[i*4+3]>65)||road[i]<.124||y>7.7)continue;
  const slope=abs(height[i+1]-height[i-1])+abs(height[i+W]-height[i-W]);
  if(slope>.57)continue;
  const density=edition.forest(x,z,y,i),stand=.21+n(.41*x,z*.44)+.55*n(x*.14,z*.13);
  if(rand()<density*ease(-.51,.52,stand)){
    const h=range(.32,.79)*mix(1,.66,ease(2,6,y));
-   treeAt(x,z,h,rand()<.12+.47*ease(1,5,y)?1:0);
-   if(rand()<.34&&slope<.23)treeAt(x+.22,z+.18,h*.62)
+   const place=(u,v,h,t=0)=>{
+     const k=at(u,v);
+     if(blocked37&&(pad[k]<.12||fields[4*k+3]>65)){rand();rand();rand();return}
+     treeAt(u,v,h,t)
+   };
+   place(x,z,h,rand()<.12+.47*ease(1,5,y)?1:0);
+   if(rand()<.34&&slope<.23)place(x+.22,z+.18,h*.62)
  }
 }
+blocked37=null;
 for(let j=0;j<13200;j++){
  const x=range(-121,121),z=range(-93,93),i=at(x,z),d=water[i];
  if(d<-.07||pad[i]<.21||road[i]<.19||fields[4*i+3]>54||eastKeep(x)>.6)continue;
@@ -2393,6 +2823,10 @@ model:`
     base=mix(base,vec3(.27,.32,.35),.141);
     base+=.071*pow(max(0.,dot(normalize(eye-P),reflect(-normalize(sun),N))),6.);
     if(season>2.5)base=mix(base,vec3(.819,.854,.88),snow(P,N,tex.r)*.89);
+  }else if(info.x>3.1&&info.x<3.5){
+    float lift=P.y*19.+.128*tex.r;
+    float seam=smoothstep(.017,.127,abs(fract(lift)-.5));
+    base*=(.82+.17*tex.r+.075*seam)*(.75+.25*smoothstep(.26,.49,P.y));
   }else if(info.x>2.5&&info.x<3.5){
     vec2 p=vec2((P.x+P.z)*10.,P.y*25.);
     p.x+=.5*mod(floor(p.y),2.);
@@ -2471,13 +2905,13 @@ water:`
     vec3 gold=mix(vec3(.732,.564,.338),vec3(.527,.392,.216),smoothstep(.06,1.71,depth));
     float sunlit=softShade(P,.81);
     vec3 body=mix(blue,gold,river.a)*(.57+.52*sunlit);
-    c=mix(body,mirrorColor,fresnel);
+    c=mix(body,mirrorColor,fresnel*(1.-.29*shallows));
     vec3 L=normalize(mix(sun,vec3(-.39,.65,-.85),dusk));
     float glint=clamp(dot(N,normalize(view+L)),0.,1.);
     float sparkle=pow(glint,348.)+.193*pow(glint,59.);
     vec3 goldLight=mix(vec3(1.,.931,.77),vec3(1.42,.782,.284),dusk);
     float foam=(1.-smoothstep(.0,.124,depth+.085*(swell.g-.5)))*smoothstep(.41,.762,swell.r+.26*micro.y);
-    c+=sunlit*(goldLight*.89*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
+    c+=sunlit*(goldLight*(.795-.383*shallows)*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
     foam+=.39*(spill+intake)*smoothstep(.52,.77,swell.g+micro.y); c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
     if(P.x< -42. && P.y<.1 && abs(P.z-56.)<4.){
       vec2 p=P.xz-vec2(-44.76,56.89);
@@ -2952,6 +3386,7 @@ function waterVisibility(){
   }
 }
 function drawWater(){
+ if(reviewMode==="forms")return;
   if(!wetRanges.length)return;
   gl.depthMask(false);bind('water',1);gl.bindVertexArray(waterMesh.vao);
   for(let r of wetRanges)gl.drawElements(gl.TRIANGLES,r.count,gl.UNSIGNED_INT,r.start*4);
@@ -3131,6 +3566,7 @@ function scene(mirror){
   if(software&&!shadow){
     gl.enable(gl.CULL_FACE);gl.cullFace(reflecting?gl.FRONT:gl.BACK)
   }
+  if(reviewMode==="forms")tiles=[];
   for(let c of tiles){
     let d=distance(c);
     let step=shadow?2:reflecting?d<38?4:6:c.ext?6:
@@ -3145,7 +3581,7 @@ function scene(mirror){
   }
   if(software&&!shadow)gl.disable(gl.CULL_FACE);
   bind('model',mirror);
-  if(mirror===1&&span<18){
+  if(reviewMode!=="forms"&&mirror===1&&span<18){
     for(const c of prepareDetail(eye[0],eye[2]))if(visible(c,1))draw(c.m)
   }
   for(let c of blocks)if(c.mesh){
@@ -3165,6 +3601,7 @@ function scene(mirror){
   }
   bind('tree',mirror);
 
+  if(reviewMode==="forms")return;
   if(software&&!shadow)return fullTrees(blocks,mirror,distance);
   let compact=reflecting;
   for(let c of blocks)if(c.forest){

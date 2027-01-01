@@ -33,7 +33,7 @@ for(const [key,c] of [...chunks]){
  for(const list of [t,c.v])for(let j=0;j<list.length;j+=8)list[j]-=dxEast;
  chunks.set('west:'+key,c)
 }
-wallRecords.length=0;
+wallRecords.length=circuits.length=buildings37.length=0;
 passChecks.length=0;
 mount.fill(0);grade.fill(80);
 sites.length=rivers.length=roads.length=crossings.length=0;

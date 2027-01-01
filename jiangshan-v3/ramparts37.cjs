@@ -67,6 +67,24 @@ function tour(){
 const [key='three',job='probe',ids='']=process.argv.slice(2),folder='evidence/v37/'+(job==='prototype'?'prototypes/check':key+'/defense');
 run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
  const rows=await p.evaluate(tour);
+ if(key==='heluo'){
+  log.pass=await p.evaluate(()=>{
+   const tracks=[];
+   for(const sign of [-1,1])for(const hand of [-1,0,1]){
+    const points=[];
+    for(let i=0;i<=64;i++){
+     const x=38+sign*(.8-i*.025),z=-19+hand*.071,y=ground(x,z)+.176;
+     const pose=[x-sign*.23,z,.23,sign*PI/2,0];
+     if(!i)setView([...pose,y]);
+     const done=travel(pose,y),eye=eyeAt(cam,cameraY);
+     points.push([x,z,done,clearance(eye),hypot(eye[0]-x,eye[2]-z)])
+    }
+    tracks.push({sign,hand,points})
+   }
+   return tracks
+  });
+  for(const r of log.pass)if(r.points.some(([, ,ok,d,e])=>!ok||d<.043||e>.005))throw Error('汉函谷关 '+r.sign+' '+r.hand+' blocked')
+ }
  if(key==='north'){
   // Walk the opening on the travelled surface. This ruined pass has two
   // open returns, not a town circuit. Keep its checks separate.

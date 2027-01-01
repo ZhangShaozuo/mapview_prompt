@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const src=require('./editions.cjs').source('heluo');
-const desc=';return {W,S,height,road,water,hydro,chunks,at,sample,ground,roots,roads,wallRecords}';
+const desc=';return {W,S,height,road,water,hydro,chunks,at,sample,ground,roots,roads,wallRecords,passChecks}';
 const a=Function(['land','model','stories','plains','passes','detail'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+desc)(),b=Function(src+desc)();
 const x0=94,x1=118,z0=-84,z1=84;
 const r={offsetX:212,x0,x1,z0,z1,points:0,water:0,road:0,height:0,hydro:0,roots:b.roots,sites:[],grades:{}};
@@ -35,7 +35,11 @@ for(const {name,path} of b.roads){
  r.grades[name]=[slopes.length,slopes[Math.floor(slopes.length*.95)],slopes.at(-1)]
 }
 r.walls=b.wallRecords.map(w=>({sections:w.length,depth:Math.min(...w.flatMap(([x,z,y,h,dx,dz])=>[-1,-.5,0,.5,1].map(s=>b.ground(x+s*dx,z+s*dz)-y)))}));
-const base='evidence/v36/heluo/';
+r.pass=b.passChecks.filter(c=>c.route==='崤函').map(({sign,run})=>({sign,profiles:run.map(([x,z,y])=>({x,z,y,terrain:b.ground(x,z),bank:b.sample(b.water,x,z)}))}));
+assert.equal(r.pass.length,2);
+r.wings=b.wallRecords.filter(w=>w.every(([x,z])=>Math.abs(x-38)<.5&&Math.abs(z+19)<3));
+assert.equal(r.wings.length,4);
+const base=(process.env.RESULT_DIR||'evidence/v36/')+'heluo/';
 fs.writeFileSync(base+'joins.json',JSON.stringify(r,null,2));
 fs.writeFileSync(base+'JOINS.md',['# 向东衔接三道','','世界 x 为本图 x 加 212。z 不变。完全继承至世界 x 为 118，之后 8 单位过渡到独立地形。比较范围为世界 x 94 至 118、z −84 至 84，共 '+r.points+' 个格点。地表、水系、道路和水文纹理逐格核对。树位按平面坐标四位小数与树型比较。','','| 地点 | 世界 x | 河洛 x | z | 三道高程 | 河洛高程 | 路缘距离 | 岸线距离 |','|---|---:|---:|---:|---:|---:|---:|---:|',...r.sites.map(row=>'| '+row.join(' | ')+' |'),'','负值在路内或水内。压缩坡度依次记录样本数、P95 和峰值。旋转视角与远山延伸不参与拼接。[逐格比较、墙基与坡度](joins.json)'].join('\n')+'\n');
 console.log(r.points,r.trees,r.height,r.road,r.water,r.hydro,r.grades['崤函']);

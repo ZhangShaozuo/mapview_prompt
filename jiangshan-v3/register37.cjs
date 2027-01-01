@@ -27,7 +27,12 @@ const rows=survey.rows.map((r,i)=>{
   if(r.name==='沔阳河埠')site.pier=[26,3.15];
   if(['汉城','乐城'].includes(r.name))site.years='263 年军事功能，其他年共用建筑底图';
  }
+ if(k==='heluo'&&r.name==='洛阳'){
+  site.kind='211 年战后故都';site.fabric='低残垣、旧宫台、局部修葺与新旧街市';site.state='四向门址推定，墙址局部坍塌';
+ }
  if(k==='south'){
+  if(id==='market--33.97-71.61')site.center=[-34.21,71.46];
+  if(id==='market--53.56--8.37')site.center=[-53.52,-8.86];
   if(r.name==='朱提')site.kind='郡县治所推定';
   if(r.name==='味县'){site.years='225 年平定后显署，五月仅桥市';site.fabric='瓦顶署院、桥头摊棚、东侧板仓'}
   if(r.name==='滇池县'){site.fabric='湖埠西市、穿城巷、仓屋与陶作';site.form='河泊所汉晋墙壕与道路，225 年范围及两门位置推定'}
@@ -41,8 +46,29 @@ const rows=survey.rows.map((r,i)=>{
   if(id.startsWith('encamp-'))site.state='临时牧营';
  }
  const result=wall?{isEnclosed:true,extent:k==='south'&&!['成都','滇池县'].includes(r.name)?'院墙，非全城外围':'城防',body:'收分夯土，分层压实，木构门道。图面推定',size:[2*wall.r,2*wall.b,wall.rise],openings:wall.gates.map(({style,x,z,side,half,to})=>({side,x,z,width:2*half,style,to})),sections:'defense/'+k+'-check.json#'+wall.id}:previous;
+ if(wall&&r.name==='洛阳'){
+  result.isEnclosed=false;result.extent='故垣足迹，四处低塌段';result.body='残夯土，北门留柱，西门留楣，东西通衢'
+ }
+ if(wall&&r.name==='公安'){
+  result.extent='军营围护';result.body='矮土埂承托连排木障，北南通行，西侧小埠';
+  site.fabric='营帐、仓房、栅内卸货与双埠';site.kind='沿江军镇，营围推演'
+ }
+ if(k==='jing'){
+  if(r.name==='秭归')site.fabric='北行山路旁的楼与架粮仓';
+  if(r.name==='麦城')site.fabric='狭长夯土城，夹水设守，少量营舍及置旗支架';
+  if(r.name==='夷陵')site.fabric='东西穿城街与南埠，峡口门街改线';
+  if(r.name==='江陵')site.fabric='双排仓场、官院与楼阁、港街里巷、江津三埠';
+  if(r.name==='大江东段')site.kind='屯候推定'
+ }
+ if(k==='han'){
+  if(r.name==='樊城')site.fabric='秋涨高地、兵舍与小仓';
+  if(r.name==='襄阳')site.fabric='港门、西仓阁、织作、署院和东南居巷';
+  if(r.name==='上庸')site.fabric='北埠、东门和南院，门外换载';
+  if(r.name==='房陵')site.fabric='开敞市镇、晒架、路东官院';
+  if(r.name==='西城')site.fabric='东西穿行、南埠与架高粮仓'
+ }
  const scope=site.center&&k==='north'?'路北新仓与装卸场':wall?(k==='south'&&r.name==='成都'?'继承三道接边':k==='south'&&r.name!=='滇池县'?'重建院落与出入口':'重建街区及城防'):units.length?'独立院落或村屋':r.name==='沔阳河埠'?'合并栈埠并接门街':'按原布景复核，参见前后图';
- return {...site,scope,defense:result,material:wall?'夯土、木架、瓦或草顶':r.material,units,
+ return {...site,scope,defense:result,material:wall&&r.name==='公安'?'低埂、木栅、帐与板仓':wall?'夯土、木架、瓦或草顶':site.material,units,
   evidence:'../../v36/'+k+'/HISTORY.md',before:'reference/'+idx+'.jpg',after:'streets/'+idx+'.jpg',pose:p.shots[idx].pose,clear:p.shots[idx].clear,
   review:'开发自检，独立评审待测'}
 });
