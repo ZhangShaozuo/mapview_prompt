@@ -1,0 +1,2625 @@
+{
+ "rows": [
+  {
+   "id": "heluo/潼关",
+   "map": "heluo",
+   "name": "潼关",
+   "alias": "潼關",
+   "pos": [
+    -109,
+    -27.75
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "建安十六年曹操西征，马超、韩遂等据关。沿河可见下路，西接关中。上塬关址推定。",
+   "access": [
+    [
+     "崤函",
+     -94.6,
+     -29.37
+    ],
+    [
+     "关仓",
+     -65.125,
+     -31.884
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.906,
+    "roadDistance": -0.029
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    0
+   ],
+   "nearby": "tongWest",
+   "pose": [
+    -109,
+    -27.75,
+    6,
+    0.32,
+    0.77,
+    3.0502
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/蒲坂津",
+   "map": "heluo",
+   "name": "蒲坂津",
+   "alias": "蒲阪津、蒲津",
+   "pos": [
+    -113,
+    -47
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "徐晃、朱灵等乘夜另渡的方向。渡面随河曲变化。",
+   "access": [
+    [
+     "崤函",
+     -94.6,
+     -29.37
+    ],
+    [
+     "关仓",
+     -65.096,
+     -32.744
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": -1.385,
+    "roadDistance": 0.291
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "tongWest",
+   "pose": [
+    -113,
+    -47,
+    6,
+    0.32,
+    0.77,
+    -0.1161
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/秦函谷关",
+   "map": "heluo",
+   "name": "秦函谷关",
+   "alias": "秦关、灵宝、旧关",
+   "pos": [
+    -73,
+    -29
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "关隘",
+   "state": "遗存或缩用",
+   "use": "灵宝方向的旧关道。汉代东移新安，旧塞只保留残垣及狭路。",
+   "access": [
+    [
+     "崤函",
+     -73,
+     -29
+    ],
+    [
+     "关仓",
+     -65,
+     -31
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 3.607,
+    "roadDistance": -0.122
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    2
+   ],
+   "nearby": "oldGate",
+   "pose": [
+    -73,
+    -29,
+    6,
+    0.32,
+    0.77,
+    1.5495
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/弘农",
+   "map": "heluo",
+   "name": "弘农",
+   "alias": "弘農、弘农郡、弘农县",
+   "pos": [
+    -65,
+    -31
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "弘农郡治方向。县郭沿崤函大道，北趋河岸，南取山谷。城垣与谷仓推定。",
+   "access": [
+    [
+     "崤函",
+     -65,
+     -31
+    ],
+    [
+     "关仓",
+     -65,
+     -31
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 3.561,
+    "roadDistance": -0.13
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -65,
+    "z": -31,
+    "r": 1.48,
+    "b": 1.39,
+    "gates": [
+     "N",
+     "E",
+     "W"
+    ],
+    "rise": 0.331,
+    "cut": [
+     0.47,
+     0.21,
+     0.09,
+     0.22
+    ],
+    "faces": [
+     "store",
+     "watch",
+     "posts",
+     "court"
+    ],
+    "sides": "eepe"
+   },
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    1
+   ],
+   "nearby": "first",
+   "pose": [
+    -65,
+    -31,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/陕县",
+   "map": "heluo",
+   "name": "陕县",
+   "alias": "陝縣、陕地",
+   "pos": [
+    -42,
+    -38
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "河水南岸，东向崤山。县外宿站供过岭前换载，街道为示意。",
+   "access": [
+    [
+     "崤函",
+     -42,
+     -38
+    ],
+    [
+     "陕津",
+     -42,
+     -38
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 3.957,
+    "roadDistance": -0.127
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    3
+   ],
+   "nearby": "shan",
+   "pose": [
+    -42,
+    -38,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/函谷关",
+   "map": "heluo",
+   "name": "函谷关",
+   "alias": "汉函谷关、函谷關、汉关",
+   "pos": [
+    38,
+    -19
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "西汉移关新安，依涧水河谷控制东去洛阳的大道。关楼、墙长和通行规模推定。",
+   "access": [
+    [
+     "崤函",
+     38,
+     -19
+    ],
+    [
+     "洛谷",
+     49.999,
+     -1.468
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.219,
+    "roadDistance": -0.133
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    6
+   ],
+   "nearby": "hang",
+   "pose": [
+    38,
+    -19,
+    6,
+    0.32,
+    0.77,
+    0.3713
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/新安",
+   "map": "heluo",
+   "name": "新安",
+   "alias": "新安县",
+   "pos": [
+    49,
+    -16
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "涧谷关东的宿站与市街，汉代县址同关城的相对距离有争议。",
+   "access": [
+    [
+     "崤函",
+     49,
+     -16
+    ],
+    [
+     "洛谷",
+     51.379,
+     -2.102
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.082,
+    "roadDistance": -0.133
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    7
+   ],
+   "nearby": "xin",
+   "pose": [
+    49,
+    -16,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/洛阳",
+   "map": "heluo",
+   "name": "洛阳",
+   "alias": "雒阳、洛陽、雒陽、河南尹、故都",
+   "pos": [
+    73,
+    -11
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "都城",
+   "state": "战后局部沿用",
+   "use": "初平元年焚宫，建安元年曾有修葺。以故都长街、残台、仓市并存表现建安十六年，复建程度未定。",
+   "access": [
+    [
+     "崤函",
+     73,
+     -11
+    ],
+    [
+     "津市",
+     73,
+     -11
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 80.014,
+    "roadDistance": -0.138
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 73,
+    "z": -11,
+    "r": 3.46,
+    "b": 4.51,
+    "gates": [
+     "N",
+     "E",
+     "S",
+     "W"
+    ],
+    "rise": 0.334,
+    "cut": [
+     0.095,
+     0.19,
+     0.21,
+     0.073
+    ],
+    "faces": [
+     "posts",
+     "watch",
+     "court",
+     "store"
+    ],
+    "sides": "ee-e"
+   },
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    1
+   ],
+   "nearby": "luo",
+   "pose": [
+    73,
+    -11,
+    14.657499999999999,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/孟津",
+   "map": "heluo",
+   "name": "孟津",
+   "alias": "盟津、孟津渡",
+   "pos": [
+    63,
+    -36.5
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "大河北渡河内的门户，渡址历代变动。近水仓栈为推定。",
+   "access": [
+    [
+     "孟津",
+     63.008,
+     -36.469
+    ],
+    [
+     "河内",
+     63.4,
+     -39.32
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.021,
+    "roadDistance": -0.097
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    1
+   ],
+   "nearby": "fordEast",
+   "pose": [
+    63,
+    -36.5,
+    6,
+    0.32,
+    0.77,
+    0.1117
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/宜阳",
+   "map": "heluo",
+   "name": "宜阳",
+   "alias": "宜陽",
+   "pos": [
+    14,
+    9
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "洛水沿岸谷地，沿河向东可达故都，西入山中。",
+   "access": [
+    [
+     "洛谷",
+     14,
+     9
+    ],
+    [
+     "崤函",
+     11.752,
+     -18.996
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.851,
+    "roadDistance": -0.104
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    3
+   ],
+   "nearby": "yi",
+   "pose": [
+    14,
+    9,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/临河障",
+   "map": "heluo",
+   "name": "临河障",
+   "alias": "",
+   "pos": [
+    -109,
+    -30.35
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "关隘",
+   "state": "艺术推定",
+   "use": "关隘",
+   "access": [
+    [
+     "崤函",
+     -94.6,
+     -29.37
+    ],
+    [
+     "关仓",
+     -65.146,
+     -32.173
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 0.381,
+    "roadDistance": -0.111
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "tongWest",
+   "pose": [
+    -109,
+    -30.35,
+    6,
+    0.32,
+    0.77,
+    0.2711
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket-73.78--9.31",
+   "map": "heluo",
+   "name": "洛阳附近·市",
+   "alias": "",
+   "pos": [
+    73.78,
+    -9.31
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "战后局部沿用",
+   "use": "市",
+   "access": [
+    [
+     "津市",
+     73,
+     -9.355
+    ],
+    [
+     "崤函",
+     73.837,
+     -11
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0.02,
+    4
+   ],
+   "boundary": {
+    "waterDistance": 4.183,
+    "roadDistance": 0.642
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "avenue",
+   "pose": [
+    73.78,
+    -9.31,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket-74.12--5.96",
+   "map": "heluo",
+   "name": "洛水附近·市",
+   "alias": "",
+   "pos": [
+    74.12,
+    -5.96
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "津市",
+     73,
+     -5.998
+    ],
+    [
+     "洛谷",
+     73,
+     -7
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0.06,
+    3
+   ],
+   "boundary": {
+    "waterDistance": 0.919,
+    "roadDistance": 0.982
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "quay",
+   "pose": [
+    74.12,
+    -5.96,
+    6,
+    0.32,
+    0.77,
+    0.4505
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket--63.08--31.47",
+   "map": "heluo",
+   "name": "弘农附近·市",
+   "alias": "",
+   "pos": [
+    -63.08,
+    -31.47
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "崤函",
+     -63.058,
+     -31.021
+    ],
+    [
+     "关仓",
+     -65.014,
+     -31.155
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0.01,
+    3
+   ],
+   "boundary": {
+    "waterDistance": 2.94,
+    "roadDistance": 0.316
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "pose": [
+    -63.08,
+    -31.47,
+    6,
+    0.32,
+    0.77,
+    0.4793
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket--41.48--38.54",
+   "map": "heluo",
+   "name": "陕县附近·市",
+   "alias": "",
+   "pos": [
+    -41.48,
+    -38.54
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "陕津",
+     -41.945,
+     -38.573
+    ],
+    [
+     "崤函",
+     -41.383,
+     -38.07
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0.036,
+    3
+   ],
+   "boundary": {
+    "waterDistance": 3.644,
+    "roadDistance": 0.318
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "shan",
+   "pose": [
+    -41.48,
+    -38.54,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket-48.21--16.53",
+   "map": "heluo",
+   "name": "新安附近·市",
+   "alias": "",
+   "pos": [
+    48.21,
+    -16.53
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "崤函",
+     48.294,
+     -15.912
+    ],
+    [
+     "洛谷",
+     51.254,
+     -2.077
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0,
+    4
+   ],
+   "boundary": {
+    "waterDistance": 2.347,
+    "roadDistance": 0.49
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xin",
+   "pose": [
+    48.21,
+    -16.53,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket-13.23-9.44",
+   "map": "heluo",
+   "name": "宜阳附近·市",
+   "alias": "",
+   "pos": [
+    13.23,
+    9.44
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "洛谷",
+     13.224,
+     9
+    ],
+    [
+     "崤函",
+     11.628,
+     -18.989
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0.04,
+    3
+   ],
+   "boundary": {
+    "waterDistance": 1.435,
+    "roadDistance": 0.335
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yi",
+   "pose": [
+    13.23,
+    9.44,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet--65--28",
+   "map": "heluo",
+   "name": "弘农附近·村落",
+   "alias": "",
+   "pos": [
+    -65,
+    -28
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     -65,
+     -31
+    ],
+    [
+     "关仓",
+     -65,
+     -31
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 80.013,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "pose": [
+    -65,
+    -28,
+    6,
+    0.32,
+    0.77,
+    0.7596
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet--61--32.5",
+   "map": "heluo",
+   "name": "弘农附近·村落",
+   "alias": "",
+   "pos": [
+    -61,
+    -32.5
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     -60.257,
+     -31.025
+    ],
+    [
+     "关仓",
+     -63.054,
+     -34.802
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 1.624,
+    "roadDistance": 1.519
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "pose": [
+    -61,
+    -32.5,
+    6,
+    0.32,
+    0.77,
+    0.5059
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet--43--40.6",
+   "map": "heluo",
+   "name": "陕县附近·村落",
+   "alias": "",
+   "pos": [
+    -43,
+    -40.6
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "陕津",
+     -41.789,
+     -40.55
+    ],
+    [
+     "崤函",
+     -43.312,
+     -38.122
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 1.146,
+    "roadDistance": 1.127
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "shan",
+   "pose": [
+    -43,
+    -40.6,
+    6,
+    0.32,
+    0.77,
+    0.4408
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet--20--26",
+   "map": "heluo",
+   "name": "崤山附近·村落",
+   "alias": "",
+   "pos": [
+    -20,
+    -26
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     -20.125,
+     -27.132
+    ],
+    [
+     "陕津",
+     -42,
+     -38
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 80.058,
+    "roadDistance": 1.001
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xiao",
+   "pose": [
+    -20,
+    -26,
+    6,
+    0.32,
+    0.77,
+    2.6315
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-49--18",
+   "map": "heluo",
+   "name": "新安附近·村落",
+   "alias": "",
+   "pos": [
+    49,
+    -18
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     49,
+     -16
+    ],
+    [
+     "孟津",
+     63.029,
+     -22.888
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 4.01,
+    "roadDistance": 1.861
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xin",
+   "pose": [
+    49,
+    -18,
+    6,
+    0.32,
+    0.77,
+    0.6127
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-61--12",
+   "map": "heluo",
+   "name": "洛水附近·村落",
+   "alias": "",
+   "pos": [
+    61,
+    -12
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     61.812,
+     -13.598
+    ],
+    [
+     "洛谷",
+     61.894,
+     -6.206
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 3.306,
+    "roadDistance": 1.66
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "palace",
+   "pose": [
+    61,
+    -12,
+    6,
+    0.32,
+    0.77,
+    0.6868
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-65--34",
+   "map": "heluo",
+   "name": "孟津附近·村落",
+   "alias": "",
+   "pos": [
+    65,
+    -34
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "孟津",
+     63.078,
+     -34.313
+    ],
+    [
+     "河内",
+     63.4,
+     -39.32
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 2.314,
+    "roadDistance": 1.848
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fordEast",
+   "pose": [
+    65,
+    -34,
+    6,
+    0.32,
+    0.77,
+    0.4733
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-77.8--7.69",
+   "map": "heluo",
+   "name": "洛阳附近·村落",
+   "alias": "",
+   "pos": [
+    77.8,
+    -7.69
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "战后局部沿用",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     77.742,
+     -11
+    ],
+    [
+     "津市",
+     73,
+     -7.642
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 2.554,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fieldsEast",
+   "pose": [
+    77.8,
+    -7.69,
+    6,
+    0.32,
+    0.77,
+    0.6121
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-67--10",
+   "map": "heluo",
+   "name": "洛阳附近·村落",
+   "alias": "",
+   "pos": [
+    67,
+    -10
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "战后局部沿用",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     67.304,
+     -11.293
+    ],
+    [
+     "孟津",
+     68.879,
+     -11.192
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    11
+   ],
+   "boundary": {
+    "waterDistance": 79.967,
+    "roadDistance": 1.195
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "avenue",
+   "pose": [
+    67,
+    -10,
+    6,
+    0.32,
+    0.77,
+    0.5606
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-88--60",
+   "map": "heluo",
+   "name": "孟津附近·村落",
+   "alias": "",
+   "pos": [
+    88,
+    -60
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "河内",
+     88.276,
+     -61.149
+    ],
+    [
+     "孟津",
+     63,
+     -36.61
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    11
+   ],
+   "boundary": {
+    "waterDistance": 80.039,
+    "roadDistance": 1.084
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fordEast",
+   "pose": [
+    88,
+    -60,
+    6,
+    0.32,
+    0.77,
+    1.79
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-13-7",
+   "map": "heluo",
+   "name": "宜阳附近·村落",
+   "alias": "",
+   "pos": [
+    13,
+    7
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "洛谷",
+     13.002,
+     9
+    ],
+    [
+     "崤函",
+     11.628,
+     -18.989
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 3.886,
+    "roadDistance": 1.895
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yi",
+   "pose": [
+    13,
+    7,
+    6,
+    0.32,
+    0.77,
+    0.7143
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-32-1",
+   "map": "heluo",
+   "name": "宜阳附近·村落",
+   "alias": "",
+   "pos": [
+    32,
+    1
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "洛谷",
+     32.339,
+     2.142
+    ],
+    [
+     "崤函",
+     32,
+     -19.2
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 2.671,
+    "roadDistance": 1.076
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yi",
+   "pose": [
+    32,
+    1,
+    6,
+    0.32,
+    0.77,
+    0.6936
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-45-6",
+   "map": "heluo",
+   "name": "新安附近·村落",
+   "alias": "",
+   "pos": [
+    45,
+    6
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "洛谷",
+     43.532,
+     4.21
+    ],
+    [
+     "崤函",
+     47.57,
+     -15.859
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": -0.289,
+    "roadDistance": 2.209
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xin",
+   "pose": [
+    45,
+    6,
+    6,
+    0.32,
+    0.77,
+    -0.0114
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/hamlet-86--9",
+   "map": "heluo",
+   "name": "洛阳附近·村落",
+   "alias": "",
+   "pos": [
+    86,
+    -9
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "村落",
+   "state": "战后局部沿用",
+   "use": "村落",
+   "access": [
+    [
+     "崤函",
+     86.205,
+     -10.478
+    ],
+    [
+     "津市",
+     73,
+     -8.938
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 3.184,
+    "roadDistance": 1.356
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "confluence",
+   "pose": [
+    86,
+    -9,
+    6,
+    0.32,
+    0.77,
+    0.5967
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/port-63--36.29",
+   "map": "heluo",
+   "name": "孟津附近·津埠",
+   "alias": "",
+   "pos": [
+    63,
+    -36.29
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "孟津",
+     63.029,
+     -36.296
+    ],
+    [
+     "河内",
+     63.4,
+     -39.32
+    ]
+   ],
+   "origin": [
+    "port",
+    -1.5707963267948966,
+    1.05
+   ],
+   "boundary": {
+    "waterDistance": 0.232,
+    "roadDistance": -0.068
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fordEast",
+   "pose": [
+    63,
+    -36.29,
+    6,
+    0.32,
+    0.77,
+    0.2409
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/port-63.4--39.77",
+   "map": "heluo",
+   "name": "孟津附近·津埠",
+   "alias": "",
+   "pos": [
+    63.4,
+    -39.77
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "河内",
+     63.546,
+     -39.683
+    ],
+    [
+     "孟津",
+     63,
+     -36.61
+    ]
+   ],
+   "origin": [
+    "port",
+    1.5707963267948966,
+    1.05
+   ],
+   "boundary": {
+    "waterDistance": 0.331,
+    "roadDistance": 0.072
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fordEast",
+   "pose": [
+    63.4,
+    -39.77,
+    6,
+    0.32,
+    0.77,
+    0.2304
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/port--42.4--41.65",
+   "map": "heluo",
+   "name": "黄河附近·津埠",
+   "alias": "",
+   "pos": [
+    -42.4,
+    -41.65
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "陕津",
+     -42,
+     -41.769
+    ],
+    [
+     "崤函",
+     -42.788,
+     -38.059
+    ]
+   ],
+   "origin": [
+    "port",
+    -1.5707963267948966,
+    1.05
+   ],
+   "boundary": {
+    "waterDistance": 0.434,
+    "roadDistance": 0.326
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "shan",
+   "pose": [
+    -42.4,
+    -41.65,
+    6,
+    0.32,
+    0.77,
+    0.3129
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/port--63.58--34.04",
+   "map": "heluo",
+   "name": "弘农附近·津埠",
+   "alias": "",
+   "pos": [
+    -63.58,
+    -34.04
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "关仓",
+     -63.706,
+     -34.287
+    ],
+    [
+     "崤函",
+     -63.578,
+     -31.015
+    ]
+   ],
+   "origin": [
+    "port",
+    -1.5707963267948966,
+    1.05
+   ],
+   "boundary": {
+    "waterDistance": 0.402,
+    "roadDistance": 0.177
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "pose": [
+    -63.58,
+    -34.04,
+    6,
+    0.32,
+    0.77,
+    0.2569
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/port-73--5.57",
+   "map": "heluo",
+   "name": "洛水附近·津埠",
+   "alias": "",
+   "pos": [
+    73,
+    -5.57
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "津市",
+     73,
+     -5.622
+    ],
+    [
+     "洛谷",
+     72.785,
+     -6.962
+    ]
+   ],
+   "origin": [
+    "port",
+    1.5707963267948966,
+    1.05
+   ],
+   "boundary": {
+    "waterDistance": 0.403,
+    "roadDistance": -0.138
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "quay",
+   "pose": [
+    73,
+    -5.57,
+    6,
+    0.32,
+    0.77,
+    0.3998
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "heluo/eastMarket-61.46--35.83",
+   "map": "heluo",
+   "name": "孟津附近·市",
+   "alias": "",
+   "pos": [
+    61.46,
+    -35.83
+   ],
+   "years": "211",
+   "profile": "河洛",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "孟津",
+     63.058,
+     -36.095
+    ],
+    [
+     "河内",
+     63.4,
+     -39.32
+    ]
+   ],
+   "origin": [
+    "eastMarket",
+    0,
+    2
+   ],
+   "boundary": {
+    "waterDistance": 0.781,
+    "roadDistance": 1.52
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/heluo/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fordEast",
+   "pose": [
+    61.46,
+    -35.83,
+    6,
+    0.32,
+    0.77,
+    0.3345
+   ],
+   "review": "改前，待重构和独立评审"
+  }
+ ],
+ "logs": [
+  [
+   45,
+   -28,
+   441024134
+  ],
+  [
+   67,
+   -31,
+   971406603
+  ],
+  [
+   29.2,
+   0.7,
+   2899356021
+  ],
+  [
+   44,
+   0.2,
+   326270483
+  ],
+  [
+   -12,
+   -28,
+   1083236599
+  ],
+  [
+   51,
+   -29,
+   3576242507
+  ],
+  [
+   37,
+   -36,
+   3841119554
+  ],
+  [
+   37,
+   2,
+   1515432398
+  ],
+  [
+   26,
+   1,
+   4042631268
+  ],
+  [
+   48,
+   0,
+   3886549406
+  ],
+  [
+   5,
+   -36,
+   3696269159
+  ],
+  [
+   -10,
+   -40,
+   604413648
+  ],
+  [
+   6,
+   -49.5,
+   2192119443
+  ],
+  [
+   4,
+   24,
+   448177345
+  ],
+  [
+   -8,
+   47,
+   3694743551
+  ],
+  [
+   -17,
+   52,
+   3039531132
+  ],
+  [
+   -27,
+   58,
+   1274298895
+  ],
+  [
+   -20.8,
+   32,
+   3624224435
+  ],
+  [
+   33.94,
+   -0.61,
+   1287809425
+  ],
+  [
+   37.7,
+   -29.1,
+   3312286251
+  ],
+  [
+   15.4,
+   -49,
+   1437778126
+  ],
+  [
+   0.04,
+   -46.8,
+   84492971
+  ],
+  [
+   -12,
+   40,
+   2819065579
+  ],
+  [
+   -14,
+   10,
+   4184764548
+  ],
+  [
+   12,
+   5.2,
+   832502709
+  ],
+  [
+   -33,
+   68,
+   3166296500
+  ]
+ ],
+ "def": [
+  {
+   "x": 73,
+   "z": -11,
+   "r": 3.46,
+   "b": 4.51,
+   "gates": [
+    "N",
+    "E",
+    "S",
+    "W"
+   ],
+   "rise": 0.334,
+   "cut": [
+    0.095,
+    0.19,
+    0.21,
+    0.073
+   ],
+   "faces": [
+    "posts",
+    "watch",
+    "court",
+    "store"
+   ],
+   "sides": "ee-e"
+  },
+  {
+   "x": -65,
+   "z": -31,
+   "r": 1.48,
+   "b": 1.39,
+   "gates": [
+    "N",
+    "E",
+    "W"
+   ],
+   "rise": 0.331,
+   "cut": [
+    0.47,
+    0.21,
+    0.09,
+    0.22
+   ],
+   "faces": [
+    "store",
+    "watch",
+    "posts",
+    "court"
+   ],
+   "sides": "eepe"
+  }
+ ],
+ "points": [
+  {
+   "name": "潼关",
+   "x": -109,
+   "z": -27.75,
+   "y": 2.8701558113098145,
+   "kind": "pass",
+   "rank": 0,
+   "description": "建安十六年曹操西征，马超、韩遂等据关。沿河可见下路，西接关中。上塬关址推定。",
+   "alias": "潼關",
+   "view": [
+    0,
+    0
+   ],
+   "slot": 0
+  },
+  {
+   "name": "蒲坂津",
+   "x": -113,
+   "z": -47,
+   "y": -0.2961403727531433,
+   "kind": "river",
+   "rank": 1,
+   "description": "徐晃、朱灵等乘夜另渡的方向。渡面随河曲变化。",
+   "alias": "蒲阪津、蒲津",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "秦函谷关",
+   "x": -73,
+   "z": -29,
+   "y": 1.3694781064987183,
+   "kind": "pass",
+   "rank": 1,
+   "description": "灵宝方向的旧关道。汉代东移新安，旧塞只保留残垣及狭路。",
+   "alias": "秦关、灵宝、旧关",
+   "view": [
+    0,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "弘农",
+   "x": -65,
+   "z": -31,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "弘农郡治方向。县郭沿崤函大道，北趋河岸，南取山谷。城垣与谷仓推定。",
+   "alias": "弘農、弘农郡、弘农县",
+   "view": [
+    0,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "陕县",
+   "x": -42,
+   "z": -38,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "河水南岸，东向崤山。县外宿站供过岭前换载，街道为示意。",
+   "alias": "陝縣、陕地",
+   "view": [
+    0,
+    3
+   ],
+   "slot": 0
+  },
+  {
+   "name": "黄河",
+   "x": -42,
+   "z": -44,
+   "y": -0.3833627700805664,
+   "kind": "river",
+   "rank": 0,
+   "description": "河水经砥柱山一带东流。岸线和急滩按地势推演。",
+   "alias": "河水、大河",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "砥柱",
+   "x": -23,
+   "z": -46,
+   "y": -0.2988438904285431,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "取河中石梁和激流险滩意象。浅滩难以连续行船，货物须换载。",
+   "alias": "底柱、三门峡",
+   "view": [
+    2,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "崤山",
+   "x": -21,
+   "z": -30,
+   "y": 4.39006233215332,
+   "kind": "ridge",
+   "rank": 0,
+   "description": "山中谷道与坡脊相间。车辙和路肩借鉴石壕古道遗迹，具体线位与年代待核。",
+   "alias": "二崤、崤函、殽山、石壕",
+   "view": [
+    0,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "函谷关",
+   "x": 38,
+   "z": -19,
+   "y": 0.1912974864244461,
+   "kind": "pass",
+   "rank": 0,
+   "description": "西汉移关新安，依涧水河谷控制东去洛阳的大道。关楼、墙长和通行规模推定。",
+   "alias": "汉函谷关、函谷關、汉关",
+   "view": [
+    0,
+    6
+   ],
+   "slot": 0
+  },
+  {
+   "name": "新安",
+   "x": 49,
+   "z": -16,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "涧谷关东的宿站与市街，汉代县址同关城的相对距离有争议。",
+   "alias": "新安县",
+   "view": [
+    0,
+    7
+   ],
+   "slot": 0
+  },
+  {
+   "name": "涧水",
+   "x": 42,
+   "z": -16.4,
+   "y": -0.14679871499538572,
+   "kind": "river",
+   "rank": 1,
+   "description": "沿谷东下洛阳平原。支汊和谷口尺度压缩。",
+   "alias": "澗水、涧河",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "洛阳",
+   "x": 73,
+   "z": -11,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "初平元年焚宫，建安元年曾有修葺。以故都长街、残台、仓市并存表现建安十六年，复建程度未定。",
+   "alias": "雒阳、洛陽、雒陽、河南尹、故都",
+   "view": [
+    1,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "邙山",
+   "x": 75,
+   "z": -25,
+   "y": 1.8948653936386108,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "洛阳城北的黄土丘陵，岭北为黄河津渡。",
+   "alias": "北邙、芒山",
+   "view": [
+    1,
+    5
+   ],
+   "slot": 0
+  },
+  {
+   "name": "孟津",
+   "x": 63,
+   "z": -36.5,
+   "y": -0.06826810538768768,
+   "kind": "pass",
+   "rank": 0,
+   "description": "大河北渡河内的门户，渡址历代变动。近水仓栈为推定。",
+   "alias": "盟津、孟津渡",
+   "view": [
+    2,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "洛水",
+   "x": 70,
+   "z": -4.6,
+   "y": -0.22993267178535357,
+   "kind": "river",
+   "rank": 0,
+   "description": "洛阳南侧的水路，东与伊水合流后入河。河床变动，图取大势。",
+   "alias": "洛河、雒水",
+   "view": [
+    1,
+    3
+   ],
+   "slot": 0
+  },
+  {
+   "name": "伊水",
+   "x": 77,
+   "z": 9,
+   "y": -0.22036342322826385,
+   "kind": "river",
+   "rank": 1,
+   "description": "南自山谷出，东北向洛水。古道与河岸定线为推定。",
+   "alias": "伊河、伊洛",
+   "view": [
+    1,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "宜阳",
+   "x": 14,
+   "z": 9,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "洛水沿岸谷地，沿河向东可达故都，西入山中。",
+   "alias": "宜陽",
+   "view": [
+    2,
+    3
+   ],
+   "slot": 0
+  },
+  {
+   "name": "汉水",
+   "x": -64,
+   "z": 29,
+   "y": 0.15847936272621155,
+   "kind": "river",
+   "rank": 2,
+   "description": "承接三道东缘的汉水，丹水以下另图详绘。",
+   "alias": "汉江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "伏牛山",
+   "x": 11,
+   "z": 33,
+   "y": 7.128888130187988,
+   "kind": "ridge",
+   "rank": 2,
+   "description": "以今名辅助辨识洛水与汉水之间的山地分水。",
+   "alias": "山地",
+   "view": null,
+   "slot": 0
+  }
+ ]
+}

@@ -1,0 +1,5006 @@
+{
+ "rows": [
+  {
+   "id": "three/郿",
+   "map": "three",
+   "name": "郿",
+   "alias": "郿县、眉县",
+   "pos": [
+    45,
+    -28
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "斜谷道通向渭南的县邑。向东往武功，出西门转入五丈原一带。",
+   "access": [
+    [
+     "渭南",
+     45,
+     -28
+    ],
+    [
+     "斜谷",
+     40.294,
+     -29.055
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.402,
+    "roadDistance": -0.13
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 45,
+    "z": -28,
+    "r": 0.85,
+    "b": 0.68,
+    "kind": "village",
+    "gates": [
+     "W",
+     "E"
+    ],
+    "rise": 0.174,
+    "cut": [
+     0.21,
+     0.38,
+     0.14,
+     0.31
+    ],
+    "sides": "eppe",
+    "faces": [
+     "posts",
+     "posts",
+     "tile",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cc",
+   "pose": [
+    45,
+    -28,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/槐里",
+   "map": "three",
+   "name": "槐里",
+   "alias": "槐里县",
+   "pos": [
+    67,
+    -31
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "右扶风旧治，渭南驿道上的仓市。沿平原向东可至长安。汉末城址与城郭范围为示意。",
+   "access": [
+    [
+     "渭南",
+     67,
+     -31
+    ],
+    [
+     "子午",
+     72.18,
+     -28.32
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 3.87,
+    "roadDistance": -0.131
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 67,
+    "z": -31,
+    "r": 1.035,
+    "b": 0.828,
+    "kind": "village",
+    "gates": [
+     "W",
+     "E"
+    ],
+    "rise": 0.248,
+    "cut": [
+     0.21,
+     0.38,
+     0.14,
+     0.31
+    ],
+    "sides": "eeep",
+    "faces": [
+     "posts",
+     "posts",
+     "tile",
+     "tile"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "zi",
+   "pose": [
+    67,
+    -31,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/汉城",
+   "map": "three",
+   "name": "汉城",
+   "alias": "漢城、蒋斌",
+   "pos": [
+    29.2,
+    0.7
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "军堡",
+   "state": "在用推定",
+   "use": "汉中西部军粮据点。263 年蒋斌守城。取沔阳方向，未据此判定与县城同址或异址。",
+   "access": [
+    [
+     "汉中",
+     29.2,
+     0.782
+    ],
+    [
+     "陈仓",
+     26,
+     0.749
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.69,
+    "roadDistance": -0.056
+   },
+   "fabric": "营舍、储粮与守门",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 29.2,
+    "z": 0.7,
+    "r": 0.74,
+    "b": 0.592,
+    "kind": "village",
+    "gates": [
+     "W",
+     "E"
+    ],
+    "rise": 0.284,
+    "cut": [
+     0.21,
+     0.18,
+     0.24,
+     0.22
+    ],
+    "sides": "eeee",
+    "faces": [
+     "posts",
+     "posts",
+     "posts",
+     "store"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "hc",
+   "pose": [
+    29.2,
+    0.7,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/乐城",
+   "map": "three",
+   "name": "乐城",
+   "alias": "樂城、王含",
+   "pos": [
+    44,
+    0.2
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "军堡",
+   "state": "在用推定",
+   "use": "263 年王含守城。取成固方向，军堡与县郭的相对位置有争议。",
+   "access": [
+    [
+     "汉中",
+     44,
+     0.2
+    ],
+    [
+     "子午",
+     48,
+     0.007
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.834,
+    "roadDistance": -0.065
+   },
+   "fabric": "营舍、储粮与守门",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 44,
+    "z": 0.2,
+    "r": 0.72,
+    "b": 0.576,
+    "kind": "village",
+    "gates": [
+     "W",
+     "E"
+    ],
+    "rise": 0.319,
+    "cut": [
+     0.37,
+     0.15,
+     0.17,
+     0.39
+    ],
+    "sides": "ssee",
+    "faces": [
+     "posts",
+     "store",
+     "posts",
+     "watch"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "lc",
+   "pose": [
+    44,
+    0.2,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/祁山堡",
+   "map": "three",
+   "name": "祁山堡",
+   "alias": "祁山、祁山城",
+   "pos": [
+    -12,
+    -28
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "军堡",
+   "state": "在用推定",
+   "use": "西汉水上游通往陇右的粮道。以小堡与储粮场表示山地防务，具体城墙为推定。",
+   "access": [
+    [
+     "祁山",
+     -12,
+     -28
+    ],
+    [
+     "陇右",
+     -12,
+     -28
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.878,
+    "roadDistance": -0.122
+   },
+   "fabric": "营舍、储粮与守门",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -12,
+    "z": -28,
+    "r": 0.75,
+    "b": 0.6000000000000001,
+    "kind": "village",
+    "gates": [
+     "S",
+     "N"
+    ],
+    "rise": 0.365,
+    "cut": [
+     0.36,
+     0.28,
+     0.3,
+     0.26
+    ],
+    "sides": "ssss",
+    "faces": [
+     "store",
+     "posts",
+     "watch",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "qs",
+   "pose": [
+    -12,
+    -28,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/长安",
+   "map": "three",
+   "name": "长安",
+   "alias": "漢長安",
+   "pos": [
+    80,
+    -30
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "都城",
+   "state": "在用推定",
+   "use": "渭水以南的汉城旧址。228 年魏明帝至此。西南台基指示未央宫方向，北出渡渭，西向武功。门位与遗构存废为推定。",
+   "access": [
+    [
+     "渭南",
+     80,
+     -30
+    ],
+    [
+     "来援",
+     80,
+     -30
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 4.568,
+    "roadDistance": -0.157
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 80,
+    "z": -30,
+    "r": 2.31,
+    "b": 1.848,
+    "kind": "village",
+    "gates": [
+     "W",
+     "N",
+     "E",
+     "S"
+    ],
+    "rise": 0.414,
+    "cut": [
+     0.081,
+     0.157,
+     0.08,
+     0.49
+    ],
+    "sides": "eeee",
+    "faces": [
+     "tile",
+     "court",
+     "store",
+     "watch"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ca",
+   "pose": [
+    80,
+    -30,
+    7.5075,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/武功",
+   "map": "three",
+   "name": "武功",
+   "alias": "",
+   "pos": [
+    51,
+    -29
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "渭水南侧的道路节点，向西可望斜谷北口。",
+   "access": [
+    [
+     "渭南",
+     51,
+     -29
+    ],
+    [
+     "傥骆",
+     56.25,
+     -27.2
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.86,
+    "roadDistance": -0.131
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 51,
+    "z": -29,
+    "r": 1.12,
+    "b": 0.8960000000000001,
+    "kind": "village",
+    "gates": [
+     "W",
+     "E"
+    ],
+    "rise": 0.174,
+    "cut": [
+     0.21,
+     0.38,
+     0.14,
+     0.31
+    ],
+    "sides": "eppe",
+    "faces": [
+     "posts",
+     "shed",
+     "tile",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "trial",
+   "pose": [
+    51,
+    -29,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/陈仓",
+   "map": "three",
+   "name": "陈仓",
+   "alias": "陈仓城",
+   "pos": [
+    37,
+    -36
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "渭谷与越岭古道相接，从这里向南可入汉中。",
+   "access": [
+    [
+     "陈仓",
+     37,
+     -36
+    ],
+    [
+     "斜谷",
+     39,
+     -30.48
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.03,
+    "roadDistance": -0.097
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 37,
+    "z": -36,
+    "r": 1.2,
+    "b": 0.96,
+    "kind": "village",
+    "gates": [
+     "W"
+    ],
+    "rise": 0.249,
+    "cut": [
+     0.33,
+     0.16,
+     0.37,
+     0.16
+    ],
+    "sides": "espe",
+    "faces": [
+     "posts",
+     "posts",
+     "posts",
+     "store"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cc",
+   "pose": [
+    37,
+    -36,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/南郑",
+   "map": "three",
+   "name": "南郑",
+   "alias": "汉中郡治、漢中郡",
+   "pos": [
+    37,
+    2
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "汉中盆地城邑。向西北接褒谷换载场，向东去成固。",
+   "access": [
+    [
+     "褒谷",
+     37,
+     2
+    ],
+    [
+     "汉中",
+     37,
+     2
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.68,
+    "roadDistance": -0.171
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 37,
+    "z": 2,
+    "r": 1.93,
+    "b": 1.544,
+    "kind": "village",
+    "gates": [
+     "W",
+     "E"
+    ],
+    "rise": 0.337,
+    "cut": [
+     0.22,
+     0.39,
+     0.09,
+     0.14
+    ],
+    "sides": "eeee",
+    "faces": [
+     "posts",
+     "tile",
+     "posts",
+     "court"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "basin",
+   "pose": [
+    37,
+    2,
+    6.2725,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/沔阳",
+   "map": "three",
+   "name": "沔阳",
+   "alias": "沔陽",
+   "pos": [
+    26,
+    1
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "沿沔水东往南郑，向西南转入金牛道。",
+   "access": [
+    [
+     "陈仓",
+     26,
+     1
+    ],
+    [
+     "汉中",
+     26,
+     1
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.069,
+    "roadDistance": -0.041
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 26,
+    "z": 1,
+    "r": 1.02,
+    "b": 0.8160000000000001,
+    "kind": "village",
+    "gates": [
+     "N",
+     "E",
+     "W"
+    ],
+    "rise": 0.152,
+    "cut": [
+     0.33,
+     0.52,
+     0.41,
+     0.12
+    ],
+    "sides": "p--e",
+    "faces": [
+     "posts",
+     "avenue",
+     "posts",
+     "shed"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "my",
+   "pose": [
+    26,
+    1,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/成固",
+   "map": "three",
+   "name": "成固",
+   "alias": "",
+   "pos": [
+    48,
+    0
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "汉中东部的分路处，傥骆与子午两路从这里北上。",
+   "access": [
+    [
+     "傥骆",
+     48,
+     0
+    ],
+    [
+     "子午",
+     48,
+     0
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.482,
+    "roadDistance": -0.137
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 48,
+    "z": 0,
+    "r": 1.05,
+    "b": 0.8400000000000001,
+    "kind": "village",
+    "gates": [
+     "N",
+     "E",
+     "W"
+    ],
+    "rise": 0.18,
+    "cut": [
+     0.43,
+     0.13,
+     0.5,
+     0.28
+    ],
+    "sides": "ee-p",
+    "faces": [
+     "tile",
+     "posts",
+     "posts",
+     "avenue"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cg",
+   "pose": [
+    48,
+    0,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/上邽",
+   "map": "three",
+   "name": "上邽",
+   "alias": "上圭",
+   "pos": [
+    5,
+    -36
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "渭水上游，向北接街亭一带的谷道。",
+   "access": [
+    [
+     "陇右",
+     5,
+     -36
+    ],
+    [
+     "冀城",
+     3,
+     -36
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.807,
+    "roadDistance": -0.113
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 5,
+    "z": -36,
+    "r": 1.24,
+    "b": 0.992,
+    "kind": "village",
+    "gates": [
+     "W",
+     "N"
+    ],
+    "rise": 0.197,
+    "cut": [
+     0.35,
+     0.42,
+     0.1,
+     0.2
+    ],
+    "sides": "ep-e",
+    "faces": [
+     "avenue",
+     "posts",
+     "posts",
+     "tile"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sg",
+   "pose": [
+    5,
+    -36,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/冀城",
+   "map": "three",
+   "name": "冀城",
+   "alias": "冀县",
+   "pos": [
+    -10,
+    -40
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "上邽西面的谷地城点。沿路可向东返回陇右。",
+   "access": [
+    [
+     "冀城",
+     -10,
+     -40
+    ],
+    [
+     "陇右",
+     -8.784,
+     -40
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.877,
+    "roadDistance": -0.091
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -10,
+    "z": -40,
+    "r": 1.1,
+    "b": 0.8800000000000001,
+    "kind": "village",
+    "gates": [
+     "E"
+    ],
+    "rise": 0.248,
+    "cut": [
+     0.21,
+     0.38,
+     0.14,
+     0.31
+    ],
+    "sides": "eeep",
+    "faces": [
+     "posts",
+     "posts",
+     "tile",
+     "tile"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "qs",
+   "pose": [
+    -10,
+    -40,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/街亭",
+   "map": "three",
+   "name": "街亭",
+   "alias": "街亭、陇城、秦安",
+   "pos": [
+    6,
+    -49.5
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "北侧有水，南面有高地。城址、营位和取水道均未定，按陇城一带复原，具体地望有争议。",
+   "access": [
+    [
+     "来援",
+     6,
+     -49.5
+    ],
+    [
+     "陇右",
+     6,
+     -49.5
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.348,
+    "roadDistance": -0.14
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 6,
+    "z": -49.5,
+    "r": 1.06,
+    "b": 0.8480000000000001,
+    "kind": "village",
+    "gates": [
+     "S",
+     "E",
+     "W"
+    ],
+    "rise": 0.233,
+    "cut": [
+     0.12,
+     0.43,
+     0.24,
+     0.22
+    ],
+    "sides": "epee",
+    "faces": [
+     "posts",
+     "watch",
+     "posts",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jt",
+   "pose": [
+    6,
+    -49.5,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/汉寿",
+   "map": "three",
+   "name": "汉寿",
+   "alias": "葭萌、漢壽",
+   "pos": [
+    4,
+    24
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "蜀汉改葭萌为汉寿。东门连水埠，西北向白水，南行入剑阁。",
+   "access": [
+    [
+     "金牛",
+     4,
+     24
+    ],
+    [
+     "葭萌埠",
+     4,
+     24
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.224,
+    "roadDistance": -0.153
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 4,
+    "z": 24,
+    "r": 1.1,
+    "b": 0.8800000000000001,
+    "kind": "village",
+    "gates": [
+     "N",
+     "S",
+     "E"
+    ],
+    "rise": 0.18,
+    "cut": [
+     0.48,
+     0.28,
+     0.21,
+     0.39
+    ],
+    "sides": "--ep",
+    "faces": [
+     "posts",
+     "avenue",
+     "shed",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "hs",
+   "pose": [
+    4,
+    24,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/梓潼",
+   "map": "three",
+   "name": "梓潼",
+   "alias": "",
+   "pos": [
+    -8,
+    47
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "金牛道由此向北入山，西南通往涪。",
+   "access": [
+    [
+     "金牛",
+     -8,
+     47
+    ],
+    [
+     "成都",
+     -8,
+     47
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 80.006,
+    "roadDistance": -0.153
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -8,
+    "z": 47,
+    "r": 1.23,
+    "b": 0.984,
+    "kind": "village",
+    "gates": [
+     "N",
+     "W"
+    ],
+    "rise": 0.248,
+    "cut": [
+     0.37,
+     0.23,
+     0.32,
+     0.11
+    ],
+    "sides": "eeep",
+    "faces": [
+     "watch",
+     "posts",
+     "shed",
+     "tile"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jian",
+   "pose": [
+    -8,
+    47,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/成都",
+   "map": "three",
+   "name": "成都",
+   "alias": "蜀郡治",
+   "pos": [
+    -34,
+    75
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "都城",
+   "state": "在用推定",
+   "use": "西侧桥市连少城，出南门过水可见织锦作坊，北路通绵竹。按旧志的水陆关系示意，三国时具体街坊与门位待考。",
+   "access": [
+    [
+     "成都",
+     -34,
+     75
+    ],
+    [
+     "郫江",
+     -34,
+     75
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.426,
+    "roadDistance": -0.15
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -34,
+    "z": 75,
+    "r": 2.32,
+    "b": 1.8559999999999999,
+    "kind": "village",
+    "gates": [
+     "N",
+     "W",
+     "S"
+    ],
+    "rise": 0.309,
+    "cut": [
+     0.157,
+     0.19,
+     0.354,
+     0.269
+    ],
+    "sides": "eepe",
+    "faces": [
+     "court",
+     "posts",
+     "tile",
+     "shed"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cd",
+   "pose": [
+    -34,
+    75,
+    7.539999999999999,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/涪",
+   "map": "three",
+   "name": "涪",
+   "alias": "涪县、涪城",
+   "pos": [
+    -17,
+    52
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "沿路向北接江由，向东经梓潼入山。",
+   "access": [
+    [
+     "成都",
+     -17,
+     52
+    ],
+    [
+     "涪水",
+     -17,
+     52
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.293,
+    "roadDistance": -0.15
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -17,
+    "z": 52,
+    "r": 1.12,
+    "b": 0.8960000000000001,
+    "kind": "village",
+    "gates": [
+     "E",
+     "W",
+     "N"
+    ],
+    "rise": 0.174,
+    "cut": [
+     0.37,
+     0.23,
+     0.32,
+     0.11
+    ],
+    "sides": "p-ep",
+    "faces": [
+     "posts",
+     "posts",
+     "shed",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jyGate",
+   "pose": [
+    -17,
+    52,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/绵竹",
+   "map": "three",
+   "name": "绵竹",
+   "alias": "綿竹",
+   "pos": [
+    -27,
+    58
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "成都平原北面的通道，连接涪和成都。",
+   "access": [
+    [
+     "成都",
+     -27,
+     58
+    ],
+    [
+     "郊舍",
+     -32,
+     68
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 4.156,
+    "roadDistance": -0.15
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -27,
+    "z": 58,
+    "r": 1.05,
+    "b": 0.8400000000000001,
+    "kind": "village",
+    "gates": [
+     "E",
+     "S"
+    ],
+    "rise": 0.174,
+    "cut": [
+     0.37,
+     0.23,
+     0.32,
+     0.11
+    ],
+    "sides": "p-ep",
+    "faces": [
+     "posts",
+     "posts",
+     "shed",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "grain",
+   "pose": [
+    -27,
+    58,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/江由",
+   "map": "three",
+   "name": "江由",
+   "alias": "江油",
+   "pos": [
+    -20.8,
+    32
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "阴平山路的南端，出山沿涪水一线可向南行。",
+   "access": [
+    [
+     "阴平",
+     -20.8,
+     32
+    ],
+    [
+     "涪水",
+     -20.8,
+     32
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.697,
+    "roadDistance": -0.016
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -20.8,
+    "z": 32,
+    "r": 0.97,
+    "b": 0.776,
+    "kind": "village",
+    "gates": [
+     "N",
+     "S"
+    ],
+    "rise": 0.156,
+    "cut": [
+     0.37,
+     0.22,
+     0.47,
+     0.29
+    ],
+    "sides": "p-p-",
+    "faces": [
+     "shed",
+     "posts",
+     "avenue",
+     "posts"
+    ]
+   },
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jy",
+   "pose": [
+    -20.8,
+    32,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/锦里",
+   "map": "three",
+   "name": "锦里",
+   "alias": "锦官城、蜀锦、织锦",
+   "pos": [
+    -35.09,
+    78.84
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "桥南道西设临水织锦作坊，彩经张在木架上。取《华阳国志》记载的方位，桥位与作坊布局为推定。",
+   "access": [
+    [
+     "锦里",
+     -34.04,
+     78.825
+    ],
+    [
+     "郫江",
+     -35.073,
+     75
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.744,
+    "roadDistance": 0.899
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cd",
+   "pose": [
+    -35.09,
+    78.84,
+    6,
+    0.32,
+    0.77,
+    0.3959
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/未央宫址",
+   "map": "three",
+   "name": "未央宫址",
+   "alias": "未央宫、宫址",
+   "pos": [
+    78.83,
+    -29.07
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "附属节点",
+   "state": "遗存或缩用",
+   "use": "汉城西南的夯土台基。借残柱与基址提示宫区，不确定当时还沿用哪些建筑。",
+   "access": [
+    [
+     "渭南",
+     78.827,
+     -30
+    ],
+    [
+     "子午",
+     78.77,
+     -30
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 79.953,
+    "roadDistance": 0.798
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "caGate",
+   "pose": [
+    78.83,
+    -29.07,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/散关",
+   "map": "three",
+   "name": "散关",
+   "alias": "大散关",
+   "pos": [
+    28.44,
+    -29.03
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "陈仓南出的山口。沿清姜河方向翻入嘉陵水系，关防形制推定。",
+   "access": [
+    [
+     "陈仓",
+     28.44,
+     -29.03
+    ],
+    [
+     "营田",
+     37.7,
+     -29.1
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.863,
+    "roadDistance": -0.027
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "san",
+   "pose": [
+    28.44,
+    -29.03,
+    6,
+    0.32,
+    0.77,
+    1.2441
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/阳平关",
+   "map": "three",
+   "name": "阳平关",
+   "alias": "阳平、陽平關",
+   "pos": [
+    22,
+    1.13
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "取沔阳以西、今勉县武侯镇一带的旧关形势。非后世宁强关址。",
+   "access": [
+    [
+     "金牛",
+     22.047,
+     1.133
+    ],
+    [
+     "祁山",
+     22.32,
+     0.688
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.529,
+    "roadDistance": -0.102
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yang",
+   "pose": [
+    22,
+    1.13,
+    6,
+    0.32,
+    0.77,
+    0.4247
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/白水关",
+   "map": "three",
+   "name": "白水关",
+   "alias": "白水、白水關",
+   "pos": [
+    -7.11,
+    13
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "由阴平来路临水设障，顺谷下行可达汉寿。蜀汉驻防规模未详。",
+   "access": [
+    [
+     "白水",
+     -7.111,
+     13.005
+    ],
+    [
+     "阴平",
+     -18.56,
+     14
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.006,
+    "roadDistance": -0.023
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bai",
+   "pose": [
+    -7.11,
+    13,
+    6,
+    0.32,
+    0.77,
+    0.6153
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/潼关",
+   "map": "three",
+   "name": "潼关",
+   "alias": "潼關",
+   "pos": [
+    103,
+    -27.75
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "取黄河南岸、塬上旧关及上塬道路的形势，汉魏故址有争议，临河设障为推定。向北可寻蒲坂津。",
+   "access": [
+    [
+     "塬关",
+     103,
+     -27.75
+    ],
+    [
+     "潼关",
+     103.767,
+     -30.159
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.906,
+    "roadDistance": -0.029
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "tong",
+   "pose": [
+    103,
+    -27.75,
+    6,
+    0.32,
+    0.77,
+    3.0502
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/蒲坂津",
+   "map": "three",
+   "name": "蒲坂津",
+   "alias": "蒲阪津、蒲津",
+   "pos": [
+    98.9799422221563,
+    -47.12753993743004
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "建安十六年，徐晃、朱灵等由此方向渡河。图示绕行方向，渡面随河势变动。",
+   "access": [
+    [
+     "蒲坂津",
+     98.894,
+     -47.389
+    ],
+    [
+     "潼关",
+     99,
+     -30.56
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": -1.34,
+    "roadDistance": 0.161
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "tong",
+   "pose": [
+    98.9799422221563,
+    -47.12753993743004,
+    6,
+    0.32,
+    0.77,
+    -0.1108
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/剑阁",
+   "map": "three",
+   "name": "剑阁",
+   "alias": "剑门、剑门关、劍閣",
+   "pos": [
+    0,
+    30
+   ],
+   "years": "263",
+   "profile": "巴蜀",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "金牛道穿过相夹的岩壁。按 C 查看 263 年的关防与绕行路线。",
+   "access": [
+    [
+     "金牛",
+     0,
+     30
+    ],
+    [
+     "葭萌埠",
+     4,
+     24.004
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 79.963,
+    "roadDistance": -0.148
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    1
+   ],
+   "nearby": "jian",
+   "pose": [
+    0,
+    30,
+    6,
+    0.32,
+    0.77,
+    0.4954
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/五丈原",
+   "map": "three",
+   "name": "五丈原",
+   "alias": "渭南营田",
+   "pos": [
+    37.7,
+    -29.1
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "斜谷以北的渭南台地，近处可见营田。",
+   "access": [
+    [
+     "营田",
+     37.7,
+     -29.1
+    ],
+    [
+     "渭南",
+     39,
+     -30.48
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.694,
+    "roadDistance": 0.077
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    7
+   ],
+   "nearby": "cc",
+   "pose": [
+    37.7,
+    -29.1,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/褒谷",
+   "map": "three",
+   "name": "褒谷",
+   "alias": "褒谷口、褒斜道、褒口",
+   "pos": [
+    33.19,
+    -3.6
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "从汉中入山的南口。驮队在谷口接替车运。",
+   "access": [
+    [
+     "褒谷",
+     33.19,
+     -3.6
+    ],
+    [
+     "栈",
+     32.86,
+     -5
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.169,
+    "roadDistance": -0.133
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    1
+   ],
+   "nearby": "bao",
+   "pose": [
+    33.19,
+    -3.6,
+    6,
+    0.32,
+    0.77,
+    0.5535
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/南山",
+   "map": "three",
+   "name": "南山",
+   "alias": "街亭南山",
+   "pos": [
+    12,
+    -44.1
+   ],
+   "years": "228",
+   "profile": "陇右汉中",
+   "kind": "关隘",
+   "state": "临时",
+   "use": "街亭的一处候选高地。坡下的路通向北侧水源。",
+   "access": [
+    [
+     "汲道",
+     12.004,
+     -44.078
+    ],
+    [
+     "陇右",
+     8.019,
+     -44.136
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 79.966,
+    "roadDistance": -0.039
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    2
+   ],
+   "nearby": "jie",
+   "pose": [
+    12,
+    -44.1,
+    6,
+    0.32,
+    0.77,
+    2.9118
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/沔阳河埠",
+   "map": "three",
+   "name": "沔阳河埠",
+   "alias": "",
+   "pos": [
+    25.88,
+    2.33
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "祁山",
+     26,
+     1.006
+    ],
+    [
+     "汉中",
+     26,
+     1.002
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 0.634,
+    "roadDistance": 1.178
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "westPier",
+   "pose": [
+    25.88,
+    2.33,
+    6,
+    0.32,
+    0.77,
+    0.4805
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/临河障",
+   "map": "three",
+   "name": "临河障",
+   "alias": "",
+   "pos": [
+    103,
+    -30.35
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "关隘",
+   "state": "艺术推定",
+   "use": "关隘",
+   "access": [
+    [
+     "潼关",
+     103,
+     -30.35
+    ],
+    [
+     "塬关",
+     103.122,
+     -27.755
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 0.381,
+    "roadDistance": -0.111
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "依险横断，核两翼",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "tong",
+   "pose": [
+    103,
+    -30.35,
+    6,
+    0.32,
+    0.77,
+    0.2711
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/街亭南山营",
+   "map": "three",
+   "name": "街亭南山营",
+   "alias": "",
+   "pos": [
+    12,
+    -44.1
+   ],
+   "years": "228",
+   "profile": "陇右汉中",
+   "kind": "营地",
+   "state": "临时",
+   "use": "营地",
+   "access": [
+    [
+     "汲道",
+     12.004,
+     -44.078
+    ],
+    [
+     "陇右",
+     8.019,
+     -44.136
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 79.966,
+    "roadDistance": -0.039
+   },
+   "fabric": "营地",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jie",
+   "pose": [
+    12,
+    -44.1,
+    6,
+    0.32,
+    0.77,
+    2.9118
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/port-32.63--0.61",
+   "map": "three",
+   "name": "褒水桥附近·津埠",
+   "alias": "",
+   "pos": [
+    32.63,
+    -0.61
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "仓场",
+     32.66,
+     -0.617
+    ],
+    [
+     "褒谷",
+     33.04,
+     -0.64
+    ]
+   ],
+   "origin": [
+    "port",
+    3.141592653589793,
+    0.97
+   ],
+   "boundary": {
+    "waterDistance": 0.115,
+    "roadDistance": -0.05
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bao",
+   "pose": [
+    32.63,
+    -0.61,
+    6,
+    0.32,
+    0.77,
+    0.32
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/port-6.27-23.47",
+   "map": "three",
+   "name": "汉寿附近·津埠",
+   "alias": "",
+   "pos": [
+    6.27,
+    23.47
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "葭萌埠",
+     6.29,
+     23.67
+    ],
+    [
+     "金牛",
+     4,
+     23.499
+    ]
+   ],
+   "origin": [
+    "port",
+    -0.18,
+    0.87
+   ],
+   "boundary": {
+    "waterDistance": 0.415,
+    "roadDistance": 0.06
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "hs",
+   "pose": [
+    6.27,
+    23.47,
+    6,
+    0.32,
+    0.77,
+    0.3774
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-35.29-0.013",
+   "map": "three",
+   "name": "南郑附近·场院",
+   "alias": "",
+   "pos": [
+    35.29,
+    0.013
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "仓场",
+     33.94,
+     -0.61
+    ],
+    [
+     "汉中",
+     35.241,
+     2
+    ]
+   ],
+   "origin": [
+    "yard",
+    0,
+    "grain"
+   ],
+   "boundary": {
+    "waterDistance": 2.539,
+    "roadDistance": 1.529
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "nzGate",
+   "pose": [
+    35.29,
+    0.013,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-4.38--34.48",
+   "map": "three",
+   "name": "上邽附近·场院",
+   "alias": "",
+   "pos": [
+    4.38,
+    -34.48
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "陇右",
+     5,
+     -35.751
+    ],
+    [
+     "冀城",
+     3,
+     -36
+    ]
+   ],
+   "origin": [
+    "yard",
+    0.027,
+    "market"
+   ],
+   "boundary": {
+    "waterDistance": 3.376,
+    "roadDistance": 1.289
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sg",
+   "pose": [
+    4.38,
+    -34.48,
+    6,
+    0.32,
+    0.77,
+    0.466
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-36.12--34.42",
+   "map": "three",
+   "name": "陈仓附近·场院",
+   "alias": "",
+   "pos": [
+    36.12,
+    -34.42
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "陈仓",
+     36.111,
+     -36
+    ],
+    [
+     "斜谷",
+     39,
+     -30.48
+    ]
+   ],
+   "origin": [
+    "yard",
+    0,
+    "relay"
+   ],
+   "boundary": {
+    "waterDistance": 0.47,
+    "roadDistance": 1.435
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ccGate",
+   "pose": [
+    36.12,
+    -34.42,
+    6,
+    0.32,
+    0.77,
+    0.4526
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-36.16-0.013",
+   "map": "three",
+   "name": "南郑附近·场院",
+   "alias": "",
+   "pos": [
+    36.16,
+    0.013
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "褒谷",
+     36.129,
+     2
+    ],
+    [
+     "汉中",
+     36.203,
+     2
+    ]
+   ],
+   "origin": [
+    "yard",
+    0,
+    "grain"
+   ],
+   "boundary": {
+    "waterDistance": 3.311,
+    "roadDistance": 1.812
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "basin",
+   "pose": [
+    36.16,
+    0.013,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-5.197--34.48",
+   "map": "three",
+   "name": "上邽附近·场院",
+   "alias": "",
+   "pos": [
+    5.197,
+    -34.48
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "陇右",
+     5,
+     -35.751
+    ],
+    [
+     "冀城",
+     3,
+     -36
+    ]
+   ],
+   "origin": [
+    "yard",
+    0.027,
+    "market"
+   ],
+   "boundary": {
+    "waterDistance": 3.25,
+    "roadDistance": 1.048
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sg",
+   "pose": [
+    5.197,
+    -34.48,
+    6,
+    0.32,
+    0.77,
+    0.4647
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-36.95--34.42",
+   "map": "three",
+   "name": "陈仓附近·场院",
+   "alias": "",
+   "pos": [
+    36.949999999999996,
+    -34.42
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "陈仓",
+     37,
+     -36
+    ],
+    [
+     "斜谷",
+     39,
+     -30.48
+    ]
+   ],
+   "origin": [
+    "yard",
+    0,
+    "relay"
+   ],
+   "boundary": {
+    "waterDistance": 0.434,
+    "roadDistance": 1.472
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cc",
+   "pose": [
+    36.949999999999996,
+    -34.42,
+    6,
+    0.32,
+    0.77,
+    0.4515
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-37.03-0.013",
+   "map": "three",
+   "name": "南郑附近·场院",
+   "alias": "",
+   "pos": [
+    37.03,
+    0.013
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "褒谷",
+     37,
+     2
+    ],
+    [
+     "汉中",
+     37,
+     2
+    ]
+   ],
+   "origin": [
+    "yard",
+    0,
+    "grain"
+   ],
+   "boundary": {
+    "waterDistance": 4.223,
+    "roadDistance": 1.818
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "basin",
+   "pose": [
+    37.03,
+    0.013,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-6.014--34.48",
+   "map": "three",
+   "name": "上邽附近·场院",
+   "alias": "",
+   "pos": [
+    6.013999999999999,
+    -34.48
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "陇右",
+     5,
+     -35.751
+    ],
+    [
+     "冀城",
+     3,
+     -36
+    ]
+   ],
+   "origin": [
+    "yard",
+    0.027,
+    "market"
+   ],
+   "boundary": {
+    "waterDistance": 3.007,
+    "roadDistance": 1.203
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sg",
+   "pose": [
+    6.013999999999999,
+    -34.48,
+    6,
+    0.32,
+    0.77,
+    0.4622
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/yard-37.78--34.42",
+   "map": "three",
+   "name": "陈仓附近·场院",
+   "alias": "",
+   "pos": [
+    37.779999999999994,
+    -34.42
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "场院",
+   "state": "艺术推定",
+   "use": "场院",
+   "access": [
+    [
+     "陈仓",
+     37,
+     -36
+    ],
+    [
+     "斜谷",
+     39,
+     -30.48
+    ]
+   ],
+   "origin": [
+    "yard",
+    0,
+    "relay"
+   ],
+   "boundary": {
+    "waterDistance": 0.566,
+    "roadDistance": 1.594
+   },
+   "fabric": "场院",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cc",
+   "pose": [
+    37.779999999999994,
+    -34.42,
+    6,
+    0.32,
+    0.77,
+    0.4459
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet-33.94--0.61",
+   "map": "three",
+   "name": "褒水桥附近·村落",
+   "alias": "",
+   "pos": [
+    33.94,
+    -0.61
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "仓场",
+     33.94,
+     -0.61
+    ],
+    [
+     "褒谷",
+     33.092,
+     -0.407
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 1.386,
+    "roadDistance": 0.074
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bao",
+   "pose": [
+    33.94,
+    -0.61,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet-37.7--29.1",
+   "map": "three",
+   "name": "五丈原附近·村落",
+   "alias": "",
+   "pos": [
+    37.7,
+    -29.1
+   ],
+   "years": "228、234、263",
+   "profile": "关中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "营田",
+     37.7,
+     -29.1
+    ],
+    [
+     "渭南",
+     39,
+     -30.48
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 2.694,
+    "roadDistance": 0.077
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cc",
+   "pose": [
+    37.7,
+    -29.1,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet-15.4--49",
+   "map": "three",
+   "name": "汲道附近·村落",
+   "alias": "",
+   "pos": [
+    15.4,
+    -49
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "乡路",
+     15.4,
+     -49
+    ],
+    [
+     "来援",
+     15.321,
+     -49.609
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 3.629,
+    "roadDistance": 0.113
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jie",
+   "pose": [
+    15.4,
+    -49,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet-0.04--46.8",
+   "map": "three",
+   "name": "街亭附近·村落",
+   "alias": "",
+   "pos": [
+    0.04,
+    -46.8
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "来援",
+     0.04,
+     -46.8
+    ],
+    [
+     "陇右",
+     5.974,
+     -47.929
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 2.604,
+    "roadDistance": -0.082
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jtGate",
+   "pose": [
+    0.04,
+    -46.8,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet--12-40",
+   "map": "three",
+   "name": "梓潼附近·村落",
+   "alias": "",
+   "pos": [
+    -12,
+    40
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "岔道",
+     -12,
+     40
+    ],
+    [
+     "金牛",
+     -7.089,
+     42.194
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 80.063,
+    "roadDistance": 0.067
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jyGate",
+   "pose": [
+    -12,
+    40,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet--14-10",
+   "map": "three",
+   "name": "阴平附近·村落",
+   "alias": "",
+   "pos": [
+    -14,
+    10
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "白水",
+     -14,
+     10
+    ],
+    [
+     "阴平",
+     -19.05,
+     8.142
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 0.672,
+    "roadDistance": -0.098
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bai",
+   "pose": [
+    -14,
+    10,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet-12-5.2",
+   "map": "three",
+   "name": "金牛桥附近·村落",
+   "alias": "",
+   "pos": [
+    12,
+    5.2
+   ],
+   "years": "228、234、263",
+   "profile": "陇右汉中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "冶场",
+     12,
+     5.2
+    ],
+    [
+     "金牛",
+     14.178,
+     6.654
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 1.294,
+    "roadDistance": 0.074
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yang",
+   "pose": [
+    12,
+    5.2,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "three/hamlet--33-68",
+   "map": "three",
+   "name": "成都桥附近·村落",
+   "alias": "",
+   "pos": [
+    -33,
+    68
+   ],
+   "years": "228、234、263",
+   "profile": "巴蜀",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "郊舍",
+     -33,
+     68
+    ],
+    [
+     "成都",
+     -32.356,
+     68.472
+    ]
+   ],
+   "origin": [
+    "hamlet"
+   ],
+   "boundary": {
+    "waterDistance": 1.451,
+    "roadDistance": 0.102
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/three/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "grain",
+   "pose": [
+    -33,
+    68,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  }
+ ],
+ "logs": [
+  [
+   45,
+   -28,
+   441024134
+  ],
+  [
+   67,
+   -31,
+   971406603
+  ],
+  [
+   29.2,
+   0.7,
+   2899356021
+  ],
+  [
+   44,
+   0.2,
+   326270483
+  ],
+  [
+   -12,
+   -28,
+   1083236599
+  ],
+  [
+   51,
+   -29,
+   3576242507
+  ],
+  [
+   37,
+   -36,
+   3841119554
+  ],
+  [
+   37,
+   2,
+   1515432398
+  ],
+  [
+   26,
+   1,
+   4042631268
+  ],
+  [
+   48,
+   0,
+   3886549406
+  ],
+  [
+   5,
+   -36,
+   3696269159
+  ],
+  [
+   -10,
+   -40,
+   604413648
+  ],
+  [
+   6,
+   -49.5,
+   2192119443
+  ],
+  [
+   4,
+   24,
+   448177345
+  ],
+  [
+   -8,
+   47,
+   3694743551
+  ],
+  [
+   -17,
+   52,
+   3039531132
+  ],
+  [
+   -27,
+   58,
+   1274298895
+  ],
+  [
+   -20.8,
+   32,
+   3624224435
+  ],
+  [
+   33.94,
+   -0.61,
+   1287809425
+  ],
+  [
+   37.7,
+   -29.1,
+   3312286251
+  ],
+  [
+   15.4,
+   -49,
+   1437778126
+  ],
+  [
+   0.04,
+   -46.8,
+   84492971
+  ],
+  [
+   -12,
+   40,
+   2819065579
+  ],
+  [
+   -14,
+   10,
+   4184764548
+  ],
+  [
+   12,
+   5.2,
+   832502709
+  ],
+  [
+   -33,
+   68,
+   3166296500
+  ]
+ ],
+ "def": [
+  {
+   "x": 45,
+   "z": -28,
+   "r": 0.85,
+   "b": 0.68,
+   "kind": "village",
+   "gates": [
+    "W",
+    "E"
+   ],
+   "rise": 0.174,
+   "cut": [
+    0.21,
+    0.38,
+    0.14,
+    0.31
+   ],
+   "sides": "eppe",
+   "faces": [
+    "posts",
+    "posts",
+    "tile",
+    "posts"
+   ]
+  },
+  {
+   "x": 67,
+   "z": -31,
+   "r": 1.035,
+   "b": 0.828,
+   "kind": "village",
+   "gates": [
+    "W",
+    "E"
+   ],
+   "rise": 0.248,
+   "cut": [
+    0.21,
+    0.38,
+    0.14,
+    0.31
+   ],
+   "sides": "eeep",
+   "faces": [
+    "posts",
+    "posts",
+    "tile",
+    "tile"
+   ]
+  },
+  {
+   "x": 29.2,
+   "z": 0.7,
+   "r": 0.74,
+   "b": 0.592,
+   "kind": "village",
+   "gates": [
+    "W",
+    "E"
+   ],
+   "rise": 0.284,
+   "cut": [
+    0.21,
+    0.18,
+    0.24,
+    0.22
+   ],
+   "sides": "eeee",
+   "faces": [
+    "posts",
+    "posts",
+    "posts",
+    "store"
+   ]
+  },
+  {
+   "x": 44,
+   "z": 0.2,
+   "r": 0.72,
+   "b": 0.576,
+   "kind": "village",
+   "gates": [
+    "W",
+    "E"
+   ],
+   "rise": 0.319,
+   "cut": [
+    0.37,
+    0.15,
+    0.17,
+    0.39
+   ],
+   "sides": "ssee",
+   "faces": [
+    "posts",
+    "store",
+    "posts",
+    "watch"
+   ]
+  },
+  {
+   "x": -12,
+   "z": -28,
+   "r": 0.75,
+   "b": 0.6000000000000001,
+   "kind": "village",
+   "gates": [
+    "S",
+    "N"
+   ],
+   "rise": 0.365,
+   "cut": [
+    0.36,
+    0.28,
+    0.3,
+    0.26
+   ],
+   "sides": "ssss",
+   "faces": [
+    "store",
+    "posts",
+    "watch",
+    "posts"
+   ]
+  },
+  {
+   "x": 51,
+   "z": -29,
+   "r": 1.12,
+   "b": 0.8960000000000001,
+   "kind": "village",
+   "gates": [
+    "W",
+    "E"
+   ],
+   "rise": 0.174,
+   "cut": [
+    0.21,
+    0.38,
+    0.14,
+    0.31
+   ],
+   "sides": "eppe",
+   "faces": [
+    "posts",
+    "shed",
+    "tile",
+    "posts"
+   ]
+  },
+  {
+   "x": 37,
+   "z": -36,
+   "r": 1.2,
+   "b": 0.96,
+   "kind": "village",
+   "gates": [
+    "W"
+   ],
+   "rise": 0.249,
+   "cut": [
+    0.33,
+    0.16,
+    0.37,
+    0.16
+   ],
+   "sides": "espe",
+   "faces": [
+    "posts",
+    "posts",
+    "posts",
+    "store"
+   ]
+  },
+  {
+   "x": 37,
+   "z": 2,
+   "r": 1.93,
+   "b": 1.544,
+   "kind": "village",
+   "gates": [
+    "W",
+    "E"
+   ],
+   "rise": 0.337,
+   "cut": [
+    0.22,
+    0.39,
+    0.09,
+    0.14
+   ],
+   "sides": "eeee",
+   "faces": [
+    "posts",
+    "tile",
+    "posts",
+    "court"
+   ]
+  },
+  {
+   "x": 26,
+   "z": 1,
+   "r": 1.02,
+   "b": 0.8160000000000001,
+   "kind": "village",
+   "gates": [
+    "N",
+    "E",
+    "W"
+   ],
+   "rise": 0.152,
+   "cut": [
+    0.33,
+    0.52,
+    0.41,
+    0.12
+   ],
+   "sides": "p--e",
+   "faces": [
+    "posts",
+    "avenue",
+    "posts",
+    "shed"
+   ]
+  },
+  {
+   "x": 48,
+   "z": 0,
+   "r": 1.05,
+   "b": 0.8400000000000001,
+   "kind": "village",
+   "gates": [
+    "N",
+    "E",
+    "W"
+   ],
+   "rise": 0.18,
+   "cut": [
+    0.43,
+    0.13,
+    0.5,
+    0.28
+   ],
+   "sides": "ee-p",
+   "faces": [
+    "tile",
+    "posts",
+    "posts",
+    "avenue"
+   ]
+  },
+  {
+   "x": 5,
+   "z": -36,
+   "r": 1.24,
+   "b": 0.992,
+   "kind": "village",
+   "gates": [
+    "W",
+    "N"
+   ],
+   "rise": 0.197,
+   "cut": [
+    0.35,
+    0.42,
+    0.1,
+    0.2
+   ],
+   "sides": "ep-e",
+   "faces": [
+    "avenue",
+    "posts",
+    "posts",
+    "tile"
+   ]
+  },
+  {
+   "x": -10,
+   "z": -40,
+   "r": 1.1,
+   "b": 0.8800000000000001,
+   "kind": "village",
+   "gates": [
+    "E"
+   ],
+   "rise": 0.248,
+   "cut": [
+    0.21,
+    0.38,
+    0.14,
+    0.31
+   ],
+   "sides": "eeep",
+   "faces": [
+    "posts",
+    "posts",
+    "tile",
+    "tile"
+   ]
+  },
+  {
+   "x": 6,
+   "z": -49.5,
+   "r": 1.06,
+   "b": 0.8480000000000001,
+   "kind": "village",
+   "gates": [
+    "S",
+    "E",
+    "W"
+   ],
+   "rise": 0.233,
+   "cut": [
+    0.12,
+    0.43,
+    0.24,
+    0.22
+   ],
+   "sides": "epee",
+   "faces": [
+    "posts",
+    "watch",
+    "posts",
+    "posts"
+   ]
+  },
+  {
+   "x": 4,
+   "z": 24,
+   "r": 1.1,
+   "b": 0.8800000000000001,
+   "kind": "village",
+   "gates": [
+    "N",
+    "S",
+    "E"
+   ],
+   "rise": 0.18,
+   "cut": [
+    0.48,
+    0.28,
+    0.21,
+    0.39
+   ],
+   "sides": "--ep",
+   "faces": [
+    "posts",
+    "avenue",
+    "shed",
+    "posts"
+   ]
+  },
+  {
+   "x": -8,
+   "z": 47,
+   "r": 1.23,
+   "b": 0.984,
+   "kind": "village",
+   "gates": [
+    "N",
+    "W"
+   ],
+   "rise": 0.248,
+   "cut": [
+    0.37,
+    0.23,
+    0.32,
+    0.11
+   ],
+   "sides": "eeep",
+   "faces": [
+    "watch",
+    "posts",
+    "shed",
+    "tile"
+   ]
+  },
+  {
+   "x": -17,
+   "z": 52,
+   "r": 1.12,
+   "b": 0.8960000000000001,
+   "kind": "village",
+   "gates": [
+    "E",
+    "W",
+    "N"
+   ],
+   "rise": 0.174,
+   "cut": [
+    0.37,
+    0.23,
+    0.32,
+    0.11
+   ],
+   "sides": "p-ep",
+   "faces": [
+    "posts",
+    "posts",
+    "shed",
+    "posts"
+   ]
+  },
+  {
+   "x": -27,
+   "z": 58,
+   "r": 1.05,
+   "b": 0.8400000000000001,
+   "kind": "village",
+   "gates": [
+    "E",
+    "S"
+   ],
+   "rise": 0.174,
+   "cut": [
+    0.37,
+    0.23,
+    0.32,
+    0.11
+   ],
+   "sides": "p-ep",
+   "faces": [
+    "posts",
+    "posts",
+    "shed",
+    "posts"
+   ]
+  },
+  {
+   "x": -20.8,
+   "z": 32,
+   "r": 0.97,
+   "b": 0.776,
+   "kind": "village",
+   "gates": [
+    "N",
+    "S"
+   ],
+   "rise": 0.156,
+   "cut": [
+    0.37,
+    0.22,
+    0.47,
+    0.29
+   ],
+   "sides": "p-p-",
+   "faces": [
+    "shed",
+    "posts",
+    "avenue",
+    "posts"
+   ]
+  },
+  {
+   "x": 80,
+   "z": -30,
+   "r": 2.31,
+   "b": 1.848,
+   "kind": "village",
+   "gates": [
+    "W",
+    "N",
+    "E",
+    "S"
+   ],
+   "rise": 0.414,
+   "cut": [
+    0.081,
+    0.157,
+    0.08,
+    0.49
+   ],
+   "sides": "eeee",
+   "faces": [
+    "tile",
+    "court",
+    "store",
+    "watch"
+   ]
+  },
+  {
+   "x": -34,
+   "z": 75,
+   "r": 2.32,
+   "b": 1.8559999999999999,
+   "kind": "village",
+   "gates": [
+    "N",
+    "W",
+    "S"
+   ],
+   "rise": 0.309,
+   "cut": [
+    0.157,
+    0.19,
+    0.354,
+    0.269
+   ],
+   "sides": "eepe",
+   "faces": [
+    "court",
+    "posts",
+    "tile",
+    "shed"
+   ]
+  }
+ ],
+ "points": [
+  {
+   "name": "郿",
+   "x": 45,
+   "z": -28,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "斜谷道通向渭南的县邑。向东往武功，出西门转入五丈原一带。",
+   "alias": "郿县、眉县",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "槐里",
+   "x": 67,
+   "z": -31,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "右扶风旧治，渭南驿道上的仓市。沿平原向东可至长安。汉末城址与城郭范围为示意。",
+   "alias": "槐里县",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "汉城",
+   "x": 29.2,
+   "z": 0.7,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "汉中西部军粮据点。263 年蒋斌守城。取沔阳方向，未据此判定与县城同址或异址。",
+   "alias": "漢城、蒋斌",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "乐城",
+   "x": 44,
+   "z": 0.2,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "263 年王含守城。取成固方向，军堡与县郭的相对位置有争议。",
+   "alias": "樂城、王含",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "祁山堡",
+   "x": -12,
+   "z": -28,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "西汉水上游通往陇右的粮道。以小堡与储粮场表示山地防务，具体城墙为推定。",
+   "alias": "祁山、祁山城",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "长安",
+   "x": 80,
+   "z": -30,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "渭水以南的汉城旧址。228 年魏明帝至此。西南台基指示未央宫方向，北出渡渭，西向武功。门位与遗构存废为推定。",
+   "alias": "漢長安",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "武功",
+   "x": 51,
+   "z": -29,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "渭水南侧的道路节点，向西可望斜谷北口。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "陈仓",
+   "x": 37,
+   "z": -36,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "渭谷与越岭古道相接，从这里向南可入汉中。",
+   "alias": "陈仓城",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "南郑",
+   "x": 37,
+   "z": 2,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "汉中盆地城邑。向西北接褒谷换载场，向东去成固。",
+   "alias": "汉中郡治、漢中郡",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "沔阳",
+   "x": 26,
+   "z": 1,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "沿沔水东往南郑，向西南转入金牛道。",
+   "alias": "沔陽",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成固",
+   "x": 48,
+   "z": 0,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "汉中东部的分路处，傥骆与子午两路从这里北上。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "上邽",
+   "x": 5,
+   "z": -36,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "渭水上游，向北接街亭一带的谷道。",
+   "alias": "上圭",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "冀城",
+   "x": -10,
+   "z": -40,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "上邽西面的谷地城点。沿路可向东返回陇右。",
+   "alias": "冀县",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "街亭",
+   "x": 6,
+   "z": -49.5,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "北侧有水，南面有高地。城址、营位和取水道均未定，按陇城一带复原，具体地望有争议。",
+   "alias": "街亭、陇城、秦安",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "汉寿",
+   "x": 4,
+   "z": 24,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "蜀汉改葭萌为汉寿。东门连水埠，西北向白水，南行入剑阁。",
+   "alias": "葭萌、漢壽",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "梓潼",
+   "x": -8,
+   "z": 47,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "金牛道由此向北入山，西南通往涪。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成都",
+   "x": -34,
+   "z": 75,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "西侧桥市连少城，出南门过水可见织锦作坊，北路通绵竹。按旧志的水陆关系示意，三国时具体街坊与门位待考。",
+   "alias": "蜀郡治",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "涪",
+   "x": -17,
+   "z": 52,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "沿路向北接江由，向东经梓潼入山。",
+   "alias": "涪县、涪城",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "绵竹",
+   "x": -27,
+   "z": 58,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "成都平原北面的通道，连接涪和成都。",
+   "alias": "綿竹",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "江由",
+   "x": -20.8,
+   "z": 32,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 1,
+   "description": "阴平山路的南端，出山沿涪水一线可向南行。",
+   "alias": "江油",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "渭水",
+   "x": 46,
+   "z": -32,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 0,
+   "description": "沿秦岭北麓东流，串联关中诸城。",
+   "alias": "渭河",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "汉水",
+   "x": 54,
+   "z": 3,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 0,
+   "description": "横贯汉中盆地。南郑西面接纳褒水。",
+   "alias": "沔水、汉江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "褒水",
+   "x": 31.55,
+   "z": -8,
+   "y": 0.5773936899862826,
+   "kind": "river",
+   "rank": 2,
+   "description": "沿褒谷向南，木栈贴近一侧岩壁。",
+   "alias": "褒河",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "斜水",
+   "x": 40,
+   "z": -26,
+   "y": 0.636712962962963,
+   "kind": "river",
+   "rank": 2,
+   "description": "从分水地带北下入渭，谷路沿水折行。",
+   "alias": "斜谷水",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "涪水",
+   "x": -15,
+   "z": 48,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 2,
+   "description": "阴平山路南下后，沿河谷可通往涪。",
+   "alias": "涪江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "岷江",
+   "x": -48.7,
+   "z": 52.28,
+   "y": -0.16535318720340758,
+   "kind": "river",
+   "rank": 1,
+   "description": "出山后分流。面向下游，左侧引水入平原，右侧主流继续南下。",
+   "alias": "汶江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "都江堰",
+   "x": -45.52,
+   "z": 55.85,
+   "y": 0.1480395626425743,
+   "kind": "pass",
+   "rank": 0,
+   "description": "古堰引岷江水灌成都平原。沿分水长堤向下看，东汊穿山口，西汊承洪。堰体、排沙口与役作均为功能推定，沿用今名便于检索。",
+   "alias": "湔堋、都安堰、鱼嘴、都江堰渠首",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "溢流口",
+   "x": -44.76,
+   "z": 56.89,
+   "y": -0.14111110501289423,
+   "kind": "way",
+   "rank": 3,
+   "description": "低口让余水携沙退回西汊。借后世名称指示功能，三国时期的结构与位置待核。",
+   "alias": "飞沙堰、排沙",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "引水口",
+   "x": -43.41,
+   "z": 57.45,
+   "y": -0.16091000396013233,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿山脚收束的东汊穿过石脊，下行沿渠可追至田畴与成都。",
+   "alias": "宝瓶口、离堆、内江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "灌渠",
+   "x": -37.6,
+   "z": 67.8,
+   "y": -0.162701708078384,
+   "kind": "river",
+   "rank": 2,
+   "description": "干渠向东南分流，小渠沿田畦分水。西门外汇入城南水网。河渠比降压缩，支线均为示意。",
+   "alias": "郫江、稻田、成都灌区",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "锦里",
+   "x": -35.09,
+   "z": 78.84,
+   "y": 0.21589693120717982,
+   "kind": "way",
+   "rank": 2,
+   "description": "桥南道西设临水织锦作坊，彩经张在木架上。取《华阳国志》记载的方位，桥位与作坊布局为推定。",
+   "alias": "锦官城、蜀锦、织锦",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "未央宫址",
+   "x": 78.83,
+   "z": -29.07,
+   "y": 0.2750000059604645,
+   "kind": "way",
+   "rank": 2,
+   "description": "汉城西南的夯土台基。借残柱与基址提示宫区，不确定当时还沿用哪些建筑。",
+   "alias": "未央宫、宫址",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "散关",
+   "x": 28.44,
+   "z": -29.03,
+   "y": 1.0640677265167235,
+   "kind": "pass",
+   "rank": 1,
+   "description": "陈仓南出的山口。沿清姜河方向翻入嘉陵水系，关防形制推定。",
+   "alias": "大散关",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "阳平关",
+   "x": 22,
+   "z": 1.13,
+   "y": 0.24472494095563901,
+   "kind": "pass",
+   "rank": 1,
+   "description": "取沔阳以西、今勉县武侯镇一带的旧关形势。非后世宁强关址。",
+   "alias": "阳平、陽平關",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "白水关",
+   "x": -7.11,
+   "z": 13,
+   "y": 0.43530382871627876,
+   "kind": "pass",
+   "rank": 1,
+   "description": "由阴平来路临水设障，顺谷下行可达汉寿。蜀汉驻防规模未详。",
+   "alias": "白水、白水關",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "潼关",
+   "x": 103,
+   "z": -27.75,
+   "y": 2.8701558113098145,
+   "kind": "pass",
+   "rank": 0,
+   "description": "取黄河南岸、塬上旧关及上塬道路的形势，汉魏故址有争议，临河设障为推定。向北可寻蒲坂津。",
+   "alias": "潼關",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "蒲坂津",
+   "x": 98.9799422221563,
+   "z": -47.12753993743004,
+   "y": 0.16446182910601115,
+   "kind": "river",
+   "rank": 1,
+   "description": "建安十六年，徐晃、朱灵等由此方向渡河。图示绕行方向，渡面随河势变动。",
+   "alias": "蒲阪津、蒲津",
+   "view": null,
+   "slot": 0,
+   "banks": [
+    [
+     97.28687073281748,
+     -47.0820459717797
+    ],
+    [
+     100.67301371149512,
+     -47.17303390308039
+    ]
+   ]
+  },
+  {
+   "name": "黄河",
+   "x": 100,
+   "z": -42,
+   "y": -0.2589389979839325,
+   "kind": "river",
+   "rank": 0,
+   "description": "自北向南，近潼关折向东。支汊、岸线均为示意。",
+   "alias": "黃河",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "秦岭",
+   "x": 48,
+   "z": -19,
+   "y": 6.111162185668945,
+   "kind": "ridge",
+   "rank": 0,
+   "description": "隔开渭谷与汉中。可比较陈仓、褒斜、傥骆和子午四条谷道。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "陇山",
+   "x": 21,
+   "z": -45,
+   "y": 2.802337169647217,
+   "kind": "ridge",
+   "rank": 0,
+   "description": "关中与陇右之间的山地。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "汉中",
+   "x": 34,
+   "z": 6,
+   "y": -0.15640364587306976,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "汉水横穿的盆地。越秦岭可抵关中，向西南经剑阁入蜀。",
+   "alias": "汉中盆地",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成都平原",
+   "x": -24,
+   "z": 70,
+   "y": 0.48192763328552246,
+   "kind": "ridge",
+   "rank": 0,
+   "description": "北面的山路在绵竹以南逐渐开阔。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "剑阁",
+   "x": 0,
+   "z": 30,
+   "y": 0.31540197134017944,
+   "kind": "pass",
+   "rank": 0,
+   "description": "金牛道穿过相夹的岩壁。按 C 查看 263 年的关防与绕行路线。",
+   "alias": "剑门、剑门关、劍閣",
+   "view": [
+    2,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "阴平",
+   "x": -19,
+   "z": 8,
+   "y": 0.44468387961387634,
+   "kind": "pass",
+   "rank": 1,
+   "description": "向南沿山路可绕开剑阁正面，通往江由。",
+   "alias": "阴平道、陰平",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "五丈原",
+   "x": 37.7,
+   "z": -29.1,
+   "y": 0.2750000059604645,
+   "kind": "pass",
+   "rank": 1,
+   "description": "斜谷以北的渭南台地，近处可见营田。",
+   "alias": "渭南营田",
+   "view": [
+    0,
+    7
+   ],
+   "slot": 0
+  },
+  {
+   "name": "褒谷",
+   "x": 33.19,
+   "z": -3.6,
+   "y": 0.3735137274265262,
+   "kind": "pass",
+   "rank": 1,
+   "description": "从汉中入山的南口。驮队在谷口接替车运。",
+   "alias": "褒谷口、褒斜道、褒口",
+   "view": [
+    0,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "褒谷栈道",
+   "x": 32.30440955453888,
+   "z": -7.6,
+   "y": 0.9750162962962963,
+   "kind": "pass",
+   "rank": 2,
+   "description": "沿崖借木梁通行，转过河弯才能看清去路。位置与构造为示意。",
+   "alias": "栈道、石门、阁道",
+   "view": [
+    0,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "褒水桥",
+   "x": 31.931783753413747,
+   "z": 0.7068499966848059,
+   "y": 0.2273363888863506,
+   "kind": "way",
+   "rank": 3,
+   "description": "从桥头和河埠可以看到车道怎样转入谷口。",
+   "alias": "桥头、换载场",
+   "view": [
+    0,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "斜谷",
+   "x": 35.05,
+   "z": -19.35,
+   "y": 2.8555808377265905,
+   "kind": "way",
+   "rank": 1,
+   "description": "越过分水岭后，沿北坡下到渭南。",
+   "alias": "斜谷口",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "南山",
+   "x": 12,
+   "z": -44.1,
+   "y": 2.7318204402923585,
+   "kind": "pass",
+   "rank": 2,
+   "description": "街亭的一处候选高地。坡下的路通向北侧水源。",
+   "alias": "街亭南山",
+   "view": [
+    1,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "陈仓道",
+   "x": 19.4,
+   "z": -5.44,
+   "y": 1.1935233631134017,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿地面浅色道路追踪走向。道迹按通行关系示意，具体路段待考。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "傥骆道",
+   "x": 50.45,
+   "z": -4.27,
+   "y": 1.4138972489833963,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿地面浅色道路追踪走向。道迹按通行关系示意，具体路段待考。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "子午道",
+   "x": 65,
+   "z": -11,
+   "y": 0.7822595834732056,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿地面浅色道路追踪走向。道迹按通行关系示意，具体路段待考。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "金牛道",
+   "x": 8.33,
+   "z": 16,
+   "y": 0.38314747750759115,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿地面浅色道路追踪走向。道迹按通行关系示意，具体路段待考。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "祁山道",
+   "x": -2,
+   "z": -18,
+   "y": 2.574324607849121,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿地面浅色道路追踪走向。道迹按通行关系示意，具体路段待考。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "汲道",
+   "x": 12.6,
+   "z": -47.68,
+   "y": 0.8217235145568913,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿地面浅色道路追踪走向。道迹按通行关系示意，具体路段待考。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "斜谷桥",
+   "x": 32.95240740740741,
+   "z": -13.472222222222221,
+   "y": 1.3411898469924917,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿斜谷段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "陈仓桥",
+   "x": 33.93110367900259,
+   "z": -33.0732211267102,
+   "y": 0.1413931944639979,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿陈仓段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "渭南桥",
+   "x": 42.10166931152344,
+   "z": -28.614547729492188,
+   "y": 0.3311711565805453,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿渭南段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "祁山浅涉",
+   "x": 13.008597582562079,
+   "z": -6.159999325679799,
+   "y": 0.14286693541038126,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿祁山段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "祁山桥",
+   "x": -11.597175598144531,
+   "z": -25.819541931152344,
+   "y": 0.21082653938865104,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿祁山段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "陇右桥",
+   "x": 5.242885956067852,
+   "z": -38.651848082500564,
+   "y": 0.2739166187655497,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿陇右段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "来援渡口",
+   "x": 79.88642578125,
+   "z": -35.853066406249994,
+   "y": 0.13320894163925065,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿来援段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "金牛渡口",
+   "x": 20.746337890625,
+   "z": 1.4229736328125,
+   "y": 0.18872325333235995,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿金牛段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "金牛桥",
+   "x": 12.054613816508745,
+   "z": 10.82678343658892,
+   "y": 0.21980154782912167,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿金牛段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "金牛桥",
+   "x": 4.158987268518519,
+   "z": 20.884660011574073,
+   "y": 0.20705607208153773,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿金牛段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成都桥",
+   "x": -14.26919,
+   "z": 50.1803625,
+   "y": 0.1845500028935057,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿成都段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成都桥",
+   "x": -23.19005424886357,
+   "z": 55.311376691040984,
+   "y": 0.16142511618824248,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿成都段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "阴平桥",
+   "x": -19.51368,
+   "z": 9.41792,
+   "y": 0.23212072750954046,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿阴平段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "阴平桥",
+   "x": -18.005951166180758,
+   "z": 18.49855138483965,
+   "y": 0.3177027746587989,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿阴平段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "涪水桥",
+   "x": -18.98987093417475,
+   "z": 45.105854117015205,
+   "y": 0.20414574987897754,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿涪水段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "白水桥",
+   "x": -7.744333181611289,
+   "z": 14.72210969503869,
+   "y": 0.19241303056980744,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿白水段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "郫江桥",
+   "x": -37.87825339988426,
+   "z": 75.02194787379972,
+   "y": 0.26744089015410244,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿郫江段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "锦里桥",
+   "x": -34.02213921282799,
+   "z": 77.8712471393802,
+   "y": 0.25329285019217845,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿锦里段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成都桥",
+   "x": -31.382963300123066,
+   "z": 67.18589322139619,
+   "y": 0.25251668659947224,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿成都段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "成都桥",
+   "x": -33.277662627551024,
+   "z": 69.65162627551021,
+   "y": 0.2593974059508251,
+   "kind": "way",
+   "rank": 3,
+   "description": "沿成都段道路过水。按地形示意，名称用于寻路。",
+   "alias": "",
+   "view": null,
+   "slot": 0
+  }
+ ]
+}

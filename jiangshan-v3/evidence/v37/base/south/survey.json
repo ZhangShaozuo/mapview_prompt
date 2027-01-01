@@ -1,0 +1,2925 @@
+{
+ "rows": [
+  {
+   "id": "south/成都",
+   "map": "south",
+   "name": "成都",
+   "alias": "蜀郡",
+   "pos": [
+    -34,
+    -85
+   ],
+   "years": "225 五月及平定后",
+   "profile": "巴蜀",
+   "kind": "都城",
+   "state": "在用推定",
+   "use": "蜀汉都城。此图保留城南、锦里与灌渠，可沿岷水向南。",
+   "access": [
+    [
+     "犍为",
+     -32,
+     -78
+    ],
+    [
+     "旄牛北",
+     -34,
+     -64
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.426,
+    "roadDistance": -0.15
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "seam",
+   "pose": [
+    -34,
+    -85,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/锦里",
+   "map": "south",
+   "name": "锦里",
+   "alias": "锦官城、织锦",
+   "pos": [
+    -35,
+    -81.16
+   ],
+   "years": "225 五月及平定后",
+   "profile": "巴蜀",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "以城南桥、织作与渠道作为两图共同接点。",
+   "access": [
+    [
+     "犍为",
+     -32,
+     -78
+    ],
+    [
+     "旄牛北",
+     -34,
+     -64
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.726,
+    "roadDistance": 0.809
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    2
+   ],
+   "nearby": "silk",
+   "pose": [
+    -35,
+    -81.16,
+    6,
+    0.32,
+    0.77,
+    0.3939
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/犍为",
+   "map": "south",
+   "name": "犍为",
+   "alias": "南安、犍为郡、乐山",
+   "pos": [
+    -32,
+    -48
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "犍为郡南部河谷。镜头在南安一带推定的河市，郡治武阳在上游。",
+   "access": [
+    [
+     "犍为",
+     -32,
+     -48
+    ],
+    [
+     "旄牛北",
+     -39,
+     -59
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.88,
+    "roadDistance": -0.136
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    3
+   ],
+   "nearby": "river",
+   "pose": [
+    -32,
+    -48,
+    6,
+    0.32,
+    0.77,
+    0.4441
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/朱提",
+   "map": "south",
+   "name": "朱提",
+   "alias": "朱提郡、昭通",
+   "pos": [
+    -5.74,
+    11.95
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "从僰道南行，取今昭通盆地方向。建兴三年已有朱提郡。依昭通盆地布置治所、谷仓与转运巷。具体城址和进军路线待核。",
+   "access": [
+    [
+     "东仓",
+     -5.018,
+     11.775
+    ],
+    [
+     "朱提市",
+     -5.731,
+     13.024
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 50.051,
+    "roadDistance": 0.682
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "zt",
+   "pose": [
+    -5.74,
+    11.95,
+    6,
+    0.32,
+    0.77,
+    1.82
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/僰道",
+   "map": "south",
+   "name": "僰道",
+   "alias": "宜宾、僰道县",
+   "pos": [
+    -8,
+    -29.5
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "犍为郡属县，岷水与泸水下游交会处。沿南行谷道可往朱提与味县方向。",
+   "access": [
+    [
+     "僰道",
+     -8,
+     -29.5
+    ],
+    [
+     "犍为",
+     -8,
+     -29.5
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.222,
+    "roadDistance": -0.14
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "an",
+   "pose": [
+    -8,
+    -29.5,
+    6,
+    0.32,
+    0.77,
+    0.4643
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/安上",
+   "map": "south",
+   "name": "安上",
+   "alias": "安上县、屏山",
+   "pos": [
+    -19.68,
+    -21.7
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "取今屏山一带，循江转入越巂方向。绕行山路以水陆条件示意。",
+   "access": [
+    [
+     "安上",
+     -19.787,
+     -21.506
+    ],
+    [
+     "犍为",
+     -14.914,
+     -31.396
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.671,
+    "roadDistance": 0.113
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    4
+   ],
+   "nearby": "an",
+   "pose": [
+    -19.68,
+    -21.7,
+    6,
+    0.32,
+    0.77,
+    0.4265
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/邛都",
+   "map": "south",
+   "name": "邛都",
+   "alias": "越巂、越嶲、越西、西昌",
+   "pos": [
+    -54,
+    -8
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "越巂郡治，取安宁河宽谷西昌一带。城郭与周边谷田为地貌推演。",
+   "access": [
+    [
+     "旄牛南",
+     -54,
+     -8
+    ],
+    [
+     "安上",
+     -54,
+     -8
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.34,
+    "roadDistance": -0.1
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    6
+   ],
+   "nearby": "field",
+   "pose": [
+    -54,
+    -8,
+    6,
+    0.32,
+    0.77,
+    0.5384
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/湖埠",
+   "map": "south",
+   "name": "湖埠",
+   "alias": "船埠、湿地",
+   "pos": [
+    -34.7,
+    71
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "木舟短驳，湖边可见架高的茅屋和晾晒架。器物与装束均为推想。",
+   "access": [
+    [
+     "越岭",
+     -33.749,
+     71.571
+    ],
+    [
+     "湖仓巷",
+     -34,
+     72
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.348,
+    "roadDistance": 1.009
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    4
+   ],
+   "nearby": "wells",
+   "pose": [
+    -34.7,
+    71,
+    6,
+    0.32,
+    0.77,
+    3.6307
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/滇池县",
+   "map": "south",
+   "name": "滇池县",
+   "alias": "晋宁、河泊所、益州郡旧治",
+   "pos": [
+    -34,
+    72
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "按晋宁河泊所一带示意，县与湖同名。此处取原益州郡治方向，汉代遗址不能直接确定蜀汉城墙。",
+   "access": [
+    [
+     "越岭",
+     -34,
+     72
+    ],
+    [
+     "湖仓巷",
+     -34,
+     72
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.314,
+    "roadDistance": -0.088
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    5
+   ],
+   "nearby": "near",
+   "pose": [
+    -34,
+    72,
+    6,
+    0.32,
+    0.77,
+    3.6427
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/味县",
+   "map": "south",
+   "name": "味县",
+   "alias": "味縣、建宁、建寧、曲靖",
+   "pos": [
+    2,
+    54
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "今曲靖一带。南中平定后，益州郡改建宁郡。参照《华阳国志》在东侧设郡署院，五月行程隐藏。治所迁移的确日待考。",
+   "access": [
+    [
+     "僰道",
+     1.925,
+     54.055
+    ],
+    [
+     "桥北巷",
+     1.85,
+     53.44
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 3.084,
+    "roadDistance": -0.009
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    6
+   ],
+   "nearby": "town",
+   "pose": [
+    2,
+    54,
+    6,
+    0.32,
+    0.77,
+    3.7219
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/南岸",
+   "map": "south",
+   "name": "南岸",
+   "alias": "登岸",
+   "pos": [
+    -46.4,
+    27.18
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "接驳后沿岩坡折返，向高原方向登行。",
+   "access": [
+    [
+     "登高",
+     -46.418,
+     27.132
+    ],
+    [
+     "下泸",
+     -47,
+     24.94
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.181,
+    "roadDistance": -0.014
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    2
+   ],
+   "nearby": "reverse",
+   "pose": [
+    -46.4,
+    27.18,
+    6,
+    0.32,
+    0.77,
+    0.3475
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--6.43-13.55",
+   "map": "south",
+   "name": "朱提附近·市",
+   "alias": "",
+   "pos": [
+    -6.43,
+    13.55
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "朱提市",
+     -6.361,
+     12.97
+    ],
+    [
+     "东仓",
+     -4.82,
+     12.78
+    ]
+   ],
+   "origin": [
+    "market",
+    -0.04
+   ],
+   "boundary": {
+    "waterDistance": 11.691,
+    "roadDistance": 0.486
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "zt",
+   "pose": [
+    -6.43,
+    13.55,
+    6,
+    0.32,
+    0.77,
+    1.8469
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--7.72-10.87",
+   "map": "south",
+   "name": "朱提附近·市",
+   "alias": "",
+   "pos": [
+    -7.72,
+    10.87
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "朱提市",
+     -7.174,
+     10.761
+    ],
+    [
+     "僰道",
+     -7.25,
+     9.715
+    ]
+   ],
+   "origin": [
+    "market",
+    1.77
+   ],
+   "boundary": {
+    "waterDistance": 9.935,
+    "roadDistance": 0.478
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "zt",
+   "pose": [
+    -7.72,
+    10.87,
+    6,
+    0.32,
+    0.77,
+    1.8856
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market-4.04-52.01",
+   "map": "south",
+   "name": "味县附近·市",
+   "alias": "",
+   "pos": [
+    4.04,
+    52.01
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "味县东市",
+     4.156,
+     51.737
+    ],
+    [
+     "僰道",
+     1.782,
+     52.228
+    ]
+   ],
+   "origin": [
+    "market",
+    0.31
+   ],
+   "boundary": {
+    "waterDistance": 4.095,
+    "roadDistance": 0.221
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "supply",
+   "pose": [
+    4.04,
+    52.01,
+    6,
+    0.32,
+    0.77,
+    3.9442
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--53.64--6.25",
+   "map": "south",
+   "name": "邛都附近·市",
+   "alias": "",
+   "pos": [
+    -53.64,
+    -6.25
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "邛都",
+     -53.936,
+     -6.242
+    ],
+    [
+     "邛都巷",
+     -53.478,
+     -6.792
+    ]
+   ],
+   "origin": [
+    "market",
+    0.08
+   ],
+   "boundary": {
+    "waterDistance": 2.805,
+    "roadDistance": 0.184
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "field",
+   "pose": [
+    -53.64,
+    -6.25,
+    6,
+    0.32,
+    0.77,
+    0.617
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--32--49",
+   "map": "south",
+   "name": "犍为附近·村落",
+   "alias": "",
+   "pos": [
+    -32,
+    -49
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "犍为",
+     -32.021,
+     -49.049
+    ],
+    [
+     "旄牛北",
+     -38.873,
+     -59.083
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    10,
+    null
+   ],
+   "boundary": {
+    "waterDistance": 1.813,
+    "roadDistance": -0.117
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "river",
+   "pose": [
+    -32,
+    -49,
+    6,
+    0.32,
+    0.77,
+    0.4631
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--12--30",
+   "map": "south",
+   "name": "僰道附近·村落",
+   "alias": "",
+   "pos": [
+    -12,
+    -30
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "犍为",
+     -12.013,
+     -31.106
+    ],
+    [
+     "僰道",
+     -8,
+     -29.5
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9,
+    null
+   ],
+   "boundary": {
+    "waterDistance": -0.02,
+    "roadDistance": 0.964
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "an",
+   "pose": [
+    -12,
+    -30,
+    6,
+    0.32,
+    0.77,
+    0.1067
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--19.8--21.6",
+   "map": "south",
+   "name": "安上附近·村落",
+   "alias": "",
+   "pos": [
+    -19.8,
+    -21.6
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "安上",
+     -19.892,
+     -21.593
+    ],
+    [
+     "犍为",
+     -14.914,
+     -31.396
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6,
+    null
+   ],
+   "boundary": {
+    "waterDistance": 0.509,
+    "roadDistance": -0.014
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "an",
+   "pose": [
+    -19.8,
+    -21.6,
+    6,
+    0.32,
+    0.77,
+    0.4265
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--52.36--9.36",
+   "map": "south",
+   "name": "邛都附近·村落",
+   "alias": "",
+   "pos": [
+    -52.36,
+    -9.36
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "安上",
+     -52.37,
+     -9.456
+    ],
+    [
+     "邛都巷",
+     -51.83,
+     -9.26
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8,
+    null
+   ],
+   "boundary": {
+    "waterDistance": 3.973,
+    "roadDistance": -0.013
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "field",
+   "pose": [
+    -52.36,
+    -9.36,
+    6,
+    0.32,
+    0.77,
+    0.7305
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--56-4",
+   "map": "south",
+   "name": "安宁河附近·村落",
+   "alias": "",
+   "pos": [
+    -56,
+    4
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "邛都",
+     -54.302,
+     2.178
+    ],
+    [
+     "下泸",
+     -56,
+     12
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6,
+    null
+   ],
+   "boundary": {
+    "waterDistance": 3.043,
+    "roadDistance": 2.373
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "wood",
+   "pose": [
+    -56,
+    4,
+    6,
+    0.32,
+    0.77,
+    0.5655
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--45--13",
+   "map": "south",
+   "name": "邛都附近·村落",
+   "alias": "",
+   "pos": [
+    -45,
+    -13
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "安上",
+     -44.684,
+     -12.872
+    ],
+    [
+     "邛都巷",
+     -51.83,
+     -9.26
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 3.071,
+    "roadDistance": 0.208
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "trail",
+   "pose": [
+    -45,
+    -13,
+    6,
+    0.32,
+    0.77,
+    2.0809
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--39-38",
+   "map": "south",
+   "name": "南岸附近·村落",
+   "alias": "",
+   "pos": [
+    -39,
+    38
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "越岭",
+     -42,
+     39
+    ],
+    [
+     "登高",
+     -42,
+     39
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    3,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 11.66,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "top",
+   "pose": [
+    -39,
+    38,
+    6,
+    0.32,
+    0.77,
+    3.145
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--32-55",
+   "map": "south",
+   "name": "滇池附近·村落",
+   "alias": "",
+   "pos": [
+    -32,
+    55
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "越岭",
+     -31.63,
+     54.93
+    ],
+    [
+     "味县",
+     -32,
+     54
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 1.966,
+    "roadDistance": 0.281
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "top",
+   "pose": [
+    -32,
+    55,
+    6,
+    0.32,
+    0.77,
+    3.6322
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--31-65",
+   "map": "south",
+   "name": "滇池附近·村落",
+   "alias": "",
+   "pos": [
+    -31,
+    65
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "越岭",
+     -31.418,
+     64.817
+    ],
+    [
+     "湖仓巷",
+     -32.12,
+     69.19
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 2.777,
+    "roadDistance": 0.358
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "reed",
+   "pose": [
+    -31,
+    65,
+    6,
+    0.32,
+    0.77,
+    3.7299
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--33.1-73.61",
+   "map": "south",
+   "name": "滇池县附近·村落",
+   "alias": "",
+   "pos": [
+    -33.1,
+    73.61
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "湖仓巷",
+     -32.676,
+     73.075
+    ],
+    [
+     "越岭",
+     -34.475,
+     73.204
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 2.897,
+    "roadDistance": 0.626
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "near",
+   "pose": [
+    -33.1,
+    73.61,
+    6,
+    0.32,
+    0.77,
+    3.6874
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--31-69",
+   "map": "south",
+   "name": "湖埠附近·村落",
+   "alias": "",
+   "pos": [
+    -31,
+    69
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "越岭",
+     -31.936,
+     68.753
+    ],
+    [
+     "湖仓巷",
+     -31.514,
+     69.92
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 3.411,
+    "roadDistance": 0.864
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "reed",
+   "pose": [
+    -31,
+    69,
+    6,
+    0.32,
+    0.77,
+    3.7354
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet-0.38-53.57",
+   "map": "south",
+   "name": "味县附近·村落",
+   "alias": "",
+   "pos": [
+    0.38,
+    53.57
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "桥北巷",
+     0.327,
+     53.356
+    ],
+    [
+     "味县",
+     0.402,
+     54.962
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8,
+    null
+   ],
+   "boundary": {
+    "waterDistance": 1.992,
+    "roadDistance": 0.147
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "town",
+   "pose": [
+    0.38,
+    53.57,
+    6,
+    0.32,
+    0.77,
+    3.6801
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--66-65",
+   "map": "south",
+   "name": "永昌方向附近·村落",
+   "alias": "",
+   "pos": [
+    -66,
+    65
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "西道",
+     -65.606,
+     64.773
+    ],
+    [
+     "越岭",
+     -34.683,
+     73.887
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 80.055,
+    "roadDistance": 0.364
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "west",
+   "pose": [
+    -66,
+    65,
+    6,
+    0.32,
+    0.77,
+    4.9819
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet-32-51",
+   "map": "south",
+   "name": "牂牁方向附近·村落",
+   "alias": "",
+   "pos": [
+    32,
+    51
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "东道",
+     31.25,
+     50
+    ],
+    [
+     "味县东市",
+     5.122,
+     52.57
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 80.007,
+    "roadDistance": 1.168
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "east",
+   "pose": [
+    32,
+    51,
+    6,
+    0.32,
+    0.77,
+    5.0954
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet-54-43",
+   "map": "south",
+   "name": "牂牁方向附近·村落",
+   "alias": "",
+   "pos": [
+    54,
+    43
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "东道",
+     54.905,
+     43.833
+    ],
+    [
+     "味县东市",
+     5.099,
+     52.359
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 10.278,
+    "roadDistance": 1.152
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "east",
+   "pose": [
+    54,
+    43,
+    6,
+    0.32,
+    0.77,
+    6.5042
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--94-63",
+   "map": "south",
+   "name": "永昌方向附近·村落",
+   "alias": "",
+   "pos": [
+    -94,
+    63
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "西道",
+     -93.355,
+     64.136
+    ],
+    [
+     "越岭",
+     -42.922,
+     41.753
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 5.494,
+    "roadDistance": 1.203
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "west",
+   "pose": [
+    -94,
+    63,
+    6,
+    0.32,
+    0.77,
+    7.945
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/hamlet--9.38-14.36",
+   "map": "south",
+   "name": "朱提附近·村落",
+   "alias": "",
+   "pos": [
+    -9.38,
+    14.36
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "朱提市",
+     -6.83,
+     12.66
+    ],
+    [
+     "东仓",
+     -4.82,
+     12.78
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    3,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 8.966,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "zt",
+   "pose": [
+    -9.38,
+    14.36,
+    6,
+    0.32,
+    0.77,
+    2.8402
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--31.6--46.7",
+   "map": "south",
+   "name": "犍为附近·市",
+   "alias": "",
+   "pos": [
+    -31.6,
+    -46.7
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "犍为",
+     -31.68,
+     -46.707
+    ],
+    [
+     "旄牛北",
+     -39.19,
+     -58.881
+    ]
+   ],
+   "origin": [
+    "market",
+    0.06
+   ],
+   "boundary": {
+    "waterDistance": 1.678,
+    "roadDistance": -0.068
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "river",
+   "pose": [
+    -31.6,
+    -46.7,
+    6,
+    0.32,
+    0.77,
+    0.4271
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--53.56--8.37",
+   "map": "south",
+   "name": "邛都附近·市",
+   "alias": "",
+   "pos": [
+    -53.56,
+    -8.37
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "安上",
+     -53.597,
+     -8.345
+    ],
+    [
+     "旄牛南",
+     -53.98,
+     -8.388
+    ]
+   ],
+   "origin": [
+    "market",
+    0.03
+   ],
+   "boundary": {
+    "waterDistance": 2.814,
+    "roadDistance": -0.033
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "field",
+   "pose": [
+    -53.56,
+    -8.37,
+    6,
+    0.32,
+    0.77,
+    0.5747
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--33.97-71.61",
+   "map": "south",
+   "name": "滇池县附近·市",
+   "alias": "",
+   "pos": [
+    -33.97,
+    71.61
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "越岭",
+     -33.818,
+     71.679
+    ],
+    [
+     "湖仓巷",
+     -34,
+     72
+    ]
+   ],
+   "origin": [
+    "market",
+    0.07
+   ],
+   "boundary": {
+    "waterDistance": 1.211,
+    "roadDistance": 0.072
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "near",
+   "pose": [
+    -33.97,
+    71.61,
+    6,
+    0.32,
+    0.77,
+    3.6374
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market-0.29-54.37",
+   "map": "south",
+   "name": "味县附近·市",
+   "alias": "",
+   "pos": [
+    0.29,
+    54.37
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "桥北巷",
+     -0.066,
+     54.378
+    ],
+    [
+     "味县",
+     0.272,
+     54.958
+    ]
+   ],
+   "origin": [
+    "market",
+    0.14
+   ],
+   "boundary": {
+    "waterDistance": 1.472,
+    "roadDistance": 0.286
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "town",
+   "pose": [
+    0.29,
+    54.37,
+    6,
+    0.32,
+    0.77,
+    3.6295
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--66.2-63.2",
+   "map": "south",
+   "name": "永昌方向附近·市",
+   "alias": "",
+   "pos": [
+    -66.2,
+    63.2
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "西道",
+     -66.509,
+     63.472
+    ],
+    [
+     "越岭",
+     -42.69,
+     42.131
+    ]
+   ],
+   "origin": [
+    "market",
+    0.49
+   ],
+   "boundary": {
+    "waterDistance": 80.01,
+    "roadDistance": 0.314
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "west",
+   "pose": [
+    -66.2,
+    63.2,
+    6,
+    0.32,
+    0.77,
+    5.1061
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market-32.73-50.64",
+   "map": "south",
+   "name": "牂牁方向附近·市",
+   "alias": "",
+   "pos": [
+    32.73,
+    50.64
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "东道",
+     32,
+     49.5
+    ],
+    [
+     "味县东市",
+     5.116,
+     52.46
+    ]
+   ],
+   "origin": [
+    "market",
+    0.14
+   ],
+   "boundary": {
+    "waterDistance": 79.978,
+    "roadDistance": 1.281
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "east",
+   "pose": [
+    32.73,
+    50.64,
+    6,
+    0.32,
+    0.77,
+    5.1318
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/lakePier--34.73-71.05",
+   "map": "south",
+   "name": "湖埠附近·湖埠",
+   "alias": "",
+   "pos": [
+    -34.73,
+    71.05
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "湖埠",
+   "state": "艺术推定",
+   "use": "湖埠",
+   "access": [
+    [
+     "越岭",
+     -33.818,
+     71.679
+    ],
+    [
+     "湖仓巷",
+     -34,
+     72
+    ]
+   ],
+   "origin": [
+    "lakePier",
+    3.3615926535897933
+   ],
+   "boundary": {
+    "waterDistance": 0.331,
+    "roadDistance": 1.009
+   },
+   "fabric": "湖埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "wells",
+   "pose": [
+    -34.73,
+    71.05,
+    6,
+    0.32,
+    0.77,
+    3.6141
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/lakePier--34.09-67.7",
+   "map": "south",
+   "name": "湖埠附近·湖埠",
+   "alias": "",
+   "pos": [
+    -34.09,
+    67.7
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "湖埠",
+   "state": "艺术推定",
+   "use": "湖埠",
+   "access": [
+    [
+     "越岭",
+     -32.041,
+     67.321
+    ],
+    [
+     "湖仓巷",
+     -32.12,
+     69.19
+    ]
+   ],
+   "origin": [
+    "lakePier",
+    3.061592653589793
+   ],
+   "boundary": {
+    "waterDistance": 0.223,
+    "roadDistance": 1.982
+   },
+   "fabric": "湖埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "reed",
+   "pose": [
+    -34.09,
+    67.7,
+    6,
+    0.32,
+    0.77,
+    3.5619
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/landing--33.57--49.17",
+   "map": "south",
+   "name": "犍为附近·津埠",
+   "alias": "",
+   "pos": [
+    -33.57,
+    -49.17
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "犍为",
+     -32.017,
+     -49.172
+    ],
+    [
+     "旄牛北",
+     -39.288,
+     -58.82
+    ]
+   ],
+   "origin": [
+    "landing",
+    3.141592653589793
+   ],
+   "boundary": {
+    "waterDistance": 0.224,
+    "roadDistance": 1.412
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "boatyard",
+   "pose": [
+    -33.57,
+    -49.17,
+    6,
+    0.32,
+    0.77,
+    0.2913
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/market--33.23--49.59",
+   "map": "south",
+   "name": "犍为附近·市",
+   "alias": "",
+   "pos": [
+    -33.23,
+    -49.59
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "市",
+   "state": "艺术推定",
+   "use": "市",
+   "access": [
+    [
+     "犍为",
+     -32.001,
+     -49.556
+    ],
+    [
+     "旄牛北",
+     -39.093,
+     -58.941
+    ]
+   ],
+   "origin": [
+    "market",
+    0.12
+   ],
+   "boundary": {
+    "waterDistance": 0.479,
+    "roadDistance": 1.089
+   },
+   "fabric": "市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "boatyard",
+   "pose": [
+    -33.23,
+    -49.59,
+    6,
+    0.32,
+    0.77,
+    0.3692
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/landing--47-24.65",
+   "map": "south",
+   "name": "五月渡泸附近·津埠",
+   "alias": "",
+   "pos": [
+    -47,
+    24.65
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "下泸",
+     -47.183,
+     24.768
+    ],
+    [
+     "登高",
+     -46.42,
+     27.06
+    ]
+   ],
+   "origin": [
+    "landing",
+    1.5393804002589986
+   ],
+   "boundary": {
+    "waterDistance": 0.325,
+    "roadDistance": 0.062
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bank",
+   "pose": [
+    -47,
+    24.65,
+    6,
+    0.32,
+    0.77,
+    0.365
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "south/landing--46.42-27.37",
+   "map": "south",
+   "name": "南岸附近·津埠",
+   "alias": "",
+   "pos": [
+    -46.42,
+    27.37
+   ],
+   "years": "225 五月及平定后",
+   "profile": "南中",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "登高",
+     -46.426,
+     27.353
+    ],
+    [
+     "下泸",
+     -47,
+     24.94
+    ]
+   ],
+   "origin": [
+    "landing",
+    -1.7278759594743864
+   ],
+   "boundary": {
+    "waterDistance": 0.39,
+    "roadDistance": -0.027
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/south/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "reverse",
+   "pose": [
+    -46.42,
+    27.37,
+    6,
+    0.32,
+    0.77,
+    0.3797
+   ],
+   "review": "改前，待重构和独立评审"
+  }
+ ],
+ "logs": [
+  [
+   45,
+   -28,
+   441024134
+  ],
+  [
+   67,
+   -31,
+   971406603
+  ],
+  [
+   29.2,
+   0.7,
+   2899356021
+  ],
+  [
+   44,
+   0.2,
+   326270483
+  ],
+  [
+   -12,
+   -28,
+   1083236599
+  ],
+  [
+   51,
+   -29,
+   3576242507
+  ],
+  [
+   37,
+   -36,
+   3841119554
+  ],
+  [
+   37,
+   2,
+   1515432398
+  ],
+  [
+   26,
+   1,
+   4042631268
+  ],
+  [
+   48,
+   0,
+   3886549406
+  ],
+  [
+   5,
+   -36,
+   3696269159
+  ],
+  [
+   -10,
+   -40,
+   604413648
+  ],
+  [
+   6,
+   -49.5,
+   2192119443
+  ],
+  [
+   4,
+   24,
+   448177345
+  ],
+  [
+   -8,
+   47,
+   3694743551
+  ],
+  [
+   -17,
+   52,
+   3039531132
+  ],
+  [
+   -27,
+   58,
+   1274298895
+  ],
+  [
+   -20.8,
+   32,
+   3624224435
+  ],
+  [
+   33.94,
+   -0.61,
+   1287809425
+  ],
+  [
+   37.7,
+   -29.1,
+   3312286251
+  ],
+  [
+   15.4,
+   -49,
+   1437778126
+  ],
+  [
+   0.04,
+   -46.8,
+   84492971
+  ],
+  [
+   -12,
+   40,
+   2819065579
+  ],
+  [
+   -14,
+   10,
+   4184764548
+  ],
+  [
+   12,
+   5.2,
+   832502709
+  ],
+  [
+   -33,
+   68,
+   3166296500
+  ]
+ ],
+ "def": [],
+ "points": [
+  {
+   "name": "成都",
+   "x": -34,
+   "z": -85,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "蜀汉都城。此图保留城南、锦里与灌渠，可沿岷水向南。",
+   "alias": "蜀郡",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "锦里",
+   "x": -35,
+   "z": -81.16,
+   "y": 0.21394671559333808,
+   "kind": "way",
+   "rank": 2,
+   "description": "以城南桥、织作与渠道作为两图共同接点。",
+   "alias": "锦官城、织锦",
+   "view": [
+    0,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "岷江",
+   "x": -38,
+   "z": -81,
+   "y": -0.2326326221227646,
+   "kind": "river",
+   "rank": 1,
+   "description": "自北而南，在山前纳西来的支水。下游通向僰道。",
+   "alias": "汶江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "犍为",
+   "x": -32,
+   "z": -48,
+   "y": 0.26410403847694397,
+   "kind": "ridge",
+   "rank": 0,
+   "description": "犍为郡南部河谷。镜头在南安一带推定的河市，郡治武阳在上游。",
+   "alias": "南安、犍为郡、乐山",
+   "view": [
+    0,
+    3
+   ],
+   "slot": 0
+  },
+  {
+   "name": "朱提",
+   "x": -5.74,
+   "z": 11.95,
+   "y": 1.640032661914825,
+   "kind": "city",
+   "rank": 1,
+   "description": "从僰道南行，取今昭通盆地方向。建兴三年已有朱提郡。依昭通盆地布置治所、谷仓与转运巷。具体城址和进军路线待核。",
+   "alias": "朱提郡、昭通",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "僰道",
+   "x": -8,
+   "z": -29.5,
+   "y": 0.2842821776866913,
+   "kind": "city",
+   "rank": 1,
+   "description": "犍为郡属县，岷水与泸水下游交会处。沿南行谷道可往朱提与味县方向。",
+   "alias": "宜宾、僰道县",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "安上",
+   "x": -19.68,
+   "z": -21.7,
+   "y": 0.24650237274170256,
+   "kind": "pass",
+   "rank": 1,
+   "description": "取今屏山一带，循江转入越巂方向。绕行山路以水陆条件示意。",
+   "alias": "安上县、屏山",
+   "view": [
+    0,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "旄牛旧道",
+   "x": -60,
+   "z": -27,
+   "y": 3.9247357845306396,
+   "kind": "pass",
+   "rank": 1,
+   "description": "山地旧路长期不通，南北各留一段。张嶷后来复通亭驿，不在本年画面中。",
+   "alias": "旄牛、汉源",
+   "view": [
+    0,
+    7
+   ],
+   "slot": 0
+  },
+  {
+   "name": "邛都",
+   "x": -54,
+   "z": -8,
+   "y": 0.3584466576576233,
+   "kind": "city",
+   "rank": 0,
+   "description": "越巂郡治，取安宁河宽谷西昌一带。城郭与周边谷田为地貌推演。",
+   "alias": "越巂、越嶲、越西、西昌",
+   "view": [
+    0,
+    6
+   ],
+   "slot": 0
+  },
+  {
+   "name": "安宁河",
+   "x": -59,
+   "z": 1,
+   "y": -0.23126447200775146,
+   "kind": "river",
+   "rank": 2,
+   "description": "沿纵谷南下汇入雅砻水系。以今名辅助识别。",
+   "alias": "孙水",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "滇池",
+   "x": -38,
+   "z": 65,
+   "y": 3.35,
+   "kind": "river",
+   "rank": 0,
+   "description": "高原湖泊。东南岸另有同名县。可沿湖田和船埠寻找聚落。",
+   "alias": "滇池湖盆、昆明、滇海",
+   "view": [
+    2,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "湖埠",
+   "x": -34.7,
+   "z": 71,
+   "y": 3.4507143974304157,
+   "kind": "way",
+   "rank": 1,
+   "description": "木舟短驳，湖边可见架高的茅屋和晾晒架。器物与装束均为推想。",
+   "alias": "船埠、湿地",
+   "view": [
+    2,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "滇池县",
+   "x": -34,
+   "z": 72,
+   "y": 3.462660074234009,
+   "kind": "city",
+   "rank": 1,
+   "description": "按晋宁河泊所一带示意，县与湖同名。此处取原益州郡治方向，汉代遗址不能直接确定蜀汉城墙。",
+   "alias": "晋宁、河泊所、益州郡旧治",
+   "view": [
+    2,
+    5
+   ],
+   "slot": 0
+  },
+  {
+   "name": "味县",
+   "x": 2,
+   "z": 54,
+   "y": 3.541877031326294,
+   "kind": "city",
+   "rank": 0,
+   "description": "今曲靖一带。南中平定后，益州郡改建宁郡。参照《华阳国志》在东侧设郡署院，五月行程隐藏。治所迁移的确日待考。",
+   "alias": "味縣、建宁、建寧、曲靖",
+   "view": [
+    2,
+    6
+   ],
+   "slot": 0
+  },
+  {
+   "name": "永昌方向",
+   "x": -66,
+   "z": 64,
+   "y": 4.922465801239014,
+   "kind": "way",
+   "rank": 1,
+   "description": "沿西道先往云南郡方向，再向西通永昌。永昌腹地在画外。",
+   "alias": "永昌郡、云南郡、巂唐",
+   "view": [
+    2,
+    7
+   ],
+   "slot": 0
+  },
+  {
+   "name": "牂牁方向",
+   "x": 33,
+   "z": 50,
+   "y": 4.942684650421143,
+   "kind": "way",
+   "rank": 1,
+   "description": "从味县向东循山谷至牂牁方向。示意山中交换往来，不与渡泸串成同一路军。",
+   "alias": "牂柯、牂牁、东道",
+   "view": [
+    2,
+    8
+   ],
+   "slot": 0
+  },
+  {
+   "name": "泸水",
+   "x": -47,
+   "z": 26,
+   "y": -0.3075862228870392,
+   "kind": "river",
+   "rank": 0,
+   "description": "金沙江会理以南河段示意。渡点有争议。上游接雅砻江，过江后仍须登山。",
+   "alias": "瀘水、金沙江、拉鲊方向",
+   "view": [
+    0,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "五月渡泸",
+   "x": -47,
+   "z": 25,
+   "y": -0.03224077820777893,
+   "kind": "event",
+   "rank": 1,
+   "description": "建兴三年五月。军粮分批上舟，北岸的畜队沿山腰等待。进军水陆线路为推定。",
+   "alias": "渡口、渡泸、渡头",
+   "view": [
+    1,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "南岸",
+   "x": -46.4,
+   "z": 27.18,
+   "y": 0.1674864840507514,
+   "kind": "way",
+   "rank": 2,
+   "description": "接驳后沿岩坡折返，向高原方向登行。",
+   "alias": "登岸",
+   "view": [
+    1,
+    2
+   ],
+   "slot": 0
+  }
+ ]
+}

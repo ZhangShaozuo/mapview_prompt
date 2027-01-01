@@ -1,0 +1,2561 @@
+{
+ "rows": [
+  {
+   "id": "jing/江陵",
+   "map": "jing",
+   "name": "江陵",
+   "alias": "南郡、江陵县、糜芳、麋芳、荆州",
+   "pos": [
+    47,
+    35.7
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "南郡治所，北通当阳，南临江津。糜芳守城，后降于吴。城郭取江北平地，不照搬后世荆州砖城。",
+   "access": [
+    [
+     "荆道",
+     47,
+     35.7
+    ],
+    [
+     "官街",
+     47,
+     35.7
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.681,
+    "roadDistance": -0.135
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 47,
+    "z": 35.7,
+    "r": 2.217,
+    "b": 1.67,
+    "gates": [
+     "N",
+     "E",
+     "S",
+     "W"
+    ],
+    "rise": 0.454,
+    "cut": [
+     0.21,
+     0.086,
+     0.14,
+     0.365
+    ],
+    "faces": [
+     "watch",
+     "store",
+     "court",
+     "posts"
+    ],
+    "sides": "eese"
+   },
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    2
+   ],
+   "nearby": "store",
+   "pose": [
+    47,
+    35.7,
+    7.20525,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/公安",
+   "map": "jing",
+   "name": "公安",
+   "alias": "傅士仁、士仁、左公",
+   "pos": [
+    53,
+    45.59
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "取江南油水入江处。士仁守公安，吕蒙先取此处，再向江陵。营垒与岸市位置推定。",
+   "access": [
+    [
+     "油水",
+     53,
+     45.59
+    ],
+    [
+     "官街",
+     54.361,
+     36.939
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.224,
+    "roadDistance": -0.106
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    4
+   ],
+   "nearby": "port",
+   "pose": [
+    53,
+    45.59,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/油口",
+   "map": "jing",
+   "name": "油口",
+   "alias": "油江口、油水",
+   "pos": [
+    51,
+    42.96
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "油水入大江。依南岸设寨与狭埠，水道未按现代堤线复原。",
+   "access": [
+    [
+     "油水",
+     53,
+     42.926
+    ],
+    [
+     "官街",
+     52.904,
+     36.583
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": -0.648,
+    "roadDistance": 1.892
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    5
+   ],
+   "nearby": "fleet",
+   "pose": [
+    51,
+    42.96,
+    6,
+    0.32,
+    0.77,
+    -0.0577
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/大江东段",
+   "map": "jing",
+   "name": "大江东段",
+   "alias": "白衣渡江、吕蒙、寻阳方向",
+   "pos": [
+    69.15,
+    52.57
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "附属节点",
+   "state": "临时",
+   "use": "吕蒙由寻阳溯江，以商贾装束隐蔽兵船，收取沿江屯候。这里只示接近方向，不定屯所。",
+   "access": [
+    [
+     "官街",
+     68.79,
+     52.24
+    ],
+    [
+     "油水",
+     56.497,
+     53.378
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": -0.257,
+    "roadDistance": 0.366
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    0
+   ],
+   "nearby": "lookout",
+   "pose": [
+    69.15,
+    52.57,
+    6,
+    0.32,
+    0.77,
+    0.0064
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/当阳",
+   "map": "jing",
+   "name": "当阳",
+   "alias": "當陽",
+   "pos": [
+    12,
+    -13
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "沮水沿岸的道路聚落，关羽还当阳而保麦城。城址取当阳地区，驿市布局推定。",
+   "access": [
+    [
+     "当阳",
+     12,
+     -13
+    ],
+    [
+     "峡路",
+     12,
+     -13
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.225,
+    "roadDistance": -0.091
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    1
+   ],
+   "nearby": "dy",
+   "pose": [
+    12,
+    -13,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/麦城",
+   "map": "jing",
+   "name": "麦城",
+   "alias": "關羽、关羽、麥城、走麦城",
+   "pos": [
+    22.6,
+    1
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "沮水在西，漳水在东。关羽退保麦城，立旗伪装后离去。城门、幡旗与道路按地势推定。",
+   "access": [
+    [
+     "麦道",
+     22.6,
+     1
+    ],
+    [
+     "荆道",
+     29.417,
+     -4.234
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.98,
+    "roadDistance": -0.014
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 22.6,
+    "z": 1,
+    "r": 1.062,
+    "b": 1.54,
+    "gates": [
+     "N",
+     "S",
+     "W"
+    ],
+    "rise": 0.348,
+    "cut": [
+     0.483,
+     0.146,
+     0.34,
+     0.198
+    ],
+    "faces": [
+     "store",
+     "posts",
+     "watch",
+     "posts"
+    ],
+    "sides": "eees"
+   },
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    4
+   ],
+   "nearby": "mai",
+   "pose": [
+    22.6,
+    1,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/汉津",
+   "map": "jing",
+   "name": "汉津",
+   "alias": "漢津、沙洋",
+   "pos": [
+    90,
+    -4
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "沿用沙洋附近的渡口说，取汉水西岸。建安十三年的渡河位置未定。",
+   "access": [
+    [
+     "汉津",
+     90.008,
+     -3.935
+    ],
+    [
+     "汉西",
+     74,
+     -7
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.763,
+    "roadDistance": -0.041
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    7
+   ],
+   "nearby": "ford",
+   "pose": [
+    90,
+    -4,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/秭归",
+   "map": "jing",
+   "name": "秭归",
+   "alias": "秭歸、房陵方向",
+   "pos": [
+    -82,
+    -15.38
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "山峡舟路，北向房陵。孟达进山的具体渡次与越岭路线仍待考。",
+   "access": [
+    [
+     "北山",
+     -82.144,
+     -15.333
+    ],
+    [
+     "峡路",
+     -37,
+     1
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.738,
+    "roadDistance": 0.058
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    0
+   ],
+   "nearby": "upper",
+   "pose": [
+    -82,
+    -15.38,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/夷陵",
+   "map": "jing",
+   "name": "夷陵",
+   "alias": "夷陵县、宜都、陆逊",
+   "pos": [
+    -29,
+    5.07
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "据江北峡口。陆逊入宜都后据险防西。此处没有复用数年后猇亭之战的营垒。",
+   "access": [
+    [
+     "峡路",
+     -29,
+     5.07
+    ],
+    [
+     "当阳",
+     -7.133,
+     -20.841
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.355,
+    "roadDistance": -0.018
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -29,
+    "z": 5.07,
+    "r": 1.02,
+    "b": 0.769,
+    "gates": [
+     "E",
+     "W",
+     "S"
+    ],
+    "rise": 0.299,
+    "cut": [
+     0.267,
+     0.46,
+     0.19,
+     0.14
+    ],
+    "faces": [
+     "posts",
+     "watch",
+     "posts",
+     "store"
+    ],
+    "sides": "espp"
+   },
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    3
+   ],
+   "nearby": "yi",
+   "pose": [
+    -29,
+    5.07,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/陂泽渔舍",
+   "map": "jing",
+   "name": "陂泽渔舍",
+   "alias": "",
+   "pos": [
+    68,
+    24.3
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "渔村",
+   "state": "艺术推定",
+   "use": "渔村",
+   "access": [
+    [
+     "官街",
+     60.493,
+     36.28
+    ],
+    [
+     "荆道",
+     46.568,
+     30.294
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 0.159,
+    "roadDistance": 80
+   },
+   "fabric": "渔村",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fen",
+   "pose": [
+    68,
+    24.3,
+    6,
+    0.32,
+    0.77,
+    0.2244
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-47-37.6",
+   "map": "jing",
+   "name": "江陵附近·栈埠",
+   "alias": "",
+   "pos": [
+    47,
+    37.6
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "荆道",
+     47,
+     37.42
+    ],
+    [
+     "官街",
+     47,
+     35.7
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.793,
+    "roadDistance": -0.06
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "southDoor",
+   "pose": [
+    47,
+    37.6,
+    6,
+    0.32,
+    0.77,
+    0.4518
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-45.622-37.49",
+   "map": "jing",
+   "name": "江陵附近·栈埠",
+   "alias": "",
+   "pos": [
+    45.622,
+    37.49
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "荆道",
+     47,
+     37.42
+    ],
+    [
+     "官街",
+     45.5,
+     35.825
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.769,
+    "roadDistance": 1.241
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "southDoor",
+   "pose": [
+    45.622,
+    37.49,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-49.356-37.57",
+   "map": "jing",
+   "name": "江陵附近·栈埠",
+   "alias": "",
+   "pos": [
+    49.356,
+    37.57
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "官街",
+     49.529,
+     35.638
+    ],
+    [
+     "荆道",
+     47,
+     37.42
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.859,
+    "roadDistance": 1.827
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "southDoor",
+   "pose": [
+    49.356,
+    37.57,
+    6,
+    0.32,
+    0.77,
+    0.4533
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-53-44.49",
+   "map": "jing",
+   "name": "公安附近·栈埠",
+   "alias": "",
+   "pos": [
+    53,
+    44.49
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "油水",
+     53,
+     44.519
+    ],
+    [
+     "官街",
+     54.231,
+     36.917
+    ]
+   ],
+   "origin": [
+    "jetty",
+    -1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.917,
+    "roadDistance": -0.108
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "port",
+   "pose": [
+    53,
+    44.49,
+    6,
+    0.32,
+    0.77,
+    0.4543
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-52.03-45.59",
+   "map": "jing",
+   "name": "公安附近·栈埠",
+   "alias": "",
+   "pos": [
+    52.03,
+    45.59
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "油水",
+     53,
+     45.59
+    ],
+    [
+     "官街",
+     53.968,
+     36.866
+    ]
+   ],
+   "origin": [
+    "jetty",
+    3.141592653589793
+   ],
+   "boundary": {
+    "waterDistance": 0.276,
+    "roadDistance": 0.86
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "port",
+   "pose": [
+    52.03,
+    45.59,
+    6,
+    0.32,
+    0.77,
+    0.4192
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-13.21--12.12",
+   "map": "jing",
+   "name": "当阳附近·栈埠",
+   "alias": "",
+   "pos": [
+    13.21,
+    -12.12
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "峡路",
+     12.073,
+     -12.048
+    ],
+    [
+     "当阳",
+     12.575,
+     -13.253
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 1.032,
+    "roadDistance": 1.052
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "dy",
+   "pose": [
+    13.21,
+    -12.12,
+    6,
+    0.32,
+    0.77,
+    0.4553
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty-90--4",
+   "map": "jing",
+   "name": "汉津附近·栈埠",
+   "alias": "",
+   "pos": [
+    90,
+    -4
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "汉津",
+     90.008,
+     -3.935
+    ],
+    [
+     "汉西",
+     74,
+     -7
+    ]
+   ],
+   "origin": [
+    "jetty",
+    0
+   ],
+   "boundary": {
+    "waterDistance": 0.763,
+    "roadDistance": -0.041
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ford",
+   "pose": [
+    90,
+    -4,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty--29-5.983",
+   "map": "jing",
+   "name": "夷陵附近·栈埠",
+   "alias": "",
+   "pos": [
+    -29,
+    5.983
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "峡路",
+     -28.659,
+     5.242
+    ],
+    [
+     "当阳",
+     -7.029,
+     -20.753
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.523,
+    "roadDistance": 0.729
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yi",
+   "pose": [
+    -29,
+    5.983,
+    6,
+    0.32,
+    0.77,
+    0.4549
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/jetty--82--15",
+   "map": "jing",
+   "name": "秭归附近·栈埠",
+   "alias": "",
+   "pos": [
+    -82,
+    -15
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "北山",
+     -82.063,
+     -15.015
+    ],
+    [
+     "峡路",
+     -37,
+     1
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.428,
+    "roadDistance": -0.023
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "upper",
+   "pose": [
+    -82,
+    -15,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-43-35",
+   "map": "jing",
+   "name": "江陵附近·村落",
+   "alias": "",
+   "pos": [
+    43,
+    35
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "官街",
+     42.97,
+     35.08
+    ],
+    [
+     "荆道",
+     47.015,
+     35.266
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9
+   ],
+   "boundary": {
+    "waterDistance": 3.023,
+    "roadDistance": -0.031
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "store",
+   "pose": [
+    43,
+    35,
+    6,
+    0.32,
+    0.77,
+    0.4256
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-50-34",
+   "map": "jing",
+   "name": "江陵附近·村落",
+   "alias": "",
+   "pos": [
+    50,
+    34
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "官街",
+     49.837,
+     35.675
+    ],
+    [
+     "荆道",
+     47.074,
+     34.033
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    12
+   ],
+   "boundary": {
+    "waterDistance": 4.382,
+    "roadDistance": 1.562
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "store",
+   "pose": [
+    50,
+    34,
+    6,
+    0.32,
+    0.77,
+    0.517
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-49-32",
+   "map": "jing",
+   "name": "江陵附近·村落",
+   "alias": "",
+   "pos": [
+    49,
+    32
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "荆道",
+     46.904,
+     32.212
+    ],
+    [
+     "官街",
+     48.979,
+     35.605
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 79.969,
+    "roadDistance": 1.969
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "store",
+   "pose": [
+    49,
+    32,
+    6,
+    0.32,
+    0.77,
+    0.5119
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-54-35",
+   "map": "jing",
+   "name": "江陵附近·村落",
+   "alias": "",
+   "pos": [
+    54,
+    35
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "官街",
+     53.57,
+     36.773
+    ],
+    [
+     "荆道",
+     47.059,
+     34.556
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9
+   ],
+   "boundary": {
+    "waterDistance": 3.633,
+    "roadDistance": 1.711
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fleet",
+   "pose": [
+    54,
+    35,
+    6,
+    0.32,
+    0.77,
+    0.5073
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-56-49",
+   "map": "jing",
+   "name": "公安附近·村落",
+   "alias": "",
+   "pos": [
+    56,
+    49
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "油水",
+     55.216,
+     49.851
+    ],
+    [
+     "官街",
+     55.248,
+     36.992
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9
+   ],
+   "boundary": {
+    "waterDistance": 1.949,
+    "roadDistance": 1.041
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "port",
+   "pose": [
+    56,
+    49,
+    6,
+    0.32,
+    0.77,
+    0.4099
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-52-49",
+   "map": "jing",
+   "name": "公安附近·村落",
+   "alias": "",
+   "pos": [
+    52,
+    49
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "油水",
+     53.107,
+     48.161
+    ],
+    [
+     "官街",
+     54.231,
+     36.917
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 1.432,
+    "roadDistance": 1.238
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "port",
+   "pose": [
+    52,
+    49,
+    6,
+    0.32,
+    0.77,
+    0.2949
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-33-2",
+   "map": "jing",
+   "name": "漳水附近·村落",
+   "alias": "",
+   "pos": [
+    33,
+    2
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "荆道",
+     33.428,
+     1.748
+    ],
+    [
+     "汉津",
+     30.23,
+     -7.921
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    10
+   ],
+   "boundary": {
+    "waterDistance": 80.042,
+    "roadDistance": 0.361
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "flags",
+   "pose": [
+    33,
+    2,
+    6,
+    0.32,
+    0.77,
+    0.4459
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-28-0",
+   "map": "jing",
+   "name": "漳水附近·村落",
+   "alias": "",
+   "pos": [
+    28,
+    0
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "荆道",
+     30.955,
+     -2.13
+    ],
+    [
+     "麦道",
+     22.605,
+     -0.037
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 1.895,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "mai",
+   "pose": [
+    28,
+    0,
+    6,
+    0.32,
+    0.77,
+    0.6164
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-21--3",
+   "map": "jing",
+   "name": "沮水附近·村落",
+   "alias": "",
+   "pos": [
+    21,
+    -3
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "麦道",
+     22.624,
+     -2.944
+    ],
+    [
+     "荆道",
+     23,
+     -8
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 1.678,
+    "roadDistance": 1.531
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ju",
+   "pose": [
+    21,
+    -3,
+    6,
+    0.32,
+    0.77,
+    0.5074
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-11--15",
+   "map": "jing",
+   "name": "当阳附近·村落",
+   "alias": "",
+   "pos": [
+    11,
+    -15
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "当阳",
+     11.125,
+     -12.841
+    ],
+    [
+     "峡路",
+     12,
+     -13
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    10
+   ],
+   "boundary": {
+    "waterDistance": 2.874,
+    "roadDistance": 2.056
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "dy",
+   "pose": [
+    11,
+    -15,
+    6,
+    0.32,
+    0.77,
+    0.7723
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-15--12",
+   "map": "jing",
+   "name": "长坂附近·村落",
+   "alias": "",
+   "pos": [
+    15,
+    -12
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "荆道",
+     15.692,
+     -12.381
+    ],
+    [
+     "当阳",
+     13.566,
+     -13.899
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9
+   ],
+   "boundary": {
+    "waterDistance": 2.046,
+    "roadDistance": 0.633
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "slope",
+   "pose": [
+    15,
+    -12,
+    6,
+    0.32,
+    0.77,
+    0.7299
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-88--5",
+   "map": "jing",
+   "name": "汉津附近·村落",
+   "alias": "",
+   "pos": [
+    88,
+    -5
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "汉津",
+     88.095,
+     -3.787
+    ],
+    [
+     "汉西",
+     74,
+     -7
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    9
+   ],
+   "boundary": {
+    "waterDistance": 2.222,
+    "roadDistance": 1.108
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ford",
+   "pose": [
+    88,
+    -5,
+    6,
+    0.32,
+    0.77,
+    0.5049
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet--26-5",
+   "map": "jing",
+   "name": "夷陵附近·村落",
+   "alias": "",
+   "pos": [
+    -26,
+    5
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "峡路",
+     -26,
+     5.42
+    ],
+    [
+     "当阳",
+     -6.706,
+     -20.495
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 2.556,
+    "roadDistance": 0.333
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yi",
+   "pose": [
+    -26,
+    5,
+    6,
+    0.32,
+    0.77,
+    0.5193
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet--31-3",
+   "map": "jing",
+   "name": "夷陵附近·村落",
+   "alias": "",
+   "pos": [
+    -31,
+    3
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "峡路",
+     -31.015,
+     3.033
+    ],
+    [
+     "当阳",
+     -7.624,
+     -21.29
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 2.179,
+    "roadDistance": -0.053
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yi",
+   "pose": [
+    -31,
+    3,
+    6,
+    0.32,
+    0.77,
+    0.6511
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet--80--16",
+   "map": "jing",
+   "name": "秭归附近·村落",
+   "alias": "",
+   "pos": [
+    -80,
+    -16
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "北山",
+     -81.31,
+     -16.98
+    ],
+    [
+     "峡路",
+     -37,
+     1
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 2.284,
+    "roadDistance": 1.556
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "upper",
+   "pose": [
+    -80,
+    -16,
+    6,
+    0.32,
+    0.77,
+    0.8719
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-1-28",
+   "map": "jing",
+   "name": "麦城附近·村落",
+   "alias": "",
+   "pos": [
+    1,
+    28
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "峡路",
+     -9.514,
+     7.833
+    ],
+    [
+     "麦道",
+     22,
+     6
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 1.809,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "isle",
+   "pose": [
+    1,
+    28,
+    6,
+    0.32,
+    0.77,
+    0.6245
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-45-22",
+   "map": "jing",
+   "name": "江陵附近·村落",
+   "alias": "",
+   "pos": [
+    45,
+    22
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "荆道",
+     42.949,
+     21.33
+    ],
+    [
+     "官街",
+     40.888,
+     33.659
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 79.999,
+    "roadDistance": 2.005
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "store",
+   "pose": [
+    45,
+    22,
+    6,
+    0.32,
+    0.77,
+    0.4093
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-69-34",
+   "map": "jing",
+   "name": "大江东段附近·村落",
+   "alias": "",
+   "pos": [
+    69,
+    34
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "临时",
+   "use": "村落",
+   "access": [
+    [
+     "官街",
+     63.739,
+     39.052
+    ],
+    [
+     "油水",
+     53,
+     42.24
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 0.638,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fen",
+   "pose": [
+    69,
+    34,
+    6,
+    0.32,
+    0.77,
+    0.3579
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "jing/hamlet-64-21",
+   "map": "jing",
+   "name": "江陵附近·村落",
+   "alias": "",
+   "pos": [
+    64,
+    21
+   ],
+   "years": "219",
+   "profile": "荆江",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "官街",
+     59.561,
+     35.824
+    ],
+    [
+     "荆道",
+     46.275,
+     29.509
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 1.653,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/jing/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fen",
+   "pose": [
+    64,
+    21,
+    6,
+    0.32,
+    0.77,
+    0.303
+   ],
+   "review": "改前，待重构和独立评审"
+  }
+ ],
+ "logs": [],
+ "def": [
+  {
+   "x": 47,
+   "z": 35.7,
+   "r": 2.217,
+   "b": 1.67,
+   "gates": [
+    "N",
+    "E",
+    "S",
+    "W"
+   ],
+   "rise": 0.454,
+   "cut": [
+    0.21,
+    0.086,
+    0.14,
+    0.365
+   ],
+   "faces": [
+    "watch",
+    "store",
+    "court",
+    "posts"
+   ],
+   "sides": "eese"
+  },
+  {
+   "x": 22.6,
+   "z": 1,
+   "r": 1.062,
+   "b": 1.54,
+   "gates": [
+    "N",
+    "S",
+    "W"
+   ],
+   "rise": 0.348,
+   "cut": [
+    0.483,
+    0.146,
+    0.34,
+    0.198
+   ],
+   "faces": [
+    "store",
+    "posts",
+    "watch",
+    "posts"
+   ],
+   "sides": "eees"
+  },
+  {
+   "x": -29,
+   "z": 5.07,
+   "r": 1.02,
+   "b": 0.769,
+   "gates": [
+    "E",
+    "W",
+    "S"
+   ],
+   "rise": 0.299,
+   "cut": [
+    0.267,
+    0.46,
+    0.19,
+    0.14
+   ],
+   "faces": [
+    "posts",
+    "watch",
+    "posts",
+    "store"
+   ],
+   "sides": "espp"
+  }
+ ],
+ "points": [
+  {
+   "name": "江陵",
+   "x": 47,
+   "z": 35.7,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "南郡治所，北通当阳，南临江津。糜芳守城，后降于吴。城郭取江北平地，不照搬后世荆州砖城。",
+   "alias": "南郡、江陵县、糜芳、麋芳、荆州",
+   "view": [
+    0,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "大江",
+   "x": 47.1,
+   "z": 40,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 0,
+   "description": "今长江。江陵城南作装船、换载处。津埠形制与河汊为推定。",
+   "alias": "长江、荆江、江津",
+   "view": [
+    0,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "公安",
+   "x": 53,
+   "z": 45.59,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "取江南油水入江处。士仁守公安，吕蒙先取此处，再向江陵。营垒与岸市位置推定。",
+   "alias": "傅士仁、士仁、左公",
+   "view": [
+    0,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "油口",
+   "x": 51,
+   "z": 42.96,
+   "y": 0.09,
+   "kind": "river",
+   "rank": 1,
+   "description": "油水入大江。依南岸设寨与狭埠，水道未按现代堤线复原。",
+   "alias": "油江口、油水",
+   "view": [
+    0,
+    5
+   ],
+   "slot": 0
+  },
+  {
+   "name": "大江东段",
+   "x": 69.15,
+   "z": 52.57,
+   "y": -0.17359772248566568,
+   "kind": "way",
+   "rank": 2,
+   "description": "吕蒙由寻阳溯江，以商贾装束隐蔽兵船，收取沿江屯候。这里只示接近方向，不定屯所。",
+   "alias": "白衣渡江、吕蒙、寻阳方向",
+   "view": [
+    0,
+    0
+   ],
+   "slot": 0
+  },
+  {
+   "name": "当阳",
+   "x": 12,
+   "z": -13,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "沮水沿岸的道路聚落，关羽还当阳而保麦城。城址取当阳地区，驿市布局推定。",
+   "alias": "當陽",
+   "view": [
+    1,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "长坂",
+   "x": 15,
+   "z": -15,
+   "y": 0.44860243797302246,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "建安十三年刘备在当阳长坂遭追击，折向汉津。此处只表旧路与坡地，未将旧战混入本年。",
+   "alias": "长坂坡、张飞、赵云",
+   "view": [
+    1,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "麦城",
+   "x": 22.6,
+   "z": 1,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "沮水在西，漳水在东。关羽退保麦城，立旗伪装后离去。城门、幡旗与道路按地势推定。",
+   "alias": "關羽、关羽、麥城、走麦城",
+   "view": [
+    1,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "沮水",
+   "x": 18,
+   "z": -4,
+   "y": 0.07,
+   "kind": "river",
+   "rank": 1,
+   "description": "自西北山地来，经麦城西，与漳水合而入江。",
+   "alias": "沮漳河",
+   "view": [
+    1,
+    3
+   ],
+   "slot": 0
+  },
+  {
+   "name": "漳水",
+   "x": 25.32,
+   "z": 2,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 1,
+   "description": "南经麦城东，两水在城南汇合。",
+   "alias": "漳河",
+   "view": [
+    1,
+    5
+   ],
+   "slot": 0
+  },
+  {
+   "name": "临沮方向",
+   "x": -12,
+   "z": -32,
+   "y": 0.11238643527030945,
+   "kind": "way",
+   "rank": 2,
+   "description": "沿沮水溯谷。关羽传记临沮，吴主传记章乡。只示山道方向，未定伏击与被获地点。",
+   "alias": "临沮、章乡、朱然、潘璋",
+   "view": [
+    1,
+    6
+   ],
+   "slot": 0
+  },
+  {
+   "name": "汉津",
+   "x": 90,
+   "z": -4,
+   "y": 0.2750000059604645,
+   "kind": "way",
+   "rank": 1,
+   "description": "沿用沙洋附近的渡口说，取汉水西岸。建安十三年的渡河位置未定。",
+   "alias": "漢津、沙洋",
+   "view": [
+    1,
+    7
+   ],
+   "slot": 0
+  },
+  {
+   "name": "汉水",
+   "x": 69,
+   "z": -63,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 1,
+   "description": "北接襄樊，向东南去江夏。",
+   "alias": "沔水、汉江",
+   "view": [
+    1,
+    0
+   ],
+   "slot": 0
+  },
+  {
+   "name": "秭归",
+   "x": -82,
+   "z": -15.38,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "山峡舟路，北向房陵。孟达进山的具体渡次与越岭路线仍待考。",
+   "alias": "秭歸、房陵方向",
+   "view": [
+    2,
+    0
+   ],
+   "slot": 0
+  },
+  {
+   "name": "西陵峡",
+   "x": -47,
+   "z": 4,
+   "y": -0.34119197726249695,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "取夷陵以西的长江峡段，表现水库形成前河道受山约束的形势。",
+   "alias": "峡江",
+   "view": [
+    2,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "夷陵",
+   "x": -29,
+   "z": 5.07,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "据江北峡口。陆逊入宜都后据险防西。此处没有复用数年后猇亭之战的营垒。",
+   "alias": "夷陵县、宜都、陆逊",
+   "view": [
+    2,
+    3
+   ],
+   "slot": 0
+  }
+ ]
+}

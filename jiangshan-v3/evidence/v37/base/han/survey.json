@@ -1,0 +1,2012 @@
+{
+ "rows": [
+  {
+   "id": "han/西城",
+   "map": "han",
+   "name": "西城",
+   "alias": "西城县、安康、魏兴方向",
+   "pos": [
+    -55,
+    -39.51
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "今安康一带，取汉水北岸的转运位置。西接汉中，沿河东行。魏兴是后来的郡名。",
+   "access": [
+    [
+     "西城",
+     -55,
+     -39.51
+    ],
+    [
+     "堵岸",
+     -11.247,
+     15.879
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.496,
+    "roadDistance": -0.087
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -55,
+    "z": -39.51,
+    "r": 1.115,
+    "b": 0.786,
+    "gates": [
+     "E",
+     "W",
+     "S"
+    ],
+    "rise": 0.276,
+    "cut": [
+     0.16,
+     0.48,
+     0.28,
+     0.23
+    ],
+    "faces": [
+     "posts",
+     "store",
+     "avenue",
+     "watch"
+    ],
+    "sides": "es-p"
+   },
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    1
+   ],
+   "nearby": "xc",
+   "pose": [
+    -55,
+    -39.51,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/上庸",
+   "map": "han",
+   "name": "上庸",
+   "alias": "上庸郡、竹山、申耽",
+   "pos": [
+    -16.37,
+    23.29
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "取竹山上庸一带，依山背水。刘封与孟达会师，申耽降。县郭与仓场具体落点为推演。",
+   "access": [
+    [
+     "山郡",
+     -16.37,
+     23.29
+    ],
+    [
+     "堵岸",
+     -14,
+     23.29
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.479,
+    "roadDistance": 0.045
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": -16.37,
+    "z": 23.29,
+    "r": 0.967,
+    "b": 0.717,
+    "gates": [
+     "N",
+     "E"
+    ],
+    "rise": 0.281,
+    "cut": [
+     0.24,
+     0.093,
+     0.31,
+     0.37
+    ],
+    "faces": [
+     "posts",
+     "store",
+     "posts",
+     "posts"
+    ],
+    "sides": "pees"
+   },
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    5
+   ],
+   "nearby": "sy",
+   "pose": [
+    -16.37,
+    23.29,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/房陵",
+   "map": "han",
+   "name": "房陵",
+   "alias": "房陵郡、房县、孟达、新城方向",
+   "pos": [
+    6,
+    31.1
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "取今房县盆地。孟达自秭归北攻房陵后趋上庸。关羽求援时二将以山郡新附辞，图中没有东援行军。",
+   "access": [
+    [
+     "南越",
+     6,
+     31.1
+    ],
+    [
+     "山郡",
+     6,
+     31.1
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.408,
+    "roadDistance": -0.019
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "待核围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    7
+   ],
+   "nearby": "fl",
+   "pose": [
+    6,
+    31.1,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/襄阳",
+   "map": "han",
+   "name": "襄阳",
+   "alias": "襄陽、襄阳郡",
+   "pos": [
+    71,
+    28.01
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "郡治",
+   "state": "在用推定",
+   "use": "汉南城郭，北临水，南倚岘山。建安二十四年关羽围襄樊。故城门道及仓市布置推定。",
+   "access": [
+    [
+     "南街",
+     71,
+     28.01
+    ],
+    [
+     "襄西",
+     71,
+     28.01
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.444,
+    "roadDistance": -0.161
+   },
+   "fabric": "官院、里巷、仓运与市",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 71,
+    "z": 28.01,
+    "r": 1.981,
+    "b": 1.826,
+    "gates": [
+     "N",
+     "E",
+     "S",
+     "W"
+    ],
+    "rise": 0.438,
+    "cut": [
+     0.088,
+     0.316,
+     0.21,
+     0.078
+    ],
+    "faces": [
+     "court",
+     "watch",
+     "store",
+     "watch"
+    ],
+    "sides": "sees"
+   },
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    2
+   ],
+   "nearby": "xy",
+   "pose": [
+    71,
+    28.01,
+    6.43825,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/樊城",
+   "map": "han",
+   "name": "樊城",
+   "alias": "樊、曹仁",
+   "pos": [
+    74,
+    20.44
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "县邑",
+   "state": "在用推定",
+   "use": "汉水北岸，曹仁据守。低地受淹，仅余近城高地。舟师与围垒为阶段示意。",
+   "access": [
+    [
+     "樊街",
+     74,
+     20.44
+    ],
+    [
+     "南街",
+     71,
+     25.75
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.603,
+    "roadDistance": -0.113
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "土木瓦作，旧墙编码见 defense",
+   "defense": {
+    "x": 74,
+    "z": 20.44,
+    "r": 1.065,
+    "b": 0.963,
+    "gates": [
+     "N",
+     "S"
+    ],
+    "rise": 0.477,
+    "cut": [
+     0.35,
+     0.17,
+     0.16,
+     0.32
+    ],
+    "faces": [
+     "store",
+     "posts",
+     "watch",
+     "posts"
+    ],
+    "sides": "esss"
+   },
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    3
+   ],
+   "nearby": "fan",
+   "pose": [
+    74,
+    20.44,
+    5.9,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/樊北",
+   "map": "han",
+   "name": "樊北",
+   "alias": "樊北十里、于禁、庞德、水淹七军",
+   "pos": [
+    73,
+    15.68
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "附属节点",
+   "state": "临时",
+   "use": "庞德屯樊北，久雨后登堤。水界与堤址依据地势推演，未把记载的里数等比例套入地图。",
+   "access": [
+    [
+     "樊街",
+     74,
+     18.89
+    ],
+    [
+     "北垒",
+     73,
+     7.7
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.422,
+    "roadDistance": 80
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    4
+   ],
+   "nearby": "levee",
+   "pose": [
+    73,
+    15.68,
+    6,
+    0.32,
+    0.77,
+    0.3463
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/隆中",
+   "map": "han",
+   "name": "隆中",
+   "alias": "古隆中、诸葛亮、南阳",
+   "pos": [
+    58,
+    31
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "裴注引《汉晋春秋》称在襄阳城西。采用城西耕居说，院落为推定。郡界和地望有争议。",
+   "access": [
+    [
+     "襄西",
+     58,
+     31
+    ],
+    [
+     "南街",
+     66.615,
+     36.836
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.345,
+    "roadDistance": -0.127
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    1,
+    6
+   ],
+   "nearby": "lz",
+   "pose": [
+    58,
+    31,
+    6,
+    0.32,
+    0.77,
+    0.528
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/偃城",
+   "map": "han",
+   "name": "偃城",
+   "alias": "徐晃、阳陵陂方向",
+   "pos": [
+    77,
+    5
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "附属节点",
+   "state": "临时",
+   "use": "据徐晃传，魏军取得偃城后逐段结营。仅表示樊北接近方向，不确定垒址。",
+   "access": [
+    [
+     "援道",
+     77,
+     5
+    ],
+    [
+     "北垒",
+     77,
+     7
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 3.693,
+    "roadDistance": -0.118
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    1
+   ],
+   "nearby": "yan",
+   "pose": [
+    77,
+    5,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/北垒",
+   "map": "han",
+   "name": "北垒",
+   "alias": "",
+   "pos": [
+    80.35,
+    12.1
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "营地",
+   "state": "临时",
+   "use": "营地",
+   "access": [
+    [
+     "援道",
+     81.297,
+     11.893
+    ],
+    [
+     "北垒",
+     77,
+     7
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 0.547,
+    "roadDistance": 0.843
+   },
+   "fabric": "营地",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "rescue",
+   "pose": [
+    80.35,
+    12.1,
+    6,
+    0.32,
+    0.77,
+    0.3643
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet--54--41.21",
+   "map": "han",
+   "name": "西城附近·村落",
+   "alias": "",
+   "pos": [
+    -54,
+    -41.21
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "西城",
+     -53.875,
+     -39.593
+    ],
+    [
+     "堵岸",
+     -11.247,
+     15.879
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 3.406,
+    "roadDistance": 1.515
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xc",
+   "pose": [
+    -54,
+    -41.21,
+    6,
+    0.32,
+    0.77,
+    0.5434
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet--58.13--40.72",
+   "map": "han",
+   "name": "西城附近·村落",
+   "alias": "",
+   "pos": [
+    -58.13,
+    -40.72
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "西城",
+     -58.216,
+     -39.562
+    ],
+    [
+     "堵岸",
+     -11.349,
+     15.964
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 1.841,
+    "roadDistance": 1.055
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xc",
+   "pose": [
+    -58.13,
+    -40.72,
+    6,
+    0.32,
+    0.77,
+    0.3811
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet--14.9-24.86",
+   "map": "han",
+   "name": "上庸附近·村落",
+   "alias": "",
+   "pos": [
+    -14.9,
+    24.86
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "山郡",
+     -14.948,
+     23.238
+    ],
+    [
+     "堵岸",
+     -14,
+     23.29
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 2.317,
+    "roadDistance": 1.523
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sy",
+   "pose": [
+    -14.9,
+    24.86,
+    6,
+    0.32,
+    0.77,
+    0.5187
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet--17.8-25.81",
+   "map": "han",
+   "name": "上庸附近·村落",
+   "alias": "",
+   "pos": [
+    -17.8,
+    25.81
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "山郡",
+     -16.37,
+     23.29
+    ],
+    [
+     "堵岸",
+     -14,
+     23.29
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 1.304,
+    "roadDistance": 77.835
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sy",
+   "pose": [
+    -17.8,
+    25.81,
+    6,
+    0.32,
+    0.77,
+    0.3744
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-3.1-30",
+   "map": "han",
+   "name": "房陵附近·村落",
+   "alias": "",
+   "pos": [
+    3.1,
+    30
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "山郡",
+     3.288,
+     31.174
+    ],
+    [
+     "南越",
+     6,
+     31.1
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 2.59,
+    "roadDistance": 1.09
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fl",
+   "pose": [
+    3.1,
+    30,
+    6,
+    0.32,
+    0.77,
+    0.7372
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-9-31.67",
+   "map": "han",
+   "name": "房陵附近·村落",
+   "alias": "",
+   "pos": [
+    9,
+    31.67
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "山郡",
+     9,
+     31.1
+    ],
+    [
+     "南越",
+     5.985,
+     31.432
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 1.125,
+    "roadDistance": 0.471
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fl",
+   "pose": [
+    9,
+    31.67,
+    6,
+    0.32,
+    0.77,
+    0.6298
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-55-30",
+   "map": "han",
+   "name": "隆中附近·村落",
+   "alias": "",
+   "pos": [
+    55,
+    30
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     54.804,
+     30.281
+    ],
+    [
+     "南街",
+     66.472,
+     37.057
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 4.072,
+    "roadDistance": 0.207
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "lz",
+   "pose": [
+    55,
+    30,
+    6,
+    0.32,
+    0.77,
+    0.6404
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-64-29.38",
+   "map": "han",
+   "name": "隆中附近·村落",
+   "alias": "",
+   "pos": [
+    64,
+    29.38
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     64.116,
+     29.556
+    ],
+    [
+     "仓巷",
+     68.11,
+     26.81
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 0.91,
+    "roadDistance": 0.069
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "lz",
+   "pose": [
+    64,
+    29.38,
+    6,
+    0.32,
+    0.77,
+    0.4051
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-68-27.84",
+   "map": "han",
+   "name": "襄阳附近·村落",
+   "alias": "",
+   "pos": [
+    68,
+    27.84
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     67.958,
+     27.886
+    ],
+    [
+     "仓巷",
+     68.11,
+     26.81
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 2.918,
+    "roadDistance": -0.078
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xy",
+   "pose": [
+    68,
+    27.84,
+    6,
+    0.32,
+    0.77,
+    0.5036
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-74.155-29.47",
+   "map": "han",
+   "name": "襄阳附近·村落",
+   "alias": "",
+   "pos": [
+    74.155,
+    29.47
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     74.241,
+     27.911
+    ],
+    [
+     "南街",
+     71.08,
+     29.598
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    7
+   ],
+   "boundary": {
+    "waterDistance": 3.843,
+    "roadDistance": 1.424
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xy",
+   "pose": [
+    74.155,
+    29.47,
+    6,
+    0.32,
+    0.77,
+    0.516
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-76.3-26.88",
+   "map": "han",
+   "name": "襄阳附近·村落",
+   "alias": "",
+   "pos": [
+    76.3,
+    26.88
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     75.84,
+     28.23
+    ],
+    [
+     "南街",
+     71,
+     26.867
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 1.284,
+    "roadDistance": 1.289
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "pose": [
+    76.3,
+    26.88,
+    6,
+    0.32,
+    0.77,
+    0.4058
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-80.8-31.86",
+   "map": "han",
+   "name": "岘山附近·村落",
+   "alias": "",
+   "pos": [
+    80.8,
+    31.86
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     80.862,
+     31.754
+    ],
+    [
+     "南街",
+     71.046,
+     30.24
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 80.038,
+    "roadDistance": -0.02
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "delta",
+   "pose": [
+    80.8,
+    31.86,
+    6,
+    0.32,
+    0.77,
+    0.549
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-87-47",
+   "map": "han",
+   "name": "汉水下游附近·村落",
+   "alias": "",
+   "pos": [
+    87,
+    47
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     86.651,
+     46.661
+    ],
+    [
+     "南街",
+     67.302,
+     46.835
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 4.042,
+    "roadDistance": 0.346
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "delta",
+   "pose": [
+    87,
+    47,
+    6,
+    0.32,
+    0.77,
+    0.6392
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-84--8",
+   "map": "han",
+   "name": "偃城附近·村落",
+   "alias": "",
+   "pos": [
+    84,
+    -8
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "临时",
+   "use": "村落",
+   "access": [
+    [
+     "援道",
+     83.846,
+     -8.14
+    ],
+    [
+     "北垒",
+     77,
+     7
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 1.513,
+    "roadDistance": 0.075
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "yan",
+   "pose": [
+    84,
+    -8,
+    6,
+    0.32,
+    0.77,
+    0.4086
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/hamlet-99-55",
+   "map": "han",
+   "name": "汉水下游附近·村落",
+   "alias": "",
+   "pos": [
+    99,
+    55
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "襄西",
+     92.04,
+     59.553
+    ],
+    [
+     "南街",
+     67.09,
+     48.631
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": -0.196,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "delta",
+   "pose": [
+    99,
+    55,
+    6,
+    0.32,
+    0.77,
+    0.0147
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/jetty-71-26.018",
+   "map": "han",
+   "name": "襄阳附近·栈埠",
+   "alias": "",
+   "pos": [
+    71,
+    26.018
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "南街",
+     71,
+     25.993
+    ],
+    [
+     "仓巷",
+     69.61,
+     26.81
+    ]
+   ],
+   "origin": [
+    "jetty",
+    -1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.526,
+    "roadDistance": -0.161
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xyGate",
+   "pose": [
+    71,
+    26.018,
+    6,
+    0.32,
+    0.77,
+    0.4519
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/jetty--55--38.88",
+   "map": "han",
+   "name": "西城附近·栈埠",
+   "alias": "",
+   "pos": [
+    -55,
+    -38.88
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "西城",
+     -55,
+     -39.51
+    ],
+    [
+     "堵岸",
+     -11.247,
+     15.879
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.867,
+    "roadDistance": 0.524
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "xc",
+   "pose": [
+    -55,
+    -38.88,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/jetty--16.43-22.99",
+   "map": "han",
+   "name": "上庸附近·栈埠",
+   "alias": "",
+   "pos": [
+    -16.43,
+    22.99
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "山郡",
+     -16.37,
+     23.29
+    ],
+    [
+     "堵岸",
+     -14,
+     23.29
+    ]
+   ],
+   "origin": [
+    "jetty",
+    -1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.169,
+    "roadDistance": 0.257
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sy",
+   "pose": [
+    -16.43,
+    22.99,
+    6,
+    0.32,
+    0.77,
+    0.3102
+   ],
+   "review": "改前，待重构和独立评审"
+  },
+  {
+   "id": "han/jetty-5.39-31.92",
+   "map": "han",
+   "name": "房陵附近·栈埠",
+   "alias": "",
+   "pos": [
+    5.39,
+    31.92
+   ],
+   "years": "219",
+   "profile": "汉沔",
+   "kind": "栈埠",
+   "state": "艺术推定",
+   "use": "栈埠",
+   "access": [
+    [
+     "南越",
+     5.937,
+     32.012
+    ],
+    [
+     "山郡",
+     5.453,
+     31.094
+    ]
+   ],
+   "origin": [
+    "jetty",
+    1.5707963267948966
+   ],
+   "boundary": {
+    "waterDistance": 0.608,
+    "roadDistance": 0.477
+   },
+   "fabric": "栈埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "defense": "开敞或附属，无独立围护",
+   "evidence": "../../../v36/han/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "fl",
+   "pose": [
+    5.39,
+    31.92,
+    6,
+    0.32,
+    0.77,
+    0.455
+   ],
+   "review": "改前，待重构和独立评审"
+  }
+ ],
+ "logs": [],
+ "def": [
+  {
+   "x": 71,
+   "z": 28.01,
+   "r": 1.981,
+   "b": 1.826,
+   "gates": [
+    "N",
+    "E",
+    "S",
+    "W"
+   ],
+   "rise": 0.438,
+   "cut": [
+    0.088,
+    0.316,
+    0.21,
+    0.078
+   ],
+   "faces": [
+    "court",
+    "watch",
+    "store",
+    "watch"
+   ],
+   "sides": "sees"
+  },
+  {
+   "x": 74,
+   "z": 20.44,
+   "r": 1.065,
+   "b": 0.963,
+   "gates": [
+    "N",
+    "S"
+   ],
+   "rise": 0.477,
+   "cut": [
+    0.35,
+    0.17,
+    0.16,
+    0.32
+   ],
+   "faces": [
+    "store",
+    "posts",
+    "watch",
+    "posts"
+   ],
+   "sides": "esss"
+  },
+  {
+   "x": -55,
+   "z": -39.51,
+   "r": 1.115,
+   "b": 0.786,
+   "gates": [
+    "E",
+    "W",
+    "S"
+   ],
+   "rise": 0.276,
+   "cut": [
+    0.16,
+    0.48,
+    0.28,
+    0.23
+   ],
+   "faces": [
+    "posts",
+    "store",
+    "avenue",
+    "watch"
+   ],
+   "sides": "es-p"
+  },
+  {
+   "x": -16.37,
+   "z": 23.29,
+   "r": 0.967,
+   "b": 0.717,
+   "gates": [
+    "N",
+    "E"
+   ],
+   "rise": 0.281,
+   "cut": [
+    0.24,
+    0.093,
+    0.31,
+    0.37
+   ],
+   "faces": [
+    "posts",
+    "store",
+    "posts",
+    "posts"
+   ],
+   "sides": "pees"
+  }
+ ],
+ "points": [
+  {
+   "name": "西城",
+   "x": -55,
+   "z": -39.51,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "今安康一带，取汉水北岸的转运位置。西接汉中，沿河东行。魏兴是后来的郡名。",
+   "alias": "西城县、安康、魏兴方向",
+   "view": [
+    0,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "汉水",
+   "x": -35,
+   "z": -21.37,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 0,
+   "description": "沔水。刘封自汉中乘水而下，入上庸需另接支谷。分舟换载位置推定。",
+   "alias": "沔水、汉江、漢水",
+   "view": [
+    0,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "堵水",
+   "x": -13,
+   "z": 16.1,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 1,
+   "description": "取今堵河流域，向北入汉。舟行能到何处未核，进山可改走岸路。",
+   "alias": "堵河、庸水方向",
+   "view": [
+    0,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "上庸",
+   "x": -16.37,
+   "z": 23.29,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "取竹山上庸一带，依山背水。刘封与孟达会师，申耽降。县郭与仓场具体落点为推演。",
+   "alias": "上庸郡、竹山、申耽",
+   "view": [
+    0,
+    5
+   ],
+   "slot": 0
+  },
+  {
+   "name": "房陵",
+   "x": 6,
+   "z": 31.1,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "取今房县盆地。孟达自秭归北攻房陵后趋上庸。关羽求援时二将以山郡新附辞，图中没有东援行军。",
+   "alias": "房陵郡、房县、孟达、新城方向",
+   "view": [
+    0,
+    7
+   ],
+   "slot": 0
+  },
+  {
+   "name": "秭归方向",
+   "x": 9,
+   "z": 63,
+   "y": 1.4161158800125122,
+   "kind": "way",
+   "rank": 2,
+   "description": "南越山地通向秭归。行军方向见刘封传，越岭线未定。此图只画北段。",
+   "alias": "秭歸",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "丹水",
+   "x": 37,
+   "z": -16,
+   "y": -0.21624647080898285,
+   "kind": "river",
+   "rank": 1,
+   "description": "北方山地来水，经峡谷入汉。河曲取水库形成以前的水系关系。",
+   "alias": "丹江",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "襄阳",
+   "x": 71,
+   "z": 28.01,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "汉南城郭，北临水，南倚岘山。建安二十四年关羽围襄樊。故城门道及仓市布置推定。",
+   "alias": "襄陽、襄阳郡",
+   "view": [
+    1,
+    2
+   ],
+   "slot": 0
+  },
+  {
+   "name": "樊城",
+   "x": 74,
+   "z": 20.44,
+   "y": 0.2750000059604645,
+   "kind": "city",
+   "rank": 0,
+   "description": "汉水北岸，曹仁据守。低地受淹，仅余近城高地。舟师与围垒为阶段示意。",
+   "alias": "樊、曹仁",
+   "view": [
+    1,
+    3
+   ],
+   "slot": 0
+  },
+  {
+   "name": "樊北",
+   "x": 73,
+   "z": 15.68,
+   "y": 0.1662761139869688,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "庞德屯樊北，久雨后登堤。水界与堤址依据地势推演，未把记载的里数等比例套入地图。",
+   "alias": "樊北十里、于禁、庞德、水淹七军",
+   "view": [
+    1,
+    4
+   ],
+   "slot": 0
+  },
+  {
+   "name": "岘山",
+   "x": 71.83,
+   "z": 34.2,
+   "y": 3.6302281036376836,
+   "kind": "ridge",
+   "rank": 1,
+   "description": "襄阳南的山地，岭脚与汉水夹出南向道路。",
+   "alias": "峴山",
+   "view": [
+    1,
+    0
+   ],
+   "slot": 0
+  },
+  {
+   "name": "隆中",
+   "x": 58,
+   "z": 31,
+   "y": 0.3479721248149872,
+   "kind": "way",
+   "rank": 1,
+   "description": "裴注引《汉晋春秋》称在襄阳城西。采用城西耕居说，院落为推定。郡界和地望有争议。",
+   "alias": "古隆中、诸葛亮、南阳",
+   "view": [
+    1,
+    6
+   ],
+   "slot": 0
+  },
+  {
+   "name": "偃城",
+   "x": 77,
+   "z": 5,
+   "y": 0.2750000059604645,
+   "kind": "way",
+   "rank": 1,
+   "description": "据徐晃传，魏军取得偃城后逐段结营。仅表示樊北接近方向，不确定垒址。",
+   "alias": "徐晃、阳陵陂方向",
+   "view": [
+    2,
+    1
+   ],
+   "slot": 0
+  },
+  {
+   "name": "宛方向",
+   "x": 84,
+   "z": -29,
+   "y": 0.29395589232444763,
+   "kind": "way",
+   "rank": 1,
+   "description": "沿北岸陆路入南阳。宛城另图详绘。",
+   "alias": "宛、南阳盆地",
+   "view": null,
+   "slot": 0
+  },
+  {
+   "name": "汉水下游",
+   "x": 95.6,
+   "z": 51,
+   "y": 0.08,
+   "kind": "river",
+   "rank": 1,
+   "description": "东南向汉津、江夏。下游津渡距离在图外。",
+   "alias": "汉津方向",
+   "view": [
+    2,
+    4
+   ],
+   "slot": 0
+  }
+ ]
+}
