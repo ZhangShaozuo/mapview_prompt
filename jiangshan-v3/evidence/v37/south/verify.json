@@ -1,0 +1,41 @@
+{
+ "sha": "cb3a32677d58f7b85431aab3372c06fed340bc9b71ba0caaccab9392d45fd9e9",
+ "media": [
+  {
+   "width": 1280,
+   "height": 720,
+   "duration": "33.791667",
+   "nb_frames": "811"
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "duration": "34.833333",
+   "nb_frames": "836"
+  }
+ ],
+ "albums": [
+  [
+   "compare.html",
+   85
+  ],
+  [
+   "review/exam/index.html",
+   8
+  ]
+ ],
+ "graphics": {
+  "minFPS": 59.95067981871501,
+  "maxFPS": 59.951279171679275,
+  "peak": 382.2822961807251,
+  "p95": 16.90000000000873,
+  "over100": 0
+ },
+ "software": {
+  "minFPS": 4.199034222128909,
+  "maxFPS": 12.158236955710706,
+  "peak": 154.94679260253906,
+  "p95": 451.40000000000873,
+  "over100": 1540
+ }
+}

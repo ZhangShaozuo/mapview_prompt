@@ -1,6 +1,6 @@
 ## V3.7 工作分支 · 未发布
 
-[改前普查](evidence/v37/BASE.md) · [六处原型](evidence/v37/PROTOTYPES.md) · [三道开发自检与待测项](evidence/v37/three/README.md)。正式六图仍看 main 的 47af2e3。下方旧版链接在工作分支可能指向试做文件。
+[六图实测与待验项](evidence/v37/README.md) · [改前普查](evidence/v37/BASE.md) · [六处原型](evidence/v37/PROTOTYPES.md) · [三道开发自检与待测项](evidence/v37/three/README.md)。正式六图仍看 main 的 47af2e3。下方旧版链接在工作分支可能指向试做文件。
 
 ## 独立扩图 · 荆江（219）
 

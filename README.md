@@ -1,5 +1,9 @@
 # 江山行 · 离线地图
 
+## V3.7 城邑重构 · 工作分支，未发布
+
+[六图自检与未过项](jiangshan-v3/evidence/v37/README.md) · [盲辨题本](jiangshan-v3/evidence/v37/exam.html) · [改前普查](jiangshan-v3/evidence/v37/BASE.md)。下表的单文件在本分支是试用版，页面保留 V3.6 标题。正式六图与原始材料对应 main 的 47af2e3。独立评审待测。
+
 用支持 WebGL 2 的桌面浏览器打开任意一份 HTML。各图可独立复制、断网运行。开局为秋日，行程只提供起点，随时可以自由移动。
 
 | 离线下载 | 年代与首景 | 可检索地点 | 实景与实测 |

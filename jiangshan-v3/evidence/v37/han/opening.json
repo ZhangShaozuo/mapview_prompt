@@ -1,0 +1,90 @@
+{
+ "sha": [
+  "1b2fdc71809c4b4cf74c2039b2e9e89dad015305e641987cc33eda835b2bed23",
+  "357a6f35db6fbc45e35bfe0e7d6f94c27d694110bc87ad6438bcd4d91eb23f3d"
+ ],
+ "logs": [
+  [
+   {
+    "ms": 3104.300000011921,
+    "heap": 192.96577262878418,
+    "software": false,
+    "size": [
+     1920,
+     1080
+    ],
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "postGC": 106.20838069915771
+   },
+   {
+    "ms": 3105.7999999523163,
+    "heap": 180.60611724853516,
+    "software": false,
+    "size": [
+     1920,
+     1080
+    ],
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "postGC": 106.20845699310303
+   },
+   {
+    "ms": 3138.800000011921,
+    "heap": 177.16521453857422,
+    "software": false,
+    "size": [
+     1920,
+     1080
+    ],
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "postGC": 106.21387004852295
+   }
+  ],
+  [
+   {
+    "ms": 3293.5,
+    "heap": 317.6810665130615,
+    "software": false,
+    "size": [
+     1920,
+     1080
+    ],
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "postGC": 109.04753398895264
+   },
+   {
+    "ms": 3375.2999999523163,
+    "heap": 317.40283393859863,
+    "software": false,
+    "size": [
+     1920,
+     1080
+    ],
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "postGC": 109.04859828948975
+   },
+   {
+    "ms": 3195.100000023842,
+    "heap": 310.7258014678955,
+    "software": false,
+    "size": [
+     1920,
+     1080
+    ],
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "postGC": 109.04027080535889
+   }
+  ]
+ ],
+ "median": [
+  {
+   "ms": 3105.7999999523163,
+   "heap": 180.60611724853516,
+   "postGC": 106.20845699310303
+  },
+  {
+   "ms": 3293.5,
+   "heap": 317.40283393859863,
+   "postGC": 109.04753398895264
+  }
+ ]
+}

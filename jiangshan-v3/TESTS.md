@@ -1,3 +1,40 @@
+## V3.7 城邑重构 · 本地复验
+
+[六图记录](evidence/v37/README.md) · [阶段 A](evidence/v37/BASE.md) · [阶段 B](evidence/v37/PROTOTYPES.md)。准备 Node、Playwright、桌面 Chrome 和 FFmpeg 含 ffprobe，基线 47af2e3 须在本地 Git 中。原始文件只读，重跑请用独立工作副本。review37 会随机出题，复拍旧题时设置 REPLATE=1 只更新逐点图册。
+
+~~~powershell
+$env:V37='1'
+$env:RESULT_DIR='evidence/v37/'
+node audit.cjs evidence/v37/three/geometry.json
+node links.cjs
+node repack37.cjs
+node seam36.cjs south
+node seam36.cjs north
+node east-check.cjs
+node basin-check.cjs han
+node basin-check.cjs jing
+node jing-rivers.cjs
+foreach ($k in 'three','south','north','heluo','han','jing') {
+  node delta37.cjs $k
+  node ramparts37.cjs $k all
+  node offline.cjs $k
+  node recheck.cjs $k
+  node review37.cjs $k
+  node walk36.cjs $k
+  node bench.cjs 30 "evidence/v37/$k/bench.json" $k
+  node register37.cjs $k
+  $env:SOFTWARE='1'
+  node bench.cjs 30 "evidence/v37/$k/soft.json" $k
+  Remove-Item Env:SOFTWARE
+  node verify37.cjs $k
+}
+node cargo37.cjs three north south heluo han jing
+node opening37.cjs north heluo
+node check37.cjs
+~~~
+
+opening37 除所列图外自动加入显卡首载或整图 JS 堆峰值相较旧版增长超过 20% 的图，分别对旧新版本交替启动独立 Chrome 进程各三次，记录首载及显式回收前后堆占用。repack37 比较重建前后的字节。若源文件已变更，先按地图名运行 pack.cjs 并复测变更版。六图混排使用 blind37.cjs，题本和答案同时生成，有同名题本时默认拒绝覆盖。需要新题序时在归档旧题本、答案与回收表后设置 NEW_EXAM=1。只将 exam.html 单独交给体验者，下载空白答卷的检查不算反馈。
+
 ## 独立扩图 · 荆江（219）
 
 [单文件](江山行-荆江.html) · [浏览器复测](evidence/v36/jing/README.md) · [史地与接边](evidence/v36/jing/HISTORY.md)。构建用 `node pack.cjs jing`，地形验证用 `node basin-check.cjs jing`。
