@@ -1,3 +1,7 @@
+## V3.7 工作分支 · 未发布
+
+[改前普查](evidence/v37/BASE.md) · [六处原型](evidence/v37/PROTOTYPES.md) · [三道开发自检与待测项](evidence/v37/three/README.md)。正式六图仍看 main 的 47af2e3。下方旧版链接在工作分支可能指向试做文件。
+
 ## 独立扩图 · 荆江（219）
 
 [单文件](江山行-荆江.html) · [浏览器复测](evidence/v36/jing/README.md) · [史地与接边](evidence/v36/jing/HISTORY.md)。构建用 `node pack.cjs jing`，地形验证用 `node basin-check.cjs jing`。
