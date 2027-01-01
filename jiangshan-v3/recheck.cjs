@@ -1,6 +1,6 @@
 // Read current finished pages without using the development index.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
-const out='evidence/v36/';
+const out=process.env.RESULT_DIR||'evidence/v36/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});

@@ -90,20 +90,12 @@ train('潼关',99,-30.56,6,.49);
 
 // Down from the Mianyang threshing yards to the Han.
 {
- const x=25.88;
- let z=1.94;
- while(z<4&&sample(water,x,z)>.08)z+=.02;
- for(let v=1.82;v<z;v+=.064){
-  const u=x+.26*sin((v-1.82)*2.85);
-  area(u,v,.158,.16,(i,a,b)=>{if(a*a+b*b<.021){maps[4*i+1]=211;fields[4*i+3]=0}});
+ // The single pier is now built with the ramp in plains.js.
+ for(let v=1.82;v<2.67;v+=.064){
+  area(26,v,.158,.16,(i,a,b)=>{if(a*a+b*b<.021){maps[4*i+1]=211;fields[4*i+3]=0}})
  }
- for(let i=0;i<10;i++){
-  const v=z-.17+i*.079;base(x,.162,v);
-  box(0,-.044,0,.306,.05,.076,0x906137,6);
-  if(i%4===0)for(let s of [-1,1])box(.113*s,-.64,0,.029,.767,.029,wood)
- }
- boat(x+.36,z+.441,.137,.68);
- for(let j=0;j<3;j++)figure(x-.32-.125*j,z-.22-j*.12,hemp,.85,undefined,true)
+ figure(25.61,2.247,hemp,.18,undefined,true);
+ figure(26.54,2.365,hemp,-.37,undefined,true);
 }
 // Extra-mural loading yards leave a cart-width in front of each gate.
 function yard(x,z,angle,kind){

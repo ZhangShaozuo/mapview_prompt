@@ -302,13 +302,13 @@ water:`
     vec3 gold=mix(vec3(.732,.564,.338),vec3(.527,.392,.216),smoothstep(.06,1.71,depth));
     float sunlit=softShade(P,.81);
     vec3 body=mix(blue,gold,river.a)*(.57+.52*sunlit);
-    c=mix(body,mirrorColor,fresnel);
+    c=mix(body,mirrorColor,fresnel*(1.-.29*shallows));
     vec3 L=normalize(mix(sun,vec3(-.39,.65,-.85),dusk));
     float glint=clamp(dot(N,normalize(view+L)),0.,1.);
     float sparkle=pow(glint,348.)+.193*pow(glint,59.);
     vec3 goldLight=mix(vec3(1.,.931,.77),vec3(1.42,.782,.284),dusk);
     float foam=(1.-smoothstep(.0,.124,depth+.085*(swell.g-.5)))*smoothstep(.41,.762,swell.r+.26*micro.y);
-    c+=sunlit*(goldLight*.89*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
+    c+=sunlit*(goldLight*(.795-.383*shallows)*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
     foam+=.39*(spill+intake)*smoothstep(.52,.77,swell.g+micro.y); c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
     if(P.x< -42. && P.y<.1 && abs(P.z-56.)<4.){
       vec2 p=P.xz-vec2(-44.76,56.89);

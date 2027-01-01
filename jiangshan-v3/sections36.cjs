@@ -1,6 +1,6 @@
 // Profile budget by construction phase, in the non-uniform coordinates of the model.
 const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
-const dir='evidence/v36/three/';
+const dir=(process.env.RESULT_DIR||'evidence/v36/')+'three/';
 const fromGit=f=>cp.execFileSync('git',['-c','safe.directory='+require('node:path').resolve('..').replaceAll('\\','/'),'show','09f44f0:jiangshan-v3/'+f+'.js'],{encoding:'utf8'});
 const points=[['子午北坡',74.44,-29.06,.126,.992],['成都扇面',-43.41,57.45,.8,-.6],['剑阁',0,30,1,0],['潼关',103,-27.75,0,1],['傥骆道',53,-17,0,1],['白水',-7.1,13,1,0]];
 const profiles=points.map(([name,x,z,dx,dz])=>({name,x,z,grid:Array.from({length:121},(_,i)=>[x+(i-60)*dx*.05,z+(i-60)*dz*.05]),samples:{}}));
@@ -26,4 +26,4 @@ for(const [i,p] of profiles.entries()){
 const bases=walls.flat(),minEmbed=Math.min(...bases.flatMap(p=>p.slice(3)));
 assert(minEmbed>0);console.log(profiles[0].deltas,minEmbed);
 fs.writeFileSync(dir+'profiles.json',JSON.stringify({wallChains:walls.length,sections:bases.length,minEmbed,profiles},(_,v)=>typeof v==='number'?+v.toFixed(6):v));
-fs.writeFileSync(dir+'profiles.svg',svg+'</g></svg>')
+fs.writeFileSync(dir+'profiles.svg',(process.env.RESULT_DIR?svg.replace('赭为 V3.6','赭为本次施工'):svg)+'</g></svg>')

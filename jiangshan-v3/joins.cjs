@@ -56,11 +56,11 @@ for(const r of roads){
  result.grades[r.name]=[slopes.length,slopes[Math.floor(.95*slopes.length)],slopes.at(-1)]
 }
 console.log(roots,result.grades,crossings.length);
-fs.writeFileSync('evidence/v36/'+zone+'/joins.json',JSON.stringify(result,null,2));
+fs.writeFileSync((process.env.RESULT_DIR||'evidence/v36/')+zone+'/joins.json',JSON.stringify(result,null,2));
 const fmt=n=>n.toFixed(3);
 const lines=['# '+edition.name+' · 接边样本','',
  '全局 z = 本图 z '+(edition.offset<0?'− ':'+ ')+Math.abs(edition.offset)+'，x、y 沿用三道。按河水、通道与山前地貌分段定位，局部距离压缩程度不同。方向描述控制线趋势。水位只对水面有意义，水下为床面高程。','',
  '| 地点 | x | 三道 z | 分图 z | 地表 y（旧 / 新） | 水位 y | 方向 |','|---|---:|---:|---:|---|---|---|',
  ...result.sites.map(p=>'| '+[p.name,p.x,p.z,p.local,p.height.map(fmt).join(' / '),p.water[0]>0?'—':p.level.map(fmt).join(' / '),p.bearing].join(' | ')+' |'),'',
  '[采样原值与树根、路段检查](joins.json)。water、road 为到岸、到路缘的有符号距离，负数在内。grades 依次为离水超过 0.3 的路段数、压缩地形纵坡 P95 和峰值。',''];
-fs.writeFileSync('evidence/v36/'+zone+'/JOINS.md',[...lines,'| 世界 z | 最高差 | 水系异点 | 道路异点 | 树型数量 三道 / 分图 | 林缘异格 |','|---|---|---|---|---|---|',...result.bands.map(r=>'| '+[r.z,fmt(r.height),r.water,r.road,r.species.map(s=>s.join('·')).join(' / '),r.edges].join(' | ')+' |'),'','每条剖面横采 235 点，按宽约 4 的带内 x 单位格有无树木比较林缘。'].join('\n'))
+fs.writeFileSync((process.env.RESULT_DIR||'evidence/v36/')+zone+'/JOINS.md',[...lines,'| 世界 z | 最高差 | 水系异点 | 道路异点 | 树型数量 三道 / 分图 | 林缘异格 |','|---|---|---|---|---|---|',...result.bands.map(r=>'| '+[r.z,fmt(r.height),r.water,r.road,r.species.map(s=>s.join('·')).join(' / '),r.edges].join(' | ')+' |'),'','每条剖面横采 235 点，按宽约 4 的带内 x 单位格有无树木比较林缘。'].join('\n'))

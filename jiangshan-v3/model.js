@@ -46,7 +46,11 @@ function chunk(x,z){
   if(!chunks.has(id))chunks.set(id,{layer,x:i*12+6,z:j*12+6,v:[],index:[],far:[],trees:[]});
   return chunks.get(id);
 }
+// Trees consumed the pre-settlement light map in the legacy scatter loop.
+// Defer new architectural occlusion until the independent forest has run.
+let pendingShade37=[];
 function shade(x,z,r,amt){
+  if(pendingShade37&&drawing37){pendingShade37.push([x,z,r,amt]);return}
   area(x,z,r,r,(i,u,v)=>{
     let t=1-(u*u+v*v)/(r*r);
     if(t>0)maps[4*i]=max(52,maps[4*i]*(1-amt*t));
@@ -285,6 +289,7 @@ function district37(id,x,z){
    const X=x+u,Z=z+v,foot=baseY(u,v),a=turn*PI/2;
    const raised=mode==='barn'||mode==='lake',open=['stall','loom','porch'].includes(mode);
    const state=mode==='office',shed=mode==='shed'||mode==='stall'||mode==='lake';
+   if(!raised&&!state&&mode!=='shed')h=max(h,.216);
    const y=raised?(mode==='lake'?.208:.098):state?.062:.025;
    const f=w/2,g=d/2,post=state?.025:.016;
    const woodwork=state?0x833920:0x68412c;
@@ -308,7 +313,7 @@ function district37(id,x,z){
    }else box(0,bottom,0,w+.023,y-bottom,d+.013,0x9a7958,3);
    if(!open){
     box(0,y,-d*.089,w-.012,h,d*.78,raised?0x99613a:mode==='barrack'?0xb49068:0xd3b181,5);
-    box(0,y,g*.622,min(.126,w*.27),h*.82,.016,0x503324,6);
+    box(0,y,g*.622,min(.126,w*.27),h*.927,.016,0x503324,6);
     if(raised)for(let j=0;j<4;j++)box(0,y+.028+j*h*.225,-.012,w+.011,.011,d*.823,0x683d25,6);
     if(w>.29)for(const s of [-1,1]){
       box(s*f*.56,y+h*.436,g*.624,w*.187,h*.287,.012,0x37291f,6);
@@ -468,78 +473,124 @@ function county37(site,id){
   });
   circuit37(id,site,.312,['tile','store','tile','watch'],[.114,.13,.165,.115]);return true
  }
- return false
+ // Road axes are reserved first. These lots use the sign of the existing
+ // approaches but do not consume random numbers from the terrain generator.
+ const {r,b}=site;
+ const plan={
+  汉城:['fort',.325],祁山堡:['ridge',.356],成固:['fork',.264],陈仓:['supply',.326],
+  郿:['court',.246],武功:['fair',.247],槐里:['county',.29],
+  冀城:['post',.295],上邽:['county',.315],街亭:['relay',.267],
+  汉寿:['transfer',.274],梓潼:['weave',.293],涪:['quay',.258],
+  绵竹:['loom',.253],江由:['valley',.247]
+ }[id];
+ if(!plan)throw Error('missing building plan '+id);
+ const [type,rise]=plan;
+ block37(id,()=>{
+  if(type==='fort'){
+   // Long paired supply ranges facing the artery from Yangping.
+   R(-.225,-.354,.466,.173,.163,'barn');R(.318,-.351,.344,.169,.166,'barn');
+   R(.218,.372,.495,.167,.168,'barrack',2);
+   S(-.307,.328,4);S(-.311,.472,3);
+  }else if(type==='ridge'){
+   for(const s of [-1,1]){
+    R(.399*s,-.169,.521,.184,.18,s<0?'barrack':'barn',s);
+    S(.404*s,.26,3,s*PI/2)
+   }
+  }else if(type==='fork'){
+   // A T junction feeds a market lane along the south side.
+   R(-.518,-.483,.51,.232,.218,'office');F(-.818,-.637,-.818,-.258);
+   R(.544,-.463,.48,.236,.203,'barn');S(.439,-.241,3);
+   L(-.834,.31,.814,.31,.126);
+   R(-.654,.523,.301,.166,.208,'home',2);R(-.238,.512,.35,.18,.193,'porch',2);
+   R(.223,.508,.397,.174,.199,'stall',2);R(.676,.505,.321,.171,.196,'shed',2)
+  }else if(type==='supply'){
+   L(.197,0,.922,0,.22);
+   for(const s of [-1,1]){
+    R(-.56,.532*s,.683,.265,.217,'barn',s>0?2:0);
+    S(-.58,s*.265,5);F(-.117,.312*s,-.117,.762*s)
+   }
+   R(.51,-.537,.719,.249,.231,'office');
+   R(.42,.55,.601,.246,.211,'barrack',2);R(.898,.435,.509,.16,.181,'porch',1);
+  }else if(['court','county','post','fair'].includes(type)){
+   // Enclosed rear yard and front work ranges on the dry terraces.
+   const seat=type==='county'||type==='post',small=type==='court';
+   const c=type==='post'?-1:1;
+   R(-.505*r,-.557*b,.497*r,.251*b,seat?.247:.213,seat?'office':'home');
+   R(.544*r,-.546*b,.471*r,.248*b,.201,type==='post'?'barrack':'barn');
+   F(-.816*r,-.702*b,-.816*r,-.357*b);F(-.816*r,-.357*b,-.648*r,-.357*b);
+   if(!small){
+    F(-.236*r,-.72*b,-.236*r,-.313*b);
+    L(0,-.695*b,0,.621*b);
+    S(.49*r,-.253*b,3);
+   }
+   if(type==='fair'){
+    for(let i=0;i<4;i++)R(-.701+i*.47,.477,.342,.256,.207,i%3?'stall':'home',2)
+   }else{
+    R((id==='上邽'?.429:.513)*r*c,.521*b,(id==='上邽'?.37:.508)*r,.244*b,.208,type==='post'?'shed':'home',2);
+    R(-.67*r*c,.496*b,.251*r,.289*b,.192,'home',2);
+    R(-.291*r*c,.501*b,.282*r,.276*b,.192,small?'shed':'porch',2);
+    if(!small)F(.253*r*c,.761*b,.728*r*c,.761*b)
+   }
+   if(id==='上邽'){
+    R(.959,.476,.39,.136,.216,'stall',1);
+    F(-.896,.805,-.232,.805)
+   }
+  }else if(type==='relay'){
+   // A staging yard, with frontage for pack animals south of the cross road.
+   R(-.554,-.492,.534,.228,.208,'barn');
+   R(.461,-.459,.596,.232,.224,'home');F(.829,-.698,.829,-.3);
+   R(.601,.462,.411,.215,.173,'porch',2);
+   R(-.592,.483,.437,.195,.191,'shed',2);S(-.361,.285,2);
+   F(-.794,.657,-.226,.657);F(.26,.659,.736,.659)
+  }else if(type==='valley'){
+   // The only through route is longitudinal.
+   R(-.564,-.126,.821,.233,.217,'barn',-1);R(.536,-.304,.451,.221,.215,'home',1);
+   R(.532,.277,.492,.189,.192,'porch',1);S(-.487,.434,3)
+  }else{
+   const textile=type==='weave'||type==='loom',port=type==='transfer'||type==='quay';
+   R(-.55*r,-.516*b,.516*r,.288*b,.215,port?'barn':'home');
+   R(.51*r,-.543*b,.495*r,.286*b,.221,type==='weave'?'office':'home');
+   if(type==='transfer')S(-.47,-.224,4);
+   F(.847*r,-.674*b,.847*r,-.328*b);
+   L(-.74*r,.298*b,-.099,.298*b,.111);
+   R(-.668*r,.558*b,.278*r,.266*b,.2,textile?'loom':'porch',2);
+   R(-.319*r,.562*b,.269*r,.257*b,.204,textile?'loom':'shed',2);
+   R(.51*r,.539*b,.468*r,.269*b,.215,type==='quay'?'barn':'stall',2);
+   if(textile)F(-.766*r,.766*b,-.198*r,.766*b);
+   if(type==='weave')W(.907,.51);
+   if(type==='quay')S(.419,.675,4)
+  }
+ });
+ const guard=['relay','ridge','fort'].includes(type);
+ const doors=guard?['store','watch','tile','store']:['tile','tile','store',type==='supply'?'watch':'tile'];
+ circuit37(id,site,rise,doors,guard?[.144,.159,.129,.154]:undefined);
+ return true
 }
 
 function city(site){
  const id=Object.keys(places).find(k=>places[k][0]===site.x&&places[k][1]===site.z);
- if(county37(site,id)){seed=({南郑:1515432398,沔阳:4042631268,乐城:326270483})[id];return}
- const {x,z,r,b}=site;
- const hall=(u,v,w,d,h,t=0,a=0)=>{base(x+u,.275,z+v,a);house(0,0,0,w,d,h,max(t,0),t<0);shade(x+u,z+v,w*.68,.44)};
- const stack=(u,v,num=3)=>{base(x+u,.275,z+v);for(let j=0;j<num;j++){
-  const l=j*.093;box(l,0,0,.081,.095,.151,0xb08749,6);box(l,.064,0,.087,.012,.155,wood)
- }};
- const build=(rise,cut,sides,west,east='posts',north='posts',south='posts')=>enclosure(site,{rise,cut,sides,faces:[north,east,south,west]});
- if(x===48){
-  build(.18,[.43,.13,.5,.28],'ee-p','avenue','posts','tile');
-  hall(.492,-.393,.31,.199,.151,1);hall(-.515,-.44,.363,.19,.152);
-  for(let i=0;i<4;i++)hall(-.64+.389*i,.418+.079*sin(i),.225,.202,.132,i%2?-1:0,.174*i);
-  return
- }
- if(x===29.2){
-  build(.284,[.21,.18,.24,.22],'eeee','store','posts');
-  for(let s of [-1,1]){stack(-.443,.323*s,5);hall(.316,.325*s,.342,.153,.146,-1)}
-  return
- }
- if(x===-12){
-  build(.365,[.36,.28,.3,.26],'ssss','posts','posts','store','watch');
-  for(let s of [-1,1]){hall(s*.41,-.188,.328,.172,.159,0,PI/2);stack(s*.39-.071,.207,2)}
- }else if(x===5){
-  build(.197,[.35,.42,.1,.2],'ep-e','tile','posts','avenue');
-  hall(.578,-.579,.583,.258,.189,1);
-  for(let s of [-1,1])for(let i=0;i<3;i++){
-   hall(s*(.412+i*.238),.48,.167,.338,.126,i===1?0:-1);
-   stack(s*(.39+.237*i),.227,1)
-  }
-  hall(-.58,-.492,.381,.213,.179,-1,-.23)
- }else if(x===37){
-  build(.249,[.33,.16,.37,.16],'espe','store');
-  for(let s of [-1,1]){
-   hall(.421,.48*s,.73,.298,.19,s>0?-1:0);
-   stack(-.728,.432*s,6)
-  }
-  hall(.902,0,.438,.154,.149,0,PI/2)
- }else if(x===4){
-  build(.18,[.48,.28,.21,.39],'--ep','posts','avenue','posts','shed');
-  for(let s of [-1,1]){
-   hall(-.55,.416*s,.417,.214,.157,-1,.13);
-   hall(.523,s*.489,.431,.214,.206,0,.15);stack(.292,s*.269)
-  }
- }else if(x===-20.8){
-  build(.156,[.37,.22,.47,.29],'p-p-','posts','posts','shed','avenue');
-  for(let s of [-1,1])for(let t of [-1,1])hall(.51*s,.327*t,.373,.225,.144,-1,.22*s*t)
- }else if(x===6){
-  build(.233,[.12,.43,.24,.22],'epee','posts','watch','posts','posts');
-  hall(.401,-.458,.508,.233,.176);
-  for(let s of [-1,1]){stack(.42*s-.09,.377);hall(.541*s,.569,.37,.151,.123,-1)}
-  hall(-.54,-.466,.416,.179,.159,-1)
- }else{
-  const south=z>0,major=x===-10||x===-8||x===67;
-  build(major?.248:.174,south?[.37,.23,.32,.11]:[.21,.38,.14,.31],major?'eeep':south?'p-ep':'eppe',major?'tile':'posts',x===51?'shed':'posts',x===-8?'watch':'posts',south?'shed':'tile');
-  for(let s of [-1,1]){
-   hall(s*r*.486,-b*.52,r*.4,b*.236,s<0?.202:.153,major&&s<0?1:south?-1:0,south?.19:0);
-   if(s>0)stack(.273,b*.481,ceil(4*r));
-   else for(let j=0;j<2;j++)hall(-r*(.329+j*.293),b*.51,.195,b*.32,.139,j?-1:0,.1)
-  }
- }
+ county37(site,id);
+ // V3.6 exit states, in lieu of advancing a global stream inside each block.
+ seed={"郿":441024134,"槐里":971406603,"汉城":2899356021,"乐城":326270483,"祁山堡":1083236599,"武功":3576242507,"陈仓":3841119554,"南郑":1515432398,"沔阳":4042631268,"成固":3886549406,"上邽":3696269159,"冀城":604413648,"街亭":2192119443,"汉寿":448177345,"梓潼":3694743551,"涪":3039531132,"绵竹":1274298895,"江由":3624224435}[id]
 }
 function village({x,z,kind}){
+  const id='hamlet-'+x+'-'+z,d=district37(id,x,z),lots=[];
+  const fieldsouth=z>6;
+  drawing37=id;
   for(let k=0;k<11;k++){
     let a=k*2.4,l=range(.48,1.19),u=x+l*cos(a),v=z+l*sin(a);
     if(sample(road,u,v)<.15||sample(water,u,v)<.25)continue;
-    base(u,ground(u,v)-.02,v,range(-.49,.49));
-    house(0,0,0,range(.26,.46),.25,range(.125,.19),0,rand()<.54);
-    shade(u,v,.48,.52);
+    const turn=range(-.49,.49),w=range(.26,.46),h=range(.125,.19),reed=rand()<.54;
+    // Original wall and roof colour draws. Rejected sites advance too.
+    rand();if(!reed)rand();
+    if(lots.some(([p,q,f])=>hypot(p-u,q-v)<.13+(w+f)*.5))continue;
+    if(sites.some(s=>s.r&&abs(u-s.x)<s.r+.345&&abs(v-s.z)<s.b+.341))continue;
+    if(sample(road,u,v)<.208||sample(water,u,v)<.283)continue;
+    if(kind==='mine'&&u<x+.32&&v<z+.11||kind==='timber'&&u>x-.062&&v>z+.11&&v<z+.773)continue;
+    const use=lots.length===1?'barn':lots.length===3&&fieldsouth?'loom':reed?'shed':'home';
+    const face=(v>z?2:0)+turn*.483;
+    d.room(u-x,v-z,w,.231,.084+h*.742,use,face);
+    lots.push([u,v,w]);
   }
   base(x,.275,z);
   if(kind==='timber'){
@@ -551,6 +602,7 @@ function village({x,z,kind}){
     for(let k of [-.65,-.28])box(k,0,-.11,.057,.396,.06,wood);
     box(-.46,.37,-.11,.52,.056,.075,wood);
   }
+  drawing37='';
 }
 for(let site of sites){
   // Separate random streams at the two redesigned sites. These are the
@@ -647,6 +699,9 @@ function clearing(x,z){
     (abs(x-38)<1.63&&abs(z+29.6)<1.28);
 }
 // Randomly sampled stands share climate and soil, never a fixed planting lattice.
+// 47af2e3: the only eligible grid samples once darkened by old house lots.
+const legacyShade37=[[420461,249],[420462,235],[420463,252],[421995,222],[421996,221],[421997,225],[421998,180],[421999,166],[422000,183],[422001,232],[423531,192],[423532,160],[423533,159],[425067,227],[425068,162],[426604,228],[434286,232],[434287,171],[435824,191],[437361,200],[438898,211],[440435,251],[440436,139],[441973,187],[441974,143],[443510,230],[443511,187],[443512,176],[445049,250],[445051,216],[451102,223],[452639,198],[455713,242],[612712,242],[614248,253],[614249,187],[615785,230],[615803,222],[617322,239],[617340,193],[618877,196],[620396,254],[620414,211],[621933,235],[621934,166],[621951,227],[623470,248],[623471,179],[623486,154],[623487,188],[623488,254],[625008,224],[625009,187],[625022,179],[625023,212],[625024,246],[626548,214],[626558,178],[626559,240],[628087,186],[628094,203],[628095,233],[629625,198],[629626,191],[629627,216],[921502,221],[921503,188],[921504,186],[921505,217],[923036,206],[923037,182],[923038,178],[923039,157],[923041,140],[923042,170],[923043,233],[924572,217],[924573,161],[930732,201],[930733,227],[932270,172],[932271,230],[933807,150],[933808,208],[935344,160],[935345,218],[936881,201],[938403,126],[938417,249],[941478,113],[943016,148],[944553,205],[944554,219],[1256417,244],[1257954,218],[1257955,156],[1257969,127],[1257970,155],[1257971,216],[1259491,225],[1259492,146],[1259506,130],[1259507,158],[1259508,219],[1261029,156],[1261043,164],[1261044,193],[1261045,253],[1262566,198],[1262567,138],[1262579,207],[1262580,231],[1264103,231],[1264104,179],[1264105,159],[1264115,191],[1265641,244],[1265642,224],[1265643,217],[1265644,172],[1265645,143],[1265649,253],[1265650,221],[1265651,221],[1265652,253],[1267181,223],[1267182,194],[1267183,197],[1267184,232]];
+for(const [i,light] of legacyShade37)maps[4*i]=light;
 seed=253525473; // independent pre-forest stream, matching the V3.5 sample
 let treeCount=0;
 for(let k=0;k<1120000;k++){
@@ -673,6 +728,8 @@ for(let k=0;k<1120000;k++){
     }
   }
 }
+const deferred37=pendingShade37;pendingShade37=null;
+for(const args of deferred37)shade(...args);
 scattering=true;
 // Exposed weathered boulders at the waterline and on talus.
 for(let j=0;j<46000;j++){
@@ -695,6 +752,7 @@ for(let j=0;j<46000;j++){
   shade(x,z,1.43*r,.49);
 }
 scattering=false;
+seed=1756753699; // Sichuan field strips get their own V3.6 draw sequence.
 connectPlains();
 const approach=roads.find(r=>r.name==='成都');
 buildCrossings([...roads.slice(originalRoadCount),{...approach,path:approach.path.filter(p=>p[1]>61)}]);

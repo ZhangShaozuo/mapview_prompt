@@ -25,7 +25,7 @@ function stall(x,z,a,i){
 function walls(name){
  const [x,z]=places[name],old=name==='长安';
  const site=sites.find(s=>s.x===x&&s.z===z);
- if(old)enclosure(site,{rise:.414,cut:[.081,.157,.08,.49],sides:'eeee',faces:['tile','court','store','watch']});
+ if(old)circuit37(name,site,.414,['tile','court','store','watch'],[.081,.157,.08,.43]);
  else{
   circuit37(name,site,.354,['court','tile','store','tile'],[.157,.19,.22,.187]);
   // Lower divider of the western market. Leave its cart street open.
@@ -35,6 +35,8 @@ function walls(name){
 // Northwest bend of the old circuit, broad traffic axes on the Wei terrace.
 // Leave the old southwestern palace platforms open to the sky.
 walls('长安');
+drawing37='长安';
+const weiCourt=district37('长安',80,-30);
 line(77.5,-30,82.5,-30,.43,.018,0xd0b283);
 line(80,-31.95,80,-28.15,.36,.016,0xc9aa78);
 for(let s of [-1,1]){
@@ -56,13 +58,30 @@ tree(78.04,-29.43,.49);tree(79.45,-28.72,.32);
 // Working courtyards and stores cluster to the north and east.
 for(let j=0;j<2;j++){
   line(78.48,-30.88+j*.56,81.98,-30.88+j*.56,.112,.013,0xc7a474);
-  for(let i=0;i<3;i++)hall(80.53+.566*i,-31.27+j*.666,.396,.266,.192,j===0?1:0);
-  for(let i=0;i<2;i++)hall(78.79+.57*i,-31.31+j*.671,.37,.229,.169)
+  for(let i=0;i<3;i++){
+   weiCourt.room(.53+.566*i,-1.27+j*.666,.397,.256,.209,j===0?'barn':i===1?'porch':'home');
+   rand();rand()
+  }
+  for(let i=0;i<2;i++){
+   weiCourt.room(-1.21+.57*i,-1.31+j*.626,.382,.213,.202,j?'stall':'home');
+   rand();rand()
+  }
 }
 for(let i=0;i<4;i++)stall(78.24+.395*i,-30.342,0,i);
 line(80.29,-29.71,82,-29.71,.058,.118,0xb29972);
 hall(81.1,-28.93,.89,.45,.267,1);
 for(let s of [-1,1])hall(81.14+s*.717,-29.039,.625,.216,.181,0,PI/2);
+weiCourt.fence(.261,-1.572,1.814,-1.572);
+weiCourt.fence(.239,-1.558,.239,-1.056);
+weiCourt.fence(.239,-.762,.239,-.325);
+weiCourt.stack(.731,-.934,4);
+weiCourt.stack(1.568,-.934,4);
+weiCourt.room(-1.717,-.933,.571,.198,.183,'shed',-1);
+weiCourt.well(-.314,-1.125);
+weiCourt.fence(.248,.424,.248,1.353);
+weiCourt.fence(.248,1.378,1.928,1.378);
+weiCourt.room(1.137,.492,.653,.141,.19,'porch',2);
+drawing37='';
 for(let i=0;i<4;i++){
   // Eroded outer wall, stepped footprint rather than a second gate line.
   let u=77.14-i*.86,v=-31.92+i*.085;
@@ -92,8 +111,8 @@ block37('traffic',()=>{
   base(26,y,z);box(0,-.033,0,i>6?.676:.368,.04,.096,0xac7546,6);
   if(i%3===1)for(const s of [-1,1])box(s*(i>6?.301:.173),-.536,0,.031,.65,.033,wood,6)
  }
- boat(26.75,3.5,.127,.784);
- figure(26.29,2.47,hemp,1.303,undefined,true);
+ boat(26.493,3.358,.041,.64);
+ figure(26.316,2.488,hemp,1.36,undefined,true);
  district37('沔阳',26,1).stack(-.308,1.439,3);
  for(const [x,z,a] of [[35.92,2.675,1.48],[36.66,2.7,.21],[38.14,2.268,-1.56],[37.967,1.27,.03],[26.72,1.226,.095],[-33.58,75.787,-.34]]){
   figure(x,z,hemp,a,undefined,true)
@@ -114,8 +133,8 @@ for(let s of [-1,1]){
   }
   for(let j=0;j<3;j++){
     const v=75+s*(.48+j*.46);
-    hall(-34.48,v,.31,.181,.159,0,PI/2);
-    hall(-32.1,v,.29,.224,.171,0,PI/2)
+    district37('成都',-34,75).room(-.48,v-75,.306,.181,.204,j===0?'porch':'home',1);rand();rand();
+    district37('成都',-34,75).room(1.948,v-75,.304,.164,.198,j===0?'shed':'barn',1);rand();rand()
   }
 }
 hall(-32.95,73.74,.927,.4,.321,2);
@@ -126,7 +145,15 @@ for(let j=0;j<3;j++)for(let k=0;k<2;k++){
  cd.room(.55+.519*j,.47+k*.792,.392,.232,k?.213:.176,k?'home':'loom',k?2:0);rand();rand()
 }
 cd.fence(.273,1.7,1.734,1.7);
-cd.well(.796,1.54);
+cd.well(.817,1.545);
+cd.fence(.265,-1.616,1.647,-1.616);
+cd.fence(.265,-1.616,.265,-.317);
+cd.fence(1.694,-1.616,1.694,-.317);
+for(let s of [-1,1]){
+ cd.lane(-2.084,.663*s,-.91,.663*s,.137);
+ cd.fence(-2.088,1.45*s,-1.025,1.45*s);
+ cd.stack(-1.103,.748*s,2)
+}
 drawing37='';
 for(let [x,z] of [[-33.72,73.52],[-32.32,74.19],[-32.23,75.97],[-33.736,76.456],[-36.08,74.388],[-35.526,75.692]]){
   tree(x,z,.51,true);tree(x+.128,z+.047,.41,true)
@@ -226,6 +253,31 @@ for(let i=0;i<72;i++){
   const x=range(-49,-42.4),z=range(52.3,59.3),y=ground(x,z);
   if(y<.24||sample(water,x,z)<.32||y>2.8||x< -44.25&&z>53.54&&z<57.7)continue;
   tree(x,z,range(.29,.7),i%3===0)
+}
+// Small encounters away from the carriageway. Carrying yokes turn parallel
+// to the street where room is scarce. This stream stops at the district edge.
+block37('traffic',()=>{
+ for(const [name,u,v,a,carry] of [
+  ['成固',-.441,.302,.04,true],['汉城',.331,-.219,1.37,false],
+  ['陈仓',.21,.228,0,true],['上邽',.663,.262,.16,true],['街亭',.322,-.34,.13,false],
+  ['汉寿',-.422,.307,.04,true],['梓潼',-.493,.291,.13,true],['江由',.309,.115,1.42,true],
+  ['涪',-.608,.241,.121,true],['武功',.176,.236,.05,true],
+  ['长安',-.882,.216,.08,true],['长安',.856,-.316,1.043,false],['成都',-1.86,.659,.08,true]
+ ]){
+  const [x,z]=places[name];figure(x+u,z+v,carry?hemp:iron,a,undefined,carry)
+ }
+ for(const [name,u,v,a] of [['街亭',.547,.266,1.571],['冀城',-.531,.239,-1.55],['陈仓',.91,.034,.08]]){
+  const [x,z]=places[name];animal(x+u,z+v,.275,a,0x794327)
+ }
+});
+for(const [name,u,v,h] of [
+ ['梓潼',.913,-.573,.384],['汉寿',.258,.679,.41],['涪',.879,-.279,.446],
+ ['绵竹',.309,.659,.336],['江由',-.341,.551,.346],['梓潼',-.793,-.259,.484],
+ ['成固',-.918,.25,.306],['郿',.146,-.412,.345],
+ ['槐里',-.796,.576,.32],['冀城',.832,-.225,.306],['武功',-.922,-.285,.347],
+ ['上邽',-.251,.753,.321],['长安',1.954,-.718,.445],['长安',-.288,.672,.478]
+]){
+ const [x,z]=places[name];tree(x+u,z+v,h,z>5)
 }
 seed=saved
 }

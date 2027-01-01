@@ -15,7 +15,7 @@ exports.source=(read,key)=>{
  between(l,'function way(','\n'),
  between(l,'function benchRoad','\nfor(const r of roads)'),
  m.split('for(let {x,z,r,kind} of sites)')[0].replace(/    if\(\(x\+u>8.*?return;/,'').replace('height[i]>(x>34&&x<41&&z< -27?1.26:1.05)','height[i]>edition.ceiling').replace('wet=z>7||z>0&&x<47&&x>22','wet=edition.wet(x,z)'),
- between(m,"let layer='always';",'function city(site)'),
+ between(m,"let layer='always';",'function city(site)'), 'pendingShade37=null;',
  between(m,'function bridge(','\nbuildCrossings(roads);'),
  between(m,'function port(','\nport('),between(m,'function boat(','\n}').concat('\n}'),
  story.split('const granite=')[0],

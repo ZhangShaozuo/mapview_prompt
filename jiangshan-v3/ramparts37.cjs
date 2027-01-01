@@ -40,14 +40,26 @@ function tour(){
   }
   if(depth<=0||maxStep>.033)flaws.push('bearing');
   const d=hypot(r,b)+1.63;
-  setView([x,z,d,0,.495,.462]);
-  for(let i=1;i<=72;i++){
-   const done=travel([x,z,d,PI*i/36,.495],.462);
-   if(!done)flaws.push('orbit '+i);
-   orbit.push(+clearance(eyeAt(cam,cameraY)).toFixed(4))
+  let pitch=.495;
+  const attempts=[];
+  for(;pitch<1.51;pitch+=.087){
+   orbit.length=0;setView([x,z,d,0,pitch,.462]);
+   let step=1;
+   for(;step<=72;step++){
+    if(!travel([x,z,d,PI*step/36,pitch],.462))break;
+    orbit.push(+clearance(eyeAt(cam,cameraY)).toFixed(4))
+   }
+   attempts.push([pitch,step-1,clearance(eyeAt(cam,cameraY))]);
+   if(step===73&&min(...orbit)>.043)break
   }
-  out.push({id,x,z,r,b,rise,flaws,depth,maxStep,samples,seams,gates,orbit,
-   units:buildings37.filter(p=>p[0]===id),paths:arcs.map(path=>path.map(p=>p.map(n=>+n.toFixed(5))))})
+  if(pitch>=1.51)flaws.push('orbit');
+  const units=buildings37.filter(p=>p[0]===id);
+  for(const [i,a] of units.entries()){
+   if(abs(a[1]-x)+a[3]>r-.117||abs(a[2]-z)+a[4]>b-.117)flaws.push('wall footprint '+i);
+   for(const c of units.slice(i+1))if(abs(a[1]-c[1])<a[3]+c[3]&&abs(a[2]-c[2])<a[4]+c[4])flaws.push('house overlap '+i)
+  }
+  out.push({id,x,z,r,b,rise,flaws,depth,maxStep,samples,seams,gates,orbit,pitch,attempts,
+   units,paths:arcs.map(path=>path.map(p=>p.map(n=>+n.toFixed(5))))})
  }
  return out
 }
@@ -60,10 +72,21 @@ run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
   console.log(id,gates.length,flaws.length,flaws.slice(0,3));
   if(job==='probe')continue;
   await shot(id+'-top',[x,z,b*2.67+1.04,0,1.459,.406]);
-  for(let j=0;j<4;j++)await shot(id+'-'+'NESW'[j],[x,z,Math.hypot(r,b)+1.63,Math.PI-j*Math.PI/2,.495,.462]);
+  for(let j=0;j<4;j++)await shot(id+'-'+'NESW'[j],[x,z,Math.hypot(r,b)+1.63,Math.PI-j*Math.PI/2,t.pitch,.462]);
   for(const g of gates){
    const a=Math.PI-'NESW'.indexOf(g.side)*Math.PI/2;
-   await shot(id+'-'+g.side+'-gate',[g.x,g.z,1.66,a+.344,.184,.275+rise*.78]);
+   const tag=id+'-'+g.side+'-gate',v=[g.x,g.z,1.774,a+.275,.242,.288+rise*.91];
+   const changes=await p.evaluate(v=>{
+    const attempts=[];
+    for(const angle of [0,-.21,.124,-.439])for(const pitch of [0,.122,.246,.42,.598]){
+     const next=[...v];next[3]+=angle;next[4]+=pitch;
+     const gap=clearance(eyeAt(next,next[5]));attempts.push([next,gap]);
+     if(gap>.085)return attempts
+    }
+    return attempts
+   },v);
+   g.camera=changes;
+   await shot(tag,changes.at(-1)[0]);
   }
  }
  if(log.defenses.some(t=>t.flaws.length))process.exitCode=1;

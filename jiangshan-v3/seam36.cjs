@@ -1,7 +1,7 @@
 // Compare the final rendered terrain inputs, including post-layout edits.
 // Both sides are constructed independently, using actual script order.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const zone=process.argv[2],dir='evidence/v36/'+zone+'/';
+const zone=process.argv[2],dir=(process.env.RESULT_DIR||'evidence/v36/')+zone+'/';fs.mkdirSync(dir,{recursive:true});
 const parent=['land','model','stories','plains','passes','detail'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n');
 const open=src=>Function(src+';return {height,road,water,hydro,at,ground,wallRecords,sample,S,W,chunks}')();
 const a=open(parent),b=open(require('./editions.cjs').source(zone).replace('edition.life();','wallRecords.length=0;edition.life();'));

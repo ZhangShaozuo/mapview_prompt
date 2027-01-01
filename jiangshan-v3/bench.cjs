@@ -25,8 +25,15 @@ const classic=zone==='three';
  Object.assign(data,{version:browser.version(),cpu:require('os').cpus()[0].model,errors,runs:[]});console.log(data);
  const extra=book.extra||{heluo:book.extra,three:['堰口分流',[[-47,54,5,.42,.54,.4],[-42,59,5,1.53,.48,.6]]],north:['河套城渡',[[-23,-16,6,.5,.49,.5],[-18,-18,5,-.68,.5,.47]]],south:['郡县湖滨',[[-34,71,6,.7,.45,3.78],[-37,68,8,1.52,.58,3.9]]]}[zone];
  const heavy=book.heavy||{heluo:book.heavy,three:['南郑门市',[[34.83,2,2.31,-1.42,.32,.587],[38.1,2,3.7,-1.26,.65,.512]]],north:['鸡鹿塞旧道',[[-55,-28.7,3,.2,.51,1],[-54.7,-32,3,-.31,.46,1]]],south:['味县桥市',[[.24,54.3,3.5,.6,.51,3.96],[2.4,54.8,4,-.3,.48,3.98]]]}[zone];
- for(let name of [...(classic?['剑阁横拖','栈道俯仰','成都缩放','密田低飞','跨区往返']:Object.keys(book.tests)),extra[0],heavy[0]]){
-   const track=name===heavy[0]?heavy[1]:name===extra[0]?extra[1]:classic?null:book.tests[name];
+ const district=process.env.V37?{
+ three:['成都桥门内外',[[-34,76.77,3.45,-.64,.412,.455],[-35,74.52,3.81,.714,.47,.522]]],
+ north:['五原街巷',[[-21,-17,4,.44,.52,.43],[-21,-16,4,-.628,.48,.49]]],
+ south:['滇池仓院',[[-32,72,3.41,.81,.51,3.82],[-32,71.52,4,-.92,.46,3.81]]],
+ heluo:['故都坊巷',[[72,-11,4.7,.225,.612,.5],[74,-10.7,4,-.721,.59,.46]]],han:['襄阳近城',[[71,26.185,3.4,2.66,.53,.42],[70,28.11,4,3.69,.51,.44]]],jing:['江陵港街',[[47,37,3.8,.69,.58,.48],[46,35.4,4.7,-.72,.53,.452]]]
+ }[zone]:null;
+ if(district)data.sha256=require('node:crypto').createHash('sha256').update(fs.readFileSync(process.env.FILE||'江山行-'+book.name+'.html')).digest('hex');
+ for(let name of [...(classic?['剑阁横拖','栈道俯仰','成都缩放','密田低飞','跨区往返']:Object.keys(book.tests)),extra[0],heavy[0],...district?[district[0]]:[]]){
+   const track=name===district?.[0]?district[1]:name===heavy[0]?heavy[1]:name===extra[0]?extra[1]:classic?null:book.tests[name];
    await page.evaluate(async ({n,track})=>{
     if(track)setView(track[0]);else if(n>=3)setView([-35.5,70.5,n===3?2.7:9,0,.45,.55]);else{
     if(n===0)select(2,1);if(n===1)select(0,2);if(n===2)select(2,12)}
@@ -59,8 +66,8 @@ const classic=zone==='three';
        const value=track||route>=3?cam[0]+cam[2]+cam[3]+cam[1]:route===0?cam[0]:route===1?cam[4]*180/PI:cam[2];
        lo=min(lo,value);hi=max(hi,value)
      }
-     let ended=performance.now();times.sort((a,b)=>a-b);
-     return {name,firstFrame,residency:{...residency},initial,peak,dims,actual,lo,hi,seconds:(last-start)/1000,frames:times.length,
+     let ended=performance.now();const samples=times.slice();times.sort((a,b)=>a-b);
+     return {name,samples,firstFrame,residency:{...residency},initial,peak,dims,actual,lo,hi,seconds:(last-start)/1000,frames:times.length,
       fps:times.length*1000/(last-start),p95:times[ceil(.95*times.length)-1],over100:times.filter(x=>x>100).length,
       worst:times.at(-1),ended}
    },{name,route,duration,track});
@@ -71,7 +78,7 @@ const classic=zone==='three';
      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
      return {cache:{...detailStats,tiles:detailCache.size},settleMs:performance.now()-ended,restored:[canvas.width,canvas.height],endMiB:performance.memory.usedJSHeapSize/1048576,error:gl.getError()}
    },row.ended);
-   Object.assign(row,end);delete row.ended;console.log(row);data.runs.push(row);
+   Object.assign(row,end);delete row.ended;if(!district)delete row.samples;console.log(row.name,row.fps,row.p95,row.over100,row.peak);data.runs.push(row);
    fs.writeFileSync(process.argv[3]||'local-bench.json',JSON.stringify(data,null,2));
    assert.deepEqual(row.restored,data.full);assert.equal(row.error,0);assert(row.actual>0)
  }

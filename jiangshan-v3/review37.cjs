@@ -1,0 +1,67 @@
+// Export observation sets from a single release. Share ONLY the exam/ folder.
+const fs=require('fs'),{run,plate}=require('./plates37.cjs'),random=require('crypto').randomInt;
+const key=process.argv[2]||'three',data=require('./evidence/v37/base/'+key+'/survey.json');
+const root='evidence/v37/'+key+'/',dir=root+'review/',album=dir+'exam/';
+const groups={
+ three:{
+ 南郑:['汉中','郡治','官署分院、里巷、仓运'],沔阳:['汉中','县邑','汉水埠、岔路、市井'],成固:['汉中','县邑','通往谷地的分路、市井'],
+ 汉城:['汉中','军堡','粮储、营房'],乐城:['汉中','军堡','守备、兵器架'],长安:['关中','旧都重镇','台基、官署和宽街'],成都:['巴蜀','都城','桥市、织作和渠田'],
+ 'hamlet--33-68':['巴蜀','村落','渠田与农家'],街亭:['陇右','县邑尺度驿路点','驮运与取水问题，地望争议'],梓潼:['巴蜀','县邑','转运、织作']},
+ south:{滇池县:['南中','县邑与湖畔村落','陶作和湖运'],味县:['南中','郡治','桥市与官署'],邛都:['南中','郡治','坡地、湖盆'],朱提:['南中','县邑','山路和生产']},
+ north:{渡仓:['北疆','渡口','换载与储粮'],鸡鹿塞:['北疆','边塞','山口守望'],牧地:['北疆','牧营','畜群和帐舍'],九原:['北疆','旧址','废垣、牧地']},
+ heluo:{洛阳:['河洛','战后故都','旧街、宫基、残存里院'],弘农:['河洛','郡治','仓运'],陕县:['河洛','县邑','崤函车路']},
+ han:{西城:['汉沔','山郡县邑','转运'],上庸:['汉沔','山郡治所','谷道'],襄阳:['荆襄','重镇','隔汉、仓运'],樊城:['荆襄','军镇','堤岸与守备']},
+ jing:{江陵:['荆江','郡治','仓街和水陆换载'],公安:['荆江','军镇','供给'],麦城:['荆江','城垒','两水之间']}
+};
+const detail={
+ three:{'卸载坡':[26,2.698,2.1,.522,.368,.235],'渡仓':[26,1.79,1.227,-.26,.163,.456],'南郑里巷':[36.178,2.781,.636,1.567,.134,.442],'郡署':[37,1.216,1.73,.285,.27,.44],'兵舍':[44.21,-.08,.606,-.89,.255,.423],'汉城储粮':[29.32,.394,.496,1.061,.259,.434],'分路':[48,.135,.635,3.11,.174,.447],'锦坊':[-32.89,75.789,.714,-1.399,.119,.444],'桥市':[-35.45,75,.679,1.558,.109,.423],'宫基':[78.838,-29.11,2.074,-.438,.452,.484],'长安干道':[79.941,-30.01,2.363,1.558,.121,.44],'驮运':[6.538,-49.253,.653,-1.787,.208,.448]}
+};
+run(async browser=>{
+ fs.mkdirSync(album,{recursive:true});
+ const answer=[],places=Object.entries(groups[key]).map(([id,a])=>{
+  const row=data.rows.find(r=>r.name===id||r.id===key+'/'+id);
+  if(!row)throw Error('no survey for '+id);
+  const [x,z]=id==='滇池县'?[-32,72]:row.pos;
+  return {id,x,z,a}
+ });
+ const shuffle=arr=>{for(let j=arr.length-1;j>0;j--){const k=random(j+1);[arr[j],arr[k]]=[arr[k],arr[j]]}return arr};
+ if(!process.env.REPLATE){
+ for(const mode of ['forms','quiet']){
+  await plate(browser,key,mode,dir,async(p,shot,log)=>{
+   for(const {id,x,z,a} of shuffle(places.slice())){
+    const v=await p.evaluate(([x,z])=>[x,z,6.3,.295,.79,ground(x,z)+.14],[x,z]);
+    const code=(mode==='forms'?'A':'B')+('00'+(answer.length+1)).slice(-2);
+    await shot('exam/'+code,v);
+    answer.push({code,id,answers:a,v,sha:log.sha});
+   }
+  })
+ }
+ fs.writeFileSync(dir+'key.json',JSON.stringify(answer,null,1));
+ fs.writeFileSync(album+'index.html',`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>观察记录</title><style>body{margin:auto;max-width:1152px;background:#1d211d;color:#f0e7d9;font:18px/1.65 serif}img{display:block;width:100%}section{margin:32px 0 72px}textarea{background:#eee8da;color:#172621;padding:14px;width:92%;font-size:17px}button{font:inherit}small{color:#c8bc9d}</style><h1>观察记录</h1><p>请先完成 A 再看 B。每图写下大致地域、聚落等级、主要生计或功能，以及你依据的画面细节。不确定可以留空，不需要姓名。B 组再说明水陆关系。</p>${answer.map(({code})=>'<section><h2>'+code+'</h2><img loading="lazy" src="'+code+'.jpg"><textarea rows=3 aria-label="'+code+'"></textarea></section>').join('')}<button id="save">保存我的记录</button><small>　输入只保留在本页，刷新前请保存。</small><script>document.getElementById('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Array.from(document.querySelectorAll('textarea'),e=>[e.getAttribute('aria-label'),e.value]),null,2)],{type:'application/json'}));a.download='观察记录.json';a.click()}</script>`);
+ }
+ await plate(browser,key,'detail',root+'streets',async(p,shot,log)=>{
+  log.units=await p.evaluate(()=>buildings37);
+  for(const [n,v] of Object.entries(detail[key]||{})){
+   const next=await p.evaluate(v=>{
+    const a=v.slice();
+    for(let j=0;j<14&&clearance(eyeAt(a,a[5]))<.088;j++)a[4]+=.073;
+    return a
+   },v);
+   await shot(n,next)
+  }
+  for(const [i,r] of data.rows.entries()){
+   if(!r.pos)continue;
+   const [x,z]=r.pos;
+   const v=await p.evaluate(([x,z,l])=>{
+    const v=[x,z,l,.416,.749,ground(x,z)+.135];
+    for(let j=0;j<10&&clearance(eyeAt(v,v[5]))<.09;j++)v[4]+=.068;
+    return v
+   },[x,z,r.defense?.r?2.18+2.31*r.defense.r:3.66]);
+   await shot('site'+i,v)
+  }
+ })
+ const previous=require('./'+root+'streets/'+key+'-detail.json');
+ await plate(browser,key,'base',root+'reference',async(p,shot,log)=>{
+   for(const [id,{pose}] of Object.entries(previous.shots))await shot(id,pose)
+ },true)
+}).catch(e=>{console.error(e.stack.slice(0,560));process.exitCode=1})

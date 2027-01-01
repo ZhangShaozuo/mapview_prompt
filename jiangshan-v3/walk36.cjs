@@ -1,7 +1,7 @@
 // Use live input and the browser compositor, not the WebGL canvas exporter.
 const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('node:assert/strict');
 const {spawn}=require('node:child_process'),{once}=require('node:events');
-const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36/'+zone+'/';
+const zone=process.argv[2],book=require('./views36.cjs')(zone),dir=(process.env.RESULT_DIR||'evidence/v36/')+zone+'/';
 (async()=>{
  const browser=await chromium.launch({channel:'chrome'});
  try{
@@ -34,7 +34,7 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36
      if(a.name===b.name||u.x<v.right&&v.x<u.right&&u.y<v.bottom&&v.y<u.bottom)conflicts.push([a.name,b.name])
     }
    }
-   return {v:[...cam,cameraY],eye,clear:clearance(eye),tags,conflicts,error:gl.getError(),live:{...residency}}
+   return {season,dusk,now,v:[...cam,cameraY],eye,clear:clearance(eye),tags,conflicts,error:gl.getError(),live:{...residency}}
   });
   log.navigation.push({name,...s})
  };
@@ -54,7 +54,72 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36
   client.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});
   frames.push({time:f.metadata.timestamp,jpg:Buffer.from(f.data,'base64')})
  });
- await pose(poses[0]);await sample('start');
+  async function live(part,start,places){
+  frames.length=0;
+  log.navigation=[];log.events=[];
+  const pause=ms=>p.waitForTimeout(ms),stamp=label=>log.events.push([label,Date.now()-epoch]);
+  const hold=async(k,ms)=>{stamp(k+' down');await p.keyboard.down(k);await pause(ms);await p.keyboard.up(k);stamp(k+' up')};
+  const roll=async(delta,count)=>{
+   stamp('wheel '+delta+' × '+count);
+   await p.mouse.move(635,387);
+   for(let i=0;i<count;i++){await p.mouse.wheel(0,delta);await pause(144)}
+   await wait()
+  };
+  const goto=async name=>{
+   stamp('search');
+   await p.keyboard.press('Slash');await p.fill('#query',name);await pause(436);await p.keyboard.press('Enter');await wait();
+   await p.keyboard.press('Escape');await pause(477);await sample(name)
+  };
+  const drag=async(button,dx,dy)=>{
+    stamp([button,dx,dy]);
+    await p.mouse.move(640,362);await p.mouse.down({button});
+    for(let j=1;j<=60;j++){
+     const t=.5-.5*Math.cos(Math.PI*j/60);
+     await p.mouse.move(640+t*dx,362+t*dy);
+     await pause(13)
+    }
+    await p.mouse.up({button});await wait()
+  };
+  await p.keyboard.press('3');await pose(start);await sample('start');
+  const epoch=Date.now();
+  await client.send('Page.startScreencast',{format:'jpeg',quality:86,everyNthFrame:2});
+  await pause(614);
+  await hold('w',part===1?2760:2124);await sample('forward');
+  await hold('s',part===1?1936:1565);await sample('reverse');
+  await roll(83,7);await hold('e',1328);await hold('q',742);await sample('back');
+  await goto(places[0]);await drag('right',248,-61);await drag('left',-126,43);
+  await roll(-64,6);await pause(509);await roll(74,8);await sample('zoom');
+  await p.keyboard.press('n');await hold('q',2530);await hold('e',1169);
+  await p.keyboard.press('n');await goto(places[1]);
+  await drag('right',-419,13);await roll(-53,5);await pause(706);await sample('turn');
+  await hold('a',738);await hold('d',653);
+  while(Date.now()-epoch<33300){
+   await hold('e',1333);await hold('q',892)
+  }
+  await sample('finish');await client.send('Page.stopScreencast');
+  log.frames=frames.length;log.duration=frames.at(-1).time-frames[0].time;
+  const out=dir+'walk'+part;
+  fs.writeFileSync(out+'.json',JSON.stringify(log,null,1));
+  await encode(out);
+  console.log(zone,part,log.duration,log.frames,log.navigation.map(r=>[r.name,r.clear,r.conflicts.length]));
+  assert.deepEqual(errors,[]);assert(log.navigation.every(s=>!s.conflicts.length&&!s.error&&s.clear>0));
+  assert(log.duration>=30&&log.duration<60)
+ }
+ if(process.env.V37){
+  log.sha256=require('node:crypto').createHash('sha256').update(fs.readFileSync('江山行-'+book.name+'.html')).digest('hex');
+  log.size=[1280,720];log.season=2;
+  const routes={
+    three:[[[35.37,2,1.155,-Math.PI/2,.074,.386],['沔阳','成固']],[[-34,76.57,1.172,0,.081,.378],['成都','都江堰']]],
+    south:[[poses[0],['泸水','邛都']],[poses[3],['滇池','味县']]],
+    north:[[poses[0],['鸡鹿塞','高阙']],[poses[2],['五原','九原']]],
+    heluo:[[poses[0],['弘农','汉函谷关']],[poses[2],['洛阳','孟津']]],
+    han:[[poses[0],['房陵','上庸']],[[71,26.42,1.189,Math.PI,.075,.381],['襄阳','樊城']]],
+    jing:[[poses[0],['江陵','公安']],[poses[2],['麦城','夷陵']]]
+  }[zone];
+  for(const part of [1,2])if(!process.argv[3]||+process.argv[3]===part)await live(part,...routes[part-1]);
+  return
+ }
+await pose(poses[0]);await sample('start');
  await client.send('Page.startScreencast',{format:'jpeg',quality:83,everyNthFrame:2});
  await p.keyboard.down('w');await p.waitForTimeout(1650);await p.keyboard.up('w');await wait();await sample('forward');
  for(let i=0;i<poses.length;i++){
@@ -70,8 +135,10 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36
  await client.send('Page.stopScreencast');
  log.frames=frames.length;log.duration=frames.at(-1).time-frames[0].time;
  fs.writeFileSync(dir+'walk.json',JSON.stringify(log,null,1));
+ await encode(dir+'walk');
+ async function encode(out){
  const encoder=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','pipe:0',
- '-vf','scale=960:540,format=yuv420p','-c:v','libx264','-crf','25','-preset','veryfast','-movflags','+faststart',dir+'walk.mp4'],{stdio:['pipe','ignore','inherit']});
+ '-vf',process.env.V37?'format=yuv420p':'scale=960:540,format=yuv420p','-c:v','libx264','-crf',process.env.V37?'21':'25','-preset','veryfast','-movflags','+faststart',out+'.mp4'],{stdio:['pipe','ignore','inherit']});
  const done=once(encoder,'exit');
  let j=0;
  for(let i=0;i/24<=log.duration;i++){
@@ -79,6 +146,7 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir='evidence/v36
   if(!encoder.stdin.write(frames[j].jpg))await once(encoder.stdin,'drain')
  }
  encoder.stdin.end();assert.equal((await done)[0],0);
+ }
  console.log(zone,frames.length,log.duration,log.navigation.filter(s=>s.conflicts.length||s.error||s.clear<=0).map(s=>[s.name,s.conflicts,s.clear]));
  assert.deepEqual(errors,[]);assert(log.navigation.every(s=>!s.conflicts.length&&!s.error&&s.clear>0))
  }finally{await browser.close()}
