@@ -23,49 +23,105 @@ function station(x,z,a,store){
  const toe=min(...[-1,1].flatMap(s=>[-1,1].map(t=>ground(x+s*.36,z+t*.22))));
  const y=ground(x,z);
  if(y-toe>.18)return;
+ const id='station-'+x+'-'+z;
+ drawing37=id;
+ buildings37.push([id,x,z,.36,.22,store?'仓':'驿棚',y]);
  base(x,y,z,a);
  box(0,toe-y-.078,0,.72,y-toe+.137,.437,0x927152,3);
  if(store){
-   house(0,.056,0,.66,.341,.221,0,true);
+   district37(id,x,z).room(0,0,.624,.311,.247,'barn',2*a/PI);
+   rand();base(x,y,z,a);
+   for(const s of [-1,1]){
+    box(.285*s,.04,.211,.029,.259,.03,wood,6);
+    box(.285*s,.241,.192,.039,.031,.185,wood,6)
+   }
+   box(0,.268,.226,.69,.022,.123,0x876447,6);
    for(let j=-2;j<=2;j++)box(j*.115,.064,.189,.092,.12,.08,0xb88b4c,6)
  }else{
    for(const s of [-1,1])for(const t of [-1,1])box(.27*s,.052,.17*t,.042,.268,.05,wood);
    roof(0,.312,0,.824,.5,.135,0x79523b,true);
    for(let j=0;j<4;j++)box(-.212+j*.132,.056,.036,.106,.092,.192,j%2?0xb98743:wood,6)
  }
- area(x,z,.52,.52,i=>{pad[i]=0;fields[4*i+3]=0});shade(x,z,.67,.41)
+ area(x,z,.52,.52,i=>{pad[i]=0;fields[4*i+3]=0});shade(x,z,.67,.41);drawing37=""
 }
 // The path bends east beyond the throat. One transverse barrier, no
 // independent square ruin at the same site. Broken cheek walls face north.
+// Main road passes a ruined stone threshold. The ends disappear into the
+// hillside on a single bedding plane. Only the broken returns lose courses.
 function oldThroat(){
- const x=-54.9,z=-30;
- for(const s of [-1,1]){
-   let wall=[],returnWall=[];
-   for(let i=0;i<38;i++){
-    const u=x+s*(.238+i*.049),w=z+(u-x)*.12+.06*sin(i*.142),
-     rise=ground(u,w)-ground(x,z);
-    const crown=.262+.057*s+.091*cos(i*.325)+.077*n(u*6,w*6);
-    wall.push([u,w,ground(u,w)+max(-.18,crown-.43*rise)]);
-    if(rise>.36)break
+ const x=-54.9,z=-30,datum=ground(x,z);
+ block37('鸡鹿塞',()=>{
+  for(const s of [-1,1]){
+   const top=datum+(s<0?.408:.492),wall=[],back=[];
+   for(let i=0;i<39;i++){
+    const l=.252+i*.047,u=x+s*l,w=z+s*l*.12;
+    wall.push([u,w,top-.054*ease(.51,1.13,l)]);
+    if(ground(u,w)>top-.025)break
    }
-   battered(wall,.144,.194,0x90765a,true);
-   for(let i=0;i<13;i++){
-    const u=x+s*(.293+.012*i),w=z+s*.034-.067*i;
-    returnWall.push([u,w,ground(u,w)+.222-.028*i+.046*n(7*u,9*w)])
+   for(let i=0;i<14;i++){
+    const t=i/13,u=x+s*(.325+.146*t),v=z+.038*s-.806*t;
+    back.push([u,v,top-.031-.115*ease(.15,.47,t)-.16*ease(.62,1,t)])
    }
-   battered(returnWall,.106,.192,0x9b8262,true);
-   const [u,w]=wall[0];
-   base(u+s*.054,ground(u,w),w);
-   for(let j=0;j<(s<0?4:5);j++)box(0,-.094+j*.133,0,.218-j*.013,.143,.344-.021*j,j%2?0x8b6b50:0x9b856c,3);
-   shade(u,w,.27,.36)
- }
+   battered(wall,.148,0,0x90816c,true);
+   battered(back,.109,0,0x93816c,true);
+   const [u,v]=wall[0];
+   base(u+s*.071,datum,v,.119);
+   for(let j=0;j<(s===1?5:4);j++){
+    const w=.217-.011*j;
+    box(0,j*.103-.017,0,w,.107,.382-j*.019,j%2?0x89755b:0xa38f73,3);
+    if(j%2===0)box(.002,.103*j+.086,.011,w-.022,.013,.343-j*.019,0x776552,3)
+   }
+   for(let j=0;j<5;j++){
+    const a=u+s*(.28+j*.132),b=v-.92-.077*cos(j*2);
+    if(sample(road,a,b)>.13&&ground(a,b)<top-.112)stoneAt(a,b,.079,.052+j*.006,.066,j*.48,0x877963)
+   }
+   shade(u,v,.308,.43)
+  }
+ })
+}
+function frontierHome(x,z,a,w,raised,id){
+ block37(id,()=>{
+  const d=w*.715,room=district37(id,x,z);
+  room.room(0,0,w,d,.211,n(x,z)>.17?'home':'shed',a*2/PI);
+  base(x,ground(x,z),z,a);
+  for(const s of [-1,1]){
+   const u=s*w*.47;
+   box(u,-.098,0,.052,.337,d+.039,0xaa8057,3);
+   box(u,-.082,d*.74,.04,.162,d*.46,0xa2754a,3)
+  }
+  if(w>.41){
+   box(0,-.028,d*.64,w*.663,.057,.076,0xc09660,3);
+   for(let j=0;j<3;j++)box(-.12+.065*j,.029,d*.64,.061,.044,.075,ochre)
+  }
+ });
+ rand()
+}
+function depot37(){
+ // Set the barn back from the road, with the threshing floor towards the ferry.
+ const x=-22.397,z=-19.27;
+ area(x,z,.82,.774,i=>{pad[i]=0;fields[4*i+3]=0});
+ block37('渡仓',()=>{
+  const d=district37('渡仓',x,z);
+  d.room(.022,-.405,1.034,.351,.274,'barn');
+  d.room(-.463,.171,.584,.281,.246,'shed',-1);
+  d.room(.504,.218,.645,.259,.248,'porch',1);
+  d.stack(.463,.164,4,PI/2);d.stack(-.19,-.092,2);
+  figure(x-.123,z+.384,ochre,-.86);
+  for(const s of [-1,1]){
+   const u=x+.688*s;
+   revet([[u,z+.506],[u,z-.636],[x+s*.31,z-.636],[x,z-.636]],.05,.151,0xb99160);
+   base(x+.39*s,ground(x+.39*s,z+.644),z+.644);
+   for(const t of [-1,1])box(t*.144,-.059,0,.022,.201,.023,wood,6);
+   box(0,.111,0,.322,.018,.024,wood,6)
+  }
+ })
 }
 function frontier(){
- oldThroat();
+ oldThroat();depot37();
  // An occupied inner yard inside the much larger abandoned circuit. The
  // animals approach the open east side, stores back onto the north bank.
  for(const p of [[59.57,-13.94,-.07,true],[60.22,-12.94,1.53,false],[59.4,-12.43,.21,true],
-    [-22.46,-18.31,.27,true],[-19.27,-17.61,.27,false],[-20.12,-17.87,-.32,true],
+    [-19.27,-17.61,.27,false],[-20.12,-17.87,-.32,true],
     [77.34,32.79,.6,false],[-52.66,28.59,.25,true],[83.53,10.71,.32,false]])station(...p);
  for(const [x,z,dx,dz] of [[58.71,-13.48,.15,1.1],[58.86,-12.38,.8,.21],[59,-14.45,1.35,.03],[-22.51,-16.29,1.19,.32]]){
    let wall=[];
@@ -115,13 +171,29 @@ function beacon(x,z,h){
 }
 function felt(x,z,a){
  base(x,ground(x,z),z,a);
+ buildings37.push([drawing37,x,z,.37,.37,'毡庐',ground(x,z)]);
  const ring=(j,y,r)=>[r*cos(j*PI/6),y,r*sin(j*PI/6)];
  for(let j=0;j<12;j++){
    if(j!==2&&j!==3)quad(ring(j,-.128,.37),ring(j,.308,.37),ring(j+1,.308,.37),ring(j+1,-.128,.37),0xc9ac7d,6);
    quad(ring(j,.301,.395),ring(j,.505,.086),ring(j+1,.505,.086),ring(j+1,.301,.395),0xdbcca5,6);
    for(let y of [.09,.252])quad(ring(j,y,.376),ring(j,y+.017,.376),ring(j+1,y+.017,.376),ring(j+1,y,.376),wood)
  }
- for(let s of [-1,1])box(.17*s,-.1,.334,.031,.427,.036,wood,6);
+ for(let j=0;j<12;j++){
+   const p=ring(j,.31,.399),q=ring(j,.507,.086);
+   limb(p,q,.006,.008,0x917353);
+   limb(q,ring(j+1,.507,.086),.011,.011,wood);
+   if(j%3===1){
+    const [u,,v]=ring(j,0,.517);
+    const h=ground(x+u*cos(a)-v*sin(a),z+v*cos(a)+u*sin(a))-oy;
+    box(u,h-.061,v,.016,.103,.016,wood);
+    limb(p,[u,h+.029,v],.005,.005,0x81633d)
+   }
+ }
+ for(let s of [-1,1]){
+   box(.17*s,-.1,.334,.031,.427,.036,wood,6);
+   quad([s*.183,.268,.349],[s*.043,.261,.353],[s*.127,.014,.381],[s*.178,.034,.369],0xad7040,6)
+ }
+ box(0,.005,.199,.313,.012,.42,0x8e4934,6);
  box(0,.279,.341,.42,.037,.069,wood,6);
  shade(x,z,.52,.6)
 }
@@ -141,15 +213,30 @@ function herd(x,z,n){
 }
 function encamp(x,z){
  if(sample(water,x,z)<.23)return;
+ drawing37="encamp-"+x+"-"+z;
  for(let j=0;j<4;j++){
    let u=x+1.13*cos(j*1.65),v=z+1.01*sin(j*1.65);
    if(sample(water,u,v)<.56||abs(ground(u+.36,v)-ground(u-.36,v))+abs(ground(u,v+.36)-ground(u,v-.36))>.26||sample(road,u,v)<.35)continue;
    felt(u,v,j*1.65+PI*.5);
    area(u,v,.42,.42,i=>pad[i]=0)
  }
- for(let j=0;j<4;j++)figure(x+.2*j,z+.16*sin(j),j%2?iron:ochre,1.32,undefined,true);
+ for(const [u,v,a] of [[-.31,.267,1.2],[.302,-.266,-.83],[.671,.552,1.31],[-.31,-.474,-2.4]])figure(x+u,z+v,hemp,a,undefined,a>0);
+ base(x,ground(x,z),z);
+ for(let j=0;j<8;j++)box(.109*cos(j*PI/4),-.016,.109*sin(j*PI/4),.075,.065,.073,0x786354,3);
+ for(let s of [-1,1])limb([s*.117,.023,0],[0,.256,0],.011,.009,wood);
+ jar(0,.045,0);
+ drawing37='';
  herd(x+2.8,z-1.2,29);
- if(sample(water,x,z+1.72)>.38)stakes(x-.5,z+1.68,x+.98,z+1.74,.086);
+ if(sample(water,x,z+1.72)>.38){
+   let last;
+   for(let j=0;j<=5;j++){
+     let u=x-.65+.308*j,v=z+1.74+.056*sin(j),h=ground(u,v);
+     base(u,h,v);box(0,-.061,0,.029,.261,.031,wood,6);
+     if(last)limb([last[0]-u,last[1]-h+.159,last[2]-v],[0,.159,0],.01,.012,wood);
+     last=[u,h,v]
+   }
+   watering(x+.1,z+1.962,.041)
+ }
  if(sample(road,x-1.64,z)>.3)wagon(x-1.64,z,.34)
 }
 // Timber liners in the river meadows. Cut out the field underneath,
@@ -208,6 +295,7 @@ function notch(x,z){
  return min(west,.09*talus+.91*shoulder,ease(1.44,4.12,abs(x-61+sin(z*.53))))
 }
 const edition={
+ dwelling:frontierHome,
  name:'北疆',title:'塞上长风',year:188,offset:-136,keys:['水岸','塬梁','出塞'],query:'高阙、九原',seasons:[2,2,2],
  names:[['河套','渡口','灌田','入阴山','回看河套'],['南部塬梁','陇东','下沟','过水','沙地水泽','牧场'],['阴山内外','草场','鸡鹿塞','五原旧地','砾漠','风纹']],
  trips:[
@@ -216,7 +304,7 @@ const edition={
  [[0,-59,48,.3,.7,1],[-14,-48.7,6,.02,.36,1.41],[-54.9,-30,4.46,.082,.54,.82],[59,-13,7,.24,.52,.56],[-42,-70,16,.5,.49,2.1],[55,-64,10,.41,.58,2.2]]],
  menu:['河套','高阙','九原','阴山','北河渡','朔方故地','肤施','鸡鹿塞','牧地','石漠','美稷'],
  points:[
- ['渡仓',[-22.46,-18.31],'way',2,'在北河渡旁晒粮装袋，驮队由塞道出山。为导览用语，未定汉名。','换载场'],
+ ['渡仓',[-22.397,-19.27],'way',2,'在北河渡旁晒粮装袋，驮队由塞道出山。为导览用语，未定汉名。','换载场'],
  ['河套',[-23,-20],'ridge',0,'黄河西来，分流环抱河滩。田地只占近水的一带。','后套、巴彦淖尔',[0,0]],
  ['北河渡',[-21,-15.8],'pass',0,'以分汊与平滩推定的换载处，木舟、畜力交接。渡名为导览用语。','渡口、黄河渡口',[0,1]],
  ['阴山',[-6,-32],'ridge',0,'南坡峻急，越过山口可入高原牧地。','狼山'],
@@ -299,8 +387,10 @@ const edition={
    frontier();trade();
    for(const p of [[-14,-48.7],[-48,-65],[38,-54],[52.6,4.3],[-15,3],[74,7],[12,-8],[-46,-16]])encamp(...p);
    for(const p of [[-16,-54,24],[79,-23,30],[37,-51,24],[52,9,31],[-12,4,36],[56,-14,15]])herd(...p);
+   drawing37='故垣';
    for(const p of [[59,-13,1.6],[-51,-21,1.04],[84,10,1.22],[-54,29,.9],[78,33,.78]])ruin(...p);
    for(const p of [[-55.82,-33.46],[61,-29.5],[58,-25],[-53.8,-26.42]])beacon(...p,.84);
+   drawing37='';
    for(const p of [[57.24,-14.29,4],[40,33,8],[46.81,26.65,5],[-45,-18,4],[-52,28,5],[-10,22,4],[76,32,4],[35,-16,4]])hamlet(...p);
    convoy('塬梁',4,5);convoy('塬梁',139,6);convoy('沙泽',35,7);convoy('阴南',32,6);convoy('稒阳',39,6);
    for(let j=0;j<360;j++){

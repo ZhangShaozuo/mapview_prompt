@@ -1,0 +1,3926 @@
+{
+ "sha": "a34e611f6d4238768944ef2afa7962764dfd5c7609fdb2a9017c1348e3254513",
+ "base": "1163d5193cd1b904c9c4011369a3cd544878384eea92f9b76dddb871fa9f4d2e",
+ "rows": [
+  {
+   "id": "north/渡仓",
+   "map": "north",
+   "name": "渡仓",
+   "alias": "换载场",
+   "pos": [
+    -22.46,
+    -18.31
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "仓运院场",
+   "state": "在用推定",
+   "use": "在北河渡旁晒粮装袋，驮队由塞道出山。为导览用语，未定汉名。",
+   "access": [
+    [
+     "阴南",
+     -22.493,
+     -18.316
+    ],
+    [
+     "塞道",
+     -21.046,
+     -19.326
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.204,
+    "roadDistance": -0.077
+   },
+   "fabric": "道路北侧院仓，廊下装卸，敞口向渡口",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "supply",
+   "center": [
+    -22.397,
+    -19.27
+   ],
+   "scope": "路北新仓与装卸场",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "渡仓",
+     -22.375,
+     -19.675,
+     0.517,
+     0.1755,
+     "barn",
+     0.24593655206263002
+    ],
+    [
+     "渡仓",
+     -22.86,
+     -19.099,
+     0.14050000000000004,
+     0.292,
+     "shed",
+     0.2528739108133343
+    ],
+    [
+     "渡仓",
+     -21.892999999999997,
+     -19.052,
+     0.12950000000000003,
+     0.3225,
+     "porch",
+     0.2713293558778759
+    ]
+   ],
+   "before": "reference/site0.jpg",
+   "after": "streets/site0.jpg",
+   "pose": [
+    -22.46,
+    -18.31,
+    3.66,
+    0.416,
+    0.749,
+    0.2986766446352019
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/北河渡",
+   "map": "north",
+   "name": "北河渡",
+   "alias": "渡口、黄河渡口",
+   "pos": [
+    -21,
+    -15.8
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "关隘",
+   "state": "在用推定",
+   "use": "以分汊与平滩推定的换载处，木舟、畜力交接。渡名为导览用语。",
+   "access": [
+    [
+     "塞道",
+     -21,
+     -15.81
+    ],
+    [
+     "阴南",
+     -20.814,
+     -18.175
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": -0.019,
+    "roadDistance": 0.028
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    1
+   ],
+   "nearby": "ford",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site1.jpg",
+   "after": "streets/site1.jpg",
+   "pose": [
+    -21,
+    -15.8,
+    3.66,
+    0.416,
+    0.749,
+    0.06655286610126013
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/高阙",
+   "map": "north",
+   "name": "高阙",
+   "alias": "高阙塞、高闕",
+   "pos": [
+    -21,
+    -30
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "关隘",
+   "state": "遗存或缩用",
+   "use": "取狼山一带南北沟口的双峰形势。旧塞位置有争议，守望设施仅作遗存复原。",
+   "access": [
+    [
+     "塞道",
+     -21.304,
+     -29.979
+    ],
+    [
+     "阴南",
+     -22.007,
+     -18.273
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 79.928,
+    "roadDistance": 0.157
+   },
+   "fabric": "关隘",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    0,
+    3
+   ],
+   "nearby": "back",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site2.jpg",
+   "after": "streets/site2.jpg",
+   "pose": [
+    -21,
+    -30,
+    3.66,
+    0.416,
+    0.749,
+    0.5113898313045502
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/鸡鹿塞",
+   "map": "north",
+   "name": "鸡鹿塞",
+   "alias": "鸡鹿、磴口",
+   "pos": [
+    -54.9,
+    -30
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "关隘",
+   "state": "缺楣残障，188 年实守未定",
+   "use": "朔方西部出塞口，取今磴口西北山口一带。按哈隆格乃沟口石障遗存推演。汉末实守未明，画出残墙及缺失的门楣。",
+   "access": [
+    [
+     "旧塞",
+     -54.976,
+     -30.011
+    ],
+    [
+     "阴南",
+     -48,
+     -19
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 79.929,
+    "roadDistance": 0.018
+   },
+   "fabric": "南向门道、两侧倚坡，回墙减层",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    2
+   ],
+   "nearby": "jiluFoot",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site3.jpg",
+   "after": "streets/site3.jpg",
+   "pose": [
+    -54.9,
+    -30,
+    3.66,
+    0.416,
+    0.749,
+    0.8122974491119385
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/朔方故地",
+   "map": "north",
+   "name": "朔方故地",
+   "alias": "朔方郡、临戎、三封方向",
+   "pos": [
+    -51,
+    -21
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "旧址",
+   "state": "残垣，局部使用范围推定",
+   "use": "永和五年朔方徙治五原。套西留旧垣和用水点，不能当作中平五年的郡治。",
+   "access": [
+    [
+     "旧塞",
+     -49.579,
+     -21.843
+    ],
+    [
+     "阴南",
+     -48,
+     -19
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.944,
+    "roadDistance": 1.574
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jiluFoot",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "待核围护",
+   "units": [],
+   "before": "reference/site4.jpg",
+   "after": "streets/site4.jpg",
+   "pose": [
+    -51,
+    -21,
+    3.66,
+    0.416,
+    0.749,
+    0.31401067435741425
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/北地故地",
+   "map": "north",
+   "name": "北地故地",
+   "alias": "北地郡、富平一带、宁夏",
+   "pos": [
+    -54,
+    29
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "旧址",
+   "state": "残垣，局部使用范围推定",
+   "use": "北地郡旧境西北部，永和六年内徙冯翊，后续迁返与辖境多变。",
+   "access": [
+    [
+     "西出",
+     -54.058,
+     29.152
+    ],
+    [
+     "沙泽",
+     -15,
+     4
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.791,
+    "roadDistance": 0.065
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bend",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "待核围护",
+   "units": [],
+   "before": "reference/site5.jpg",
+   "after": "streets/site5.jpg",
+   "pose": [
+    -54,
+    29,
+    3.66,
+    0.416,
+    0.749,
+    0.4560975527763367
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/肤施",
+   "map": "north",
+   "name": "肤施",
+   "alias": "上郡、榆林、陕北",
+   "pos": [
+    78,
+    33
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "旧址",
+   "state": "残垣，局部使用范围推定",
+   "use": "上郡旧治，取今陕北无定河流域方向。永和五年上郡徙治夏阳，旧址有争议。",
+   "access": [
+    [
+     "塬梁",
+     51.434,
+     17.445
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.663,
+    "roadDistance": 80
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cut",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "待核围护",
+   "units": [],
+   "before": "reference/site6.jpg",
+   "after": "streets/site6.jpg",
+   "pose": [
+    78,
+    33,
+    3.66,
+    0.416,
+    0.749,
+    0.38210994958877564
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/美稷",
+   "map": "north",
+   "name": "美稷",
+   "alias": "西河郡、南匈奴、鄂尔多斯、准格尔",
+   "pos": [
+    84,
+    10
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "旧址",
+   "state": "残垣，局部使用范围推定",
+   "use": "西河属县、南庭旧地，取鄂尔多斯东部方向。西河徙治离石。中平五年单于被杀，未定画王庭。",
+   "access": [
+    [
+     "塬梁",
+     52.262,
+     8.541
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 2.077,
+    "roadDistance": 80
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "inn",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "待核围护",
+   "units": [],
+   "before": "reference/site7.jpg",
+   "after": "streets/site7.jpg",
+   "pose": [
+    84,
+    10,
+    3.66,
+    0.416,
+    0.749,
+    1.194155821800232
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/稒阳道",
+   "map": "north",
+   "name": "稒阳道",
+   "alias": "固阳、五原塞",
+   "pos": [
+    61,
+    -28
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "从五原一带北出阴山的通道方向，塞墙遗存和道迹按地势推拟。",
+   "access": [
+    [
+     "稒阳",
+     61.259,
+     -27.95
+    ],
+    [
+     "阴南",
+     55.665,
+     -14.802
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 80.027,
+    "roadDistance": 0.165
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cargo",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site8.jpg",
+   "after": "streets/site8.jpg",
+   "pose": [
+    61,
+    -28,
+    3.66,
+    0.416,
+    0.749,
+    0.6847715473175049
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/牧地",
+   "map": "north",
+   "name": "牧地",
+   "alias": "鲜卑、草原、毡帐",
+   "pos": [
+    -14,
+    -50
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "附属节点",
+   "state": "在用推定",
+   "use": "阴山以北的牧地。毡庐、羊马与货车提示季节性驻留。鲜卑等群体的活动并无固定边线。",
+   "access": [
+    [
+     "牧径",
+     -14.623,
+     -48.661
+    ],
+    [
+     "塞道",
+     -13,
+     -48
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 1.434,
+    "roadDistance": 1.411
+   },
+   "fabric": "附属节点",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    1
+   ],
+   "nearby": "camp",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site9.jpg",
+   "after": "streets/site9.jpg",
+   "pose": [
+    -14,
+    -50,
+    3.66,
+    0.416,
+    0.749,
+    1.1581889486312866
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/九原",
+   "map": "north",
+   "name": "九原",
+   "alias": "五原郡、包头",
+   "pos": [
+    59.4,
+    -13
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "旧址",
+   "state": "残垣，局部使用范围推定",
+   "use": "五原郡属县，包头西南一带。旧垣内缩成小院，南侧近河，东接稒阳道。院内居住和换载属推演，汉末实守与户口未定。",
+   "access": [
+    [
+     "稒阳",
+     58.034,
+     -13.221
+    ],
+    [
+     "阴南",
+     58,
+     -13
+    ]
+   ],
+   "origin": "atlas",
+   "boundary": {
+    "waterDistance": 0.823,
+    "roadDistance": 1.296
+   },
+   "fabric": "里巷、仓场、地方生计",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": [
+    2,
+    3
+   ],
+   "nearby": "cargo",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "待核围护",
+   "units": [],
+   "before": "reference/site10.jpg",
+   "after": "streets/site10.jpg",
+   "pose": [
+    59.4,
+    -13,
+    3.66,
+    0.416,
+    0.749,
+    0.3665449357032762
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/互市",
+   "map": "north",
+   "name": "互市",
+   "alias": "",
+   "pos": [
+    -21,
+    -17
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "交易场",
+   "state": "艺术推定",
+   "use": "交易场",
+   "access": [
+    [
+     "塞道",
+     -21.118,
+     -17.062
+    ],
+    [
+     "阴南",
+     -20.912,
+     -18.183
+    ]
+   ],
+   "origin": "单独布景",
+   "boundary": {
+    "waterDistance": 0.835,
+    "roadDistance": -0.019
+   },
+   "fabric": "交易场",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site11.jpg",
+   "after": "streets/site11.jpg",
+   "pose": [
+    -21,
+    -17,
+    3.66,
+    0.416,
+    0.749,
+    0.3683667725324631
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station-59.57--13.94",
+   "map": "north",
+   "name": "九原附近·驿仓",
+   "alias": "",
+   "pos": [
+    59.57,
+    -13.94
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "遗存或缩用",
+   "use": "驿仓",
+   "access": [
+    [
+     "稒阳",
+     58.16,
+     -14.18
+    ],
+    [
+     "阴南",
+     58,
+     -13
+    ]
+   ],
+   "origin": [
+    "station",
+    -0.07,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 1.748,
+    "roadDistance": 1.341
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cargo",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "station-59.57--13.94",
+     59.57,
+     -13.94,
+     0.36,
+     0.22,
+     "仓",
+     0.23613621485233285
+    ],
+    [
+     "station-59.57--13.94",
+     59.57,
+     -13.94,
+     0.32211202484000956,
+     0.1769413489086952,
+     "barn",
+     0.23613621485233285
+    ]
+   ],
+   "before": "reference/site12.jpg",
+   "after": "streets/site12.jpg",
+   "pose": [
+    59.57,
+    -13.94,
+    3.66,
+    0.416,
+    0.749,
+    0.37113621485233284
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station-60.22--12.94",
+   "map": "north",
+   "name": "九原附近·驿仓",
+   "alias": "",
+   "pos": [
+    60.22,
+    -12.94
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "遗存或缩用",
+   "use": "驿仓",
+   "access": [
+    [
+     "稒阳",
+     58.034,
+     -13.221
+    ],
+    [
+     "阴南",
+     58,
+     -13
+    ]
+   ],
+   "origin": [
+    "station",
+    1.53,
+    false
+   ],
+   "boundary": {
+    "waterDistance": 0.984,
+    "roadDistance": 2.115
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cargo",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "station-60.22--12.94",
+     60.22,
+     -12.94,
+     0.36,
+     0.22,
+     "驿棚",
+     0.2603606046199794
+    ]
+   ],
+   "before": "reference/site13.jpg",
+   "after": "streets/site13.jpg",
+   "pose": [
+    60.22,
+    -12.94,
+    3.66,
+    0.416,
+    0.749,
+    0.3953606046199794
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station-59.4--12.43",
+   "map": "north",
+   "name": "九原附近·驿仓",
+   "alias": "",
+   "pos": [
+    59.4,
+    -12.43
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "遗存或缩用",
+   "use": "驿仓",
+   "access": [
+    [
+     "阴南",
+     58,
+     -13
+    ],
+    [
+     "稒阳",
+     58,
+     -13
+    ]
+   ],
+   "origin": [
+    "station",
+    0.21,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 0.306,
+    "roadDistance": 1.456
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ruin",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site14.jpg",
+   "after": "streets/site14.jpg",
+   "pose": [
+    59.4,
+    -12.43,
+    3.66,
+    0.416,
+    0.749,
+    0.3644153767228178
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station--22.46--18.31",
+   "map": "north",
+   "name": "渡仓附近·驿仓",
+   "alias": "",
+   "pos": [
+    -22.46,
+    -18.31
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "仓运院场",
+   "state": "艺术推定",
+   "use": "驿仓",
+   "access": [
+    [
+     "阴南",
+     -22.493,
+     -18.316
+    ],
+    [
+     "塞道",
+     -21.046,
+     -19.326
+    ]
+   ],
+   "origin": [
+    "station",
+    0.27,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 0.204,
+    "roadDistance": -0.077
+   },
+   "fabric": "道路北侧院仓，廊下装卸，敞口向渡口",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "supply",
+   "center": [
+    -22.397,
+    -19.27
+   ],
+   "scope": "路北新仓与装卸场",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site15.jpg",
+   "after": "streets/site15.jpg",
+   "pose": [
+    -22.46,
+    -18.31,
+    3.66,
+    0.416,
+    0.749,
+    0.2986766446352019
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station--19.27--17.61",
+   "map": "north",
+   "name": "北河渡附近·驿仓",
+   "alias": "",
+   "pos": [
+    -19.27,
+    -17.61
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "艺术推定",
+   "use": "驿仓",
+   "access": [
+    [
+     "阴南",
+     -19.217,
+     -18.073
+    ],
+    [
+     "塞道",
+     -20.459,
+     -17.873
+    ]
+   ],
+   "origin": [
+    "station",
+    0.27,
+    false
+   ],
+   "boundary": {
+    "waterDistance": 1.637,
+    "roadDistance": 0.35
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "station--19.27--17.61",
+     -19.27,
+     -17.61,
+     0.36,
+     0.22,
+     "驿棚",
+     0.2672078909873957
+    ]
+   ],
+   "before": "reference/site16.jpg",
+   "after": "streets/site16.jpg",
+   "pose": [
+    -19.27,
+    -17.61,
+    3.66,
+    0.416,
+    0.749,
+    0.40220789098739573
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station--20.12--17.87",
+   "map": "north",
+   "name": "北河渡附近·驿仓",
+   "alias": "",
+   "pos": [
+    -20.12,
+    -17.87
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "艺术推定",
+   "use": "驿仓",
+   "access": [
+    [
+     "阴南",
+     -20.017,
+     -18.123
+    ],
+    [
+     "塞道",
+     -20.459,
+     -17.873
+    ]
+   ],
+   "origin": [
+    "station",
+    -0.32,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 2.03,
+    "roadDistance": 0.094
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "first",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site17.jpg",
+   "after": "streets/site17.jpg",
+   "pose": [
+    -20.12,
+    -17.87,
+    3.66,
+    0.416,
+    0.749,
+    0.3910550571680069
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station-77.34-32.79",
+   "map": "north",
+   "name": "肤施附近·驿仓",
+   "alias": "",
+   "pos": [
+    77.34,
+    32.79
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "遗存或缩用",
+   "use": "驿仓",
+   "access": [
+    [
+     "塬梁",
+     51.368,
+     17.557
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "station",
+    0.6,
+    false
+   ],
+   "boundary": {
+    "waterDistance": 0.759,
+    "roadDistance": 80
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cut",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "station-77.34-32.79",
+     77.34,
+     32.79,
+     0.36,
+     0.22,
+     "驿棚",
+     0.27306279549598633
+    ]
+   ],
+   "before": "reference/site18.jpg",
+   "after": "streets/site18.jpg",
+   "pose": [
+    77.34,
+    32.79,
+    3.66,
+    0.416,
+    0.749,
+    0.40806279549598634
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station--52.66-28.59",
+   "map": "north",
+   "name": "北地故地附近·驿仓",
+   "alias": "",
+   "pos": [
+    -52.66,
+    28.59
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "遗存或缩用",
+   "use": "驿仓",
+   "access": [
+    [
+     "西出",
+     -52.817,
+     29.372
+    ],
+    [
+     "沙泽",
+     -15,
+     4
+    ]
+   ],
+   "origin": [
+    "station",
+    0.25,
+    true
+   ],
+   "boundary": {
+    "waterDistance": 2.782,
+    "roadDistance": 0.703
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bend",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "station--52.66-28.59",
+     -52.66,
+     28.59,
+     0.36,
+     0.22,
+     "仓",
+     0.4306455994844446
+    ],
+    [
+     "station--52.66-28.59",
+     -52.66,
+     28.59,
+     0.34077199123779944,
+     0.22785591686341639,
+     "barn",
+     0.4306455994844446
+    ]
+   ],
+   "before": "reference/site19.jpg",
+   "after": "streets/site19.jpg",
+   "pose": [
+    -52.66,
+    28.59,
+    3.66,
+    0.416,
+    0.749,
+    0.5656455994844446
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/station-83.53-10.71",
+   "map": "north",
+   "name": "美稷附近·驿仓",
+   "alias": "",
+   "pos": [
+    83.53,
+    10.71
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "驿仓",
+   "state": "遗存或缩用",
+   "use": "驿仓",
+   "access": [
+    [
+     "塬梁",
+     52.262,
+     8.541
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "station",
+    0.32,
+    false
+   ],
+   "boundary": {
+    "waterDistance": 2.698,
+    "roadDistance": 80
+   },
+   "fabric": "驿仓",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "inn",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "station-83.53-10.71",
+     83.53,
+     10.71,
+     0.36,
+     0.22,
+     "驿棚",
+     1.073227558851243
+    ]
+   ],
+   "before": "reference/site20.jpg",
+   "after": "streets/site20.jpg",
+   "pose": [
+    83.53,
+    10.71,
+    3.66,
+    0.416,
+    0.749,
+    1.208227558851243
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp--14--48.7",
+   "map": "north",
+   "name": "牧地附近·牧营",
+   "alias": "",
+   "pos": [
+    -14,
+    -48.7
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "牧径",
+     -14.085,
+     -48.444
+    ],
+    [
+     "塞道",
+     -13,
+     -48
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 2.67,
+    "roadDistance": 0.205
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "camp",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "encamp--14--48.7",
+     -12.870000000000001,
+     -48.7,
+     0.37,
+     0.37,
+     "毡庐",
+     1.1811985716819764
+    ],
+    [
+     "encamp--14--48.7",
+     -14.089406604351609,
+     -47.69316632126154,
+     0.37,
+     0.37,
+     "毡庐",
+     1.20332821268437
+    ],
+    [
+     "encamp--14--48.7",
+     -13.734018969461472,
+     -49.681622100095844,
+     0.37,
+     0.37,
+     "毡庐",
+     1.149337499522124
+    ]
+   ],
+   "before": "reference/site21.jpg",
+   "after": "streets/site21.jpg",
+   "pose": [
+    -14,
+    -48.7,
+    3.66,
+    0.416,
+    0.749,
+    1.332966980934143
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp--48--65",
+   "map": "north",
+   "name": "石漠附近·牧营",
+   "alias": "",
+   "pos": [
+    -48,
+    -65
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "牧径",
+     -47.655,
+     -65.875
+    ],
+    [
+     "旧塞",
+     -56,
+     -42
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 1.883,
+    "roadDistance": 0.876
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "pebble",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "encamp--48--65",
+     -46.87,
+     -65,
+     0.37,
+     0.37,
+     "毡庐",
+     1.8394255518913267
+    ],
+    [
+     "encamp--48--65",
+     -48.08940660435161,
+     -63.99316632126154,
+     0.37,
+     0.37,
+     "毡庐",
+     1.558901176155401
+    ]
+   ],
+   "before": "reference/site22.jpg",
+   "after": "streets/site22.jpg",
+   "pose": [
+    -48,
+    -65,
+    3.66,
+    0.416,
+    0.749,
+    1.6212791299819946
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp-38--54",
+   "map": "north",
+   "name": "沙丘附近·牧营",
+   "alias": "",
+   "pos": [
+    38,
+    -54
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "稒阳",
+     38,
+     -52
+    ],
+    [
+     "阴南",
+     28.496,
+     -17.879
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 0.518,
+    "roadDistance": 1.897
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "sky",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "encamp-38--54",
+     39.13,
+     -54,
+     0.37,
+     0.37,
+     "毡庐",
+     0.5914695668220513
+    ]
+   ],
+   "before": "reference/site23.jpg",
+   "after": "streets/site23.jpg",
+   "pose": [
+    38,
+    -54,
+    3.66,
+    0.416,
+    0.749,
+    0.4521488642692566
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp-52.6-4.3",
+   "map": "north",
+   "name": "沙泽附近·牧营",
+   "alias": "",
+   "pos": [
+    52.6,
+    4.3
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "沙泽",
+     51.48,
+     7.73
+    ],
+    [
+     "塬梁",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 1.625,
+    "roadDistance": 80
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "inn",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "encamp-52.6-4.3",
+     51.484147860002984,
+     4.140676848915319,
+     0.37,
+     0.37,
+     "毡庐",
+     1.0644093507560808
+    ],
+    [
+     "encamp-52.6-4.3",
+     52.86598103053853,
+     3.3183778999041604,
+     0.37,
+     0.37,
+     "毡庐",
+     1.1153954509041755
+    ]
+   ],
+   "before": "reference/site24.jpg",
+   "after": "streets/site24.jpg",
+   "pose": [
+    52.6,
+    4.3,
+    3.66,
+    0.416,
+    0.749,
+    1.2716826438903865
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp--15-3",
+   "map": "north",
+   "name": "陇东附近·牧营",
+   "alias": "",
+   "pos": [
+    -15,
+    3
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "沙泽",
+     -14.723,
+     3.923
+    ],
+    [
+     "西出",
+     -12.63,
+     21.293
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 0.415,
+    "roadDistance": 0.905
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "whole",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site25.jpg",
+   "after": "streets/site25.jpg",
+   "pose": [
+    -15,
+    3,
+    3.66,
+    0.416,
+    0.749,
+    0.42394203901290894
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp-74-7",
+   "map": "north",
+   "name": "美稷附近·牧营",
+   "alias": "",
+   "pos": [
+    74,
+    7
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "塬梁",
+     52.257,
+     8.381
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 79.931,
+    "roadDistance": 80
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "inn",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "encamp-74-7",
+     75.13,
+     7,
+     0.37,
+     0.37,
+     "毡庐",
+     0.9805435633659365
+    ],
+    [
+     "encamp-74-7",
+     73.91059339564839,
+     8.006833678738458,
+     0.37,
+     0.37,
+     "毡庐",
+     1.1251564842695068
+    ],
+    [
+     "encamp-74-7",
+     72.88414786000298,
+     6.84067684891532,
+     0.37,
+     0.37,
+     "毡庐",
+     1.0282582997761143
+    ],
+    [
+     "encamp-74-7",
+     74.26598103053853,
+     6.018377899904161,
+     0.37,
+     0.37,
+     "毡庐",
+     1.032793088433761
+    ]
+   ],
+   "before": "reference/site26.jpg",
+   "after": "streets/site26.jpg",
+   "pose": [
+    74,
+    7,
+    3.66,
+    0.416,
+    0.749,
+    1.171905288696289
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp-12--8",
+   "map": "north",
+   "name": "黄河附近·牧营",
+   "alias": "",
+   "pos": [
+    12,
+    -8
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "阴南",
+     13.605,
+     -17.049
+    ],
+    [
+     "沙泽",
+     13.968,
+     3.667
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": 80.011,
+    "roadDistance": 80
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "whole",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "encamp-12--8",
+     13.129999999999999,
+     -8,
+     0.37,
+     0.37,
+     "毡庐",
+     0.11900000274181366
+    ],
+    [
+     "encamp-12--8",
+     11.910593395648391,
+     -6.993166321261542,
+     0.37,
+     0.37,
+     "毡庐",
+     0.11900000274181366
+    ],
+    [
+     "encamp-12--8",
+     10.884147860002983,
+     -8.159323151084681,
+     0.37,
+     0.37,
+     "毡庐",
+     0.11900000274181366
+    ],
+    [
+     "encamp-12--8",
+     12.265981030538528,
+     -8.981622100095839,
+     0.37,
+     0.37,
+     "毡庐",
+     0.11900000274181366
+    ]
+   ],
+   "before": "reference/site27.jpg",
+   "after": "streets/site27.jpg",
+   "pose": [
+    12,
+    -8,
+    3.66,
+    0.416,
+    0.749,
+    0.25400000274181367
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/encamp--46--16",
+   "map": "north",
+   "name": "朔方故地附近·牧营",
+   "alias": "",
+   "pos": [
+    -46,
+    -16
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "牧营",
+   "state": "临时牧营",
+   "use": "牧营",
+   "access": [
+    [
+     "阴南",
+     -45.637,
+     -18.673
+    ],
+    [
+     "旧塞",
+     -48,
+     -19
+    ]
+   ],
+   "origin": [
+    "encamp"
+   ],
+   "boundary": {
+    "waterDistance": -0.228,
+    "roadDistance": 2.583
+   },
+   "fabric": "牧营",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "毡木",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bend",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site28.jpg",
+   "after": "streets/site28.jpg",
+   "pose": [
+    -46,
+    -16,
+    3.66,
+    0.416,
+    0.749,
+    -0.03871818423271178
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/ruin-59--13",
+   "map": "north",
+   "name": "九原附近·故垣",
+   "alias": "",
+   "pos": [
+    59,
+    -13
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "故垣",
+   "state": "遗存或缩用",
+   "use": "故垣",
+   "access": [
+    [
+     "稒阳",
+     58.022,
+     -13.141
+    ],
+    [
+     "阴南",
+     58,
+     -13
+    ]
+   ],
+   "origin": [
+    "ruin",
+    1.6
+   ],
+   "boundary": {
+    "waterDistance": 0.734,
+    "roadDistance": 0.9
+   },
+   "fabric": "故垣",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ruin",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site29.jpg",
+   "after": "streets/site29.jpg",
+   "pose": [
+    59,
+    -13,
+    3.66,
+    0.416,
+    0.749,
+    0.37061474680900575
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/ruin--51--21",
+   "map": "north",
+   "name": "朔方故地附近·故垣",
+   "alias": "",
+   "pos": [
+    -51,
+    -21
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "故垣",
+   "state": "遗存或缩用",
+   "use": "故垣",
+   "access": [
+    [
+     "旧塞",
+     -49.579,
+     -21.843
+    ],
+    [
+     "阴南",
+     -48,
+     -19
+    ]
+   ],
+   "origin": [
+    "ruin",
+    1.04
+   ],
+   "boundary": {
+    "waterDistance": 1.944,
+    "roadDistance": 1.574
+   },
+   "fabric": "故垣",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jiluFoot",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site30.jpg",
+   "after": "streets/site30.jpg",
+   "pose": [
+    -51,
+    -21,
+    3.66,
+    0.416,
+    0.749,
+    0.31401067435741425
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/ruin-84-10",
+   "map": "north",
+   "name": "美稷附近·故垣",
+   "alias": "",
+   "pos": [
+    84,
+    10
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "故垣",
+   "state": "遗存或缩用",
+   "use": "故垣",
+   "access": [
+    [
+     "塬梁",
+     52.262,
+     8.541
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "ruin",
+    1.22
+   ],
+   "boundary": {
+    "waterDistance": 2.077,
+    "roadDistance": 80
+   },
+   "fabric": "故垣",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "inn",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site31.jpg",
+   "after": "streets/site31.jpg",
+   "pose": [
+    84,
+    10,
+    3.66,
+    0.416,
+    0.749,
+    1.194155821800232
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/ruin--54-29",
+   "map": "north",
+   "name": "北地故地附近·故垣",
+   "alias": "",
+   "pos": [
+    -54,
+    29
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "故垣",
+   "state": "遗存或缩用",
+   "use": "故垣",
+   "access": [
+    [
+     "西出",
+     -54.058,
+     29.152
+    ],
+    [
+     "沙泽",
+     -15,
+     4
+    ]
+   ],
+   "origin": [
+    "ruin",
+    0.9
+   ],
+   "boundary": {
+    "waterDistance": 1.791,
+    "roadDistance": 0.065
+   },
+   "fabric": "故垣",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bend",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site32.jpg",
+   "after": "streets/site32.jpg",
+   "pose": [
+    -54,
+    29,
+    3.66,
+    0.416,
+    0.749,
+    0.4560975527763367
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/ruin-78-33",
+   "map": "north",
+   "name": "肤施附近·故垣",
+   "alias": "",
+   "pos": [
+    78,
+    33
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "故垣",
+   "state": "遗存或缩用",
+   "use": "故垣",
+   "access": [
+    [
+     "塬梁",
+     51.434,
+     17.445
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "ruin",
+    0.78
+   ],
+   "boundary": {
+    "waterDistance": 0.663,
+    "roadDistance": 80
+   },
+   "fabric": "故垣",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cut",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site33.jpg",
+   "after": "streets/site33.jpg",
+   "pose": [
+    78,
+    33,
+    3.66,
+    0.416,
+    0.749,
+    0.38210994958877564
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/beacon--55.82--33.46",
+   "map": "north",
+   "name": "鸡鹿塞附近·烽台",
+   "alias": "",
+   "pos": [
+    -55.82,
+    -33.46
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "烽台",
+   "state": "遗存或缩用",
+   "use": "烽台",
+   "access": [
+    [
+     "旧塞",
+     -54.679,
+     -33.739
+    ],
+    [
+     "阴南",
+     -48,
+     -19
+    ]
+   ],
+   "origin": [
+    "beacon",
+    0.84
+   ],
+   "boundary": {
+    "waterDistance": 80.014,
+    "roadDistance": 1.091
+   },
+   "fabric": "烽台",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jilu",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site34.jpg",
+   "after": "streets/site34.jpg",
+   "pose": [
+    -55.82,
+    -33.46,
+    3.66,
+    0.416,
+    0.749,
+    0.7138861466407773
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/beacon-61--29.5",
+   "map": "north",
+   "name": "稒阳道附近·烽台",
+   "alias": "",
+   "pos": [
+    61,
+    -29.5
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "烽台",
+   "state": "艺术推定",
+   "use": "烽台",
+   "access": [
+    [
+     "稒阳",
+     61.806,
+     -29.201
+    ],
+    [
+     "阴南",
+     55.508,
+     -14.861
+    ]
+   ],
+   "origin": [
+    "beacon",
+    0.84
+   ],
+   "boundary": {
+    "waterDistance": 80.073,
+    "roadDistance": 0.771
+   },
+   "fabric": "烽台",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cargo",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site35.jpg",
+   "after": "streets/site35.jpg",
+   "pose": [
+    61,
+    -29.5,
+    3.66,
+    0.416,
+    0.749,
+    0.8988775706291199
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/beacon-58--25",
+   "map": "north",
+   "name": "稒阳道附近·烽台",
+   "alias": "",
+   "pos": [
+    58,
+    -25
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "烽台",
+   "state": "艺术推定",
+   "use": "烽台",
+   "access": [
+    [
+     "稒阳",
+     59.987,
+     -24.843
+    ],
+    [
+     "阴南",
+     55.175,
+     -14.961
+    ]
+   ],
+   "origin": [
+    "beacon",
+    0.84
+   ],
+   "boundary": {
+    "waterDistance": 79.995,
+    "roadDistance": 1.882
+   },
+   "fabric": "烽台",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cargo",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site36.jpg",
+   "after": "streets/site36.jpg",
+   "pose": [
+    58,
+    -25,
+    3.66,
+    0.416,
+    0.749,
+    0.6775281524658203
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/beacon--53.8--26.42",
+   "map": "north",
+   "name": "鸡鹿塞附近·烽台",
+   "alias": "",
+   "pos": [
+    -53.8,
+    -26.42
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "烽台",
+   "state": "遗存或缩用",
+   "use": "烽台",
+   "access": [
+    [
+     "旧塞",
+     -54.152,
+     -26.203
+    ],
+    [
+     "阴南",
+     -48,
+     -19
+    ]
+   ],
+   "origin": [
+    "beacon",
+    0.84
+   ],
+   "boundary": {
+    "waterDistance": 79.983,
+    "roadDistance": 0.333
+   },
+   "fabric": "烽台",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "jiluFoot",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site37.jpg",
+   "after": "streets/site37.jpg",
+   "pose": [
+    -53.8,
+    -26.42,
+    3.66,
+    0.416,
+    0.749,
+    0.4098230497837079
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet-57.24--14.29",
+   "map": "north",
+   "name": "九原附近·村落",
+   "alias": "",
+   "pos": [
+    57.24,
+    -14.29
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "遗存或缩用",
+   "use": "村落",
+   "access": [
+    [
+     "阴南",
+     56.938,
+     -14
+    ],
+    [
+     "稒阳",
+     58.16,
+     -14.18
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 1.397,
+    "roadDistance": 0.301
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ruin",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet-57.24--14.29",
+     57.24,
+     -14.29,
+     0.22277989698739087,
+     0.2080240791924183,
+     "shed",
+     0.27912355186939247
+    ],
+    [
+     "hamlet-57.24--14.29",
+     57.684644353802426,
+     -14.584730507158023,
+     0.16249578689929423,
+     0.22061476476238162,
+     "shed",
+     0.26129549402693636
+    ],
+    [
+     "hamlet-57.24--14.29",
+     57.16542592261935,
+     -15.185007283296219,
+     0.16689888806026965,
+     0.12448576532983731,
+     "home",
+     0.26295712482206196
+    ],
+    [
+     "hamlet-57.24--14.29",
+     58.668786499554514,
+     -14.455060275377775,
+     0.21135747268496774,
+     0.254736954413327,
+     "shed",
+     0.24639844405175393
+    ]
+   ],
+   "before": "reference/site38.jpg",
+   "after": "streets/site38.jpg",
+   "pose": [
+    57.24,
+    -14.29,
+    3.66,
+    0.416,
+    0.749,
+    0.4141235518693925
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet-40-33",
+   "map": "north",
+   "name": "圜水附近·村落",
+   "alias": "",
+   "pos": [
+    40,
+    33
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "塬梁",
+     39.617,
+     33.577
+    ],
+    [
+     "西出",
+     38.666,
+     35.845
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    8
+   ],
+   "boundary": {
+    "waterDistance": 80.052,
+    "roadDistance": 0.545
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "loess",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet-40-33",
+     40,
+     33,
+     0.23573036021853933,
+     0.2213679397137603,
+     "shed",
+     1.9942426681518555
+    ],
+    [
+     "hamlet-40-33",
+     40.14655642468969,
+     32.56565403947182,
+     0.19634318721749344,
+     0.18708988385069047,
+     "shed",
+     1.977861551589765
+    ],
+    [
+     "hamlet-40-33",
+     41.008295060923196,
+     33.12635458875757,
+     0.24862179528799722,
+     0.25807939635136135,
+     "home",
+     2.023355735406893
+    ],
+    [
+     "hamlet-40-33",
+     41.05408365466658,
+     32.24859570267263,
+     0.2621789692120299,
+     0.2665895693257251,
+     "shed",
+     1.9907131102355378
+    ],
+    [
+     "hamlet-40-33",
+     41.24376155256994,
+     33.845568636434365,
+     0.14092684548047885,
+     0.1831927934001264,
+     "shed",
+     2.02848811300356
+    ],
+    [
+     "hamlet-40-33",
+     37.86323462160073,
+     33.61542813985764,
+     0.27598184642530943,
+     0.2625091472063591,
+     "home",
+     1.9324277625750708
+    ],
+    [
+     "hamlet-40-33",
+     42.19222196889707,
+     33.664190797779916,
+     0.13559063987792377,
+     0.17180673877585265,
+     "shed",
+     2.101173550045345
+    ],
+    [
+     "hamlet-40-33",
+     41.58211729644619,
+     34.66629109320703,
+     0.16425778033835042,
+     0.1897035171580234,
+     "shed",
+     2.0205330060748814
+    ]
+   ],
+   "before": "reference/site39.jpg",
+   "after": "streets/site39.jpg",
+   "pose": [
+    40,
+    33,
+    3.66,
+    0.416,
+    0.749,
+    2.1292426681518553
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet-46.81-26.65",
+   "map": "north",
+   "name": "圜水附近·村落",
+   "alias": "",
+   "pos": [
+    46.81,
+    26.65
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "塬梁",
+     46.572,
+     26.179
+    ],
+    [
+     "西出",
+     39,
+     36
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 2.254,
+    "roadDistance": 0.411
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cut",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet-46.81-26.65",
+     46.40373356038017,
+     25.808028526474732,
+     0.28455482010791683,
+     0.25210889868289976,
+     "shed",
+     0.9366961089260091
+    ],
+    [
+     "hamlet-46.81-26.65",
+     45.28537763317031,
+     27.467318656604494,
+     0.20657728522249885,
+     0.15363623723393363,
+     "shed",
+     0.27609663862024414
+    ],
+    [
+     "hamlet-46.81-26.65",
+     45.49031996626572,
+     25.46390205888972,
+     0.2168571653383552,
+     0.18112818475593567,
+     "shed",
+     0.9314020265642413
+    ],
+    [
+     "hamlet-46.81-26.65",
+     46.72564948643677,
+     28.265457721737608,
+     0.2891297182475022,
+     0.25202966403543203,
+     "home",
+     0.2954183535387145
+    ],
+    [
+     "hamlet-46.81-26.65",
+     46.48124206446359,
+     24.818160628283938,
+     0.16627451361812418,
+     0.1887956269288963,
+     "shed",
+     0.8542293001439498
+    ]
+   ],
+   "before": "reference/site40.jpg",
+   "after": "streets/site40.jpg",
+   "pose": [
+    46.81,
+    26.65,
+    3.66,
+    0.416,
+    0.749,
+    1.1815007152557506
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet--45--18",
+   "map": "north",
+   "name": "朔方故地附近·村落",
+   "alias": "",
+   "pos": [
+    -45,
+    -18
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "遗存或缩用",
+   "use": "村落",
+   "access": [
+    [
+     "阴南",
+     -44.952,
+     -18.576
+    ],
+    [
+     "旧塞",
+     -48,
+     -19
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": -0.38,
+    "roadDistance": 0.462
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bend",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet--45--18",
+     -44.28969710521615,
+     -19.232130835231953,
+     0.2431104239839771,
+     0.1743709700367012,
+     "shed",
+     0.27495549392368884
+    ],
+    [
+     "hamlet--45--18",
+     -45.986807438914916,
+     -19.360253740646524,
+     0.2417546974707356,
+     0.18128860651858794,
+     "shed",
+     0.2625945600915348
+    ],
+    [
+     "hamlet--45--18",
+     -43.167464398248256,
+     -18.9355143952806,
+     0.1827922435086715,
+     0.14884134494095785,
+     "shed",
+     0.2281682249763175
+    ],
+    [
+     "hamlet--45--18",
+     -44.84807694397227,
+     -19.84519163145817,
+     0.2000177239382011,
+     0.16061330915361174,
+     "shed",
+     0.26646609017308737
+    ]
+   ],
+   "before": "reference/site41.jpg",
+   "after": "streets/site41.jpg",
+   "pose": [
+    -45,
+    -18,
+    3.66,
+    0.416,
+    0.749,
+    -0.06454840838909148
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet--52-28",
+   "map": "north",
+   "name": "北地故地附近·村落",
+   "alias": "",
+   "pos": [
+    -52,
+    28
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "遗存或缩用",
+   "use": "村落",
+   "access": [
+    [
+     "西出",
+     -52.226,
+     29.478
+    ],
+    [
+     "沙泽",
+     -15,
+     4
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": 3.196,
+    "roadDistance": 1.401
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "bend",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet--52-28",
+     -52,
+     28,
+     0.22137114727206791,
+     0.18378758888083216,
+     "home",
+     0.5019592046737671
+    ],
+    [
+     "hamlet--52-28",
+     -51.50717160913984,
+     27.753473785716658,
+     0.2383387769158616,
+     0.20299724083637594,
+     "shed",
+     0.5683867142290235
+    ],
+    [
+     "hamlet--52-28",
+     -52.82379779428755,
+     27.89929729235152,
+     0.22902513167201488,
+     0.19289070037225076,
+     "shed",
+     0.44519033866116486
+    ],
+    [
+     "hamlet--52-28",
+     -51.36562864978163,
+     28.6088890202958,
+     0.20081205166847185,
+     0.1604387756518959,
+     "shed",
+     0.5171748232359332
+    ],
+    [
+     "hamlet--52-28",
+     -51.9152689639867,
+     27.105514981496473,
+     0.17393519174870303,
+     0.12751337220941564,
+     "shed",
+     0.5847709228761603
+    ]
+   ],
+   "before": "reference/site42.jpg",
+   "after": "streets/site42.jpg",
+   "pose": [
+    -52,
+    28,
+    3.66,
+    0.416,
+    0.749,
+    0.6369592046737671
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet--10-22",
+   "map": "north",
+   "name": "陇东附近·村落",
+   "alias": "",
+   "pos": [
+    -10,
+    22
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "西出",
+     -10,
+     22
+    ],
+    [
+     "沙泽",
+     -14.936,
+     3.983
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 79.981,
+    "roadDistance": -0.09
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "whole",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet--10-22",
+     -9.510265829236946,
+     21.74993754521779,
+     0.27753809993816925,
+     0.26709859098032274,
+     "home",
+     0.9870460034482399
+    ],
+    [
+     "hamlet--10-22",
+     -8.55526042366308,
+     21.97230890626183,
+     0.2081344164843488,
+     0.1997887024444025,
+     "home",
+     1.0254160002300001
+    ],
+    [
+     "hamlet--10-22",
+     -9.812119658107102,
+     23.260203064744093,
+     0.18750604436741908,
+     0.18567039311471623,
+     "home",
+     0.9187907016583896
+    ],
+    [
+     "hamlet--10-22",
+     -8.958977372292816,
+     20.912065405065036,
+     0.2768813401538253,
+     0.2495540473141936,
+     "home",
+     1.070614699962061
+    ]
+   ],
+   "before": "reference/site43.jpg",
+   "after": "streets/site43.jpg",
+   "pose": [
+    -10,
+    22,
+    3.66,
+    0.416,
+    0.749,
+    1.169028172492981
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet-76-32",
+   "map": "north",
+   "name": "肤施附近·村落",
+   "alias": "",
+   "pos": [
+    76,
+    32
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "遗存或缩用",
+   "use": "村落",
+   "access": [
+    [
+     "塬梁",
+     51.368,
+     17.557
+    ],
+    [
+     "沙泽",
+     52,
+     7.91
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 1.318,
+    "roadDistance": 80
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "cut",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet-76-32",
+     76.71408093833385,
+     32.55557425034136,
+     0.12552733222364515,
+     0.1652792053763219,
+     "shed",
+     0.28976100263424814
+    ],
+    [
+     "hamlet-76-32",
+     77.76482346664595,
+     32.64241273399441,
+     0.1320253061050793,
+     0.17967798509263563,
+     "shed",
+     0.3221108286635114
+    ],
+    [
+     "hamlet-76-32",
+     76.44470350882357,
+     30.18235409260631,
+     0.12347545606611424,
+     0.167956396904796,
+     "home",
+     0.23782068018168395
+    ],
+    [
+     "hamlet-76-32",
+     78.96720143163435,
+     31.414052487343604,
+     0.12788679958203997,
+     0.1642300745478828,
+     "shed",
+     1.4191130277655328
+    ]
+   ],
+   "before": "reference/site44.jpg",
+   "after": "streets/site44.jpg",
+   "pose": [
+    76,
+    32,
+    3.66,
+    0.416,
+    0.749,
+    0.42468632221221925
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet-35--16",
+   "map": "north",
+   "name": "九原附近·村落",
+   "alias": "",
+   "pos": [
+    35,
+    -16
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "遗存或缩用",
+   "use": "村落",
+   "access": [
+    [
+     "阴南",
+     34.8,
+     -15.546
+    ],
+    [
+     "沙泽",
+     35.865,
+     0.622
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    4
+   ],
+   "boundary": {
+    "waterDistance": 2.359,
+    "roadDistance": 0.378
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ruin",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet-35--16",
+     35,
+     -16,
+     0.2763248836367972,
+     0.2426291126140983,
+     "shed",
+     0.269464373588562
+    ],
+    [
+     "hamlet-35--16",
+     35.4251493248816,
+     -16.31090229104471,
+     0.27438741362618263,
+     0.22621400259754582,
+     "shed",
+     0.2914762768134546
+    ],
+    [
+     "hamlet-35--16",
+     34.86792988764618,
+     -16.89116521676973,
+     0.29089112199604683,
+     0.2525028813589461,
+     "home",
+     0.2680801095742023
+    ],
+    [
+     "hamlet-35--16",
+     34.2233567160517,
+     -15.189494576818856,
+     0.27872789404954934,
+     0.24418134178557643,
+     "home",
+     0.2763991249373235
+    ]
+   ],
+   "before": "reference/site45.jpg",
+   "after": "streets/site45.jpg",
+   "pose": [
+    35,
+    -16,
+    3.66,
+    0.416,
+    0.749,
+    0.404464373588562
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/beacon--19.38--28.45",
+   "map": "north",
+   "name": "高阙附近·烽台",
+   "alias": "",
+   "pos": [
+    -19.38,
+    -28.45
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "烽台",
+   "state": "遗存或缩用",
+   "use": "烽台",
+   "access": [
+    [
+     "塞道",
+     -20.613,
+     -27.925
+    ],
+    [
+     "阴南",
+     -20.017,
+     -18.123
+    ]
+   ],
+   "origin": [
+    "beacon",
+    1.02
+   ],
+   "boundary": {
+    "waterDistance": 79.93,
+    "roadDistance": 1.199
+   },
+   "fabric": "烽台",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "pass",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site46.jpg",
+   "after": "streets/site46.jpg",
+   "pose": [
+    -19.38,
+    -28.45,
+    3.66,
+    0.416,
+    0.749,
+    0.4837540458440789
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/beacon--22.52--31.22",
+   "map": "north",
+   "name": "高阙附近·烽台",
+   "alias": "",
+   "pos": [
+    -22.52,
+    -31.22
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "烽台",
+   "state": "遗存或缩用",
+   "use": "烽台",
+   "access": [
+    [
+     "塞道",
+     -21.42,
+     -31
+    ],
+    [
+     "阴南",
+     -23.663,
+     -18.424
+    ]
+   ],
+   "origin": [
+    "beacon",
+    0.88
+   ],
+   "boundary": {
+    "waterDistance": 79.955,
+    "roadDistance": 0.955
+   },
+   "fabric": "烽台",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "back",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site47.jpg",
+   "after": "streets/site47.jpg",
+   "pose": [
+    -22.52,
+    -31.22,
+    3.66,
+    0.416,
+    0.749,
+    0.814723740386963
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/ruin--19.45--26.8",
+   "map": "north",
+   "name": "高阙附近·故垣",
+   "alias": "",
+   "pos": [
+    -19.45,
+    -26.8
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "故垣",
+   "state": "遗存或缩用",
+   "use": "故垣",
+   "access": [
+    [
+     "塞道",
+     -20.048,
+     -26.545
+    ],
+    [
+     "阴南",
+     -20.017,
+     -18.123
+    ]
+   ],
+   "origin": [
+    "ruin",
+    0.6
+   ],
+   "boundary": {
+    "waterDistance": 3.854,
+    "roadDistance": 0.499
+   },
+   "fabric": "故垣",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "pass",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "依险横断，核两翼",
+   "units": [],
+   "before": "reference/site48.jpg",
+   "after": "streets/site48.jpg",
+   "pose": [
+    -19.45,
+    -26.8,
+    3.66,
+    0.416,
+    0.749,
+    0.388383601307869
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/port--21--16.3",
+   "map": "north",
+   "name": "北河渡附近·津埠",
+   "alias": "",
+   "pos": [
+    -21,
+    -16.3
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "津埠",
+   "state": "艺术推定",
+   "use": "津埠",
+   "access": [
+    [
+     "塞道",
+     -21.192,
+     -16.221
+    ],
+    [
+     "阴南",
+     -20.814,
+     -18.175
+    ]
+   ],
+   "origin": [
+    "port",
+    1.5707963267948966,
+    1.22
+   ],
+   "boundary": {
+    "waterDistance": 0.466,
+    "roadDistance": 0.06
+   },
+   "fabric": "津埠",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "ford",
+   "scope": "按原布景复核，参见前后图",
+   "defense": "开敞或附属，无独立围护",
+   "units": [],
+   "before": "reference/site49.jpg",
+   "after": "streets/site49.jpg",
+   "pose": [
+    -21,
+    -16.3,
+    3.66,
+    0.416,
+    0.749,
+    0.24476424217224127
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet--22.48--17.48",
+   "map": "north",
+   "name": "渡仓附近·村落",
+   "alias": "",
+   "pos": [
+    -22.48,
+    -17.48
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "阴南",
+     -22.369,
+     -18.305
+    ],
+    [
+     "塞道",
+     -21.246,
+     -16.889
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    5
+   ],
+   "boundary": {
+    "waterDistance": -0.141,
+    "roadDistance": 0.716
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "supply",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet--22.48--17.48",
+     -23.294791368549777,
+     -17.34337950788566,
+     0.1854883128657868,
+     0.1373906008628817,
+     "home",
+     0.2801762308694456
+    ],
+    [
+     "hamlet--22.48--17.48",
+     -21.14462776379953,
+     -17.899985785803985,
+     0.22695564108135444,
+     0.16485611084874707,
+     "home",
+     0.2595976290544659
+    ],
+    [
+     "hamlet--22.48--17.48",
+     -23.94676956580622,
+     -17.885933239314433,
+     0.16363271262718407,
+     0.11990927626577627,
+     "shed",
+     0.26421346326179146
+    ],
+    [
+     "hamlet--22.48--17.48",
+     -22.02220950443988,
+     -18.77942840248787,
+     0.16739632338610538,
+     0.11987040653995429,
+     "shed",
+     0.24997087085415026
+    ],
+    [
+     "hamlet--22.48--17.48",
+     -22.69581003413519,
+     -19.321510899898943,
+     0.21408033879963848,
+     0.1539968570747924,
+     "shed",
+     0.2532761749296627
+    ]
+   ],
+   "before": "reference/site50.jpg",
+   "after": "streets/site50.jpg",
+   "pose": [
+    -22.48,
+    -17.48,
+    3.66,
+    0.416,
+    0.749,
+    -0.011921349716186136
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  },
+  {
+   "id": "north/hamlet--17.8--19.36",
+   "map": "north",
+   "name": "渡仓附近·村落",
+   "alias": "",
+   "pos": [
+    -17.8,
+    -19.36
+   ],
+   "years": "188",
+   "profile": "北疆",
+   "kind": "村落",
+   "state": "艺术推定",
+   "use": "村落",
+   "access": [
+    [
+     "阴南",
+     -17.807,
+     -18.013
+    ],
+    [
+     "塞道",
+     -20.484,
+     -18.33
+    ]
+   ],
+   "origin": [
+    "hamlet",
+    6
+   ],
+   "boundary": {
+    "waterDistance": 0.094,
+    "roadDistance": 1.232
+   },
+   "fabric": "村落",
+   "tests": [
+    "offline",
+    "recheck",
+    "walk",
+    "seam"
+   ],
+   "material": "地方土木，单项待核",
+   "evidence": "../../v36/north/HISTORY.md",
+   "form": "工法类比，范围待核",
+   "trip": null,
+   "nearby": "land",
+   "scope": "独立院落或村屋",
+   "defense": "开敞或附属，无独立围护",
+   "units": [
+    [
+     "hamlet--17.8--19.36",
+     -17.314398663800908,
+     -19.614675242813046,
+     0.1762211833526531,
+     0.13549607124636492,
+     "shed",
+     0.24706392410255967
+    ],
+    [
+     "hamlet--17.8--19.36",
+     -18.738587314943103,
+     -18.65538783359437,
+     0.18874832153144186,
+     0.13527075768379573,
+     "shed",
+     0.2965660154163789
+    ],
+    [
+     "hamlet--17.8--19.36",
+     -16.355825770923428,
+     -19.40135403016221,
+     0.1709928745007293,
+     0.13177361324371567,
+     "shed",
+     0.2460585382925682
+    ],
+    [
+     "hamlet--17.8--19.36",
+     -19.62362667375694,
+     -19.060415601289648,
+     0.19621935534488455,
+     0.16126872244268337,
+     "shed",
+     0.25997930486792736
+    ],
+    [
+     "hamlet--17.8--19.36",
+     -16.110377673033113,
+     -18.60983865459264,
+     0.27122791192290824,
+     0.21712914377153095,
+     "shed",
+     0.2878973004714696
+    ],
+    [
+     "hamlet--17.8--19.36",
+     -19.943776601669537,
+     -19.961179639642527,
+     0.2178664225265622,
+     0.2199955123809958,
+     "home",
+     0.25595386753270544
+    ]
+   ],
+   "before": "reference/site51.jpg",
+   "after": "streets/site51.jpg",
+   "pose": [
+    -17.8,
+    -19.36,
+    3.66,
+    0.416,
+    0.749,
+    0.18678536991775493
+   ],
+   "clear": 0.115,
+   "review": "开发自检，独立评审待测"
+  }
+ ]
+}
