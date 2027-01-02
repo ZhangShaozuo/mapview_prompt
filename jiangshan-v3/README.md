@@ -1,5 +1,7 @@
 ## V3.7 工作分支 · 未发布
 
+[当前六图、史料与复验](evidence/v38/README.md) · [16 处同机位对比和两段回放](evidence/v38/compare.html)。本轮修订了城防与山口，增加方位针。汉沔从樊北常水开始，按空格涨水，按左方向键退水。下列 V3.7 早期报告保留作基准。
+
 [河洛与北疆性能复测](evidence/v37/fast/README.md) · [六图实测与待验项](evidence/v37/README.md) · [改前普查](evidence/v37/BASE.md) · [六处原型](evidence/v37/PROTOTYPES.md) · [三道开发自检与待测项](evidence/v37/three/README.md)。正式六图仍看 main 的 47af2e3。下方旧版链接在工作分支可能指向试做文件。
 
 ## 独立扩图 · 荆江（219）

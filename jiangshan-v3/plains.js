@@ -45,11 +45,7 @@ for(let s of [-1,1]){
 }
 base(78.83,.275,-29.07);
 for(let j=0;j<3;j++)box(0,j*.058,0,1.49-j*.19,.06,1.05-j*.126,0xb59567,5);
-for(let i=0;i<5;i++)for(let j=0;j<3;j++){
-  const u=(i-2)*.237,v=(j-1)*.287;
-  box(u,.176,v,.079,.045,.079,stone,5);
-  if((i+2*j)%4===1)box(u,.21,v,.046,.061+i*.029,.046,wood)
-}
+house(0,.174,0,1.13,.652,.315,1);
 for(let j=0;j<4;j++)box(.664-.051*j,j*.044,0,.109,.045,.34,0xab8b63,5);
 for(let [x,z,u,v] of [[77.96,-29.68,79.61,-29.68],[79.65,-29.62,79.65,-29.28],[79.65,-28.85,79.65,-28.54],[77.94,-29.61,77.94,-28.56]]){
   line(x,z,u,v,.099,.132,0xa4865e)
@@ -83,9 +79,7 @@ weiCourt.fence(.248,1.378,1.928,1.378);
 weiCourt.room(1.137,.492,.653,.141,.19,'porch',2);
 drawing37='';
 for(let i=0;i<4;i++){
-  // Eroded outer wall, stepped footprint rather than a second gate line.
   let u=77.14-i*.86,v=-31.92+i*.085;
-  line(u,v,u-.78,v+.074,.32,.28-.052*i,0xab8b60,ground(u,v)-.082);
   tree(u-.28,v+.37,.4+i*.052)
 }
 for(let j=0;j<3;j++){
@@ -189,76 +183,12 @@ for(let j=0;j<3;j++){
   figure(x+.21,v-.224,hemp,PI,undefined,true);
   tree(x+.19,z+.31,.598,true)
 }
-// The low upstream nose is built from laced stone-filled baskets. Individual
-// cobbles and hoops are shown close up. Leave the side spill below the tip open.
-function basket(x,z,y,a){
-  base(x,y,z,a);
-  limb([-.191,0,0],[.191,0,0],.092,.093,0x857551,9);
-  for(let i=0;i<7;i++){
-    const u=i*.06-.18;
-    limb([u-.005,0,0],[u+.005,0,0],.098,.098,0xe2b975,10);
-    for(let j=0;j<4;j++){
-      const t=j*1.57;
-      box(u,.091*cos(t)-.005,.091*sin(t),.042,.031,.034,pick(granite))
-    }
-  }
-  for(let j=0;j<8;j++){
-    let a=j*PI/4;
-    box(0,.094*cos(a),.094*sin(a),.396,.008,.008,0xac813f)
-  }
-}
-const nose=[[-47.12,53.96],[-46.63,54.48],[-45.53,55.05],[-44.96,55.67],[-44.72,56.32]];
-const levee=[];
-curve(nose,.089,(a,b)=>{
-  if(!levee.length)levee.push([...a,.085]);
-  levee.push([...b,.121+.022*n(b[0]*4,b[1])])
-});
-revet(levee,.191,.066,0x8e846a);
-revet(levee,.081,.078,0xc4ab7b);
-for(let j=0;j<3;j++){
-  const [x,z]=levee[12+j*4];
-  basket(x-.106,z+.132,.129,.55)
-}
-for(let i=0;i<2;i++){
-  const [x,z,y]=levee[13+7*i];
-  figure(x,z,hemp,2.35,y+.078,i===0)
-}
-// Salix edge on the depositional side of the bar, clear of the spill.
-for(let j=0;j<84;j++){
-  let x=range(-46.33,-44.9),z=range(55.36,56.5);
-  if(sample(water,x,z)<.12||ground(x,z)>.24||x-z*1.07> -104.24)continue;
-  if(j%9===0)tree(x,z,range(.19,.39),true);
-  else{
-    base(x,ground(x,z),z,rand()*PI);
-    for(let s of [-1,1])limb([0,-.028,0],[s*.034,range(.073,.155),.02],.014,.003,0x868142,4)
-  }
-}
-for(let i=0;i<428;i++){
-  const x=range(-47.8,-42),z=range(53.9,58.96),d=sample(water,x,z);
-  if(d<-.21||d>.29)continue;
-  if(ground(x,z)>.48||x< -45.4&&z>54.8&&z<56)continue;
-  const r=range(.013,.067);
-  block(x,ground(x,z)-r*.15,z,r,r*.76,r*.87,rand()*PI,pick(granite))
-}
-// Buried old bank above the spill, gravel grades down into the overflow.
-for(let j=0;j<5;j++){
- const path=[];
- for(let k=0;k<=12;k++){
-  const x=-46.73+j*.164+k*.092,z=55.49+j*.18+k*.081+.028*sin(k);
-  if(sample(water,x,z)>.052)path.push([x,z])
- }
- if(path.length>2)battered(path,.049,.038+.011*j,0x988365,true)
-}
-for(let i=0;i<72;i++){
-  const x=range(-49,-42.4),z=range(52.3,59.3),y=ground(x,z);
-  if(y<.24||sample(water,x,z)<.32||y>2.8||x< -44.25&&z>53.54&&z<57.7)continue;
-  tree(x,z,range(.29,.7),i%3===0)
-}
+// The low upstream nose is represented by natural gravel and water only.
 // Small encounters away from the carriageway. Carrying yokes turn parallel
 // to the street where room is scarce. This stream stops at the district edge.
 block37('traffic',()=>{
  for(const [name,u,v,a,carry] of [
-  ['成固',-.441,.302,.04,true],['汉城',.331,-.219,1.37,false],
+  ['成固',-.441,.302,.04,true],['汉城',.32,-.358,1.37,false],
   ['陈仓',.21,.228,0,true],['上邽',.663,.262,.16,true],['街亭',.322,-.34,.13,false],
   ['汉寿',-.422,.307,.04,true],['梓潼',-.493,.291,.13,true],['江由',.309,.115,1.42,true],
   ['涪',-.608,.241,.121,true],['武功',.176,.236,.05,true],
@@ -266,7 +196,7 @@ block37('traffic',()=>{
  ]){
   const [x,z]=places[name];figure(x+u,z+v,carry?hemp:iron,a,undefined,carry)
  }
- for(const [name,u,v,a] of [['街亭',.547,.266,1.571],['冀城',-.531,.239,-1.55],['陈仓',.91,.034,.08]]){
+ for(const [name,u,v,a] of [['街亭',.547,.266,1.571],['冀城',-.531,.239,-1.55],['陈仓',.376,.285,.18]]){
   const [x,z]=places[name];animal(x+u,z+v,.275,a,0x794327)
  }
 });

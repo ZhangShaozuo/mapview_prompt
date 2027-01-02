@@ -4,6 +4,7 @@ const {plate,run}=require('./plates37.cjs'),fs=require('node:fs');
 function tour(){
  const out=[];
  for(const {id,x,z,r,b,rise,ports,edges,datum=.275,phase} of circuits){
+  if(ports.filter(Boolean).length<2)throw Error(id+' fewer than two gates');
   if(phase==="settled")select(2,6);
   const flaws=[],seams=[],gates=[],orbit=[];
   let depth=Infinity,maxStep=0,samples=0;
@@ -86,7 +87,7 @@ run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
   for(const r of log.pass)if(r.points.some(([, ,ok,d,e])=>!ok||d<.043||e>.005))throw Error('汉函谷关 '+r.sign+' '+r.hand+' blocked')
  }
  if(key==='north'){
-  // Walk the opening on the travelled surface. This ruined pass has two
+  // Walk the opening on the travelled surface. This mountain pass has two
   // open returns, not a town circuit. Keep its checks separate.
   log.pass=await p.evaluate(()=>{
    const x=-54.9,z=-30;

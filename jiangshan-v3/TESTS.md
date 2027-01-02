@@ -1,3 +1,50 @@
+## V3.7 六图城防、地名与樊北涨退水
+
+[本轮结果](evidence/v38/README.md) · [对照页](evidence/v38/compare.html)。v38 是复验目录编号。用独立副本在 jiangshan-v3 下顺序执行。需能读取基准提交 15df9cb，准备 Node、Playwright、桌面 Chrome 和 FFmpeg，确保 node 能加载 playwright。下方旧版测试记录另存于 v37。
+
+```powershell
+$env:V37='1'
+$env:RESULT_DIR='evidence/v38/'
+$keys='three','north','south','heluo','han','jing'
+foreach ($k in $keys) {
+  New-Item -ItemType Directory -Path ($env:RESULT_DIR+$k) -Force | Out-Null
+  node pack.cjs $k
+}
+node review38.cjs before
+node review38.cjs after
+node recheck.cjs @keys
+node offline.cjs @keys
+node audit.cjs evidence/v38/audit.json
+foreach ($k in $keys) { node ramparts37.cjs $k probe }
+node play38.cjs three han north heluo
+node links.cjs
+node seam36.cjs north
+node seam36.cjs south
+node east-check.cjs
+node basin-check.cjs han
+node basin-check.cjs jing
+node verify38.cjs
+@'
+const {run}=require('./profile37.cjs'),fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{
+ const data=[];
+ for(let i=0;i<5;i++){
+  const result=await run('heluo',false,false);
+  assert.equal(result.sha,require('./evidence/v38/verified.json').summary.find(t=>t.k==='heluo').sha);
+  assert.equal(result.software,false);
+  data.push(result);
+ }
+ const median=data.map(t=>t.ms).sort((a,b)=>a-b)[2];
+ console.log(data.map(t=>t.ms),median);
+ fs.writeFileSync('evidence/v38/heluo/cold.json',JSON.stringify({median,data},null,2)+'\n')
+})().catch(e=>{console.error(e);process.exitCode=1})
+'@ | node
+node bench.cjs 3 evidence/v38/north/short.json north
+node bench.cjs 3 evidence/v38/heluo/short.json heluo
+```
+
+verify38 校验成品和逐图记录的 SHA-256、门洞、镜头、地名、接边、方位针、洪水状态及回放文件。用浏览器打开 compare.html 拖动滑块观察近远景，实机交互另外检查。短测每段 3 秒，不能替代下方完整的多轮首载与长轨迹测试。
+
 ## V3.7 河洛与北疆性能复验
 
 [新旧对照和原始记录](evidence/v37/fast/README.md)。测试基准为 4784e72，须能在本地 Git 读取该提交。先按原有说明准备 Node、Playwright、桌面 Chrome、FFmpeg 和 ffprobe。用独立副本复跑，保留 evidence/v37 旧版记录和图像用于逐项对比。在副本中先将已有的 fast/north 和 fast/heluo 两个结果目录移到别处，防止覆盖重测数据。以下各段顺序执行，浏览器测试不要并发。

@@ -1,70 +1,18 @@
 'use strict';
 // Controls are offsets from a travelled path, not unconnected ornamental gates.
 const passChecks=[];
-function saddle(route,x,z,angle,left,right,style,scale){
+function saddle(route,x,z,angle){
  const path=roads.find(v=>v.name===route).path;
  [x,z]=path.reduce((p,q)=>hypot(q[0]-x,q[1]-z)<hypot(p[0]-x,p[1]-z)?q:p);
- const atWall=(u,v=0)=>[x+u*cos(angle)-v*sin(angle),z+u*sin(angle)+v*cos(angle)];
- const tall=style==='earth',timber=style==='pale',h=scale*.48;
- const floorY=ground(x,z);
  layer='pass';
- for(const sign of [-1,1]){
-   const reach=sign<0?left:right,run=[];
-   const toe=d=>atWall(sign*d,tall?0:.06*max(0,d-.66));
-   const limit=tall&&sign>0?2.46:reach;
-   for(let d=.204;d<=limit;d+=.064){
-     const [a,b]=toe(d),y=ground(a,b);
-     if(sample(water,a,b)<-.052)break;
-     const cliff=y-floorY>h*.9&&y-ground(...toe(d-.128))>.115;
-     if(cliff&&run.length){run.push([a,b,run.at(-1)[2]]);break}
-     run.push([a,b,y]);
-     if(tall&&d>2.8&&y<floorY-.81)break
-   }
-   if(run.length>1){
-     const color=tall?0xab8559:timber?0x795339:0x91816d;
-     battered(run,timber?.068:tall?.158:.121,timber?.115:h,color,!tall&&!timber);
-     for(let j=1;j<run.length;j++){
-       let [a,b,y]=run[j],[u,v,g]=run[j-1];
-       const tilt=atan2(b-v,a-u);
-       base(a,0,b,tilt);
-       if(timber){
-         box(0,y-.08,0,.056,h+.08+.017*sin(j),.081,wood,6);
-         limb([-.072,g+.23,.049],[.008,y+.23,.049],.018,.018,ochre,6)
-       }else if(j%3!==0)box(0,y+h-.041,-.043,.069,.134,.065,color,3)
-     }
-     passChecks.push({route,sign,run})
-   }
-   for(const k of [-1,1]){
-     const [u,v]=atWall(sign*.214,k*.108),bottom=ground(u,v)-.115;
-     base(u,bottom,v,angle);
-     box(0,0,0,.05,floorY+.501-bottom,.054,wood,6)
-   }
- }
- base(x,floorY,z,angle);
- box(0,.468,0,.538,.069,.37,wood,6);
- if(!timber){
-   for(let u of [-1,1])for(let v of [-1,1])box(.204*u,.53,.117*v,.03,.188,.03,wood);
-   roof(0,.69,0,.708,.478,.138,tall?slate:0x826044,true)
- }
- for(const [u,v] of (tall?[[.8,-.41]]:timber?[[1.264,-.37],[-.86,.67]]:[[-.56,0],[.82,.5]])){
-   let [a,b]=atWall(u,v);
-   if(sample(water,a,b)<.33||sample(road,a,b)<.33)continue;
-   const foot=[-.215,.215].flatMap(dx=>[-.207,.207].map(dz=>ground(a+dx,b+dz)));
-   if(max(...foot)-min(...foot)>.245)continue;
-   base(a,ground(a,b),b,angle);
-   box(0,-.36,0,.409,h+.35,.366,tall?0x9d734a:0x91745a,3);
-   house(0,h-.01,0,.389,.355,.199,tall?1:0,timber);
-   if(!timber){
-     layer='watch';standard(a+.12,b,route==='金牛'?shu:wei,h+.71);layer='pass'
-   }
- }
+ keep38(route==='金牛'?(z>10?'葭萌关':'阳平关'):route==='陈仓'?'散关':route==='白水'?'白水关':route==='崤函'?'汉函谷关':route,x,z,angle).forEach((run,i)=>passChecks.push({route,sign:i?1:-1,run}));
  layer='always'
 }
-saddle('金牛',22,1.13,-1.718,.83,1.54,'stone',1);
-saddle('白水',-7.1,13,.282,2.41,2.4,'pale',.9);
-saddle('陈仓',28.44,-29.03,-2.463,1.12,2.07,'stone',.8);
-saddle('潼关',103,-30.35,1.723,.53,1.19,'pale',.78);
-saddle('塬关',103,-27.75,1.55,1.43,2.72,'earth',1.18);
+saddle('金牛',22,1.13,-1.718);
+saddle('白水',-7.1,13,.282);
+saddle('陈仓',28.44,-29.03,-2.463);
+saddle('潼关',103,-27.75,1.55);
+saddle('金牛',5.47,18.92,.98);
 port(6.27,23.47,-.18,.87);
 boat(7.59,23.17,1.44,.96);boat(7.37,24.63,1.72,.67);
 // Trail traffic follows arc length so hairpins do not collect people.
@@ -86,7 +34,7 @@ train('陈仓',26,-27,6,.56);
 train('子午',68.07,-15.6,8,.39,true);
 train('金牛',13.7,10.6,11,.41);
 train('白水',-8.32,16.82,8,.43);
-train('潼关',99,-30.56,6,.49);
+train('潼关',98,-28.33,6,.49);
 
 // Down from the Mianyang threshing yards to the Han.
 {
@@ -126,24 +74,7 @@ for(const [u,v] of [[-35.54,70.5],[-41.4,69],[34.5,-2.5],[52,-31],[42,-34.5]]){
    if(fields[at(x,z)*4+3]>94)figure(x,z,j%2?hemp:ochre,.31,undefined,true)
  }
 }
-// Field offtakes on the low side of the irrigation network.
-let sluices=[];
-area(-37,68,6,6,(i,u,v)=>{
- if(fields[i*4+3]<145||water[i]>.54||road[i]<.19)return;
- const x=u-37,z=v+68;
- if(sluices.some(p=>hypot(x-p[0],z-p[1])<2))return;
- const angle=atan2(water[i-W]-water[i+W],water[i-1]-water[i+1]);
- const y=height[i]+.029;
- base(x,y,z,angle);
- for(let s of [-1,1]){
-   box(.214,-.086,s*.058,.57,.102,.031,wood,6);
-   box(.315,-.28,s*.079,.038,.44,.037,wood)
- }
- box(.21,-.011,0,.59,.015,.09,0x719490);
- box(.317,.086,0,.052,.043,.212,ochre);
- sluices.push([x,z])
-});
-
+// Only the cut terrain channels carry irrigation water.
 // Drain uphill, retain the outer edge. No wall through a ford or a town.
 for(const {name,path,w} of roads){
  if(!['金牛','阴平','子午','陈仓','傥骆','陇右','斜谷','白水'].includes(name))continue;

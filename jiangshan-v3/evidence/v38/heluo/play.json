@@ -1,0 +1,50 @@
+{
+ "passes": [
+  {
+   "name": "潼关",
+   "x": -109.00000000000001,
+   "z": -27.75,
+   "y": 2.8701558113098145,
+   "reach": 0.91,
+   "wet": false,
+   "transects": [
+    0.115,
+    0.115,
+    0.115
+   ]
+  },
+  {
+   "name": "汉函谷关",
+   "x": 38,
+   "z": -19,
+   "y": 0.1912974864244461,
+   "reach": 0.91,
+   "wet": false,
+   "transects": [
+    0.115,
+    0.115,
+    0.115
+   ]
+  },
+  {
+   "name": "秦函谷关",
+   "x": -73,
+   "z": -29,
+   "y": 1.3694781064987183,
+   "reach": 0.91,
+   "wet": false,
+   "transects": [
+    0.115,
+    0.115,
+    0.115
+   ]
+  }
+ ],
+ "initial": [
+  0,
+  1
+ ],
+ "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+ "errors": []
+}

@@ -1,23 +1,6 @@
 'use strict';
 // The loop bends east after the western irrigation channels. Local z -136 is
 // the shared coordinate. Neither the ferry nor the caravan is a named event.
-function ruin(x,z,r=.78){
- // Broken earth banks taper into their own talus. Gaps follow washouts.
- for(let s of [-1,1])for(let axis=0;axis<2;axis++){
-   let path=[];
-   const flush=()=>{if(path.length>1)revet(path,.107,.034,0xa2825c);path=[]};
-   for(let i=-r;i<=r+.01;i+=.089){
-     let t=r*s+.042*n(i*3,x),u=x+(axis?t:i),v=z+(axis?i:t);
-     const wear=n(u*2.21,v*1.96)+.45*n(u*5,v*5);
-     if(wear<-.32||sample(road,u,v)<.119||sample(water,u,v)<.28){flush();continue}
-     const h=.29*ease(-.38,.32,wear);
-     path.push([u,v,ground(u,v)+h]);
-     if(weakened(h,i))stoneAt(u+.14,v+.106,.067,.073,.047,i,0x937957)
-   }
-   flush()
- }
- function weakened(h,i){return h<.09&&sin(i*32)>.48}
-}
 function station(x,z,a,store){
  if(sample(water,x,z)<.51||sample(road,x,z)<.265)return;
  const toe=min(...[-1,1].flatMap(s=>[-1,1].map(t=>ground(x+s*.36,z+t*.22))));
@@ -44,40 +27,9 @@ function station(x,z,a,store){
  }
  area(x,z,.52,.52,i=>{pad[i]=0;fields[4*i+3]=0});shade(x,z,.67,.41);drawing37=""
 }
-// The path bends east beyond the throat. One transverse barrier, no
-// independent square ruin at the same site. Broken cheek walls face north.
-// Main road passes a ruined stone threshold. The ends disappear into the
-// hillside on a single bedding plane. Only the broken returns lose courses.
+// Transverse barrier at the bend, aligned with the gully.
 function oldThroat(){
- const x=-54.9,z=-30,datum=ground(x,z);
- block37('鸡鹿塞',()=>{
-  for(const s of [-1,1]){
-   const top=datum+(s<0?.408:.492),wall=[],back=[];
-   for(let i=0;i<39;i++){
-    const l=.252+i*.047,u=x+s*l,w=z+s*l*.12;
-    wall.push([u,w,top-.054*ease(.51,1.13,l)]);
-    if(ground(u,w)>top-.025)break
-   }
-   for(let i=0;i<14;i++){
-    const t=i/13,u=x+s*(.325+.146*t),v=z+.038*s-.806*t;
-    back.push([u,v,top-.031-.115*ease(.15,.47,t)-.16*ease(.62,1,t)])
-   }
-   battered(wall,.148,0,0x90816c,true);
-   battered(back,.109,0,0x93816c,true);
-   const [u,v]=wall[0];
-   base(u+s*.071,datum,v,.119);
-   for(let j=0;j<(s===1?5:4);j++){
-    const w=.217-.011*j;
-    box(0,j*.103-.017,0,w,.107,.382-j*.019,j%2?0x89755b:0xa38f73,3);
-    if(j%2===0)box(.002,.103*j+.086,.011,w-.022,.013,.343-j*.019,0x776552,3)
-   }
-   for(let j=0;j<5;j++){
-    const a=u+s*(.28+j*.132),b=v-.92-.077*cos(j*2);
-    if(sample(road,a,b)>.13&&ground(a,b)<top-.112)stoneAt(a,b,.079,.052+j*.006,.066,j*.48,0x877963)
-   }
-   shade(u,v,.308,.43)
-  }
- })
+ keep38('鸡鹿塞',-54.9,-30,.12)
 }
 function frontierHome(x,z,a,w,raised,id){
  block37(id,()=>{
@@ -131,22 +83,10 @@ function frontier(){
    }
    if(wall.length>1)revet(wall,.079,.215,0xb69365)
  }
- // Approaches of the old passes. Low masonry and one missing lintel suggest
- // past use without showing a permanent Han garrison in 188.
- for(const [name,v] of [['塞道',-29],['稒阳',-30]]){
-   const [x,z]=roads.find(r=>r.name===name).path.reduce((a,b)=>abs(a[1]-v)<abs(b[1]-v)?a:b);
-   for(const side of [-1,1]){
-     let run=[];
-     for(let i=0;i<=34;i++){
-       const u=x+side*(.26+i*.068),w=z+side*i*.009+.047*sin(i*.21),h=ground(u,w);
-       if(h-ground(x,z)>.63||sample(water,u,w)<.13)break;
-       run.push([u,w,h+.13*ease(19,2,i)+.049*n(5*u,4*w)])
-     }
-     if(run.length>1)battered(run,.134,.197,0x95795e,true);
-     base(x+side*.275,ground(x+side*.275,z),z);
-     box(0,-.132,0,.179,side>0?.62:.546,.345,0x88735e,3)
-   }
- }
+  for(const [name,v] of [['塞道',-29],['稒阳',-30]]){
+    const [x,z]=roads.find(r=>r.name===name).path.reduce((a,b)=>abs(a[1]-v)<abs(b[1]-v)?a:b);
+    keep38(name==='塞道'?'高阙':'稒阳',x,z,name==='塞道'?-.286:.11)
+  }
 }
 function beacon(x,z,h){
  // Survey a full footprint, including corners. Avoid building on an escarpment.
@@ -302,16 +242,16 @@ const edition={
  [[-16,-21,40,.08,.97,1],[-21,-17.38,8,.17,.39,.52],[-22,-20,4.8,.42,.37,.5],[-20.7,-29,6.2,.12,.46,.81],[-21,-30,10,3.06,.33,1.66]],
  [[42,31,30,.3,.94,1],[-10,22,9,.5,.65,2],[40,32,12,.2,.71,2],[44,27,7.6,1.1,.57,.71],[53,5,5,-.19,.55,.86],[53,9,7,2.51,.59,1.5]],
  [[0,-59,48,.3,.7,1],[-14,-48.7,6,.02,.36,1.41],[-54.9,-30,4.46,.082,.54,.82],[59,-13,7,.24,.52,.56],[-42,-70,16,.5,.49,2.1],[55,-64,10,.41,.58,2.2]]],
- menu:['河套','高阙','九原','阴山','北河渡','朔方故地','肤施','鸡鹿塞','牧地','石漠','美稷'],
+ menu:['河套','高阙','九原','阴山','五原郡','朔方故地','肤施','鸡鹿塞','牧地','石漠','美稷'],
  points:[
- ['渡仓',[-22.397,-19.27],'way',2,'在北河渡旁晒粮装袋，驮队由塞道出山。为导览用语，未定汉名。','换载场'],
+ ['渡仓',[-22.397,-19.27],'event',2,'在北河渡旁晒粮装袋，驮队由塞道出山。为导览用语，未定汉名。','换载场'],
  ['河套',[-23,-20],'ridge',0,'黄河西来，分流环抱河滩。田地只占近水的一带。','后套、巴彦淖尔',[0,0]],
- ['北河渡',[-21,-15.8],'pass',0,'以分汊与平滩推定的换载处，木舟、畜力交接。渡名为导览用语。','渡口、黄河渡口',[0,1]],
+ ['北河渡',[-21,-15.8],'event',0,'以分汊与平滩推定的换载处，木舟、畜力交接。渡名为导览用语。','渡口、黄河渡口',[0,1]],
  ['阴山',[-6,-32],'ridge',0,'南坡峻急，越过山口可入高原牧地。','狼山'],
- ['高阙',[-21,-30],'pass',0,'取狼山一带南北沟口的双峰形势。旧塞位置有争议，守望设施仅作遗存复原。','高阙塞、高闕',[0,3]],
+ ['高阙',[-21,-29],'pass',0,'取狼山一带南北沟口的双峰形势。旧塞位置有争议，守望设施仅作遗存复原。','高阙塞、高闕',[0,3]],
  ['黄河',[2,-17],'river',0,'河曲与故道多变，北、南汊为表现农牧条件的示意。','河水'],
- ['鸡鹿塞',[-54.9,-30],'pass',1,'朔方西部出塞口，取今磴口西北山口一带。按哈隆格乃沟口石障遗存推演。汉末实守未明，画出残墙及缺失的门楣。','鸡鹿、磴口',[2,2]],
- ['朔方故地',[-51,-21],'city',1,'永和五年朔方徙治五原。套西留旧垣和用水点，不能当作中平五年的郡治。','朔方郡、临戎、三封方向'],
+ ['鸡鹿塞',[-54.9,-30],'pass',1,'朔方西部出塞口，取今磴口西北山口一带。按哈隆格乃沟口石障遗存推演。汉末实守未明，以完整石障示意关防。','鸡鹿、磴口',[2,2]],
+ ['朔方故地',[-51,-21],'city',1,'永和五年朔方徙治五原。套西留用水点，不能当作中平五年的郡治。','朔方郡、临戎、三封方向'],
  ['北地故地',[-54,29],'city',1,'北地郡旧境西北部，永和六年内徙冯翊，后续迁返与辖境多变。','北地郡、富平一带、宁夏'],
  ['陇东',[-10,22],'ridge',1,'泾水上游方向的黄土塬。地方聚落分布按梁峁和取水距离推演。','凉州、安定、泥阳',[1,1]],
  ['肤施',[78,33],'city',1,'上郡旧治，取今陕北无定河流域方向。永和五年上郡徙治夏阳，旧址有争议。','上郡、榆林、陕北'],
@@ -323,7 +263,8 @@ const edition={
  ['石漠',[-42,-70],'ridge',1,'草原向西北渐见裸砾。低处有季节水洼，通行循浅谷。','戈壁',[2,4]],
  ['沙丘',[55,-64],'ridge',1,'北方草原中的局部堆沙，风成起伏为地貌推演。','风沙',[2,5]],
  ['陇山北麓',[11,84],'ridge',2,'沿旧图谷水向北越过山地。此为中平五年，街亭战事尚未发生。','街亭、陇城'],
- ['九原',[59.4,-13],'city',0,'五原郡属县，包头西南一带。旧垣内缩成小院，南侧近河，东接稒阳道。院内居住和换载属推演，汉末实守与户口未定。','五原郡、包头',[2,3]]],
+ ['五原郡',[52,-17.5],'ridge',1,'郡域示意。九原为属县，图上不另造一座同名郡城。','五原、五原郡治'],
+ ['九原',[59.4,-13],'city',0,'五原郡属县，包头西南一带。聚落以小院为主，南侧近河，东接稒阳道。院内居住和换载属推演，汉末实守与户口未定。','五原郡、包头',[2,3]]],
  layout(){
    river(199,[-129,22,1.16],[-104,28,1.41],[-78,31,1.4],[-59,30,1.39],[-56,17,1.39],[-63,1,1.45],[-58,-11,1.53],[-46,-17,1.23],[-39,-16,1.38],[-29,-17,1.14],[-21,-14.5,1.26],[-10,-14,1.39],[3,-17,1.35],[19,-15,1.53],[37,-12,1.37],[51,-13,1.12],[62,-10,1.52],[78,-8,1.46],[93,-4,1.49],[100,5,1.4],[96,13,1.38],[102,27,1.36],[101.9,40,1.1],[101.6,51,1.05]);
    river(152,[-58,-11,.61],[-46,-21,.75],[-36,-20,.51],[-23,-23,.43],[-16,-21,.49],[-3,-22,.55],[16,-18,.74],[19,-15,.64]);
@@ -388,7 +329,7 @@ const edition={
    for(const p of [[-14,-48.7],[-48,-65],[38,-54],[52.6,4.3],[-15,3],[74,7],[12,-8],[-46,-16]])encamp(...p);
    for(const p of [[-16,-54,24],[79,-23,30],[37,-51,24],[52,9,31],[-12,4,36],[56,-14,15]])herd(...p);
    drawing37='故垣';
-   for(const p of [[59,-13,1.6],[-51,-21,1.04],[84,10,1.22],[-54,29,.9],[78,33,.78]])ruin(...p);
+
    for(const p of [[-55.82,-33.46],[61,-29.5],[58,-25],[-53.8,-26.42]])beacon(...p,.84);
    drawing37='';
    for(const p of [[57.24,-14.29,4],[40,33,8],[46.81,26.65,5],[-45,-18,4],[-52,28,5],[-10,22,4],[76,32,4],[35,-16,4]])hamlet(...p);
@@ -397,12 +338,12 @@ const edition={
      let x=range(-82,81),z=range(-83,-68);
      if(gobi(x,z)>.43){let r=range(.087,.36);stoneAt(x,z,r,r*range(.31,.84),r*range(.53,1),range(-.22,1.31),pick([0x776252,0x584f46,0x857665]))}
    }
-   beacon(-19.38,-28.45,1.02);beacon(-22.52,-31.22,.88);ruin(-19.45,-26.8,.6);
+   beacon(-19.38,-28.45,1.02);beacon(-22.52,-31.22,.88);
    for(let i=0;i<13;i++)stoneAt(-22.44+sin(i*.48)*.31+range(-.17,.18),-27.34-i*.35,.32,.31+rand()*.79,.336,.18,0x8a6850);
    for(let j=0;j<4;j++)figure(-22.9+j*.462,-18.79+.47*sin(j*2),j%2?hemp:ochre,2,undefined,true);
    port(-21,-16.3,PI*.5,1.22);boat(-20.24,-14.97,.44,1.03);boat(-22.4,-14.39,.06,.82);
    hamlet(-22.48,-17.48,5);hamlet(-17.8,-19.36,6);
-   convoy('塞道',5,8);convoy('塞道',80,9);
+   convoy('塞道',5,8);convoy('塞道',68,9);
    for(let j=0;j<5;j++){
      base(-20.55+j*.135,ground(-20.55+j*.135,-16.34),-16.34);
      box(0,-.04,0,.124,.162,.147,j%2?wood:ochre,6);

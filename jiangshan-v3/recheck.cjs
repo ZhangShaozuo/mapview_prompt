@@ -26,7 +26,7 @@ fs.mkdirSync(out,{recursive:true});
       for(let seasonIndex=0;seasonIndex<4;seasonIndex++){
         changeSeason(seasonIndex);
         if(key==='three'){
-          log(active('gate')===(i!==1),'gate date');
+          log(active('gate')===!hideFort,'gate date');
           log(active('barrier')===(i===2),'door date');
           hideFort=true;log(!active('gate')&&!active('barrier'),'gate toggle');hideFort=false;
           hideArmy=true;log(!active('watch')&&!active([234,228,263][i]+''),'army toggle');hideArmy=false;
@@ -42,8 +42,8 @@ fs.mkdirSync(out,{recursive:true});
       log(!names.some(n=>n.includes('候选'))&&names.includes('街亭'),'jieting');
       log(!document.querySelector('#areaRing'),'ring');log(!names.some(n=>/[①-⑳]/.test(n)),'serial suffix')
     }
-    const tests=typeof edition!=='undefined'&&edition.searchTests?edition.searchTests:key==='heluo'?['弘农','陕县','函谷关','新安','洛阳','洛水','孟津','伊水','崤山','潼关']:key==='three'?['郿','槐里','汉城','乐城','祁山堡','潼关','蒲坂津','大散关','阳平关','白水关','葭萌','街亭','汉中','汉水','南郑','傥骆道','子午道','陈仓道','褒斜道']:
-      key==='north'?['渡仓','九原','朔方','西河','上郡','北地','鸡鹿塞','阴山','高阙','草原','戈壁']:[ '朱提','泸水','五月渡泸','安上','越巂','旄牛旧道','味县','建宁','滇池县','滇池','牂牁','永昌','锦里'];
+    const tests=typeof edition!=='undefined'&&edition.searchTests?edition.searchTests:key==='heluo'?['伊阙','砥柱山','弘农','陕县','函谷关','新安','洛阳','洛水','孟津','伊水','崤山','潼关']:key==='three'?['郿','槐里','汉城','乐城','祁山堡','潼关','蒲坂津','大散关','阳平关','白水关','葭萌关','兴势山','雒县','定军山','葭萌','街亭','汉中','汉水','南郑','傥骆道','子午道','陈仓道','褒斜道']:
+      key==='north'?['渡仓','五原郡','九原','朔方','西河','上郡','北地','鸡鹿塞','阴山','高阙','草原','戈壁']:[ '雅砻江','朱提','泸水','五月渡泸','安上','越巂','旄牛旧道','味县','建宁','滇池县','滇池','牂牁','永昌','锦里'];
     const search={};
     for(const q of tests){
       atlas.search();const e=document.getElementById('query');e.value=q;e.oninput();

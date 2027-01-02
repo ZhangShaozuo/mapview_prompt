@@ -149,6 +149,8 @@ for(let p of [[33.94,-.61],[37.7,-29.1],[15.4,-49],[.04,-46.8],[-12,40],[-14,10]
 const ways={};
 function way(name,w,pts){route(w,...pts);ways[name]=roads.at(-1).pts;roads.at(-1).name=name}
 // All city approaches retain a straight stub through the gate.
+way('陈仓东',.09,[[37,-36],[38.2,-36],[38.72,-36]]);
+way('冀西',.09,[[-10,-40],[-11.1,-40],[-11.57,-40]]);
 way('褒谷',.173,[[37,2],[34,2],[33.53,1.3],[33.04,-.64],[32.75,-2.2],[33.19,-3.6],[32.96,-4.4],[32.86,-5]]);
 way('栈',.123,gorge.slice().reverse().map(([x,z])=>[deckX(z),z]));
 way('斜谷',.112,[[32.82,-13],[33.13,-14.5],[32.5,-16],[33.53,-17.08],[34.49,-17.69],[33.93,-18.44],[35.05,-19.35],[36,-19.53],[36.2,-20.8],[38,-22.84],[37.82,-25],[38.65,-27],[40.31,-29.14],[39,-30.48]]);
@@ -173,8 +175,7 @@ way('郊舍',.071,[[-33,68],[-32,68]]);
 way('仓场',.12,[[33.94,-.61],[33.04,-.64],[32.59,-.61]]);
 way('营田',.09,[[37.7,-29.1],[39,-30.48]]);
 way('乡路',.074,[[15.4,-49],[16,-49.8]]);
-way('潼关',.137,[[96,-30.4],[99,-30.56],[101,-30.42],[103,-30.35],[105,-29.89],[109,-29.74],[114,-30.28],[119,-29.32]]);
-way('塬关',.112,[[96,-30.4],[96.72,-29.33],[97.33,-28.67],[98,-28.33],[101.1,-27.8],[103,-27.75],[105,-27.9],[107,-27.7],[109.55,-28.06],[111,-29],[110.33,-29.67],[109.3,-29.74]]);
+way('潼关',.137,[[96,-30.4],[96.72,-29.33],[97.33,-28.67],[98,-28.33],[101.1,-27.8],[103,-27.75],[105,-27.9],[107,-27.7],[109.55,-28.06],[111,-29],[112,-29.93],[114,-30.28],[119,-29.32]]);
 way('蒲坂津',.109,[[94,-31],[94.62,-34.7],[95,-37],[96,-41.73],[96,-46],[97,-47],[100.33,-47.33],[102.33,-45.33],[104,-43.67],[107,-42],[111,-37.78],[115,-36]]);
 way('葭萌埠',.122,[[4,24],[5.55,24],[6.29,23.67],[6.71,23.42]]);
 function terrain(x,z,m,d,r,p){
@@ -249,8 +250,11 @@ function localRelief(i,x,z,initial=false){
       h=mix(h,2.81+.14*fb(x,z),tab);
       const shoulder=abs(x-103.27+.27*(z+25));
       h+=3.02*ease(2.47,.24,shoulder)*ease(-26.55,-25.39,z)*ease(-22,-24.7,z);
-      const apron=ease(.11,.46,d)*ease(1.2,.59,d)*ease(5,1,abs(x-103));
-      h=mix(h,.087+.064*n(4*x,z),apron)
+      // A bank scarp and side ravines pinch the road on the terrace.
+      const neck=ease(2.42,.54,abs(x-103));
+      const bank=ease(.01,.29,d)*ease(-28.02,-28.58,z);
+      h=mix(h,2.81*ease(-30.81,-28.45,z)+.12*fb(x,z),bank*neck);
+      h+=neck*ease(-27.06,-26.51,z)*ease(-24,-25.75,z)*1.53;
     }
     if(x>19&&x<25&&z> -4&&z<3){
     h+=ease(3,0,abs(x-22.24))*ease(.63,-.62,z)*ease(-4,-1.28,z)*ease(0,.83,d)*1.56
@@ -292,7 +296,13 @@ function localRelief(i,x,z,initial=false){
     const pinch=ease(3.8,1.75,abs(z-30));
     opening=mix(ease(.355,.78+.12*f,abs(x+.14*axis)),opening,pinch);
     cliff*=mix(1,.84+.14*sin(x*2.1+z*.71)+.15*n(x*2.4,z*1.65),pinch);
-    let field=.28+.064*f+.085*sin(z*.71)+ease(.44,2.52,abs(x))*(.37+.52*f);
+    // Keep the breach short. Climb via a saddle on a continuous oblique ridge.
+    let field=.36+.064*f+.085*sin(z*.71)+ease(.44,2.52,abs(x))*(.37+.52*f);
+    field+=1.39*ease(5.7,.32,v)*ease(8,1,abs(x));
+    // Offset spurs run obliquely into the approach instead of two parallel walls.
+    field+=ease(.92,2.31,abs(x+.16*axis))*ease(2.55,1.21,v)*
+      (.68+.47*sin(1.4*x-.65*z)+.24*f);
+    field+=ease(.45,1.86,rim)*ease(5.6,1.5,v)*(.84+.41*f+.43*sin(1.52*x+z));
     let g=field+cliff*opening+mix(.94*ease(.5,3,abs(x+.14*axis)),.81*ease(.53,2.35,rim),pinch)*ease(3.3,1,v);
     h=mix(h,g,ease(12,5,abs(x))*ease(7.3,3.61,v)*ease(.01,.71,d)*ease(.2,1.71,p));
   }
@@ -348,11 +358,12 @@ function benchRoad({path,w,name}){
     }
   }
   for(let j=1;j<path.length;j++)strip(path[j-1],path[j],w,.65,(i,d,t)=>{
-    if(water[i]<.17||pad[i]<.4||name==='金牛'&&abs(floor(i/W)/S-Z-30)<.81||touched.get(i)?.d<=d)return;
+    if(water[i]<.17||pad[i]<.4||touched.get(i)?.d<=d)return;
     touched.set(i,{d,y:mix(profile[j-1],profile[j],t)})
   });
   for(const [i,{d,y}] of touched){
     let f=ease(w+.59,w+.089,d)*ease(.17,.51,water[i])*ease(.39,.46,pad[i]);
+    if(name==='金牛')f*=ease(.14,1.12,abs(floor(i/W)/S-Z-30));
     const target=mix(.275,y,ease(.475,.83,pad[i]));
     const cut=name==='金牛'||name==='子午'?.55:.78;
     height[i]=max(envelope[i]-cut,min(envelope[i]+.36,mix(height[i],target,f)))
@@ -363,6 +374,14 @@ checkpoint('roads',height);
 for(const r of roads)if(['祁山','冀城','陇右','来援','斜谷','金牛','阴平','子午','祁山'].includes(r.name))benchRoad(r);
 checkpoint('junctions',height);
 // Independently track the temporary western path and bare ground for the date layers.
+// The garrison occupies the summit, with an intact saddle on both approaches.
+area(-12,-28,3.7,3.7,(i,u,v)=>{
+ const radius=hypot(u*1.04,v*.94);
+ const crown=1.04+.145*n(u,v)*ease(1.12,2,radius);
+ const shoulder=ease(3.23,1.09,radius)*ease(.01,.22,water[i]);
+ const ramp=1.04-.89*max(0,v-.983);
+ height[i]=mix(height[i],mix(crown,ramp,ease(.84,.3,abs(u))),shoulder)
+});
 const westTrace=new Uint8Array(N);
 for(let [x,z] of roads.find(q=>q.pts===ways['阴平']).path)
   area(x,z,.24,.24,(i,u,v)=>{if(u*u+v*v<.056)westTrace[i]=maps[i*4+1]});
@@ -386,7 +405,7 @@ function connectPlains(){
     [-44.12,56.57,.45],[-43.41,57.45,.31],[-42.3,58.44,.39],[-41.1,61.55,.37],
     [-39,64.4,.345],[-37.6,67.8,.35],[-37.12,71,.36],[-37.46,75,.324],
     [-36.55,77.16,.37],[-34,77.86,.41],[-31,78.13,.49],[-26,79.2,.5],[-18.48,82,.51]);
-  river(152,[-44.2,56.32,.29],[-44.76,56.89,.235],[-44.95,57.86,.29]);
+  river(4,[-44.2,56.32,.29],[-44.76,56.89,.235],[-44.95,57.86,.29]);
   river(25,[-41.1,61.55,.21],[-38,62.5,.215],[-34.8,64.5,.195],[-32.6,66,.18],[-29.35,70,.21],[-28.6,76,.22],[-26,79.2,.22]);
   river(16,[-37.6,67.8,.2],[-35,68.9,.19],[-32.25,70,.21],[-29.35,70,.21]);
   river(12,[-39,64.4,.19],[-36.6,65.2,.167],[-35,67.1,.16],[-35,68.9,.19]);

@@ -35,6 +35,7 @@ for(const [key,c] of [...chunks]){
 }
 wallRecords.length=circuits.length=buildings37.length=0;
 passChecks.length=0;
+keeps38.splice(0,keeps38.length,...keeps38.filter(t=>t.name==='潼关').map(t=>({...t,x:t.x-dxEast})));
 mount.fill(0);grade.fill(80);
 sites.length=rivers.length=roads.length=crossings.length=0;
 for(const obj of [places,ways])for(const k of Object.keys(obj))delete obj[k];

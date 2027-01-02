@@ -43,9 +43,10 @@ function build(key){
  let src=source(key);
  const {edition,chunks}=Function(src+';return {edition,chunks}')();
  const {name,title,year,keys,shader,query}=edition;
- let page=read('index.html').replaceAll('三道',name).replace('V3.6 · 城郭山河','V3.6 · '+title)
+ let page=read('index.html').replaceAll('三道',name).replace('V3.7 试用 · 城郭山河','V3.7 试用 · '+title)
    .replace('234 年',year+' 年').replace('葭萌、石门',query)
    .replace(/Z 褒斜.*?1–4/,'Z '+keys[0]+' · X '+keys[1]+' · C '+keys[2]+'　空格或方向键换镜<br>1–4');
+ if(key==='han')page=page.replace('点击右上方位针','樊北常水视角按空格涨水，按左方向键退水。点击右上方位针');
  const cover=local?'evidence/v36/'+key+'/front.jpg':key==='heluo'?'evidence/v36/heluo/front.jpg':'evidence/'+key+'/first.jpg';
  page=page.replace('views/autumn.jpg',fs.existsSync(cover)?'data:image/jpeg;base64,'+fs.readFileSync(cover).toString('base64'):'data:,');
  let render=swap(read('render.js'),/const sequences=\[[\s\S]*?\n\];/,'const sequences=edition.trips;');

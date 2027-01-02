@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>江山行 · 三道　V3.6 · 城郭山河</title>
+<title>江山行 · 三道　V3.7 试用 · 城郭山河</title>
 <style>
 html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;background:#b9cdcf}
 #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -24,6 +24,7 @@ nav i{height:14px;border-left:1px solid var(--rim)}
 nav button{font-weight:bold;font-size:14px;letter-spacing:1px}
 #names[aria-pressed=false]{color:#acb5a6;text-decoration:line-through}
 #labels span{position:absolute;top:0;left:0;white-space:nowrap;text-align:center;line-height:1.38;letter-spacing:.1em;font-weight:700;color:#fff3cf;text-shadow:0 1px 2px #100d06,0 0 5px #10130c,1px 0 2px #141309,-1px 0 2px #191712,0 -1px 2px #24231f;will-change:transform}
+#labels .fort{color:#e2eff6;border-bottom:2px solid #b7cad3a8}
 #labels .river{color:#bdebf3}
 #labels .ridge{color:#eee5c8;letter-spacing:.26em}
 #labels .way{color:#ffe1ac}
@@ -45,6 +46,11 @@ output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
 #next{position:absolute;right:18px;bottom:18px;font-size:13px;padding:6px 13px}
 #enter,#metrics button{margin-top:8px;border:1px solid var(--rim);color:#ffdf9c}
 @media(max-width:610px){#stamp,nav{top:9px;height:39px}#stamp{left:8px;font-size:12px;letter-spacing:0;padding:0 8px}#stamp b{display:none}nav{right:8px;gap:0}nav button{font-size:12px;padding:5px}}
+ #ui>button#compass{outline:none;position:absolute;right:22px;top:79px;width:66px;height:66px;padding:0;border-radius:50%;background:#122522d9;border:1px solid #eadbad90;box-shadow:0 2px 8px #08181c40;pointer-events:auto}
+#compass svg{display:block;width:100%;height:100%}
+#needle{transform-origin:36px 36px}
+#ui>button#compass:hover{background:#182f2c}
+@media(max-width:610px){#ui>button#compass{top:58px;right:10px;width:51px;height:51px}}
 </style>
 </head>
 <body>
@@ -58,6 +64,10 @@ output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
 <button id="names" title="切换地名 (N)" aria-pressed="true">地名</button><i></i>
 <button id="find" title="查找地名 (/)">寻地</button>
 <button id="help" aria-label="操作说明">?</button></nav>
+<button id="compass" title="指北针 · 点击朝北" aria-label="转向正北"><svg viewBox="0 0 72 72" aria-hidden="true">
+<circle cx="36" cy="36" r="30" fill="none" stroke="#dccb98" stroke-width="3" stroke-dasharray="1 6.854"/>
+<g id="needle"><path d="M36 22 43 39 36 36 29 39Z" fill="#ff7756"/><path d="M36 56 43 39 36 36 29 39Z" fill="#e8e2ca"/>
+<circle cx="36" cy="37" r="2.4" fill="#ecd99f"/><text x="36" y="19" text-anchor="middle" fill="#fff2c6" font-size="13" font-weight="bold">北</text></g></svg></button>
 <button id="next" title="进入下一镜"></button>
 <article id="note" hidden><button class="close" aria-label="收起">×</button><h2></h2><small></small><p></p><button id="enter" hidden></button></article>
 </div>
@@ -68,7 +78,7 @@ output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
 <input id="query" aria-label="查找地点" placeholder="输入地名或别称，如葭萌、石门" autocomplete="off">
 <div id="results"></div>
 <p>左键或 WASD 平移，滚轮围绕指针缩放。右键或 Shift 横拖转向、纵拖俯仰（5°–90°），Q、E 转向。</p>
-<p>点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
+<p>点击右上方位针转向正北。点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
 <small>Z 褒斜 · X 街亭 · C 剑阁　空格或方向键换镜<br>V 对照　H 剑阁关防　T 隐显军队　1–4 四季　F 昼暮　F3 性能与导出</small>
 </dialog>
 <script defer src="land.js"></script>

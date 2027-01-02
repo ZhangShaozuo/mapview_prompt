@@ -4,6 +4,8 @@ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawing
 if(!gl)throw Error('需要支持 WebGL 2 的浏览器。');
 const gpuInfo=gl.getExtension('WEBGL_debug_renderer_info');
 const software=gpuInfo&&/SwiftShader|llvmpipe|Basic Render/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL));
+let flood38=0,floodTarget38=0,floodStart38=0,floodTime38=-1;
+const pair38=typeof edition!=='undefined'&&edition.floodPair;
 let lastScene='',movingView=false,invalid=true,settle=0;
 const programs={};
 // x, z, range, azimuth (0 north), depression, optional focus elevation, phase.
@@ -14,10 +16,10 @@ const sequences=[
  [[17,-43,61,1.32,.94,1],[9,-47.5,16,2.38,.61,1.32],[12,-46.2,5.4,-.18,.49,2.23],
  [12,-48.61,8.56,3.05,.434,.9],[12,-48.61,8.56,3.05,.434,.9,1],[9.4,-47.3,4.1,2.84,.47,.48,2],
  [11.24,-46.78,1.8,.21,.7,2.21],[12.59,-49.58,2.79,.08,.53,.45],[12.59,-49.58,2.79,.08,.53,.45,1]],
- [[4,29,64,3.07,.94,1],[.24,28.73,8.4,2.77,.35,.88],[0,30,3.65,3.1,.23,.76],
- [-.26,31.71,5.89,-.08,.64,1.04],[2.13,25.24,9.18,-.26,.99,.6],
+ [[4,29,64,3.07,.94,1],[.24,28.73,8.4,2.96,.42,1.91],[0,30,3.65,3.1,.26,2.08],
+ [-.26,31.71,5.89,-.08,.64,1.87],[2.13,25.24,9.18,-.26,.99,.6],
  [-6,32,88,0,1.33,1,1],[-19,14.95,3.07,2.32,.63,2.95,1],[-18,18.6,3.26,2.26,.6,.42,1],
- [-19,25.62,7,2.71,.69,2.2,1],[-20.8,32,6.85,2.96,.56,.47,1],[-27,58,8.2,2.67,.46,.5,1],[0,30,3.65,3.1,.23,.76,1],[-34,74,8.3,2.77,.56,.49,1]]
+ [-19,25.62,7,2.71,.69,2.2,1],[-20.8,32,6.85,2.96,.56,.47,1],[-27,58,8.2,2.67,.46,.5,1],[0,30,3.65,3.1,.26,2.08,1],[-34,74,8.3,2.77,.56,.49,1]]
 ];
 let season=2,dusk=0,current=0,cam=[],goal=[],cameraY=.35;
 function shader(type,code){
@@ -36,7 +38,7 @@ for(let mode of ['land','tree','model','water'])for(let depth of [false,true]){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   gl.useProgram(p);
   let u={p};
-  for(let key of ['eye','right','up','front','lens','mirror','season','clock','dusk','span','quick','nearDepth','mirrorScale'])u[key]=gl.getUniformLocation(p,key);
+  for(let key of ['eye','right','up','front','lens','mirror','season','clock','dusk','span','quick','nearDepth','mirrorScale','stage38'])u[key]=gl.getUniformLocation(p,key);
   textures.forEach((t,i)=>gl.uniform1i(gl.getUniformLocation(p,t),i));
   programs[mode+(depth?'Shadow':'')]=u;
 }
@@ -149,6 +151,17 @@ function mesh(verts,indices,tree=false,terrain=false){
 }
 const objects=[...chunks.values()],liveObjects=new Set();
 for(const c of objects){
+ // The far mesh is a subset of the near mesh. Mark only the extra faces
+ // using the sign of the packed colour (the collision kind is unchanged).
+ if(c.layer==='floodFleet')for(let i=7;i<c.v.length;i+=8)c.v[i]+=16;
+ let far=0;
+ for(let i=0;i<c.index.length;i+=6){
+  if(c.index[i]===c.far[far]){far+=6;continue}
+  for(let j=0;j<4;j++){
+    const slot=(c.index[i]+j)*8+6;
+    c.v[slot]=-1-c.v[slot]
+  }
+ }
  c.index=Uint32Array.from(c.index);c.far=Uint32Array.from(c.far);c.trees=Float32Array.from(c.trees)
 }
 function mountObject(c){
@@ -234,12 +247,27 @@ const wetTiles=[],waterMesh=(()=>{
     }
     if(idx.length>start)wetTiles.push({x:i+4,z:j+4,start,count:idx.length-start});
   }
+  if(pair38){
+    // A connected, rising sheet over the dry DEM. Its signed shore
+    // distance tapers into dry land and leaves the city and dike clear.
+    for(let z=6;z<26;z+=4)for(let x=60;x<88;x+=4){
+      const start=idx.length,origin=v.length/6;
+      for(let j=0;j<=32;j++)for(let i=0;i<=32;i++){
+        const u=x+i/8,w=z+j/8,d=rainy(u,w);
+        v.push(u,0,w,-1,d,0);
+        const k=origin+j*33+i;
+        if(i<32&&j<32&&d<1.55)idx.push(k,k+33,k+1,k+1,k+33,k+34)
+      }
+      if(idx.length>start)wetTiles.push({x:x+2,z:z+2,start,count:idx.length-start,flood:true})
+    }
+  }
   return mesh(v,idx,false,true);
 })();
 let wetRanges=[];
 function waterVisibility(){
   wetRanges=[];
   for(const tile of wetTiles){
+    if(tile.flood&&!flood38)continue;
     let x=tile.x-eye[0],y=.78-eye[1],z=tile.z-eye[2];
     const dot=v=>x*v[0]+y*v[1]+z*v[2],d=dot(front),r=6.2;
     if(d< -r||abs(dot(right))*lens[0]>d+r*hypot(1,lens[0])||abs(dot(up))*lens[1]>d+r*hypot(1,lens[1]))continue;
@@ -330,7 +358,7 @@ function fullTrees(blocks,mirror,range){
   let fx=hypot(1,lens[0]),fy=hypot(1,lens[1]);
   for(const c of blocks){
     const a=c.samples;if(!a)continue;
-    let simple=mirror===-1||range(c)>53;
+    let simple=mirror===-1||range(c)>62;
     if(simple!==compact){
       flush();compact=simple;gl.uniform1f(programs.tree.quick,simple?1:0)
     }
@@ -368,7 +396,7 @@ function visible(c,mirror){
 function bind(mode,mirror){
   let u=programs[mode+(mirror===0?'Shadow':'')];
   gl.useProgram(u.p);
-  gl.uniform1f(u.nearDepth,nearDepth);
+  gl.uniform1f(u.nearDepth,nearDepth);gl.uniform1f(u.stage38,flood38);
   if(mode==='water')gl.uniform2f(u.mirrorScale,viewWidth/canvas.width,viewHeight/canvas.height);
   gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.right,right);gl.uniform3fv(u.up,up);gl.uniform3fv(u.front,front);
   gl.uniform2fv(u.lens,lens);gl.uniform1f(u.mirror,mirror);gl.uniform1f(u.season,season);
@@ -420,7 +448,7 @@ function refreshSun(){
 }
 function scene(mirror){
   const reflecting=mirror===-1,shadow=mirror===0;
-  let range=span*(reflecting?1.85:2.4)+14;
+  let range=span*(reflecting?1.85:2.4)+17;
   const distance=c=>hypot(eye[0]-c.x,eye[2]-c.z,eye[1]);
   const blocks=(shadow?objects.filter(sunCaster):scenery(range)).filter(c=>active(c.layer)&&(shadow||visible(c,mirror)&&distance(c)<range));
   for(const c of blocks)mountObject(c);
@@ -449,7 +477,7 @@ function scene(mirror){
   }
   for(let c of blocks)if(c.mesh){
     let d=distance(c);
-    if((shadow||reflecting||d>54)&&(c.layer==="always"||d>30&&!shadow)){
+    if((shadow||reflecting||d>65)&&(c.layer==="always"||d>30&&!shadow)){
       if(c.proxy.count)draw(c.proxy);
     }else if(software&&!shadow&&!reflecting&&movingView){
       gl.bindVertexArray(c.mesh.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,c.cellIndices);
@@ -469,7 +497,7 @@ function scene(mirror){
   let compact=reflecting;
   for(let c of blocks)if(c.forest){
     let d=distance(c);
-    let simple=shadow||reflecting||d>53;
+    let simple=shadow||reflecting||d>62;
     if(simple!==compact){
       compact=simple;gl.uniform1f(programs[shadow?'treeShadow':'tree'].quick,simple?1:0);
     }
@@ -537,7 +565,7 @@ function frameCache(key,save){
 let previous='',cut=true;
 function render(){
   residency.frame++;
-  let state=[chapter,phase,hideFort,hideArmy,season===3].join(',');
+  let state=[chapter,phase,hideFort,hideArmy,season===3,flood38>.72].join(',');
   if(state!==previous){dirtyShadow=true;previous=state}
   if(cut!==(chapter===2&&phase===1)){
     cut=!cut;
@@ -549,7 +577,7 @@ function render(){
   camera();
   const low=software&&movingView;
   viewWidth=low?motionTarget.w:canvas.width;viewHeight=low?motionTarget.h:canvas.height;
-  let key=[state,...cam,cameraY,season,dusk,viewWidth,viewHeight].join(',');
+  let key=[state,flood38,...cam,cameraY,season,dusk,viewWidth,viewHeight].join(',');
   // A cache hit only restores color. Invalidate depth-dependent reuse.
   if(frameCache(key,false)){lastScene='';return}
   // Preserve static depth and opaque color. Only the water needs redrawing
@@ -626,6 +654,15 @@ function setView(v){
 function select(a,b){
   if(!sequences[a]?.[b])return;
   if(chapter!==a)changeSeason([1,0,2][a]);
+  if(pair38){
+    const [group,low,high]=pair38;
+    const preserve=chapter===group&&a===group&&((current===low&&b===high)||(current===high&&b===low));
+    floodTarget38=Number(a===group&&b>=high&&b<=high+1||a===2&&b===3);
+    floodStart38=flood38;
+    floodTime38=performance.now();
+    if(preserve){current=b;invalid=true;return}
+    if(!floodTarget38)flood38=floodStart38=0
+  }
   chapter=a;current=b;hideFort=false;
   const v=sequences[a][b];
   phase=v[6]||0;setView(v);
@@ -696,7 +733,7 @@ window.onkeydown=e=>{
   if(e.repeat)return;
   if(/^Digit[1-4]$/.test(e.code))changeSeason(Number(e.code.at(-1))-1);
   if(e.code==='KeyF'){dusk=1-dusk;invalid=true;}
-  if(e.code==='Space'||e.code==='ArrowRight'){e.preventDefault();advance(1)}
+  if(e.code==='Space'||e.code==='ArrowRight'){e.preventDefault();advance(e.shiftKey?-1:1)}
   if(e.code==='ArrowLeft')advance(-1);
   if(e.code==='Home'){e.preventDefault();overview()}
   if(e.code==='Digit0')select(chapter,0);
@@ -715,6 +752,11 @@ function animate(ms){
   if(paused||document.hidden)return;
   metrics.begin();
   let dt=min(.09,(ms-last)*.001);last=ms;
+  if(flood38!==floodTarget38){
+    const t=sat((ms-floodTime38)/3500);
+    flood38=t===1?floodTarget38:mix(floodStart38,floodTarget38,t*t*(3-2*t));
+    invalid=true
+  }
   if(held.size&&!pointers.size){
     const key=k=>Number(held.has('Key'+k)),speed=dt*cam[2]*.56;
     move((key('D')-key('A'))*speed,(key('S')-key('W'))*speed);

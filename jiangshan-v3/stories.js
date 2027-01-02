@@ -3,8 +3,9 @@
 let chapter=0,phase=0,hideFort=false,hideArmy=false;
 function active(tag){
   if(tag==='always')return true;
+  if(tag==='floodFleet')return !hideArmy&&typeof flood38!=='undefined'&&flood38>.72;
   if(tag==='pass')return !hideFort;
-  if(tag==='gate')return !hideFort&&chapter!==1;
+  if(tag==='gate')return !hideFort;
   if(tag==='barrier')return !hideFort&&chapter===2;
   if(tag==='span')return chapter!==0||!phase;
   if(hideArmy)return false;
@@ -257,27 +258,11 @@ standard(8.8,-47.32);
 for(let j=0;j<21;j++)figure(8+(j%7)*.21,-47.63+.225*floor(j/7),shu,1.38);
 for(let j=0;j<10;j++)figure(10+rand()*2,-48+rand()*1.46,shu,1.6);
 base(8.7,ground(8.7,-47.98),-47.98);limb([0,.091,-.081],[0,.091,.08],.096,.096,red,10);
-// The timber barrier is a small part of the rock breach.
+// Small rock gate, with both returns buried in the shoulders.
 layer='gate';
-for(let s of [-1,1]){
-  const datum=ground(0,30);
-  // End the rails inside the first rock contact, never follow the cliff up.
-  let end=.21;
-  while(end<.63&&ground(s*end,30)<datum+.344)end+=.005;
-  for(let u=.245;u<end-.013;u+=.049){
-    const toe=min(ground(s*u,29.961),ground(s*u,30.039),ground(s*u,30))-.072;
-    base(s*u,toe,30);
-    box(0,0,0,.046,datum+.387+.015*sin(u*72)-toe,.063,wood,6)
-  }
-  base(0,datum,30);
-  for(const y of [.14,.314])box(s*(end+.18)/2,y,.039,end-.164,.04,.032,ochre,6);
-  box(s*.193,-.105,0,.078,.598,.135,wood,6);
-}
-base(0,ground(0,30),30);
-box(0,.452,0,.516,.074,.244,red,6);
-roof(0,.553,0,.681,.344,.143,slate,true);
+keep38('剑阁',0,30,-.37);
 layer='barrier';base(0,ground(0,30),30);
-for(let j=-3;j<=3;j++)box(.052*j,0,0,.043,.472,.055,0x6c452c,6);
+for(let j=-3;j<=3;j++)box(.052*j,0,0,.043,.472,.055,0x415765,6);
 layer='263';
 for(let [x,z] of [[-1.27,32.7],[-1.45,33.67],[.29,32.97]])tent(x,z,PI);
 standard(-.51,31.67);

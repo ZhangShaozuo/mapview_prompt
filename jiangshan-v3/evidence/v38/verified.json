@@ -1,0 +1,150 @@
+{
+  "summary": [
+    {
+      "k": "three",
+      "file": "江山行-三道.html",
+      "sha": "1843b7faa69e1d75dcca5049698dd4f5aabf73e73ae5663ad4d9750cc1fdc261",
+      "bytes": 505525,
+      "circuits": 20,
+      "gates": 49,
+      "passes": 6,
+      "searches": 23,
+      "shots": 30,
+      "shared": 0,
+      "added": [
+        "嘉陵江",
+        "白龙江",
+        "西汉水",
+        "葭萌关",
+        "兴势山",
+        "雒县",
+        "定军山"
+      ],
+      "removed": [
+        "溢流口",
+        "引水口",
+        "灌渠",
+        "汲道",
+        "斜谷桥",
+        "陈仓桥",
+        "渭南桥",
+        "祁山浅涉",
+        "祁山桥",
+        "陇右桥",
+        "来援渡口",
+        "金牛渡口",
+        "金牛桥",
+        "金牛桥",
+        "成都桥",
+        "成都桥",
+        "阴平桥",
+        "阴平桥",
+        "涪水桥",
+        "白水桥",
+        "郫江桥",
+        "锦里桥",
+        "成都桥",
+        "成都桥"
+      ]
+    },
+    {
+      "k": "north",
+      "file": "江山行-北疆.html",
+      "sha": "958c9c4c4369e648102932c8d679066a53d340f517a3363043fb13863605c1f0",
+      "bytes": 627662,
+      "circuits": 1,
+      "gates": 3,
+      "passes": 3,
+      "searches": 12,
+      "shots": 17,
+      "shared": 321343,
+      "added": [
+        "五原郡"
+      ],
+      "removed": []
+    },
+    {
+      "k": "south",
+      "file": "江山行-南中.html",
+      "sha": "105ca2249e485f5278524fa02edd4fb4d78bb00893c759b274a3d707a17380a0",
+      "bytes": 499880,
+      "circuits": 5,
+      "gates": 11,
+      "passes": 0,
+      "searches": 14,
+      "shots": 23,
+      "shared": 131131,
+      "added": [
+        "雅砻江"
+      ],
+      "removed": []
+    },
+    {
+      "k": "heluo",
+      "file": "江山行-河洛.html",
+      "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+      "bytes": 564005,
+      "circuits": 5,
+      "gates": 14,
+      "passes": 3,
+      "searches": 12,
+      "shots": 19,
+      "shared": 146305,
+      "added": [
+        "砥柱山",
+        "伊阙"
+      ],
+      "removed": [
+        "砥柱"
+      ]
+    },
+    {
+      "k": "han",
+      "file": "江山行-汉沔.html",
+      "sha": "c56d68f4f60b65e1ac0e013f616e7a2be39f022bbdd4a39ee995f300c68d2e59",
+      "bytes": 977257,
+      "circuits": 4,
+      "gates": 11,
+      "passes": 0,
+      "searches": 15,
+      "shots": 21,
+      "shared": 8245,
+      "added": [
+        "新野",
+        "淯水",
+        "水淹七军"
+      ],
+      "removed": []
+    },
+    {
+      "k": "jing",
+      "file": "江山行-荆江.html",
+      "sha": "353afb6553d6a395d6683319c8bd1870ea88b699be1ef559e17aa0c8b625a36f",
+      "bytes": 1462827,
+      "circuits": 4,
+      "gates": 13,
+      "passes": 0,
+      "searches": 17,
+      "shots": 21,
+      "shared": 19285,
+      "added": [
+        "长江",
+        "夷道",
+        "猇亭",
+        "夷水"
+      ],
+      "removed": [
+        "大江",
+        "大江东段"
+      ]
+    }
+  ],
+  "totals": {
+    "circuits": 39,
+    "gates": 101,
+    "passes": 12,
+    "searches": 93,
+    "shots": 131,
+    "shared": 626309
+  }
+}

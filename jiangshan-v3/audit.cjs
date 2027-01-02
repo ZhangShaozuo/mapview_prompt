@@ -6,16 +6,17 @@ function inspect(){
   let checked=0,largest=-1;
   const widths={},errors=new Set();
   // Check passage against the actual permanent mesh, including both gate leaves.
-  // Ground/road slabs stop below .302. Test full route width and 0.310 headroom.
+  // Check each gate against its own terrace datum. Test full route width and 0.310 headroom.
   const checkGate=(x,z,side,w,name)=>{
     const [dx,dz]=({E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]})[side];
+    const datum=circuits.find(t=>t.id===name).datum??.275;
     for(let j=-18;j<=10;j++){
       const u=x+dx*j*.035,v=z+dz*j*.035;
-      if(ground(u,v)>.307||ground(u,v)<.211)errors.add(name+' '+side+' grade '+ground(u,v));
+      if(ground(u,v)>datum+.032||ground(u,v)<datum-.064)errors.add(name+' '+side+' grade '+ground(u,v));
       for(let k=-4;k<=4;k++){
         const a=u-dz*k*w/4,b=v+dx*k*w/4;
         for(const f of surfaces.get(cellKey(a,b))||[]){
-          if(f.layer!=='always'||a<f.x-.001||a>f.X+.001||b<f.z-.001||b>f.Z+.001||f.Y<.302||f.y>.612)continue;
+          if(f.layer!=='always'||a<f.x-.001||a>f.X+.001||b<f.z-.001||b>f.Z+.001||f.Y<datum+.027||f.y>datum+.337)continue;
           errors.add([name,side,'blocked',f.x,f.y,f.z,f.X,f.Y,f.Z].join(' '))
         }
       }
@@ -62,7 +63,7 @@ function inspect(){
   for(let a=0;a<3;a++)for(let b=0;b<(a===1?3:2);b++){
     chapter=a;phase=b;
     assert.equal(active('span'),a!==0||b===0);
-    assert.equal(active('gate'),a!==1);
+    assert.equal(active('gate'),!hideFort);
     assert.equal(active('2.1'),a===2&&b===1);
     assert.equal(['234','228','263'].filter(active).length,1);
   }
@@ -83,6 +84,6 @@ function inspect(){
     const [x,y,z,h]=t.slice(i,i+4),r=.027+.067*h;
     assert(y<=min(ground(x+r,z),ground(x-r,z),ground(x,z-r),ground(x,z+r))+.004,'tree base '+x+','+z)
   }
-  if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({roots,widths,climbs,sluices,bridgeCount},null,1));
+  if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({roots,widths,climbs,keeps:keeps38,bridgeCount},null,1));
   console.log({cities:sites.filter(s=>s.r).length,checked,largest,bridgeCount,crossings:crossings.length,treeCount});
 }

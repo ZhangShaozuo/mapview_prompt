@@ -1,0 +1,75 @@
+{
+  "median": 3833.199999988079,
+  "data": [
+    {
+      "ms": 3833.199999988079,
+      "heap": 179.15793228149414,
+      "software": false,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "size": [
+        1920,
+        1080
+      ],
+      "version": "159.0.8154.113",
+      "bytes": 564005,
+      "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+      "postGC": 96.70493125915527
+    },
+    {
+      "ms": 3717.199999988079,
+      "heap": 176.3179817199707,
+      "software": false,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "size": [
+        1920,
+        1080
+      ],
+      "version": "159.0.8154.113",
+      "bytes": 564005,
+      "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+      "postGC": 96.73057079315186
+    },
+    {
+      "ms": 3811.100000023842,
+      "heap": 156.4915542602539,
+      "software": false,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "size": [
+        1920,
+        1080
+      ],
+      "version": "159.0.8154.113",
+      "bytes": 564005,
+      "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+      "postGC": 96.7555570602417
+    },
+    {
+      "ms": 3881.100000023842,
+      "heap": 159.53893280029297,
+      "software": false,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "size": [
+        1920,
+        1080
+      ],
+      "version": "159.0.8154.113",
+      "bytes": 564005,
+      "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+      "postGC": 96.72779750823975
+    },
+    {
+      "ms": 4125.300000011921,
+      "heap": 157.1436767578125,
+      "software": false,
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "size": [
+        1920,
+        1080
+      ],
+      "version": "159.0.8154.113",
+      "bytes": 564005,
+      "sha": "53ba4fdeff3dc4c0c8c8b0d63cc4f83dff12d348cb621090e2bf2c40a4302879",
+      "postGC": 96.72416973114014
+    }
+  ]
+}

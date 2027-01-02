@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江山行 · 六图复看</title>
+<style>
+*{box-sizing:border-box}body{background:#101c1e;color:#f3eddb;max-width:1240px;margin:auto;padding:3vw;font:16px/1.7 system-ui}h1{font:600 clamp(26px,4vw,42px) serif;margin:0}header{display:flex;justify-content:space-between;align-items:baseline}a{color:#b3dcd4}button{background:none;border:none;border-bottom:2px solid transparent;font:inherit;padding:4px 9px;color:#c6d9d4;cursor:pointer}button[aria-pressed=true]{border-color:#f1bf71;color:#faca85}nav{margin:1.2em 0;display:flex;flex-wrap:wrap;gap:3px}figure{position:relative;margin:0;isolation:isolate}figure img,video{width:100%;display:block;aspect-ratio:16/9}#front{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}figure:after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#f7e3ab}label{display:flex;gap:1em;align-items:center;font-size:14px;color:#f8dcaa}input{flex:1;accent-color:#f4c575;height:36px}p{margin:.4em 0 1.3em}h2{font-size:17px;font-weight:500}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:2em}small{color:#97bbb7}button:hover{background:#203536}
+</style>
+<header><h1>江山行 · 六图复看</h1><a id="open">进入地图 ↗</a></header>
+<small>开发自检　/　选择地点后拖动对照线，左右两端可看整幅</small>
+<nav></nav>
+<figure style="--split:40%"><img id="back" alt="调整前"><img id="front" alt="调整后"></figure>
+<label>改前<input type="range" min="0" max="100" value="40" aria-label="比较两版画面">改后</label>
+<p id="caption"></p>
+<section>
+<div><h2>汉沔　常水 → 涨水 → 退水</h2><video src="han/replay.mp4" controls muted playsinline preload="none" poster="after/rise.jpg"></video></div>
+<div><h2>三道　从远山推近南郑，再拉远</h2><video src="three/replay.mp4" controls muted playsinline preload="none" poster="after/gate.jpg"></video></div>
+</section>
+<small>回放用固定时间步录制，实际帧率取决于本机。旧图取自 15df9cb。地形高度改变的地点，观察目标随地表升降。</small>
+<script>
+const rows=[
+ ['tong','潼关','三道','主路上塬过关，河滩不再有贯通的平行车道。'],
+ ['jian','剑阁','三道','保留岩隙，抬高鞍部，关墙收进斜向岩肩。'],
+ ['jia','葭萌关','三道','在汉寿以北、金牛道过水之前增设关防。关名采后世习称。'],
+ ['gate','南郑','三道','门楼有实体楼身和窗格，外缘薄垛贴墙。'],
+ ['fort','汉城','三道','缩短军堡纵深，留出营房、仓储和穿行通路。'],
+ ['qi','祁山堡','三道','堡址抬上山丘，两门均为无顶守台。'],
+ ['boat','金牛道','三道','收短渡头，船移出两岸连线，改用折角船舷。'],
+ ['du','都江堰','三道','移去堤件、黄沙和功能性标牌。'],
+ ['fan','成都灌区','三道','去除架空小槽，水流沿地形渠道运动。'],
+ ['ji','鸡鹿塞','北疆','完整关楼接短石墙，前后均留垛口。'],
+ ['dian','滇池县','南中','廊门改成实墙窗格，保留沿坡街路。'],
+ ['qin','秦函谷关','河洛','短墙末段顺坡降低并隐入山体。'],
+ ['hanpass','汉函谷关','河洛','缩短侧墙，贴合涧水和山脚。'],
+ ['luo','洛阳','河洛','按东汉盛时作完整复原示意，保留南北宫、城门和街区。'],
+ ['dry','樊北','汉沔','同一视点对比原常驻洪水与新常水。打开地图按空格体验涨水。'],
+ ['river','长江','荆江','总览优先显示长江。']
+];
+const get=id=>document.getElementById(id),nav=document.querySelector('nav'),input=document.querySelector('input');
+input.oninput=()=>document.querySelector('figure').style.setProperty('--split',input.value+'%');
+for(const [key,label,map,caption] of rows){
+ const b=document.createElement('button');b.textContent=label;nav.appendChild(b);
+ b.onclick=()=>{
+  for(const t of nav.children)t.setAttribute('aria-pressed',String(t===b));
+  get('front').src='after/'+key+'.jpg';get('back').src='before/'+key+'.jpg';
+  get('open').href='../../江山行-'+map+'.html';get('open').textContent='进入'+map+' ↗';
+  get('caption').textContent=map+' · '+label+'　'+caption
+ }
+}
+nav.firstElementChild.click()
+</script>
+</html>

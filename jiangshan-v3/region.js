@@ -2,6 +2,7 @@
 // Local z + offset = three-map z. Copy the adjoining rows before filling
 // independent relief. Overlap keeps terrain, not the old military layers.
 const {offset}=edition;
+keeps38.length=0;
 // These records use local scene coordinates, just like the translated vertices.
 for(const list of [circuits,buildings37]){
  for(let i=list.length-1;i>=0;i--){

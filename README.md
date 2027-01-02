@@ -2,7 +2,9 @@
 
 ## V3.7 城邑重构 · 工作分支，未发布
 
-[河洛与北疆性能复测](jiangshan-v3/evidence/v37/fast/README.md) · [六图自检与未过项](jiangshan-v3/evidence/v37/README.md) · [盲辨题本](jiangshan-v3/evidence/v37/exam.html) · [改前普查](jiangshan-v3/evidence/v37/BASE.md)。下表的单文件在本分支是试用版，页面保留 V3.6 标题。正式六图与原始材料对应 main 的 47af2e3。独立评审待测。
+[当前六图、史料与复验](jiangshan-v3/evidence/v38/README.md) · [16 处同机位对比和两段回放](jiangshan-v3/evidence/v38/compare.html)。本轮修订了城防与山口，增加方位针。汉沔从樊北常水开始，按空格涨水，按左方向键退水。下列 V3.7 早期报告保留作基准。
+
+[河洛与北疆性能复测](jiangshan-v3/evidence/v37/fast/README.md) · [六图自检与未过项](jiangshan-v3/evidence/v37/README.md) · [盲辨题本](jiangshan-v3/evidence/v37/exam.html) · [改前普查](jiangshan-v3/evidence/v37/BASE.md)。以下旧版链接和证据供回看。正式六图与原始材料对应 main 的 47af2e3。独立评审待测。
 
 用支持 WebGL 2 的桌面浏览器打开任意一份 HTML。各图可独立复制、断网运行。开局为秋日，行程只提供起点，随时可以自由移动。
 

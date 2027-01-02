@@ -2,7 +2,7 @@
 const uniforms=`
 uniform vec3 eye, right, up, front;
 uniform vec2 lens,mirrorScale;
-uniform float mirror, season, clock, dusk, span, quick, nearDepth;
+uniform float mirror, season, clock, dusk, span, quick, nearDepth, stage38;
 uniform sampler2D noiseTex, landTex, fieldTex, riverTex, leaves, reflection;
 uniform highp sampler2DShadow shadeTex;
 float datum(vec2 p){
@@ -26,9 +26,15 @@ out vec2 uv;
 void main(){
   P=position; normal=norm; info=vec4(0.); uv=vec2(0.); col=vec3(1.);
   ${mode==='model'?`
-    col=mod(floor(extra.x/vec3(65536.,256.,1.)),256.)/255.;
+    info.y=extra.x<0.?smoothstep(33.,50.,distance(P,eye)):0.;
+    col=mod(floor((extra.x<0.?-extra.x-1.:extra.x)/vec3(65536.,256.,1.)),256.)/255.;
     info.x=extra.y;
-    if(extra.y>6.5){
+    if(extra.y>16.){
+      info.x-=16.;
+      info.y=max(info.y,1.-smoothstep(.72,.94,stage38));
+      float t=clamp(stage38*1.55-(23.-P.z)*.031,0.,1.);
+      P.y+=.456*(smoothstep(0.,1.,t)-1.);
+    }else if(extra.y>6.5){
       if(extra.y<7.5)P.x+=.009*sin(clock*2.5+P.x*4.1+P.z*2.6);
       float fade=smoothstep(4.,8.,distance(P,eye));
       P.y-=.31*fade+(season>2.5?.085:0.);
@@ -48,7 +54,7 @@ void main(){
     vec3 vertical=${depth?'vec3(.57,.72,.34)':'mix(vec3(0.,1.,0.),up,.65)'};
     if(part==0){
       tile=3.;
-      P+=h*(side*(q.x-.5)*.61+vec3(0.,q.y*.87,0.));
+      P+=h*(1.-smoothstep(31.,48.,distance(position,eye)))*(side*(q.x-.5)*.61+vec3(0.,q.y*.87,0.));
     }else{
       float b=float(part-1);
       float t=b==3.?.0:1.;
@@ -57,10 +63,14 @@ void main(){
       float w=width*(.74+.139*extra.y-t*.097);
       float size=mix(.564,.57,pine);
       if(pine>.5){offset*=.285;level=.31+b*.197;w=width*(1.22-.215*b);size=.596-b*.041;}
-      if(quick>.5){offset=vec3(0.);level=.52;w=width;size=.93;}
+      float lod=quick>.5?1.:smoothstep(31.,48.,distance(position,eye));
+      if(part==1){
+        offset*=1.-lod;level=mix(level,.52,lod);
+        w=mix(w,width,lod);size=mix(size,.93,lod);
+      }else{w*=1.-lod;size*=1.-lod;}
       P+=h*(offset+vec3(0.,level,0.)+side*(q.x-.5)*w+vertical*(q.y-.5)*size);
       tile=pine>.5?2.:mod(floor(3.*seed)+b,2.);
-      if(bare>.5){if(quick>.5){tile=3.;P=position+h*(side*(q.x-.5)*.67+vec3(0.,q.y*.9,0.));}else P=position;}
+      if(bare>.5){if(part==1&&lod>0.){tile=3.;P=position+h*lod*(side*(q.x-.5)*.67+vec3(0.,q.y*.9,0.));}else P=position;}
       info.w=dot(offset,normalize(sun))*.65+level*.52+.54;
     }
     uv=(vec2(tile,0.)+vec2(q.x,1.-q.y))/vec2(4.,1.);
@@ -69,6 +79,12 @@ void main(){
   `:''}
   ${depth?'gl_Position=vec4(shadow(P)*2.,1.);':`
   if(abs(season-1.)<.5&&${mode==='water'?'true':'false'})P.y+=.044;
+  ${mode==='water'?`
+  if(norm.x<-.5){
+    float advance=smoothstep(0.,1.,clamp(stage38*1.55-(23.-P.z)*.031,0.,1.));
+    P.y=.456*advance-.59*smoothstep(-.66,.28,norm.y);
+    info.w=1.;
+  }`:''}
   vec3 d=vec3(P.x,P.y*mirror+(1.-mirror)*datum(P.xz),P.z)-eye;
   float z=dot(d,front);
   gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,z*1.0002-nearDepth,z);
@@ -93,6 +109,9 @@ vec3 fog(vec3 c,vec3 p){
   vec3 haze=mix(vec3(.758,.793,.808),vec3(.745,.738,.731),dusk);
   if(season>2.5)haze=mix(haze,vec3(.72,.801,.90),.57);
   f=max(f,smoothstep(.81,1.,max(abs(p.x)/154.,abs(p.z)/119.)));
+  // Hide the moving outer boundary in continuous distance haze.
+  float horizon=span*(mirror<0.?1.85:2.4)+5.;
+  f=max(f,smoothstep(horizon*.72,horizon,d));
   return mix(c,haze,clamp(f,0.,1.));
 }
 vec3 illuminate(vec3 base,vec3 normal,vec3 p,float ao,float direct){
@@ -126,6 +145,11 @@ ${depth?'':common}
 void main(){
   ${mode==='tree'?'vec4 leaf=texture(leaves,uv,-.92); if(leaf.a<(info.z>.5?.14:.53))discard;':''}
   ${depth?'':`
+  ${mode==='model'?`
+  if(info.y>0. && mirror>0.){
+    float threshold=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    if(info.y>=threshold)discard;
+  }`:''}
   if(mirror<0.&&P.y<datum(P.xz))discard;
   vec3 c=vec3(0.);
   ${chunksGL[mode]}
@@ -221,15 +245,9 @@ model:`
     base+=.071*pow(max(0.,dot(normalize(eye-P),reflect(-normalize(sun),N))),6.);
     if(season>2.5)base=mix(base,vec3(.819,.854,.88),snow(P,N,tex.r)*.89);
   }else if(info.x>3.1&&info.x<3.5){
-    float lift=P.y*19.+.128*tex.r;
-    float seam=smoothstep(.017,.127,abs(fract(lift)-.5));
-    base*=(.82+.17*tex.r+.075*seam)*(.75+.25*smoothstep(.26,.49,P.y));
+    base*=(.904+.105*tex.r)*(.83+.17*smoothstep(.04,.54,P.y));
   }else if(info.x>2.5&&info.x<3.5){
-    vec2 p=vec2((P.x+P.z)*10.,P.y*25.);
-    p.x+=.5*mod(floor(p.y),2.);
-    float mortar=smoothstep(.0,.106,min(fract(p.x),fract(p.y)));
-    base*=.71+.19*mortar+.166*tex.r;
-    base*=.79+.21*smoothstep(.28,.59,P.y);
+    base*=(.87+.137*tex.r)*(.86+.14*smoothstep(.02,.43,P.y));
   }else if(info.x>3.5&&info.x<4.5){
     vec2 side=vec2(P.x*.7-P.z*.93,P.y*.34+.058*P.z);
     float seam=texture(noiseTex,side*1.6).r;
@@ -266,10 +284,19 @@ tree:`
     base*=info.w*lambert;
     base+=vec3(.132,.107,.055)*highlights;
   }
-  c=illuminate(base,vec3(-.26,.95,-.13),P,.91,1.);
+  vec3 canopyNormal=vec3(-.26,.95,-.13);
+  c=illuminate(base,canopyNormal,P,.91,1.);
+  if(mirror>0. && quick<.5){
+    float sunward=clamp(dot(canopyNormal,normalize(sun)),0.,1.);
+    c=mix(c,base*(.55+.65*sunward),smoothstep(33.,48.,distance(P,eye)));
+  }
 `,
 water:`
   vec4 river=texture(riverTex,mapUV(P.xz));
+  if(info.w>.5){
+    if(P.y<=.003||river.r<.497)discard;
+    river=vec4(.47,.72,.91,.14);
+  }
   vec2 dir=river.gb*2.-1.;
   float depth=max(0.,(.5-river.r)*12.+(abs(season-1.)<.5?.09:.0));
   float shallows=1.-smoothstep(.03,.72,depth);
@@ -280,9 +307,6 @@ water:`
     // Two overlapping flow phases keep the bends continuous over long sessions.
     float phase=fract(clock*.13);
     vec2 flow=dir*.347;
-    float spill=1.-smoothstep(.28,1.09,length(P.xz-vec2(-44.68,56.96)));
-    float intake=1.-smoothstep(.32,1.28,length(P.xz-vec2(-43.47,57.48)));
-    flow*=1.+1.25*spill+.89*intake;
     vec2 coord=P.xz*vec2(.089,.26);
     vec2 waveA=texture(noiseTex,coord-flow*phase).gb;
     vec2 waveB=texture(noiseTex,coord-flow*fract(phase+.5)).gb;
@@ -309,14 +333,11 @@ water:`
     vec3 goldLight=mix(vec3(1.,.931,.77),vec3(1.42,.782,.284),dusk);
     float foam=(1.-smoothstep(.0,.124,depth+.085*(swell.g-.5)))*smoothstep(.41,.762,swell.r+.26*micro.y);
     c+=sunlit*(goldLight*(.795-.383*shallows)*sparkle+.295*slope.y+.157*slope.x+.076*(swell.r-.5));
-    foam+=.39*(spill+intake)*smoothstep(.52,.77,swell.g+micro.y); c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
-    if(P.x< -42. && P.y<.1 && abs(P.z-56.)<4.){
-      vec2 p=P.xz-vec2(-44.76,56.89);
-      float spill=1.-smoothstep(.12,.82,length(vec2(p.x+.54*p.y,p.y*.66)));
-      float jet=1.-smoothstep(.14,.76,length(P.xz-vec2(-43.41,57.45)));
-      float crest=smoothstep(.48,.81,swell.r+.71*micro.x+.16*micro.y);
-      c=mix(c,vec3(.58,.406,.217),spill*.31);
-      c+=vec3(.57,.646,.6)*crest*(jet+spill);
-    }
+    c+=vec3(.21,.234,.218)*foam*(.51+.49*sunlit);
+    float canals=${typeof edition==='undefined'?'1.':'0.'}*smoothstep(51.,57.,P.z)*(1.-smoothstep(77.,83.,P.z))*
+      smoothstep(-49.,-43.,P.x)*(1.-smoothstep(-31.,-24.,P.x));
+    float current=texture(noiseTex,P.xz*.87-dir*clock*.22).g;
+    if(info.w>.5)c=mix(c,vec3(.17,.354,.389)+.087*current+.05*micro.x,.49);
+    c=mix(c,vec3(.105,.39,.416)+.11*current+.17*smoothstep(.65,.81,current),canals*.73);
   }
 `};
