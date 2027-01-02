@@ -11,6 +11,7 @@ function cleaned(s){
  .replace(/(return postern39\(id,site,rise,styles,cuts\);)[\s\S]*?\n\}\nfunction county37/,'$1\n}\nfunction county37')
 }
 function scene(s){
+ if(key==='han')return require('./basin39.cjs').han(cleaned(s));
  if(key==='heluo')return require('./heluo39.cjs').scene(cleaned(s));
  if(key==='south')return require('./south39.cjs')(model(s,false));
  if(key!=='north')throw Error('pending regional review');
@@ -64,6 +65,7 @@ function finish(render,shaders,guide){
    add(...point)
   }`);
  if(key==='heluo')guide=require('./heluo39.cjs').guide(guide);
+ if(key==='han')({render,shaders}=require('./basin39.cjs').rise(render,shaders));
  return {render,shaders,guide}
 }
 fs.mkdirSync(root,{recursive:true});require('./editions.cjs').build(key,{scene,finish,file})

@@ -4,6 +4,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const key=process.argv[2],book=require('./'+key+'.cjs'),dir=(process.env.RESULT_DIR||'evidence/v36/')+key+'/';
 const {parent,dx,dz,box}=book.join;
 function open(k){
+ if(process.env.STUDY39)return require('./packed39.cjs')(k).run('({S,W,at,ground,sample,height,water,road,fields,maps,hydro,chunks,roots,roads,wallRecords,crossings,'+(k===key?'landings,hulls,lots,edition,curve,rivers,bareLand':'')+'})');
  const page=fs.readFileSync('江山行-'+require('./'+k+'.cjs').name+'.html','utf8');
  const code=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('const chunks='));
  return Function(code+';return {S,W,at,ground,sample,height,water,road,fields,maps,hydro,chunks,roots,roads,wallRecords,crossings,'+

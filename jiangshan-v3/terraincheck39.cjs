@@ -23,6 +23,14 @@ run(b=>plate(b,k,'after',folder,async(p,shot,log)=>{
    await shot(name+'-'+id,view)
   }
  }
+ if(k==='han'){
+  await shot('upstream',[-16.37,24.1,3.82,2.53,.539,.464]);
+  await shot('yard',[-16.37,24.29,1.8,2.948,.813,.51]);
+  await shot('landing',[-16.37,23.27,1.925,2.891,.32,.425]);
+  await shot('fangling',[-15.236,24.26,2.98,1.092,.682,.51]);
+  await shot('fan-bank',[74,21.31,2.31,.58,.255,.461]);
+  await shot('wharf',[71,25.89,2.64,2.846,.495,.533])
+ }
  if(k==='heluo'){
   await shot('palace',[71.47,-13.11,3.42,.351,.575,.7]);
   await shot('avenue',[73,-9.99,4.2,.085,.283,.51]);

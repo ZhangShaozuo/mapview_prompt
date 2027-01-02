@@ -31,9 +31,22 @@ const views={
     await p.click('#compass');await p.waitForTimeout(140);
     log.reset=await p.evaluate(()=>cam[3]);assert(Math.abs(log.reset)<.001);
     if(k==='han'){
-     await p.evaluate(()=>select(1,4));await shot('camps');await p.keyboard.press('Space');await p.waitForTimeout(1250);log.mid=await p.evaluate(()=>flood38);await shot('rise');
-     await p.waitForTimeout(3200);await shot('flood');log.high=await p.evaluate(()=>flood38);assert(log.mid>0&&log.mid<1&&log.high===1);
-     await p.keyboard.press('Shift+Space');await p.waitForTimeout(4200);log.low=await p.evaluate(()=>flood38);assert.equal(log.low,0)
+     const capture=async name=>{
+      await shot(name);
+      const state=await p.evaluate(()=>({
+       pose:[...cam,cameraY],stage:flood38,camps:camps38.map(([x,z])=>{
+        const a=max(0,min(1,flood38*1.55-(23-z)*.031)),h=.456*a*a*(3-2*a);
+        const d=rainy(x,z),t=max(0,min(1,(d+.614)/1.037));
+        return [x,z,ground(x,z),d,h-.59*t*t*(3-2*t)-ground(x,z)]
+       }),err:gl.getError()
+      }));
+      log.stages??={};log.stages[name]=state;
+      assert(!state.err&&state.camps.length===7);
+      assert.deepEqual(state.pose,log.stages.camps.pose)
+     };
+     await p.evaluate(()=>select(1,4));await capture('camps');await p.keyboard.press('Space');await p.waitForTimeout(1250);log.mid=await p.evaluate(()=>flood38);await capture('rise');
+     await p.waitForTimeout(3200);await capture('flood');log.high=await p.evaluate(()=>flood38);assert(log.mid>0&&log.mid<1&&log.high===1);
+     await p.keyboard.press('Shift+Space');await p.waitForTimeout(1190);await capture('ebb');assert(log.stages.ebb.stage>0&&log.stages.ebb.stage<1);await p.waitForTimeout(3070);await capture('returned');log.low=await p.evaluate(()=>flood38);assert.equal(log.low,0)
     }
    }
    log.errors=errors;assert.deepEqual(errors,[]);log.sha=require('crypto').createHash('sha256').update(data).digest('hex');
