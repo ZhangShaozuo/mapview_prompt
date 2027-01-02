@@ -10,10 +10,10 @@ const gateTypes39={
  祁山堡:[.409,.261,.401,'deck',0xa99876,0x866b50],
  县门:[.413,.261,.401,'plain',0xb1a07c,0x83684b]
 };
-function gate39(id,x,z,a,y,closed=false,stair=1){
- const [H,g,d,style,clay,woodgrain]=gateTypes39[id];
- const imperial=style==='imperial',pass=style==='stone',port=style==='port';
- const hall=style==='hall'||imperial,open=style==='deck'||pass||style==='plain';
+function gate39(id,x,z,a,y,closed=false,stair=1,spec=gateTypes39[id]){
+ const [H,g,d,style,clay,woodgrain]=spec;
+ const imperial=style==='imperial',pass=(style==='stone'||style==='guard'),port=style==='port';
+ const hall=style==='hall'||imperial,open=style==='deck'||style==='stone'||style==='plain';
  const width=g+.137,beam=0x74553d,foot=0x918873,tile=port?0x535752:0x4b5050;
  const h=H-.059,axis=d*.5-.066,throat=g-.024;
  const pos=(u,v,b=0)=>base(x+cos(a)*u-sin(a)*v,y,z+sin(a)*u+cos(a)*v,a+b);
@@ -35,8 +35,11 @@ function gate39(id,x,z,a,y,closed=false,stair=1){
  for(const s of [-1,1])box(0,h-.006,s*(d/2+.017),width*2+.025,.041,.046,hall?woodgrain:beam,6.12);
  box(0,H-.025,0,width*2+.006,.025,d+.075,0x9b835c,6.12);
  // The pivot is identical in both states. Only the leaf and its braces rotate.
+ const currentLayer=layer;
+ for(const mode of spec[6]&&!closed?['gate-open','gate-shut']:[layer]){
+ layer=mode;
  for(const s of [-1,1]){
-  pos(s*throat,axis,closed?0:s*PI*.5);
+  pos(s*throat,axis,closed||mode==='gate-shut'?0:s*PI*.5);
   const L=throat-.001;
   box(0,.006,0,.028,h-.009,.028,0x544333,6.21);
   for(let i=0;i<5;i++)box(-s*(i+.5)*L/5,.017,0,L/5+.0001,h-.037,.018,[0x906b49,0x977351,0x856344][i%3],6.21);
@@ -46,7 +49,8 @@ function gate39(id,x,z,a,y,closed=false,stair=1){
   }
   box(-s*(L-.014),h*.407,-.029,.025,.051,.023,0x514538,6.21)
  }
- pos(0,0);
+ }
+ layer=currentLayer;pos(0,0);
  const edge=d/2+.019;
  for(const side of [1,-1]){
   box(0,H,side*edge,width*2,.038,.028,clay,3.25);
@@ -68,7 +72,7 @@ function gate39(id,x,z,a,y,closed=false,stair=1){
    box(0,H+high-.026,s*b,2*f+.054,.029,.03,timber,6.12);
    // Planked gables. The rear door faces the clear inner walk.
    box(s*f,H,0,.019,high-.019,b*2,port?0x9b7959:0xbca277,port?6.12:5);
-   if(hall||port||s<0){
+   if(!gallery||s<0){
     for(const q of [-1,1]){
      box(q*f*.618,H,s*(b-.009),f*.724,high*.342,.012,hall?0xc8b28b:0xab8760,5);
      box(q*f*.618,H+high*.34,s*(b-.01),f*.724,high*.493,.012,0x433b32,5);

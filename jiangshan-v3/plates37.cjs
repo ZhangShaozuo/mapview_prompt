@@ -4,7 +4,7 @@ const {execFileSync}=require('child_process'),{createHash}=require('crypto'),os=
 const prototypes={three:{nz:[37,2],my:[26,1],lc:[44,.2],cd:[-34,75]},south:{dian:[-32,72]},jing:{jl:[47,35.7]}};
 async function plate(browser,key,mode,folder,make,old=false){
  const name='江山行-'+require('./views36.cjs')(key).name+'.html';
- const data=old?execFileSync('git',['-c','safe.directory='+path.resolve('..').replaceAll('\\','/'),'show','47af2e3:jiangshan-v3/'+name],{maxBuffer:1e7}):fs.readFileSync(name);
+ const data=old?execFileSync('git',['-c','safe.directory='+path.resolve('..').replaceAll('\\','/'),'show','47af2e3:jiangshan-v3/'+name],{maxBuffer:1e7}):fs.readFileSync(process.env.STUDY39||name);
  const sha=createHash('sha256').update(data).digest('hex'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'plate-')),file=path.join(tmp,name);
  fs.writeFileSync(file,data);fs.mkdirSync(folder,{recursive:true});
  const p=await browser.newPage({viewport:{width:1280,height:720},offline:true}),errors=[];
