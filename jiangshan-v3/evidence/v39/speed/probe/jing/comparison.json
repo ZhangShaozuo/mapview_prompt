@@ -1,0 +1,281 @@
+{
+ "previous": "494e1cb598ea41bbeddbb2ced82390f416c9ae2f401acae75cec4a43ff0ea9a9",
+ "sha": "3e9738d6376a4e7e582773e6d2548f9cf0bf5424467e10850a006171650ee4b9",
+ "switches": [
+  {
+   "limit": 22,
+   "angle": 0.437,
+   "prior": 7,
+   "next": 7,
+   "priorCount": 109,
+   "nextCount": 109
+  },
+  {
+   "limit": 22,
+   "angle": -2.705,
+   "prior": 5,
+   "next": 5,
+   "priorCount": 143,
+   "nextCount": 144
+  },
+  {
+   "limit": 56,
+   "angle": 0.437,
+   "prior": 33,
+   "next": 8,
+   "priorCount": 414,
+   "nextCount": 286
+  },
+  {
+   "limit": 56,
+   "angle": -2.705,
+   "prior": 28,
+   "next": 5,
+   "priorCount": 406,
+   "nextCount": 271
+  },
+  {
+   "limit": 62,
+   "angle": 0.437,
+   "prior": 8,
+   "next": 8,
+   "priorCount": 319,
+   "nextCount": 319
+  },
+  {
+   "limit": 62,
+   "angle": -2.705,
+   "prior": 5,
+   "next": 5,
+   "priorCount": 304,
+   "nextCount": 301
+  },
+  {
+   "limit": 65,
+   "angle": 0.437,
+   "prior": 9,
+   "next": 9,
+   "priorCount": 329,
+   "nextCount": 327
+  },
+  {
+   "limit": 65,
+   "angle": -2.705,
+   "prior": 6,
+   "next": 6,
+   "priorCount": 300,
+   "nextCount": 298
+  },
+  {
+   "limit": 112,
+   "angle": 0.437,
+   "prior": 13,
+   "next": 6,
+   "priorCount": 724,
+   "nextCount": 688
+  },
+  {
+   "limit": 112,
+   "angle": -2.705,
+   "prior": 13,
+   "next": 8,
+   "priorCount": 658,
+   "nextCount": 622
+  }
+ ],
+ "legacy": [],
+ "valid": [
+  {
+   "id": "whole",
+   "range": 197,
+   "clear": 1,
+   "mean": 1.0920779079861112,
+   "peak": 39,
+   "changed": 44
+  },
+  {
+   "id": "north",
+   "range": 22,
+   "clear": 1,
+   "mean": 0.008299696180555555,
+   "peak": 6,
+   "changed": 0
+  },
+  {
+   "id": "fork",
+   "range": 15,
+   "clear": 0.115,
+   "mean": 0.00035807291666666664,
+   "peak": 5,
+   "changed": 0
+  },
+  {
+   "id": "first",
+   "range": 10.3,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "store",
+   "range": 4.73,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "southDoor",
+   "range": 2.54,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "port",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "oil",
+   "range": 10,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "fleet",
+   "range": 2.59,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "lookout",
+   "range": 5.7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "dy",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "slope",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "ju",
+   "range": 10,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "mai",
+   "range": 9.63,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "flags",
+   "range": 3.77,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "lin",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "ford",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "upper",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "gorge",
+   "range": 6.51,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "out",
+   "range": 15,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yi",
+   "range": 6.3,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "isle",
+   "range": 14,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "fen",
+   "range": 10.1,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tie",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  }
+ ]
+}

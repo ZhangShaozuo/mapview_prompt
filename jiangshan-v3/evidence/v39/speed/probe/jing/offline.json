@@ -1,0 +1,615 @@
+{
+ "initial": {
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "software": false,
+  "pose": [
+   47,
+   37,
+   10.3,
+   0.435,
+   0.66,
+   0.35
+  ],
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "江陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "江陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "江陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "公安",
+    "油口"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "公安",
+    "长江",
+    "油口"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "江陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "当阳",
+    "长坂"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "当阳",
+    "长坂"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "当阳",
+    "长坂",
+    "沮水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "麦城",
+    "沮水",
+    "漳水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "麦城",
+    "当阳",
+    "漳水",
+    "沮水",
+    "长坂"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 7,
+   "clear": 0.115,
+   "labels": [
+    "汉津"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "秭归"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "西陵峡"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "夷陵",
+    "猇亭"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "夷陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "长江"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "江陵",
+  "长江",
+  "公安",
+  "油口",
+  "当阳",
+  "长坂",
+  "麦城",
+  "夷道",
+  "猇亭",
+  "夷水",
+  "沮水",
+  "漳水",
+  "临沮方向",
+  "汉津",
+  "汉水",
+  "秭归",
+  "西陵峡",
+  "夷陵"
+ ],
+ "sha256": "3e9738d6376a4e7e582773e6d2548f9cf0bf5424467e10850a006171650ee4b9",
+ "version": "159.0.8154.113",
+ "shots": {
+  "first": {
+   "pose": [
+    47,
+    37,
+    10.3,
+    0.435,
+    0.66,
+    0.35
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "a6d00b89c1784dd6be2469760f6b82afea4dbe94490d407517415a6721f5937b",
+   "unchanged": true
+  },
+  "store": {
+   "pose": [
+    46.13,
+    35.12,
+    4.73,
+    -0.56,
+    0.54,
+    0.51
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "01a49972932cb2911245526260cafdab5ac70861eb5221e5b6e8d1d72e5bae9d",
+   "unchanged": true
+  },
+  "southDoor": {
+   "pose": [
+    47,
+    37.51,
+    2.54,
+    0.08,
+    0.37,
+    0.42
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5e084a6080e34f2e3e8eafea239ec4e398410494220ea447c9dadead8374dd03",
+   "unchanged": true
+  },
+  "port": {
+   "pose": [
+    53,
+    45.59,
+    7,
+    2.38,
+    0.66,
+    0.45
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "61d7aeab92f8a1b715306d0a8884e1a7b6da2ef5a46dbd50b5937efedbcd58cc",
+   "unchanged": true
+  },
+  "oil": {
+   "pose": [
+    54,
+    42,
+    10,
+    2.42,
+    0.5,
+    0.45
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "48cc7755efeb7bcc43ed31712e8f78485a895ebce41e51aa1cab056c99c77c90",
+   "unchanged": true
+  },
+  "fleet": {
+   "pose": [
+    50.13,
+    40.12,
+    2.59,
+    0.793,
+    0.251,
+    0.258
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "0c138e1f9b8f984fed10921682c34a8b77dfd83b0b2323ee41a18d4677e90b45",
+   "unchanged": true
+  },
+  "lookout": {
+   "pose": [
+    69.15,
+    52.57,
+    5.7,
+    -1.97,
+    0.496,
+    0.32
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "70acc03e397e5577b78da968ef8583c8d8dc75d2745349f6312b46d36abc166f",
+   "unchanged": true
+  },
+  "north": {
+   "pose": [
+    28,
+    -63,
+    22,
+    -0.14,
+    0.98,
+    1
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "0b0fa8c850b466049ff92479b88a74ea1bb85c090becc480a327ce6256844e6a",
+   "unchanged": false
+  },
+  "dy": {
+   "pose": [
+    12,
+    -13,
+    7,
+    0.21,
+    0.58,
+    0.38
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "2e0f391710145b42bb776eeea1dd20e975745dcbe68fd7eda7d0c29d6c45bfbe",
+   "unchanged": true
+  },
+  "slope": {
+   "pose": [
+    15,
+    -15,
+    8,
+    -1.04,
+    0.5,
+    0.64
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "76d999894032619404b2b0a0ed70f5ff93c789563497e467c043a60f669f50ed",
+   "unchanged": true
+  },
+  "ju": {
+   "pose": [
+    18,
+    -4,
+    10,
+    0.71,
+    0.61,
+    0.6
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "6f07f978fa02c07f8565ebf1a6fc76c6032fff302d057cc0af987c9bd8077070",
+   "unchanged": true
+  },
+  "mai": {
+   "pose": [
+    22.6,
+    1,
+    9.63,
+    0.29,
+    0.75,
+    0.43
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "39faa6b317916441f9ee617ff3fc6c0ca4e266ffff33be97b8a986864b6d80fd",
+   "unchanged": true
+  },
+  "flags": {
+   "pose": [
+    22.6,
+    2.43,
+    3.77,
+    -0.24,
+    0.36,
+    0.37
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "0f211b1c6cbf95936febfed53dd5790725a422e72114ebe2e67e3a99be8b6f95",
+   "unchanged": true
+  },
+  "fork": {
+   "pose": [
+    23,
+    9,
+    15,
+    0.27,
+    0.67,
+    0.41
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "1c663370cde53c1b5c6215081032cce2217ddb54a6fe0bd9f3ecf873f4b607d7",
+   "unchanged": false
+  },
+  "lin": {
+   "pose": [
+    -12,
+    -32,
+    13,
+    1.68,
+    0.58,
+    1.3
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "fea4a2539c442752d35130078afa181e247cc7334f25a1d6fbda1970e9ccc2ae",
+   "unchanged": true
+  },
+  "ford": {
+   "pose": [
+    90,
+    -4,
+    8,
+    -1,
+    0.48,
+    0.4
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "47b5b17bedff73810cd506257e5684d9ec85bc53d4f649241d7ed1ef9ae056c6",
+   "unchanged": true
+  },
+  "upper": {
+   "pose": [
+    -82,
+    -15.38,
+    6,
+    0.71,
+    0.48,
+    0.59
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5e491c106f15afefaa953733e4ee252845a5f2f2a6e1e08adbd41f532400a270",
+   "unchanged": true
+  },
+  "gorge": {
+   "pose": [
+    -47.36,
+    1.61,
+    6.51,
+    -2.82,
+    0.52,
+    0.49
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "1e26cb86b0b61d563fc2bb60ba260a5b70bd4bdf5cc7c7cc1ec09245adfee03a",
+   "unchanged": true
+  },
+  "out": {
+   "pose": [
+    -36,
+    5,
+    15,
+    -1.6,
+    0.46,
+    0.82
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "2fb7d05ce07f836910003c37e5df64b683b2492766e5ad43eea49258d26fee8f",
+   "unchanged": true
+  },
+  "yi": {
+   "pose": [
+    -29,
+    5.07,
+    6.3,
+    -0.41,
+    0.55,
+    0.45
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ea035b88b5261274409e2984d68eb35f83a6d43a068fc97eb15ff3711c4ec496",
+   "unchanged": true
+  },
+  "isle": {
+   "pose": [
+    8,
+    31,
+    14,
+    -1.76,
+    0.61,
+    0.4
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5e0a79d5f3d519fc3ae6ddb897a91244b4ded6b964978c1a6d553f6f1233f7fe",
+   "unchanged": true
+  },
+  "fen": {
+   "pose": [
+    67.91,
+    25.43,
+    10.1,
+    -0.61,
+    0.498,
+    0.412
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "991291ccf012ca8ca15f83213b2fb1cb1749db395938900ce441f7058a061e49",
+   "unchanged": true
+  },
+  "tie": {
+   "pose": [
+    68,
+    -64,
+    13,
+    -2.55,
+    0.56,
+    0.56
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "2bbc061babbd6fc6d164a25589d587b4013e11687e84ac8a978ec7ab580128f0",
+   "unchanged": true
+  },
+  "whole": {
+   "pose": [
+    0,
+    0,
+    197,
+    0,
+    1.57,
+    0
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "2ea1d6e16f3ebe24bb8c4a6584723be7e07a89d6b71c1cf70b23868ba51840f1",
+   "unchanged": false
+  }
+ },
+ "search": [
+  {
+   "q": "江陵",
+   "s": "江陵",
+   "after": [
+    0,
+    2
+   ]
+  },
+  {
+   "q": "麦城",
+   "s": "麦城",
+   "after": [
+    1,
+    4
+   ]
+  },
+  {
+   "q": "汉津",
+   "s": "汉津",
+   "after": [
+    1,
+    7
+   ]
+  },
+  {
+   "q": "夷陵",
+   "s": "夷陵",
+   "after": [
+    2,
+    3
+   ]
+  }
+ ]
+}
