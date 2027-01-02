@@ -15,8 +15,9 @@ function scene(s){
  .replace('[-53.8,-26.42]','[-52.34,-25.74]')
  .replace("const tint=k===0?0x938872:k===4?0xb19b77:color;", "const tint=k===0?0x938872:k===4?0xb19b77:color; ")
  .replace('if(kind===3&&drawing37==="wall")kind=3.25;', 'if(kind===3&&drawing37==="wall")kind=3.25; if(ox< -52&&ox> -57&&oz> -32&&oz< -25&&kind>=3&&kind<3.3)kind=3.36;')
+ .replace('const u=side*.326','const u=side*(gate.g+.065)')
  .replace('edition.life();','jiluBench39();edition.life();')
- .replace("if(name==='剑阁')spec[6]=true;",`if(name==='鸡鹿塞'){spec[4]=0x998f77;spec[5]=0x886849}
+ .replace("if(name==='剑阁')spec[6]=true;",`if(name==='鸡鹿塞'){spec[1]=.297;spec[2]=.488;spec[4]=0x998f77;spec[5]=0x886849}
  if(name==='高阙'){spec[4]=0xb2936c;spec[5]=0x866546}
  if(name==='稒阳'){spec[3]='guard';spec[4]=0xa69371;spec[5]=0x8c684b}`)
  .replace('const west=ease(1.54,4.06,abs(x+20.8-.49*sin(z*.93)));',`// Widen the two dry washes into their fans; retain sloping spurs.

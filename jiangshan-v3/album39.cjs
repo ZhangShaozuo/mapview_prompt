@@ -41,7 +41,7 @@ for(const k of process.argv.slice(2)){
  for(const [id,a,b] of pairs)plates.push([name,id,a,b]);
  const builds=new Set(d.map(v=>v.id));
  const passes=new Set(read('after/'+k).passes.map(p=>p.name));
- const names=input.entries.map(t=>[t.name,t.kind,builds.has(t.name)?'城郭':passes.has(t.name)?'关口':t.kind==='event'?'索引':'图上地望',t.rank,t.x,t.z,t.alias||'',t.description||'']);
+ const names=input.entries.map(t=>[t.name,t.kind,builds.has(t.name)?'城郭':passes.has(t.name)?'关口':t.kind==='event'||/方向$|^(渡仓|北河渡|湖埠|南岸|沙泽|牧地|石漠|沙丘|汉水下游|樊北)$/.test(t.name)?'索引':'图上地望',t.rank,t.x,t.z,t.alias||'',t.description||'']);
  fs.writeFileSync(dir+base+'names.tsv','地名\t类型\t核查类别\t显示等级\tX\tZ\t异名\t卡片依据及保留意见\n'+names.map(row=>row.join('\t')).join('\n'));
  console.log(k,sha.slice(0,9),status.defects,status.misses.length,pairs.length);
  rows.push('<p><b>'+name+'</b>'+(blocked.length?' · 旧轨迹受阻，整改中':'')+'　<a href="'+page+'">离线试游</a>　<a href="'+base+'walk1.mp4">游览一</a>　<a href="'+base+'walk2.mp4">游览二</a>　<a href="'+base+'names.tsv">地名</a>　<a href="'+base+'optimized.json">八轨数据</a></p>')
