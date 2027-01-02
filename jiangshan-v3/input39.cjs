@@ -34,6 +34,25 @@ const sha=require('crypto').createHash('sha256').update(bytes).digest('hex');
  assert(status[0][2]===status[1][2]);assert(status[0][3]!==status[1][3]);assert(status[2][4]&&!status[3][4]);
  assert.deepEqual(status.slice(5,9).map(s=>s[1]),[0,1,2,3]);assert(status[9][2]!==status[10][2]);
  assert(!status[11][5]&&status[12][5]);assert(status.every(s=>s.at(-1)===0));
+ if(k==='heluo'){
+  const text='东汉盛时原貌·推想复原（非211年实景）';
+  const verify=async name=>{
+   await wait();const era=p.locator('#luoyang-era');
+   assert.equal(await era.textContent(),text);assert(await era.isVisible(),name);
+   const rect=await era.boundingBox();
+   assert(rect.y>0&&rect.x>=0&&rect.width<1280);
+   await p.screenshot({path:home+name+'.jpg',quality:93})
+  };
+  await p.evaluate(()=>select(1,1));await verify('period-tour');
+  await p.keyboard.press('Home');await wait();assert(!(await p.isVisible('#luoyang-era')));
+  await p.evaluate(()=>setView([73,-11,11,.2,.64,.5]));await verify('period-free');
+  await p.keyboard.press('Slash');await p.fill('#query','洛阳');await p.keyboard.press('Enter');
+  await verify('period-card');assert((await p.textContent('#note')).includes(text));
+  await p.keyboard.press('Escape');
+  const aliases=await p.evaluate(()=>atlas.points.map(t=>[t.name,t.alias]));
+  assert(aliases.find(([n,a])=>n==='砥柱山'&&a.includes('抵柱')));
+  assert(!aliases.some(([n])=>n==='秦函谷关'))
+ }
  const entries=await p.evaluate(()=>atlas.points.map(({name,alias,x,z,kind,rank,description})=>({name,alias,x,z,kind,rank,description})));
  for(const {name} of entries){
   await p.keyboard.press('Slash');await p.fill('#query',name);await p.keyboard.press('Enter');await wait();

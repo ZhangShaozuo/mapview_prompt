@@ -23,6 +23,19 @@ run(b=>plate(b,k,'after',folder,async(p,shot,log)=>{
    await shot(name+'-'+id,view)
   }
  }
+ if(k==='heluo'){
+  await shot('palace',[71.47,-13.11,3.42,.351,.575,.7]);
+  await shot('avenue',[73,-9.99,4.2,.085,.283,.51]);
+  await shot('southern',[71.58,-9.47,3.09,.63,.582,.55]);
+  await shot('east-market',[74.52,-9.32,2.709,.15,.72,.544]);
+  await shot('old-road',[-73,-29,3.5,1.86,.29,await p.evaluate(()=>ground(-73,-29)+.19)]);
+  log.legacy=await p.evaluate(()=>{
+    const lane=roads.find(t=>t.name==='崤函').path.filter(([x])=>x>=-74.2&&x<=-71.8);
+    const samples=lane.map(([x,z])=>[x,z,ground(x,z),clearance([x,ground(x,z)+.171,z])]);
+    return {samples,keeps:keeps38.map(t=>t.name),nearest:Math.min(...wallRecords.flat().map(r=>Math.hypot(r[0]+73,r[1]+29)))}
+  });
+  if(log.legacy.keeps.indexOf('汉函谷关')<0||log.legacy.nearest<3||log.legacy.samples.length<5||log.legacy.samples.some(r=>r[3]<.043))throw Error(JSON.stringify(log.legacy));
+ }
  if(k==='south'){
   log.sills=await p.evaluate(()=>seats39);
   await shot('west-bank',[-56.144,-8.24,2.33,-1.891,.685,.461]);

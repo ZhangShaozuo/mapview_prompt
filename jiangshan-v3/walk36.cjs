@@ -39,9 +39,15 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir=(process.env.
   log.navigation.push({name,...s})
  };
  const queries=book.queries||{heluo:book.queries,three:['蒲坂津','汉城','乐城','南郑','都江堰','街亭'],north:['鸡鹿塞','高阙','五原','九原'],south:['五月渡泸','泸水','朱提','味县','滇池']}[zone];
- for(const q of queries){
+ const revised=process.env.STUDY39&&zone==='heluo';
+ for(const q of revised?[...queries,'抵柱']:queries){
   await p.keyboard.press('Slash');await p.fill('#query',q);
   const buttons=await p.locator('#results button').allTextContents();
+  if(revised&&q==='秦函谷关'){
+   assert.deepEqual(buttons,[]);
+   log.queries.push({q,buttons,removed:true});await p.keyboard.press('Escape');continue
+  }
+  if(revised&&q==='抵柱')assert(buttons.includes('砥柱山'));
   assert(buttons.length);
   if(q==='蒲坂津')assert(buttons.includes('蒲坂津 · 东岸')&&buttons.includes('蒲坂津 · 西岸'));
   await p.keyboard.press('Enter');await wait();await sample(q);

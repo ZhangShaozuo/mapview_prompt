@@ -3,7 +3,15 @@ const fs=require('node:fs'),read=n=>fs.readFileSync(n,'utf8').replaceAll('\r\n',
 const {model}=require('./town39.cjs'),{lod39,blend39}=require('./lod39.cjs');
 const key=process.argv[2],root='evidence/v39/'+key+'/';
 const file=root+require('./'+key+'.cjs').name+'整肃试游.html';
+function cleaned(s){
+ return model(s,false)
+ .replace(/function enclosure\(site,plan\)\{[\s\S]*?\n\}\n/,'')
+ .replace(/function tower38\([\s\S]*?\n\}\nfunction portal\([\s\S]*?\n\}\n/,'')
+ .replace(/(return gorge39\(name,x,z,a\);)[\s\S]*?\n\}/,'$1\n}')
+ .replace(/(return postern39\(id,site,rise,styles,cuts\);)[\s\S]*?\n\}\nfunction county37/,'$1\n}\nfunction county37')
+}
 function scene(s){
+ if(key==='heluo')return require('./heluo39.cjs').scene(cleaned(s));
  if(key==='south')return require('./south39.cjs')(model(s,false));
  if(key!=='north')throw Error('pending regional review');
  s=model(s,false)
@@ -55,6 +63,7 @@ function finish(render,shaders,guide){
    if(pass)point[1]=[pass.x,pass.z];
    add(...point)
   }`);
+ if(key==='heluo')guide=require('./heluo39.cjs').guide(guide);
  return {render,shaders,guide}
 }
 fs.mkdirSync(root,{recursive:true});require('./editions.cjs').build(key,{scene,finish,file})
