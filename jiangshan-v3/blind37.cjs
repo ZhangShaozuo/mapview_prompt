@@ -1,7 +1,7 @@
 // Mix all six editions into one transportable offline sheet. Answers never enter the sheet.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('url'),{chromium}=require('playwright');
-const root='evidence/v37/',keys=['three','south','north','heluo','han','jing'];
+const root=process.env.RESULT_DIR||'evidence/v37/',keys=['three','south','north','heluo','han','jing'];
 const items=[],codes=new Set(),answer=[],questions=[];
 for(const map of keys){
  const dir=root+map+'/review/',sha=require('./'+root+map+'/offline.json').sha256;

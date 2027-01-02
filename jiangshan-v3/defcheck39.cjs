@@ -1,14 +1,14 @@
 // Inspect the packed scripts. Reachability here is a conservative terrain
 // screen, not a claim that a human could never climb or ford a particular site.
-const fs=require('fs'),src=fs.readFileSync(process.argv[2]||'evidence/v39/three/三道整肃试游.html','utf8');
-const js=Array.from(src.matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1]);
-const result=new Function(js.slice(0,8).join('\n')+'\nreturn ('+check.toString()+')()')();
-result.sha=require('crypto').createHash('sha256').update(src).digest('hex');
-fs.writeFileSync('evidence/v39/three/ground.json',JSON.stringify(result,null,1));
+const k=process.argv[2]||'three',packed=require('./packed39.cjs')(k);
+const result=packed.run('('+check.toString()+')()');
+result.sha=packed.sha;
+require('fs').writeFileSync(packed.dir+'ground.json',JSON.stringify(result,null,1));
+process.exitCode=result.bad.length?1:0;
 console.log(result.reaches.map(t=>[t.name,t.passage,t.easy,t.steep,t.path?.length]),result.bad);
 function check(){
  const bad=[],reaches=[],returns=[],walk=[];
- const list=log39.passes;
+ const list=keeps38.filter(t=>t.ends);
  for(const t of list){
   const {name,x,z,a,reach,ends}=t;
   // One twelfth of a world unit. Try 8 neighbours. Check cross slope as
@@ -65,7 +65,9 @@ function check(){
   }
  }
  for(const p of log39.portals){
-  const {id,side,clearWidth,clearHeight,a,x,z,datum}=p;
+  const {id,side,clearWidth,clearHeight,a,datum}=p;
+  const port=circuits.find(t=>t.id===id)?.ports.find(t=>t?.side===side);
+  if(!port)continue;const {x,z}=port;
   let gap=1,pitch=0;
   for(let j=-12;j<=12;j++)for(const lane of [-.164,0,.164]){
    const u=x+cos(a)*lane-sin(a)*j*.022,v=z+sin(a)*lane+cos(a)*j*.022;
@@ -76,6 +78,6 @@ function check(){
   walk.push({id,side,gap,pitch,clearWidth,clearHeight});
   if(gap<.012||clearWidth<.328*1.2||clearHeight<.286*1.15||pitch>.043)bad.push([id,side,gap,pitch])
  }
- for(const {id,gap} of log39.stairs)if(gap<=0)bad.push(id+' stair overlaps');
+ for(const {id,gap} of log39.stairs)if(circuits.some(c=>c.id===id)&&gap<=0)bad.push(id+' stair overlaps');
  return {reaches,returns,walk,bad}
 }

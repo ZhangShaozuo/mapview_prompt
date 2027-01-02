@@ -32,7 +32,9 @@ const classic=zone==='three';
  heluo:['故都坊巷',[[72,-11,4.7,.225,.612,.5],[74,-10.7,4,-.721,.59,.46]]],han:['襄阳近城',[[71,26.185,3.4,2.66,.53,.42],[70,28.11,4,3.69,.51,.44]]],jing:['江陵港街',[[47,37,3.8,.69,.58,.48],[46,35.4,4.7,-.72,.53,.452]]]
  }[zone]:null;
  if(district)data.sha256=require('node:crypto').createHash('sha256').update(fs.readFileSync(process.env.FILE||'江山行-'+book.name+'.html')).digest('hex');
+ let ordinal=-1;
  for(let name of [...(classic?['剑阁横拖','栈道俯仰','成都缩放','密田低飞','跨区往返']:Object.keys(book.tests)),extra[0],heavy[0],...district?[district[0]]:[]]){
+   ordinal++;if(process.env.TRACK39&&name!==process.env.TRACK39)continue;
    const track=name===district?.[0]?district[1]:name===heavy[0]?heavy[1]:name===extra[0]?extra[1]:classic?null:book.tests[name];
    await page.evaluate(async ({n,track})=>{
     if(track)setView(track[0]);else if(n>=3)setView([-35.5,70.5,n===3?2.7:9,0,.45,.55]);else{
@@ -40,8 +42,8 @@ const classic=zone==='three';
     changeSeason(2);dusk=0;
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
-   },{n:data.runs.length,track});
-   const route=data.runs.length;
+   },{n:ordinal,track});
+   const route=ordinal;
    const button=route===1?'right':'left';
    if(classic&&route<2){await page.mouse.move(960,540);await page.mouse.down({button})}
    let row=await page.evaluate(async({name,route,duration,track})=>{
