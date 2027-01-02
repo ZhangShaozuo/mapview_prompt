@@ -14,7 +14,9 @@ for(const k of process.argv.slice(2)){
   checks[id]=true
  }
  const d=read(base+'defense/'+k+'-check').defenses;
- const status={name,page,sha,checks,poses:offline.trip.length,lookups:input.search.length,
+ const legacy=read(base+'defense/'+k+'-check').legacy||[];
+ const blocked=legacy.filter(r=>r.points.some(([, ,ok,d,e])=>!ok||d<.043||e>.005)).map(r=>[r.sign,r.hand]);
+ const status={name,page,sha,checks,blocked,release:false,poses:offline.trip.length,lookups:input.search.length,
   defenses:d.length,gates:d.reduce((s,v)=>s+v.gates.length,0),defects:d.flatMap(v=>v.flaws),misses:input.search.filter(s=>s.name!==s.card||s.row[0]<=0||s.row[1]),
   tracks:bench.runs.map(r=>[r.name,r.seconds,r.fps,r.p95,r.over100]),openMs:bench.openMs,
   peak:Math.max(...bench.runs.map(r=>r.peak)),clips:[read(base+'walk1').duration,read(base+'walk2').duration]};
@@ -42,7 +44,7 @@ for(const k of process.argv.slice(2)){
  const names=input.entries.map(t=>[t.name,t.kind,builds.has(t.name)?'城郭':passes.has(t.name)?'关口':t.kind==='event'?'索引':'图上地望',t.rank,t.x,t.z,t.alias||'',t.description||'']);
  fs.writeFileSync(dir+base+'names.tsv','地名\t类型\t核查类别\t显示等级\tX\tZ\t异名\t卡片依据及保留意见\n'+names.map(row=>row.join('\t')).join('\n'));
  console.log(k,sha.slice(0,9),status.defects,status.misses.length,pairs.length);
- rows.push('<p><b>'+name+'</b>　<a href="'+page+'">离线试游</a>　<a href="'+base+'walk1.mp4">游览一</a>　<a href="'+base+'walk2.mp4">游览二</a>　<a href="'+base+'names.tsv">地名</a>　<a href="'+base+'optimized.json">八轨数据</a></p>')
+ rows.push('<p><b>'+name+'</b>'+(blocked.length?' · 旧轨迹受阻，整改中':'')+'　<a href="'+page+'">离线试游</a>　<a href="'+base+'walk1.mp4">游览一</a>　<a href="'+base+'walk2.mp4">游览二</a>　<a href="'+base+'names.tsv">地名</a>　<a href="'+base+'optimized.json">八轨数据</a></p>')
 }
 fs.writeFileSync(dir+'records.json',JSON.stringify(reports,null,1));
 fs.writeFileSync(dir+'index.html',`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

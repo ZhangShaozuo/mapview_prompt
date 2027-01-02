@@ -38,9 +38,10 @@ function fullSource(key){
  if(north)region=region.replace('edition.datum||(()=>0)','()=>0').replace('mix(y+head(x,z),','mix(y,');
  return [land,model,story,north?'':read('plains.js').split('// The low upstream nose')[0]+'seed=saved;}',read(key+'.js'),'const standHistory='+read('trees-'+key+'.json')+';',region,read('detail.js')].join('\n')
 }
-function build(key){
+function build(key,trial){
  const local=require('./'+key+'.cjs').join,north=key==='north'||key==='heluo'||local;
  let src=source(key);
+ if(trial)src=trial.scene(src);
  const {edition,chunks}=Function(src+';return {edition,chunks}')();
  const {name,title,year,keys,shader,query}=edition;
  let page=read('index.html').replaceAll('三道',name).replace('V3.7 试用 · 城郭山河','V3.7 试用 · '+title)
@@ -76,8 +77,9 @@ function build(key){
   if(info.x>.5&&info.x<1.5)base=`);
  if(local&&edition.start)render=swap(render,'else{select(0,1);changeSeason(2)','else{select('+edition.start.join(',')+');changeSeason(2)');
  if(key==='north'||key==='heluo')({src,render,motion}=require('./regional37.cjs').prepare(read,src,chunks,render,motion));
+ if(trial)({render,shaders,guide}=trial.finish(render,shaders,guide));
  const scripts=[src,shaders,motion,read('metrics.js'),render,guide];
  page=swap(page,/<script defer[\s\S]*?<\/body>/,scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
- fs.writeFileSync('江山行-'+name+'.html',page.replace(/[ \t]+$/gm,'').trimEnd()+'\n')
+ fs.writeFileSync(trial?.file||'江山行-'+name+'.html',page.replace(/[ \t]+$/gm,'').trimEnd()+'\n')
 }
 module.exports={source,build}

@@ -70,7 +70,7 @@ run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
  const rows=await p.evaluate(tour);
  if(key==='heluo'){
   log.pass=await p.evaluate(()=>{
-   const tracks=[];
+   const tracks=[]; 
    for(const sign of [-1,1])for(const hand of [-1,0,1]){
     const points=[];
     for(let i=0;i<=64;i++){
@@ -91,20 +91,36 @@ run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
   // open returns, not a town circuit. Keep its checks separate.
   log.pass=await p.evaluate(()=>{
    const x=-54.9,z=-30;
+   const g=keeps38.find(t=>t.name==='鸡鹿塞');
+   const axis=roads.find(t=>t.name==='旧塞').path;
+   const at=axis.findIndex(p=>hypot(p[0]-g.x,p[1]-g.z)<.001);
+   const along=(d,h)=>{
+    const s=d>0?-1:1;
+    let left=abs(d),j=at;
+    while(true){
+     const [a,b]=axis[j],[c,e]=axis[j+s],len=hypot(c-a,e-b);
+     if(left<=len)return [mix(a,c,left/len)+h*cos(g.a),mix(b,e,left/len)+h*sin(g.a)];
+     left-=len;j+=s
+    }
+   };
    const tracks=[];
-   for(const sign of [-1,1])for(const hand of [-1,0,1]){
+   for(const mode of at>=0?['legacy','route']:['legacy'])for(const sign of [-1,1])for(const hand of [-1,0,1]){
     const points=[];
     for(let i=0;i<=64;i++){
-     const v=z+sign*(.8-i*.025),u=x+hand*.071;
+     const [u,v]=mode==='legacy'?[x+hand*.071,z+sign*(.8-i*.025)]:along(sign*(.8-i*.025),hand*.071);
      const y=ground(u,v)+.176,pose=[u,v-sign*.23,.23,sign>0?0:PI,0];
      if(i===0)setView([...pose,y]);
      const done=travel(pose,y),eye=eyeAt(cam,cameraY);
      points.push([u,v,done,clearance(eye),hypot(eye[0]-u,eye[2]-v)])
     }
-    tracks.push({sign,hand,points})
+    tracks.push({sign,hand,points,mode,measured:at>=0})
    }
    return tracks
   });
+  log.legacy=log.pass.filter(t=>t.mode==='legacy');
+  log.pass=log.pass.filter(t=>t.mode==='route'||!t.measured);
+  // The release check must still fail if the previous camera route sticks.
+  if(log.legacy.some(t=>t.points.some(([, ,ok,d,e])=>!ok||d<.043||e>.005))){console.error('鸡鹿塞旧直线复测未通过');process.exitCode=1}
   for(const r of log.pass)if(r.points.some(([, ,ok,d,e])=>!ok||d<.043||e>.005))throw Error('鸡鹿塞 '+r.sign+' '+r.hand+' blocked')
  }
  log.defenses=rows.filter(r=>!ids||ids.split(',').includes(r.id));
