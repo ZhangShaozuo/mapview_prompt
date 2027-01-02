@@ -81,7 +81,8 @@ output{display:block;white-space:pre-wrap;font:13px/1.7 monospace}
 <p>点击右上方位针转向正北。点击地名看简述。N 显隐地名，G 隐显界面，/ 寻地。Home 回区域总览，0 回本组视点。</p>
 <small>Z 江津 · X 沮漳 · C 峡口　空格或方向键换镜<br>1–4 四季　F 昼暮　F3 性能与导出</small>
 </dialog>
-<script>
+<script>'use strict';const parentStrip37=false;
+
 'use strict';
 // All horizontal coordinates are in the x,z plane. +z points south.
 const {sin,cos,abs,min,max,floor,ceil,round,sqrt,hypot,PI,exp,pow,atan2}=Math;
@@ -243,9 +244,47 @@ function cultivate(x,z,rx,rz,angle){
 
 let layer='always';
 const chunks=new Map();
+const faceSizes37={"always.-596":[190,0],"always.-394":[228,0],"always.-496":[190,0],"always.-395":[76,0],"always.-494":[38,0],"always.-396":[76,0],"always.203":[6412,2128],"always.204":[8031,2936],"always.303":[7124,2022],"always.304":[9656,2918],"always.405":[3390,559],"always.1":[4740,2041],"always.-99":[5994,1598],"always.-200":[3871,667],"always.-199":[2802,868],"always.-93":[4821,947],"always.-3":[10195,2931],"always.-207":[2231,592],"always.404":[5858,1673],"always.2":[4461,1416],"always.-98":[1584,411],"always.200":[3172,864],"always.199":[316,84],"always.103":[2158,754],"always.205":[7988,2628],"always.105":[2502,1002],"always.-299":[607,0],"always.-302":[1414,0],"always.-598":[1812,0],"always.-97":[1151,0],"always.-696":[1360,0],"always.305":[932,247],"always.-4":[5365,0],"always.-100":[203,51],"always.206":[2323,1135],"always.106":[569,205],"always.207":[585,199],"always.102":[682,216],"always.402":[416,120],"always.403":[635,185],"always.302":[825,185],"always.406":[943,325],"always.407":[1546,530],"always.-5":[2356,0],"always.-104":[988,0],"always.-105":[2698,0],"always.-106":[1102,0],"always.-107":[722,0],"always.-506":[570,0],"always.-306":[418,0],"always.392":[608,0],"always.-704":[380,0],"always.-706":[494,0],"always.192":[646,0],"always.497":[532,0],"always.-305":[570,0],"always.603":[456,0],"always.-406":[456,0],"always.-611":[76,0],"always.-599":[608,0],"always.-110":[380,0],"always.209":[380,0],"always.502":[304,0],"always.92":[532,0],"always.-6":[418,0],"always.-294":[190,0],"always.707":[76,0],"always.-103":[456,0],"always.-606":[418,0],"always.7":[228,0],"always.500":[342,0],"always.696":[266,0],"always.602":[266,0],"always.-206":[874,0],"always.597":[266,0],"always.-805":[494,0],"always.-501":[646,0],"always.95":[456,0],"always.595":[532,0],"always.-708":[532,0],"always.-806":[228,0],"always.-308":[380,0],"always.298":[418,0],"always.-400":[456,0],"always.297":[380,0],"always.-403":[342,0],"always.-497":[266,0],"always.590":[532,0],"always.-309":[760,0],"always.-608":[380,0],"always.695":[380,0],"always.290":[684,0],"always.-797":[228,0],"always.89":[190,0],"always.-8":[570,0],"always.-707":[456,0],"always.596":[456,0],"always.-507":[532,0],"always.295":[570,0],"always.-809":[380,0],"always.309":[266,0],"always.-702":[418,0],"always.700":[342,0],"always.195":[418,0],"always.300":[152,0],"always.504":[228,0],"always.-601":[304,0],"always.-498":[380,0],"always.-801":[266,0],"always.709":[190,0],"always.599":[342,0],"always.692":[418,0],"always.689":[38,0],"always.-610":[456,0],"always.494":[418,0],"always.-700":[190,0],"always.591":[646,0],"always.694":[266,0],"always.-205":[532,0],"always.509":[190,0],"always.-304":[532,0],"always.-111":[190,0],"always.198":[494,0],"always.-602":[304,0],"always.608":[266,0],"always.702":[570,0],"always.-510":[266,0],"always.307":[418,0],"always.-407":[304,0],"always.393":[418,0],"always.491":[304,0],"always.-705":[570,0],"always.703":[380,0],"always.693":[266,0],"always.-592":[228,0],"always.191":[418,0],"always.-204":[342,0],"always.-397":[114,0],"always.-500":[494,0],"always.294":[266,0],"always.-499":[342,0],"always.598":[608,0],"always.589":[76,0],"always.-502":[456,0],"always.-808":[456,0],"always.-508":[532,0],"always.-402":[570,0],"always.-811":[114,0],"always.-102":[342,0],"always.-710":[722,0],"always.-505":[570,0],"always.699":[228,0],"always.-203":[608,0],"always.-697":[190,0],"always.-311":[152,0],"always.601":[342,0],"always.698":[304,0],"always.-804":[304,0],"always.397":[532,0],"always.501":[266,0],"always.498":[380,0],"always.-193":[190,0],"always.394":[798,0],"always.396":[456,0],"always.496":[190,0],"always.-802":[266,0],"always.-597":[76,0],"always.296":[570,0],"always.193":[684,0],"always.492":[684,0],"always.507":[418,0],"always.-709":[418,0],"always.510":[38,0],"always.-503":[380,0],"always.310":[38,0],"always.301":[190,0],"always.-195":[228,0],"always.99":[114,0],"always.398":[228,0],"always.197":[266,0],"always.-511":[76,0],"always.9":[114,0],"always.-303":[532,0],"always.94":[266,0],"always.-698":[304,0],"always.299":[38,0],"always.-307":[380,0],"always.96":[380,0],"always.-292":[228,0],"always.701":[342,0],"always.592":[608,0],"always.-695":[152,0],"always.194":[342,0],"always.490":[380,0],"always.-310":[608,0],"always.-603":[684,0],"always.594":[608,0],"always.107":[266,0],"always.-796":[304,0],"always.-405":[494,0],"always.-605":[532,0],"always.-7":[456,0],"always.-293":[152,0],"always.-807":[304,0],"always.499":[190,0],"always.91":[494,0],"always.-491":[304,0],"always.-798":[76,0],"always.100":[304,0],"always.-693":[304,0],"always.93":[532,0],"always.-701":[494,0],"always.493":[684,0],"always.401":[38,0],"always.-201":[380,0],"always.98":[456,0],"always.-210":[342,0],"always.-703":[532,0],"always.108":[228,0],"always.391":[380,0],"always.-699":[266,0],"always.-600":[190,0],"always.-509":[532,0],"always.-202":[570,0],"always.292":[760,0],"always.-194":[76,0],"always.-604":[494,0],"always.6":[266,0],"always.306":[304,0],"always.-393":[38,0],"always.210":[76,0],"always.390":[532,0],"always.-2":[190,0],"always.690":[646,0],"always.-92":[380,0],"always.-296":[114,0],"always.-410":[342,0],"always.-411":[190,0],"always.-301":[456,0],"always.293":[684,0],"always.-198":[228,0],"always.-1":[76,0],"always.-692":[152,0],"always.600":[570,0],"always.395":[532,0],"always.705":[38,0],"always.607":[342,0],"always.-191":[418,0],"always.505":[266,0],"always.-300":[304,0],"always.697":[532,0],"always.-408":[532,0],"always.706":[38,0],"always.-297":[114,0],"always.8":[152,0],"always.291":[608,0],"always.-401":[228,0],"always.-791":[152,0],"always.609":[342,0],"always.104":[152,0],"always.-504":[380,0],"always.-409":[608,0],"always.506":[38,0],"always.-209":[76,0],"always.-108":[646,0],"always.190":[380,0],"always.503":[76,0],"always.109":[228,0],"always.495":[456,0],"always.308":[266,0],"always.-492":[152,0],"always.-398":[266,0],"always.708":[114,0],"always.-404":[456,0],"always.691":[570,0],"always.-711":[76,0],"always.97":[532,0],"always.-298":[266,0],"always.604":[266,0],"always.-196":[152,0],"always.196":[342,0],"always.389":[228,0],"always.-810":[304,0],"always.-91":[190,0],"always.-391":[228,0],"always.-800":[570,0],"always.-799":[228,0],"always.399":[190,0],"always.-208":[266,0],"always.-607":[456,0],"always.-399":[342,0],"always.90":[418,0],"always.-291":[190,0],"always.-94":[114,0],"always.5":[152,0],"always.-109":[646,0],"always.-90":[76,0],"always.-792":[228,0],"always.-795":[228,0],"always.101":[76,0],"always.704":[152,0],"always.-96":[342,0],"always.-493":[114,0],"always.489":[152,0],"always.593":[494,0],"always.-10":[418,0],"always.-192":[38,0],"always.-694":[266,0],"always.202":[114,0],"always.-101":[228,0],"always.208":[380,0],"always.408":[380,0],"always.400":[114,0],"always.189":[38,0],"always.0":[304,0],"always.-11":[228,0],"always.610":[38,0],"always.-197":[304,0],"always.605":[190,0],"always.-392":[304,0],"always.409":[152,0],"always.410":[114,0],"always.-609":[418,0],"always.-295":[304,0],"always.-9":[456,0],"always.4":[266,0],"always.606":[228,0],"always.110":[114,0],"always.201":[304,0],"always.710":[38,0],"always.-793":[114,0],"always.508":[228,0],"always.-591":[152,0],"always.-803":[684,0],"always.-794":[152,0],"always.-211":[114,0],"always.-790":[38,0],"always.3":[152,0],"always.-95":[190,0],"always.289":[76,0],"always.-593":[190,0],"always.10":[76,0],"always.-490":[38,0]};
+// Builder for local, static scene chunks. The packer's counts are allocation
+// hints only. Different floating-point decisions may emit more or fewer faces.
+// Parent chunks still need translation in Float64. Detail tiles are transient.
+class FaceBuffer37 {
+ constructor(Type,n){this.data=new Type(n);this.length=0}
+ grow(n){
+  const next=new this.data.constructor(max(96,n,this.data.length*2));
+  next.set(this.data);this.data=next
+ }
+ push(a,b,c,d,e,f,g,h){
+  const i=this.length,end=i+arguments.length;
+  if(end>this.data.length)this.grow(end);
+  const t=this.data;
+  t[i]=a;t[i+1]=b;t[i+2]=c;t[i+3]=d;t[i+4]=e;t[i+5]=f;
+  if(arguments.length===8){t[i+6]=g;t[i+7]=h}
+  this.length=end
+ }
+ finish(){return this.data.subarray(0,this.length)}
+}
+function makeChunk37(id,i,j){
+ const t={layer,x:i*12+6,z:j*12+6,v:[],index:[],far:[],trees:[]};
+ if(!parentStrip37&&reviewMode!=='forms'&&faceSizes37[id]){
+  const [q,r]=faceSizes37[id];
+  t.v=new FaceBuffer37(Float32Array,q*32);
+  t.index=new FaceBuffer37(Uint32Array,q*6);
+  t.far=new FaceBuffer37(Uint32Array,r*6)
+ }
+ return t
+}
+function sealChunks37(){
+ for(const c of chunks.values()){
+  if(c.v instanceof FaceBuffer37){
+   c.v=c.v.finish();c.index=c.index.finish();c.far=c.far.finish()
+  }
+ }
+}
+
 function chunk(x,z){
   let i=floor(x/12),j=floor(z/12),id=layer+"."+(i+j*100);
-  if(!chunks.has(id))chunks.set(id,{layer,x:i*12+6,z:j*12+6,v:[],index:[],far:[],trees:[]});
+  if(!chunks.has(id))chunks.set(id,makeChunk37(id,i,j));
   return chunks.get(id);
 }
 // Trees consumed the pre-settlement light map in the legacy scatter loop.
@@ -1992,7 +2031,8 @@ function prepareDetail(x,z,page=0){
 }
 
 transplant(bankTrees,true);
-</script>
+
+sealChunks37();</script>
 <script>
 'use strict';
 const uniforms=`
@@ -2376,7 +2416,7 @@ const cellKey=(x,z)=>floor(x*2)+1024*floor(z*2);
 const pageKey=(i,j)=>floor(i/8)+1024*floor(j/8);
 const facePages=new Map(),livePages=new Map(),contactStats={loads:0,drops:0};
 for(const c of chunks.values()){
- const v=c.v=Float32Array.from(c.v);
+ const v=c.v instanceof Float32Array?c.v:(c.v=Float32Array.from(c.v));
  for(let i=0;i<v.length;i+=32){
   const kind=v[i+7];
   if(kind===1&&!['gate','span','always'].includes(c.layer))continue;
@@ -2725,7 +2765,7 @@ function mesh(verts,indices,tree=false,terrain=false){
     gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,terrain?24:32,i*12);
     if(tree)gl.vertexAttribDivisor(i,1);
   }
-  let elements=terrain&&indices===tileIndices?levels[1].buffer:indices?buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices)):null;
+  let elements=terrain&&indices===tileIndices?levels[1].buffer:indices?buffer(gl.ELEMENT_ARRAY_BUFFER,indices instanceof Uint32Array?indices:new Uint32Array(indices)):null;
   if(terrain&&indices===tileIndices)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
   return {vao,vertex,elements,count:tree?verts.length/8:indices.length};
 }
@@ -2742,7 +2782,7 @@ for(const c of objects){
     c.v[slot]=-1-c.v[slot]
   }
  }
- c.index=Uint32Array.from(c.index);c.far=Uint32Array.from(c.far);c.trees=Float32Array.from(c.trees)
+ if(!(c.index instanceof Uint32Array)){c.index=Uint32Array.from(c.index);c.far=Uint32Array.from(c.far)}c.trees=Float32Array.from(c.trees)
 }
 function mountObject(c){
   c.last=residency.frame;
@@ -2773,7 +2813,7 @@ function mountObject(c){
       gl.bindVertexArray(null);c.cellIndices=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices))
     }
     gl.bindVertexArray(null);
-    c.proxy={vao:c.mesh.vao,elements:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(c.far)),count:c.far.length};
+    c.proxy={vao:c.mesh.vao,elements:buffer(gl.ELEMENT_ARRAY_BUFFER,c.far),count:c.far.length};
   }
   if(c.trees.length){
     c.forest=mesh(c.trees,null,true);
@@ -2811,8 +2851,9 @@ function transfers39(ids){
  }
  return table
 }
+const heightSlope40=new Float32Array(4*49*49),slopeBytes40=new Int8Array(heightSlope40.buffer);
 function transition39(c,v){
- const dest=new Float32Array(4*49*49),normals=new Int8Array(dest.buffer);
+ const dest=heightSlope40,normals=slopeBytes40;
  for(let j=0;j<2;j++){
   const t=levels[j===0?2:4].weights;
   for(let i=0,k=0;i<t.length;i+=6,k+=4){
@@ -2855,7 +2896,10 @@ for(let step of [1,2,3,4,6,8]){
   levels[step]={weights:step===2||step===4?transfers39(ids):null,buffer:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ids)),count:ids.length};
 }
 const wetTiles=[],waterMesh=(()=>{
-  let v=[],idx=[];
+
+  let count=0;
+  for(let z=-Z;z<Z;z+=.5)for(let x=-X;x<X;x+=.5)if(water[at(x,z)]<=1.15)count++;
+  const v=new FaceBuffer37(Float32Array,count*24),idx=new FaceBuffer37(Uint32Array,count*6);
   for(let j=-Z;j<Z;j+=8)for(let i=-X;i<X;i+=8){
     const start=idx.length;
     for(let z=j;z<j+8;z+=.5)for(let x=i;x<i+8;x+=.5){
@@ -2880,7 +2924,7 @@ const wetTiles=[],waterMesh=(()=>{
       if(idx.length>start)wetTiles.push({x:x+2,z:z+2,start,count:idx.length-start,flood:true})
     }
   }
-  return mesh(v,idx,false,true);
+  return mesh(v.finish(),idx.finish(),false,true);
 })();
 let wetRanges=[];
 function waterVisibility(){
@@ -2904,8 +2948,9 @@ function drawWater(){
 }
 // Keep the shared DEM. Rebuild evicted vertex buffers from it on demand.
 const residency={tiles:0,loads:0,evicted:0,frame:0,sceneLoads:0,sceneDrops:0,sceneBytes:0,scenePeak:0,sunUpdates:0};
+const tileScratch37=new Float32Array(6*(side+1)**2);
 function reliefTile(x,z){
-  const v=new Float32Array(6*(side+1)**2);
+  const v=tileScratch37;
   let k=0,low=30,high=-10;
   for(let j=0;j<=side;j++)for(let i=0;i<=side;i++){
     let l=at(x,z)+i+j*W,h=height[l];
@@ -2918,7 +2963,14 @@ function reliefTile(x,z){
   return {x:x+4,z:z+4,high,low,data:v}
 }
 for(let z=-Z;z<Z;z+=8)for(let x=-X;x<X;x+=8){
-  const tile=reliefTile(x,z);
+
+  const tile={x:x+4,z:z+4,high:-10,low:30};
+  for(let j=0;j<=side;j++){
+    const start=at(x,z)+j*W;
+    for(let i=start;i<=start+side;i++){
+      tile.high=max(tile.high,height[i]);tile.low=min(tile.low,height[i])
+    }
+  }
   if(tile.high<-.1)continue;
   land.push(tile)
 }
@@ -2943,11 +2995,11 @@ function retireTiles(){
 // Lower density ridgelines continue across the horizon outside the playable area.
 for(let z=-144;z<144;z+=16)for(let x=-176;x<176;x+=16){
   if(x>=-X&&x<X&&z>=-Z&&z<Z)continue;
-  let verts=[];
+  const verts=tileScratch37;let pos=0;
   for(let j=0;j<=side;j++)for(let i=0;i<=side;i++){
     let u=x+i/3,v=z+j/3,t=ease(0,10,max(abs(u)-X,abs(v)-Z));
     let h=mix(ground(u,v),u>84||v>88?-.3:3+5*fb(.23*u,v*.23),t);
-    verts.push(u,h,v,0,1,0);
+    verts[pos++]=u;verts[pos++]=h;verts[pos++]=v;verts[pos++]=0;verts[pos++]=1;verts[pos++]=0;
   }
   land.push({x:x+8,z:z+8,high:9,low:-1,ext:true,mesh:mesh(verts,tileIndices,false,true)});
 }

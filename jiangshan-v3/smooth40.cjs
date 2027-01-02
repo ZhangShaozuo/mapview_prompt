@@ -27,7 +27,7 @@ function probe(k){
  const name=require('./'+k+'.cjs').name+'整肃试游.html';
  const input=fs.readFileSync(root+k+'/'+name,'utf8').replaceAll('\r\n','\n');
  fs.mkdirSync(dir,{recursive:true});
- const page=smooth(input);
+ const page=k==='jing'?require('./delta40.cjs').pack(smooth(input)):smooth(input);
  const pageHash=require('node:crypto').createHash('sha256').update(input).digest('hex');
  assert.equal(pageHash,require('./'+root+k+'/offline.json').sha256);
  fs.writeFileSync(dir+k+'.html',page);
