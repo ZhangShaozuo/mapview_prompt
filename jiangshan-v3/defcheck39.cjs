@@ -79,5 +79,11 @@ function check(){
   if(gap<.012||clearWidth<.328*1.2||clearHeight<.286*1.15||pitch>.043)bad.push([id,side,gap,pitch])
  }
  for(const {id,gap} of log39.stairs)if(circuits.some(c=>c.id===id)&&gap<=0)bad.push(id+' stair overlaps');
- return {reaches,returns,walk,bad}
+ const seats=typeof seats39==='undefined'?[]:seats39;
+ const cities=circuits.map(({id,x,z,r,b})=>({
+  id,x,z,r,b,stairs:log39.stairs.find(t=>t.id===id),
+  portals:log39.portals.filter(t=>t.id===id).map(({id,x,z,...p})=>p),
+  units:buildings37.filter(t=>t[0]===id).map(([,u,v,w,h,style])=>({u:u-x,v:v-z,w,h,style,margin:min(r-abs(u-x)-w,b-abs(v-z)-h)}))
+ }));
+ return {reaches,returns,walk,seats,cities,bad}
 }

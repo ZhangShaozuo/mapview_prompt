@@ -1,0 +1,713 @@
+{
+ "navigation": [
+  {
+   "name": "start",
+   "season": 2,
+   "dusk": 0,
+   "now": 8.4192,
+   "v": [
+    -47,
+    25,
+    4,
+    2,
+    0.49,
+    0.6
+   ],
+   "eye": [
+    -43.79078800824827,
+    2.482503552684632,
+    23.531279888431204
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 480,
+      "y": 423,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 423,
+      "right": 529.671875,
+      "bottom": 447.828125,
+      "left": 480
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 266,
+    "loads": 971,
+    "evicted": 705,
+    "frame": 21,
+    "sceneLoads": 413,
+    "sceneDrops": 331,
+    "sceneBytes": 17167792,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 82,
+    "collisionPages": 3,
+    "collisionLoads": 3,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "forward",
+   "season": 2,
+   "dusk": 0,
+   "now": 11.822000000000001,
+   "v": [
+    -52.63976816510825,
+    27.581082505602474,
+    4,
+    2,
+    0.49,
+    0.6
+   ],
+   "eye": [
+    -49.43055617335652,
+    2.482503552684632,
+    26.112362394033678
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 196,
+    "loads": 980,
+    "evicted": 784,
+    "frame": 206,
+    "sceneLoads": 413,
+    "sceneDrops": 395,
+    "sceneBytes": 3570744,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 5,
+    "collisionLoads": 5,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "reverse",
+   "season": 2,
+   "dusk": 0,
+   "now": 13.757,
+   "v": [
+    -48.69850939827507,
+    25.777335657272523,
+    4,
+    2,
+    0.49,
+    0.6
+   ],
+   "eye": [
+    -45.48929740652335,
+    2.482503552684632,
+    24.308615545703727
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 409,
+      "y": 670,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 670,
+      "right": 458.671875,
+      "bottom": 694.828125,
+      "left": 409
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 194,
+    "loads": 982,
+    "evicted": 788,
+    "frame": 322,
+    "sceneLoads": 413,
+    "sceneDrops": 395,
+    "sceneBytes": 3570744,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 5,
+    "collisionLoads": 5,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "back",
+   "season": 2,
+   "dusk": 0,
+   "now": 17.3098,
+   "v": [
+    -47.97535886040448,
+    25.403982066742408,
+    8.463682487493031,
+    2.5835000000000017,
+    0.49,
+    1.269554197911617
+   ],
+   "eye": [
+    -44.020649668680136,
+    5.252782285786701,
+    19.06930840048696
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 527,
+      "y": 442,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 442,
+      "right": 576.671875,
+      "bottom": 466.828125,
+      "left": 527
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 196,
+    "loads": 1099,
+    "evicted": 903,
+    "frame": 530,
+    "sceneLoads": 420,
+    "sceneDrops": 398,
+    "sceneBytes": 3898616,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 22,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "泸水",
+   "season": 2,
+   "dusk": 0,
+   "now": 18.2272,
+   "v": [
+    -47,
+    25.39,
+    8.6,
+    2.15,
+    0.52,
+    1.03
+   ],
+   "eye": [
+    -40.754019329905866,
+    5.303169185456136,
+    21.304935669872684
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 577,
+      "y": 408,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 408,
+      "right": 626.671875,
+      "bottom": 432.828125,
+      "left": 577
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 198,
+    "loads": 1115,
+    "evicted": 917,
+    "frame": 557,
+    "sceneLoads": 420,
+    "sceneDrops": 400,
+    "sceneBytes": 3712920,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 20,
+    "collisionPages": 8,
+    "collisionLoads": 8,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "zoom",
+   "season": 2,
+   "dusk": 0,
+   "now": 25.6833,
+   "v": [
+    -46.86253489363912,
+    23.57961137716082,
+    11.246783799170272,
+    0.9099999999999999,
+    0.2760000000000001,
+    1.1620873831148875
+   ],
+   "eye": [
+    -38.319213333647724,
+    4.226939733689059,
+    30.221033108766566
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "泸水",
+     "x": -47,
+     "z": 26,
+     "rect": {
+      "x": 477,
+      "y": 457,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 457,
+      "right": 526.671875,
+      "bottom": 481.828125,
+      "left": 477
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 196,
+    "loads": 1197,
+    "evicted": 1001,
+    "frame": 860,
+    "sceneLoads": 431,
+    "sceneDrops": 405,
+    "sceneBytes": 5757072,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 26,
+    "collisionPages": 13,
+    "collisionLoads": 13,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "邛都",
+   "season": 2,
+   "dusk": 0,
+   "now": 30.3703,
+   "v": [
+    -55,
+    -8,
+    13,
+    0.28,
+    0.71,
+    0.78
+   ],
+   "eye": [
+    -52.27549135488648,
+    9.253839023279975,
+    1.474761466667072
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "邛都",
+     "x": -54,
+     "z": -8,
+     "rect": {
+      "x": 667,
+      "y": 308,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 308,
+      "right": 716.671875,
+      "bottom": 332.828125,
+      "left": 667
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 219,
+    "loads": 1375,
+    "evicted": 1156,
+    "frame": 1103,
+    "sceneLoads": 453,
+    "sceneDrops": 420,
+    "sceneBytes": 6248752,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 33,
+    "collisionPages": 16,
+    "collisionLoads": 17,
+    "collisionDrops": 1
+   }
+  },
+  {
+   "name": "turn",
+   "season": 2,
+   "dusk": 0,
+   "now": 34.0734,
+   "v": [
+    -54.95028442159256,
+    -8.01276480363586,
+    9.235911944112107,
+    2.3749999999999996,
+    0.762,
+    0.6204920391442151
+   ],
+   "eye": [
+    -50.315231877835835,
+    6.996686151176587,
+    -12.825508927489807
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "邛都",
+     "x": -54,
+     "z": -8,
+     "rect": {
+      "x": 560,
+      "y": 312,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 312,
+      "right": 609.671875,
+      "bottom": 336.828125,
+      "left": 560
+     }
+    },
+    {
+     "name": "安宁河",
+     "x": -59,
+     "z": 1,
+     "rect": {
+      "x": 496,
+      "y": 99,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 99,
+      "right": 555.84375,
+      "bottom": 119.6875,
+      "left": 496
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 187,
+    "loads": 1486,
+    "evicted": 1299,
+    "frame": 1245,
+    "sceneLoads": 462,
+    "sceneDrops": 438,
+    "sceneBytes": 4595152,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 24,
+    "collisionPages": 16,
+    "collisionLoads": 24,
+    "collisionDrops": 8
+   }
+  },
+  {
+   "name": "finish",
+   "season": 2,
+   "dusk": 0,
+   "now": 42.230000000000004,
+   "v": [
+    -54.63996193516999,
+    -7.7138997501315965,
+    9.235911944112107,
+    3.6929999999999805,
+    0.762,
+    0.6204920391442151
+   ],
+   "eye": [
+    -58.14045766564045,
+    6.996686151176587,
+    -13.405362455450371
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "邛都",
+     "x": -54,
+     "z": -8,
+     "rect": {
+      "x": 563,
+      "y": 275,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 275,
+      "right": 612.671875,
+      "bottom": 299.828125,
+      "left": 563
+     }
+    },
+    {
+     "name": "安宁河",
+     "x": -59,
+     "z": 1,
+     "rect": {
+      "x": 1016,
+      "y": 195,
+      "width": 59.84375,
+      "height": 20.6875,
+      "top": 195,
+      "right": 1075.84375,
+      "bottom": 215.6875,
+      "left": 1016
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 202,
+    "loads": 1886,
+    "evicted": 1684,
+    "frame": 1733,
+    "sceneLoads": 474,
+    "sceneDrops": 451,
+    "sceneBytes": 4577680,
+    "scenePeak": 39009112,
+    "sunUpdates": 1,
+    "scenePages": 23,
+    "collisionPages": 16,
+    "collisionLoads": 27,
+    "collisionDrops": 11
+   }
+  }
+ ],
+ "queries": [
+  {
+   "q": "五月渡泸",
+   "buttons": [
+    "五月渡泸"
+   ],
+   "title": "五月渡泸"
+  },
+  {
+   "q": "泸水",
+   "buttons": [
+    "泸水"
+   ],
+   "title": "泸水"
+  },
+  {
+   "q": "朱提",
+   "buttons": [
+    "朱提"
+   ],
+   "title": "朱提"
+  },
+  {
+   "q": "味县",
+   "buttons": [
+    "味县"
+   ],
+   "title": "味县"
+  },
+  {
+   "q": "滇池",
+   "buttons": [
+    "滇池",
+    "滇池县"
+   ],
+   "title": "滇池"
+  }
+ ],
+ "errors": [],
+ "sha256": "4533f21919c3e6dea9ad1a2e47aa7768593267fb883ea898324c802f30386b9d",
+ "size": [
+  1280,
+  720
+ ],
+ "season": 2,
+ "events": [
+  [
+   "w down",
+   628
+  ],
+  [
+   "w up",
+   3397
+  ],
+  [
+   "s down",
+   3398
+  ],
+  [
+   "s up",
+   5339
+  ],
+  [
+   "wheel 83 × 7",
+   5342
+  ],
+  [
+   "e down",
+   6797
+  ],
+  [
+   "e up",
+   8136
+  ],
+  [
+   "q down",
+   8136
+  ],
+  [
+   "q up",
+   8883
+  ],
+  [
+   "search",
+   8886
+  ],
+  [
+   [
+    "right",
+    248,
+    -61
+   ],
+   9822
+  ],
+  [
+   [
+    "left",
+    -126,
+    43
+   ],
+   11818
+  ],
+  [
+   "wheel -64 × 6",
+   13887
+  ],
+  [
+   "wheel 74 × 8",
+   15666
+  ],
+  [
+   "q down",
+   17260
+  ],
+  [
+   "q up",
+   19797
+  ],
+  [
+   "e down",
+   19797
+  ],
+  [
+   "e up",
+   20969
+  ],
+  [
+   "search",
+   20970
+  ],
+  [
+   [
+    "right",
+    -419,
+    13
+   ],
+   21953
+  ],
+  [
+   "wheel -53 × 5",
+   23894
+  ],
+  [
+   "a down",
+   25668
+  ],
+  [
+   "a up",
+   26424
+  ],
+  [
+   "d down",
+   26424
+  ],
+  [
+   "d up",
+   27091
+  ],
+  [
+   "e down",
+   27091
+  ],
+  [
+   "e up",
+   28438
+  ],
+  [
+   "q down",
+   28438
+  ],
+  [
+   "q up",
+   29334
+  ],
+  [
+   "e down",
+   29334
+  ],
+  [
+   "e up",
+   30671
+  ],
+  [
+   "q down",
+   30671
+  ],
+  [
+   "q up",
+   31573
+  ],
+  [
+   "e down",
+   31573
+  ],
+  [
+   "e up",
+   32913
+  ],
+  [
+   "q down",
+   32913
+  ],
+  [
+   "q up",
+   33814
+  ]
+ ],
+ "frames": 857,
+ "duration": 33.76076102256775
+}

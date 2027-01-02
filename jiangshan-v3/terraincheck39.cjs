@@ -23,6 +23,13 @@ run(b=>plate(b,k,'after',folder,async(p,shot,log)=>{
    await shot(name+'-'+id,view)
   }
  }
+ if(k==='south'){
+  log.sills=await p.evaluate(()=>seats39);
+  await shot('west-bank',[-56.144,-8.24,2.33,-1.891,.685,.461]);
+  await shot('bank-steps',[-56.01,-8.19,1.52,-1.349,.293,.332]);
+  await shot('lake-gallery',[-32.79,72,1.88,-1.02,.513,3.73]);
+  await shot('east-yard',[-31.92,72,1.796,-.331,1.06,3.714])
+ }
  if(k==='north'){
   await shot('south-post',[-55.36,-26.64,3.12,.358,.537,.571]);
   await shot('post-walk',[-55.36,-26.64,2.24,2.984,.898,.483]);

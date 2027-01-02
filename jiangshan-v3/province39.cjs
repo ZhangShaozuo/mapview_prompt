@@ -4,6 +4,7 @@ const {model}=require('./town39.cjs'),{lod39,blend39}=require('./lod39.cjs');
 const key=process.argv[2],root='evidence/v39/'+key+'/';
 const file=root+require('./'+key+'.cjs').name+'整肃试游.html';
 function scene(s){
+ if(key==='south')return require('./south39.cjs')(model(s,false));
  if(key!=='north')throw Error('pending regional review');
  s=model(s,false)
  .replace('function oldThroat(){',read('north39.js')+'\nfunction oldThroat(){')
