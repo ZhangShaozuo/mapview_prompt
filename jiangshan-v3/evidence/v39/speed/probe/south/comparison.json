@@ -1,0 +1,345 @@
+{
+ "previous": "4533f21919c3e6dea9ad1a2e47aa7768593267fb883ea898324c802f30386b9d",
+ "sha": "8d534182820332d004d922525915f78b93104348c3e6179b102054af68c30bc9",
+ "switches": [
+  {
+   "limit": 22,
+   "angle": 0.437,
+   "prior": 7,
+   "next": 7,
+   "priorCount": 167,
+   "nextCount": 167
+  },
+  {
+   "limit": 22,
+   "angle": -2.705,
+   "prior": 5,
+   "next": 5,
+   "priorCount": 275,
+   "nextCount": 275
+  },
+  {
+   "limit": 56,
+   "angle": 0.437,
+   "prior": 17,
+   "next": 4,
+   "priorCount": 249,
+   "nextCount": 222
+  },
+  {
+   "limit": 56,
+   "angle": -2.705,
+   "prior": 30,
+   "next": 5,
+   "priorCount": 296,
+   "nextCount": 259
+  },
+  {
+   "limit": 62,
+   "angle": 0.437,
+   "prior": 3,
+   "next": 3,
+   "priorCount": 219,
+   "nextCount": 216
+  },
+  {
+   "limit": 62,
+   "angle": -2.705,
+   "prior": 4,
+   "next": 4,
+   "priorCount": 270,
+   "nextCount": 270
+  },
+  {
+   "limit": 65,
+   "angle": 0.437,
+   "prior": 7,
+   "next": 7,
+   "priorCount": 277,
+   "nextCount": 276
+  },
+  {
+   "limit": 65,
+   "angle": -2.705,
+   "prior": 4,
+   "next": 4,
+   "priorCount": 275,
+   "nextCount": 276
+  },
+  {
+   "limit": 112,
+   "angle": 0.437,
+   "prior": 16,
+   "next": 7,
+   "priorCount": 566,
+   "nextCount": 540
+  },
+  {
+   "limit": 112,
+   "angle": -2.705,
+   "prior": 14,
+   "next": 6,
+   "priorCount": 680,
+   "nextCount": 651
+  }
+ ],
+ "legacy": [],
+ "valid": [
+  {
+   "id": "whole",
+   "range": 194,
+   "clear": 1,
+   "mean": 1.0080262586805555,
+   "peak": 32,
+   "changed": 62
+  },
+  {
+   "id": "southward",
+   "range": 35,
+   "clear": 1,
+   "mean": 0.548359375,
+   "peak": 26,
+   "changed": 95
+  },
+  {
+   "id": "lake",
+   "range": 33,
+   "clear": 1,
+   "mean": 0.4458865017361111,
+   "peak": 27,
+   "changed": 59
+  },
+  {
+   "id": "high",
+   "range": 23,
+   "clear": 1,
+   "mean": 0.004569227430555556,
+   "peak": 7,
+   "changed": 0
+  },
+  {
+   "id": "canopy",
+   "range": 3.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hill",
+   "range": 5.1,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "wells",
+   "range": 3.9,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "boatyard",
+   "range": 3.9,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "near",
+   "range": 2.8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "thick",
+   "range": 5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "seam",
+   "range": 9,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "silk",
+   "range": 3.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "river",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "an",
+   "range": 9,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "qiong",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "trail",
+   "range": 15,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "wood",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "shore",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "top",
+   "range": 9,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "town",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "west",
+   "range": 9,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "east",
+   "range": 9,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "first",
+   "range": 8.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "bank",
+   "range": 3.66,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "reverse",
+   "range": 4.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "down",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "bend",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "zt",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "cargo",
+   "range": 3.72,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "reed",
+   "range": 3.32,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "supply",
+   "range": 4.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "field",
+   "range": 5.83,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  }
+ ]
+}

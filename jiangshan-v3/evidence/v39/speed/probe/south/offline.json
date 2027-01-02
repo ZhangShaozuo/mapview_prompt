@@ -1,0 +1,763 @@
+{
+ "initial": {
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "software": false,
+  "pose": [
+   -47,
+   25.39,
+   8.6,
+   2.15,
+   0.52,
+   1.03
+  ],
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "安上",
+    "旄牛旧道",
+    "邛都",
+    "朱提",
+    "僰道",
+    "泸水",
+    "犍为",
+    "雅砻江"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "泸水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "岷江",
+    "锦里"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "犍为"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "安上",
+    "僰道"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 1,
+   "labels": [
+    "邛都"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "邛都"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 7,
+   "clear": 1,
+   "labels": [
+    "旄牛旧道"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 8,
+   "clear": 1,
+   "labels": [
+    "泸水",
+    "安宁河"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "泸水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "泸水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "泸水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "泸水",
+    "安宁河"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "泸水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "味县",
+    "滇池县",
+    "朱提",
+    "泸水",
+    "滇池"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 1,
+   "labels": [
+    "滇池县",
+    "滇池",
+    "泸水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "滇池"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "滇池"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "滇池县"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "滇池县",
+    "滇池"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "味县"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 7,
+   "clear": 1,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 8,
+   "clear": 1,
+   "labels": [],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "成都",
+  "锦里",
+  "岷江",
+  "犍为",
+  "朱提",
+  "僰道",
+  "安上",
+  "旄牛旧道",
+  "邛都",
+  "雅砻江",
+  "安宁河",
+  "滇池",
+  "湖埠",
+  "滇池县",
+  "味县",
+  "永昌方向",
+  "牂牁方向",
+  "泸水",
+  "五月渡泸",
+  "南岸"
+ ],
+ "sha256": "8d534182820332d004d922525915f78b93104348c3e6179b102054af68c30bc9",
+ "version": "159.0.8154.113",
+ "shots": {
+  "canopy": {
+   "pose": [
+    -21,
+    51,
+    3.65,
+    1.42,
+    0.39,
+    6.44
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "701b45fa58a87940a603fb3f72ea91d6f9170b8754e62d33069f49d86302a92a",
+   "unchanged": true
+  },
+  "hill": {
+   "pose": [
+    -69,
+    -15,
+    5.1,
+    0.74,
+    0.5,
+    6.23
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "e0dd032273aad00a5de2a84be4d8251866e4ac2bf726fdebc0d577f1ac33fc7b",
+   "unchanged": true
+  },
+  "wells": {
+   "pose": [
+    -34.7,
+    71,
+    3.9,
+    -0.97,
+    0.41,
+    3.66
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "8149bcfed47caa8d0ccb3d5f14a8c532ef8a140f02609c4da45a1456a370e74e",
+   "unchanged": true
+  },
+  "boatyard": {
+   "pose": [
+    -33.52,
+    -49,
+    3.9,
+    -1.3,
+    0.45,
+    0.36
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "1b52b1918b88e645c01e6f888d5b4c183f1c2c3e87ff33489187c73074b88ff0",
+   "unchanged": true
+  },
+  "near": {
+   "pose": [
+    -33.68,
+    71.44,
+    2.8,
+    1.61,
+    0.42,
+    3.68
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "955a1ead26424bded6c94d4e29da6337cc711a77ade02283fb5e86d72957fe26",
+   "unchanged": true
+  },
+  "thick": {
+   "pose": [
+    -62,
+    -19,
+    5,
+    0.1,
+    0.62,
+    4.9
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5d13f8b597809ece4d2f3031bb8ee9ac10a84b9dedcd2af0aa4c143f6f8e5a1a",
+   "unchanged": true
+  },
+  "whole": {
+   "pose": [
+    0,
+    0,
+    194,
+    0,
+    1.571,
+    0
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "a68a34469f63e28a1ec9c86f5e0933399508b1679736d9dc52e5972e0e589a65",
+   "unchanged": false
+  },
+  "seam": {
+   "pose": [
+    -34,
+    -85,
+    9,
+    0.25,
+    0.88,
+    0.61
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "be05768bf7f334c4a8260ed26487261940a2bf8495b015d1f1a4fadd2acebb37",
+   "unchanged": true
+  },
+  "silk": {
+   "pose": [
+    -35,
+    -81.16,
+    3.65,
+    2.98,
+    0.56,
+    0.42
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "d0e30a796e16f6f694aff5e4f88d1b8752cc4843a6713830f9b9e3abb0e7e8df",
+   "unchanged": true
+  },
+  "river": {
+   "pose": [
+    -32,
+    -48,
+    8,
+    1.88,
+    0.61,
+    0.6
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5252c50b354409b5a178f2d83a8417977c3744ce8797826bce861f37b27b2b6a",
+   "unchanged": true
+  },
+  "southward": {
+   "pose": [
+    -29,
+    -48,
+    35,
+    0.4,
+    1.01,
+    1
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "930f25237ec61cce0ccd7585e7b38cc6cea3c23a0d7a265b511b87705c42fe14",
+   "unchanged": false
+  },
+  "an": {
+   "pose": [
+    -21,
+    -21,
+    9,
+    -1.24,
+    0.68,
+    0.73
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "3b0604d736057743641609d1ddfd4f5c4cf862755a43878097aa55893890df0e",
+   "unchanged": true
+  },
+  "qiong": {
+   "pose": [
+    -55,
+    -8,
+    13,
+    0.28,
+    0.71,
+    0.78
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "b4b947a148d3596a28d5c53bdde66dcbdf738338b2da6a0e379d2c62e7d428d2",
+   "unchanged": true
+  },
+  "trail": {
+   "pose": [
+    -44,
+    -13,
+    15,
+    0.56,
+    0.88,
+    2.61
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "4a663f3f1c822d577788f65c69845ce8458c23ccbf55ec1664734abe333789f2",
+   "unchanged": true
+  },
+  "wood": {
+   "pose": [
+    -51,
+    -2,
+    7,
+    -0.6,
+    0.5,
+    3.8
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "148a333bdb28621ff238e1ac7ffb77dcce1aea67f77b27d4a9236bdf53251d63",
+   "unchanged": true
+  },
+  "lake": {
+   "pose": [
+    -38,
+    65,
+    33,
+    0.65,
+    0.77,
+    3.64
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "daab2b2bdb33ee651b38c3fee81ee95dc9d1c79258dd9fbced5d2e63fcbf81a1",
+   "unchanged": false
+  },
+  "shore": {
+   "pose": [
+    -34,
+    71,
+    6,
+    1.4,
+    0.42,
+    3.78
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "f11452dcf16c85dba193a6de4037b79586307780e6bbb82c47f16c66d42dd6e2",
+   "unchanged": true
+  },
+  "top": {
+   "pose": [
+    -36,
+    47,
+    9,
+    3.13,
+    0.49,
+    5.4
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "068b9ea6f5c97617c0447a890e969dd3ced05f271496b75e9e5275e333253a00",
+   "unchanged": true
+  },
+  "town": {
+   "pose": [
+    2,
+    54,
+    8,
+    0.1,
+    0.58,
+    3.84
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "fcaafdd44262988866db86c90c868a61edfd6f4cbe35bb0513c73ac585289d49",
+   "unchanged": true
+  },
+  "west": {
+   "pose": [
+    -66,
+    64,
+    9,
+    0.4,
+    0.78,
+    6
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "a52fec77c8eb8e8b49c80c57d52f871f531b80f8c17b36c3eb3678a8093ba721",
+   "unchanged": true
+  },
+  "east": {
+   "pose": [
+    33,
+    50,
+    9,
+    -0.2,
+    0.96,
+    5.07
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "9499c0bcb387f068757a5b619f8f0508938ebdd76d353c8e3cd44b6a92c3188c",
+   "unchanged": true
+  },
+  "first": {
+   "pose": [
+    -47,
+    25.39,
+    8.6,
+    2.15,
+    0.52,
+    1.03
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "3a18b19b8045522ece4f083c0722e510b91e1dff90220f1678647ecc3ccb4c8e",
+   "unchanged": true
+  },
+  "bank": {
+   "pose": [
+    -47,
+    25,
+    3.66,
+    1.98,
+    0.4,
+    0.42
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "c72e03726111ec1b461c60e112de90618ed2a9dba0a2e4a165e08fda6dc6751b",
+   "unchanged": true
+  },
+  "reverse": {
+   "pose": [
+    -46.4,
+    27.18,
+    4.6,
+    -1.14,
+    0.5,
+    0.54
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "28710e483186973ff0f25a79d05a8d8b06f25ee630e6ff9cd541faae068e127b",
+   "unchanged": true
+  },
+  "high": {
+   "pose": [
+    -48,
+    24,
+    23,
+    -0.44,
+    1.11,
+    1.75
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "cf5972918346a572f38076093e0f5c1e9ea4f54bab39cda1e0204c6f6048af6f",
+   "unchanged": false
+  },
+  "down": {
+   "pose": [
+    -47,
+    26,
+    13,
+    0.61,
+    0.74,
+    1.54
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "248787c3fbdd96604fb45a443f01b5530b5f75463a5bc8f067eb61189b686dde",
+   "unchanged": true
+  },
+  "bend": {
+   "pose": [
+    -47,
+    26,
+    8,
+    1.46,
+    0.38,
+    1
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ed79264e6ed34c09041df6d4450aba843e33d55b73438b27b38f44d59aa0266d",
+   "unchanged": true
+  },
+  "zt": {
+   "pose": [
+    -5.74,
+    11.95,
+    6,
+    0.26,
+    0.66,
+    1.760032661914825
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5912a917f345825d777f790d56ca298601b2eb45c5b9b48716b427773efa51d3",
+   "unchanged": true
+  },
+  "cargo": {
+   "pose": [
+    -4.99,
+    12.12,
+    3.72,
+    -0.69,
+    0.58,
+    1.82
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "a5ec89e1c1baffb96b10a307497a76c7329bac16810cf94dbce36e1021647bd3",
+   "unchanged": true
+  },
+  "reed": {
+   "pose": [
+    -34.53,
+    68.71,
+    3.32,
+    -1.36,
+    0.36,
+    3.52
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "f0eeb7f9ecf909ee55a8cdc5f84191aed578bafb3e16786bb5fbe1192f71cb73",
+   "unchanged": true
+  },
+  "supply": {
+   "pose": [
+    5,
+    54,
+    4.5,
+    0.47,
+    0.79,
+    3.74
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "0b6d271a3c545e0bf0f85b44068b8ce6d938b2b397350b37291b290ee2eef1c7",
+   "unchanged": true
+  },
+  "field": {
+   "pose": [
+    -53.59,
+    -7.6,
+    5.83,
+    0.25,
+    0.82,
+    0.48
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "78214a2ecfcae2e9606e9f7e0260f6a8574a0348cba34ed0db2c4fa2fb0c8a4c",
+   "unchanged": true
+  }
+ },
+ "search": [
+  {
+   "q": "五月渡泸",
+   "s": "五月渡泸",
+   "after": [
+    1,
+    1
+   ]
+  },
+  {
+   "q": "滇池",
+   "s": "滇池",
+   "after": [
+    2,
+    1
+   ]
+  },
+  {
+   "q": "越巂",
+   "s": "邛都",
+   "after": [
+    0,
+    6
+   ]
+  },
+  {
+   "q": "建宁",
+   "s": "味县",
+   "after": [
+    2,
+    6
+   ]
+  },
+  {
+   "q": "旄牛旧道",
+   "s": "旄牛旧道",
+   "after": [
+    0,
+    7
+   ]
+  }
+ ]
+}
