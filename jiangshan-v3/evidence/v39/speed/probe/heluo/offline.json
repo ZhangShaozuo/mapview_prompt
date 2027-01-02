@@ -1,0 +1,566 @@
+{
+ "initial": {
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "software": false,
+  "pose": [
+   -65,
+   -31,
+   7,
+   0.3,
+   0.65,
+   0.47
+  ],
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "潼关"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "弘农"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "弘农"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "陕县",
+    "黄河"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "函谷关",
+    "新安",
+    "涧水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 7,
+   "clear": 0.115,
+   "labels": [
+    "新安",
+    "涧水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "洛阳",
+    "邙山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "洛阳",
+    "洛水",
+    "邙山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "洛阳"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "洛水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "孟津",
+    "洛阳",
+    "洛水",
+    "伊水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 1,
+   "labels": [
+    "孟津",
+    "洛阳",
+    "邙山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "孟津",
+    "洛阳",
+    "邙山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "孟津"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "砥柱山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "宜阳"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "潼关"
+   ],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "潼关",
+  "蒲坂津",
+  "弘农",
+  "陕县",
+  "黄河",
+  "砥柱山",
+  "崤山",
+  "函谷关",
+  "新安",
+  "涧水",
+  "洛阳",
+  "邙山",
+  "孟津",
+  "洛水",
+  "伊水",
+  "伊阙",
+  "宜阳",
+  "汉水",
+  "伏牛山"
+ ],
+ "sha256": "e9538b99814c51edec2a8d257022942fa6839a57dd5ee378c63c9514f3905a4c",
+ "version": "159.0.8154.113",
+ "shots": {
+  "panorama": {
+   "pose": [
+    0,
+    0,
+    197,
+    0,
+    1.56,
+    0
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "e046ad1fbd7dde7a82742534609b560218c4b95d4ddc183360953954378a0a2f",
+   "unchanged": false
+  },
+  "first": {
+   "pose": [
+    -65,
+    -31,
+    7,
+    0.3,
+    0.65,
+    0.47
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "401835041b87ed91279c8eb02ce8562aee2d23e617d3d61eaa895a60dd7d129e",
+   "unchanged": true
+  },
+  "tongWest": {
+   "pose": [
+    -109,
+    -30.35,
+    5,
+    1.53,
+    0.44,
+    0.56
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "8b8a3e9e161be0bd73b348df64e43e19a21ba91288559c512cbda7d250d099e2",
+   "unchanged": true
+  },
+  "oldGate": {
+   "pose": [
+    -73,
+    -29,
+    7,
+    -1.17,
+    0.7,
+    1.61
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "f17974e8b15f6884b0106a9fea6f832e9376e0d97447cd89df7d4b604609e334",
+   "unchanged": true
+  },
+  "shan": {
+   "pose": [
+    -42,
+    -38,
+    7,
+    0.37,
+    0.71,
+    0.5
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "8fc663a50d0884699e3415b6caae3cdb397067b41795444b5b576a2c8fc80d14",
+   "unchanged": true
+  },
+  "xiao": {
+   "pose": [
+    -22,
+    -27,
+    7,
+    1.43,
+    0.52,
+    2.1
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "08670797812139fedc29044129d05e00f5bba0855198c7333d1228c68ed165da",
+   "unchanged": true
+  },
+  "ruts": {
+   "pose": [
+    -16,
+    -24,
+    4.5,
+    1.63,
+    0.53,
+    1.6
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "733fa8ea011c494106fb8c6b8a3d8615b26bbab3bf7fc38e32e2d072eff8f770",
+   "unchanged": true
+  },
+  "dizhu": {
+   "pose": [
+    -23,
+    -46,
+    7,
+    0.4,
+    1.04,
+    0.38
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "61420f8c31e4b502e1caf97e593ea5de347b0366df75ed969e96ad25195f33e6",
+   "unchanged": false
+  },
+  "hang": {
+   "pose": [
+    38,
+    -19,
+    5,
+    -1.52,
+    0.38,
+    0.52
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "2fcc44c5b997a5744059e6d00e5ee5307fbf480b920205a1c171ad5850d5e7ff",
+   "unchanged": true
+  },
+  "hangBack": {
+   "pose": [
+    38,
+    -19,
+    4,
+    1.6,
+    0.48,
+    0.49
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "dd4de6972967d6872db4df03108ad696c79cbbc0c3999b98062a102a9d875b7b",
+   "unchanged": true
+  },
+  "hangSide": {
+   "pose": [
+    38,
+    -19,
+    8,
+    0.54,
+    1.16,
+    0.61
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "21f5f26b8bda9e5d5f3b5f342add840964982b7827d706c421058046f9d00bf0",
+   "unchanged": true
+  },
+  "hangFoot": {
+   "pose": [
+    38,
+    -19,
+    1.31,
+    -1.57,
+    0.21,
+    0.34
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "258a05ac7811d504b29d99765bb62195126527373b0885fbd9704d700c23356b",
+   "unchanged": true
+  },
+  "xin": {
+   "pose": [
+    49,
+    -16,
+    7,
+    0.3,
+    0.65,
+    0.48
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "338ff5354e9174496b68c4d39597e714e18e483c4ae5c52f2ccf7921be7cd30b",
+   "unchanged": true
+  },
+  "mang": {
+   "pose": [
+    75,
+    -24,
+    29,
+    3.1,
+    0.63,
+    1.38
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "b84ba4c8be045885413e1334246ed05c870b5cd242963017c209e5d7f6898ce6",
+   "unchanged": false
+  },
+  "luo": {
+   "pose": [
+    73,
+    -11,
+    14,
+    0.24,
+    0.83,
+    0.54
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "b44109366230a7f561e1483cc02a0090952533643db84135f74a5bea8c6ed376",
+   "unchanged": true
+  },
+  "palace": {
+   "pose": [
+    72,
+    -13.41,
+    4,
+    0.12,
+    0.49,
+    0.52
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "d93e8619dfa757b1ac5babe6e8ca8d38d351b138def8663ff399ed52effce2a1",
+   "unchanged": true
+  },
+  "avenue": {
+   "pose": [
+    73,
+    -9.57,
+    3.26,
+    0.06,
+    0.38,
+    0.53
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "4d8bda1eec2a7ff3f774064d1ca3dc8fcdb1cace83426a24164488d7e857fa50",
+   "unchanged": true
+  },
+  "quay": {
+   "pose": [
+    73,
+    -5.62,
+    4.3,
+    0.39,
+    0.47,
+    0.42
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "2d33c7743554e70ded09327ea3239e891b5f5f548ac9264a079a65195c6ef58a",
+   "unchanged": true
+  },
+  "fordEast": {
+   "pose": [
+    63,
+    -36.6,
+    5.4,
+    -0.58,
+    0.38,
+    0.36
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "dd3fa020d02fa249fa7135053045463cf45bd0abb048bf95933aa23f38a66850",
+   "unchanged": true
+  },
+  "yi": {
+   "pose": [
+    14,
+    9,
+    7,
+    0.3,
+    0.65,
+    0.48
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "3a826961ac4abce80d544b6a3a22dabcbe87d4d56b864f380d95e38bf64daca4",
+   "unchanged": true
+  },
+  "fieldsEast": {
+   "pose": [
+    79,
+    -12,
+    4,
+    0.43,
+    0.36,
+    0.48
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ddd36e174e1e7721ed52f77cecc9fca818cffe4bf56828a8296178d94ff71fe9",
+   "unchanged": true
+  },
+  "confluence": {
+   "pose": [
+    84,
+    -5,
+    21,
+    1.43,
+    0.7,
+    0.31
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "6a98b876578c3fe72cb7038688b670a51424f39be09798e77b5422d9c40041eb",
+   "unchanged": false
+  }
+ },
+ "search": [
+  {
+   "q": "函谷关",
+   "s": "函谷关",
+   "after": [
+    0,
+    6
+   ]
+  },
+  {
+   "q": "洛阳",
+   "s": "洛阳",
+   "after": [
+    1,
+    1
+   ]
+  },
+  {
+   "q": "孟津",
+   "s": "孟津",
+   "after": [
+    2,
+    1
+   ]
+  }
+ ]
+}

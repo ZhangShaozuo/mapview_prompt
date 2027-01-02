@@ -1,0 +1,265 @@
+{
+ "previous": "4f831efc5b7d11ec2cdafddb99bd0e05d22265f27c0b79d0dd5353517a78177b",
+ "sha": "e9538b99814c51edec2a8d257022942fa6839a57dd5ee378c63c9514f3905a4c",
+ "switches": [
+  {
+   "limit": 22,
+   "angle": 0.437,
+   "prior": 18,
+   "next": 18,
+   "priorCount": 177,
+   "nextCount": 177
+  },
+  {
+   "limit": 22,
+   "angle": -2.705,
+   "prior": 8,
+   "next": 8,
+   "priorCount": 206,
+   "nextCount": 206
+  },
+  {
+   "limit": 56,
+   "angle": 0.437,
+   "prior": 13,
+   "next": 13,
+   "priorCount": 411,
+   "nextCount": 411
+  },
+  {
+   "limit": 56,
+   "angle": -2.705,
+   "prior": 15,
+   "next": 15,
+   "priorCount": 498,
+   "nextCount": 498
+  },
+  {
+   "limit": 62,
+   "angle": 0.437,
+   "prior": 13,
+   "next": 13,
+   "priorCount": 421,
+   "nextCount": 423
+  },
+  {
+   "limit": 62,
+   "angle": -2.705,
+   "prior": 6,
+   "next": 6,
+   "priorCount": 459,
+   "nextCount": 460
+  },
+  {
+   "limit": 65,
+   "angle": 0.437,
+   "prior": 7,
+   "next": 7,
+   "priorCount": 434,
+   "nextCount": 433
+  },
+  {
+   "limit": 65,
+   "angle": -2.705,
+   "prior": 6,
+   "next": 6,
+   "priorCount": 515,
+   "nextCount": 517
+  },
+  {
+   "limit": 112,
+   "angle": 0.437,
+   "prior": 12,
+   "next": 12,
+   "priorCount": 959,
+   "nextCount": 938
+  },
+  {
+   "limit": 112,
+   "angle": -2.705,
+   "prior": 9,
+   "next": 9,
+   "priorCount": 983,
+   "nextCount": 973
+  }
+ ],
+ "legacy": [],
+ "valid": [
+  {
+   "id": "panorama",
+   "range": 197,
+   "clear": 1,
+   "mean": 1.1291948784722223,
+   "peak": 38,
+   "changed": 36
+  },
+  {
+   "id": "mang",
+   "range": 29,
+   "clear": 1,
+   "mean": 0.2335720486111111,
+   "peak": 14,
+   "changed": 0
+  },
+  {
+   "id": "confluence",
+   "range": 21,
+   "clear": 1,
+   "mean": 0.084443359375,
+   "peak": 12,
+   "changed": 0
+  },
+  {
+   "id": "dizhu",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0.00016927083333333334,
+   "peak": 2,
+   "changed": 0
+  },
+  {
+   "id": "first",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tongWest",
+   "range": 5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "oldGate",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "shan",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "xiao",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "ruts",
+   "range": 4.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hang",
+   "range": 5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hangBack",
+   "range": 4,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hangSide",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hangFoot",
+   "range": 1.31,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "xin",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "luo",
+   "range": 14,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "palace",
+   "range": 4,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "avenue",
+   "range": 3.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "quay",
+   "range": 4.3,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "fordEast",
+   "range": 5.4,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yi",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "fieldsEast",
+   "range": 4,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  }
+ ]
+}
