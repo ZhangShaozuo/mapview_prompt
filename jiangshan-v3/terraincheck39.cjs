@@ -23,6 +23,14 @@ run(b=>plate(b,k,'after',folder,async(p,shot,log)=>{
    await shot(name+'-'+id,view)
   }
  }
+ if(k==='jing'){
+  await shot('oil',[53.19,46.24,3.82,2.268,.897,.424]);
+  await shot('oil-gate',[52.25,46.24,1.83,-1.382,.422,.421]);
+  await shot('jetties',[47,37.12,5.12,.337,.627,.42]);
+  await shot('grain',[45.813,35.323,1.86,.424,.66,.53]);
+  await shot('relief',[22.6,1,3.55,2.957,.703,.52]);
+  await shot('gorge',[-29,5.15,2.837,.239,.642,.446])
+ }
  if(k==='han'){
   await shot('upstream',[-16.37,24.1,3.82,2.53,.539,.464]);
   await shot('yard',[-16.37,24.29,1.8,2.948,.813,.51]);

@@ -11,6 +11,7 @@ function cleaned(s){
  .replace(/(return postern39\(id,site,rise,styles,cuts\);)[\s\S]*?\n\}\nfunction county37/,'$1\n}\nfunction county37')
 }
 function scene(s){
+ if(key==='jing')return require('./jing39.cjs')(cleaned(s));
  if(key==='han')return require('./basin39.cjs').han(cleaned(s));
  if(key==='heluo')return require('./heluo39.cjs').scene(cleaned(s));
  if(key==='south')return require('./south39.cjs')(model(s,false));
