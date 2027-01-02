@@ -2,7 +2,9 @@
 
 ## V3.7 城邑重构 · 工作分支，未发布
 
-[当前六图、史料与复验](jiangshan-v3/evidence/v38/README.md) · [16 处同机位对比和两段回放](jiangshan-v3/evidence/v38/compare.html)。本轮修订了城防与山口，增加方位针。汉沔从樊北常水开始，按空格涨水，按左方向键退水。下列 V3.7 早期报告保留作基准。
+[六图整肃试游与复核入口](jiangshan-v3/evidence/v39/README.md) · [分图数据](jiangshan-v3/evidence/v39/SUMMARY.md) · [同机位](jiangshan-v3/evidence/v39/index.html)。工作分支保留旧包。北疆首轮有一次长帧，独立艺术评审待测。以下为前期记录。
+
+[上一轮六图、史料与复验](jiangshan-v3/evidence/v38/README.md) · [16 处同机位对比和两段回放](jiangshan-v3/evidence/v38/compare.html)。本轮修订了城防与山口，增加方位针。汉沔从樊北常水开始，按空格涨水，按左方向键退水。下列 V3.7 早期报告保留作基准。
 
 [河洛与北疆性能复测](jiangshan-v3/evidence/v37/fast/README.md) · [六图自检与未过项](jiangshan-v3/evidence/v37/README.md) · [盲辨题本](jiangshan-v3/evidence/v37/exam.html) · [改前普查](jiangshan-v3/evidence/v37/BASE.md)。以下旧版链接和证据供回看。正式六图与原始材料对应 main 的 47af2e3。独立评审待测。
 

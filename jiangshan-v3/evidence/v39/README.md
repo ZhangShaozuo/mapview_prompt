@@ -1,12 +1,32 @@
-# V3.7 整肃在制记录
+# 江山行 V3.7 · 整肃试游
 
-按 8b958f7 施工。工作分支 work/v37-correction-8b958f7，未合入 main。三道、北疆均供开发复核，未获美术验收。其余四图只完成旧包留档，未实施本轮改造。
+工作分支 work/v37-correction-8b958f7。尚未发布或合入 main。点击[六图试游与检查表](SUMMARY.md)取得独立 HTML、散列、两段键鼠实录、地名和史地依据。下载到本地后用桌面浏览器打开 HTML。保留整个 v39 目录可离线打开[245 组同镜对照](index.html)。
 
-- [同机位对照台](index.html)与[文件散列、测试数据](records.json)。将目录保留在本地，浏览器打开 index.html。127 组图像已在断网浏览器中检查可解码及滑块切换，不等同独立美术评审。
-- [三道说明与构建步骤](three/README.md) · [地理判断](three/HISTORY.md) · [都江堰](dujiangyan/README.md)。[最终候选机位](dujiangyan/final/)从三道优化包重拍，D 目录内三条影片来自水工独立试游包，未作为最终版实录。三道优化包另有两段真实操作。已在优化包补录三段水工实录，见[实录与断面](dujiangyan/final/)和[复核说明](dujiangyan/README.md)。首载仍慢于基准。
-- [北疆试游](north/北疆整肃试游.html) · [史地判断](north/HISTORY.md) · [鸡鹿塞测试](north/defense/north-check.json) · [八轨](north/optimized.json) · [自由游览一](north/walk1.mp4) · [自由游览二](north/walk2.mp4)。三关墙轴取实路局部切线，单独保留石障。[双向通行和接边复核](north/HISTORY.md)。九原旧垣内院按聚落处理，外部辨读仍待测。
-- 新门通过两组 12 条原路线。北疆初次八轨末轨出现一次 1024.5 毫秒长帧，已保留原始数据。[同轨复跑](north/repeat.json)最慢 17.2 毫秒。原因未定位，未据复跑撤销原记录。
-- 北疆在 jiangshan-v3 下用 node province39.cjs north 构建。设置 STUDY39 和 FILE 为 evidence/v39/north/北疆整肃试游.html、RESULT_DIR 为 evidence/v39/、V37 为 1。依次运行 node terraincheck39.cjs north、node ramparts37.cjs north review、node offline.cjs north、node input39.cjs north、node review38.cjs after north、node walk36.cjs north、node bench.cjs 30 evidence/v39/north/optimized.json north。三道用相应目录和文件名，另按三道说明重建优化包。清除试游环境变量后运行 node album39.cjs three north 和 node reviewfile39.cjs。原版入口保持不变。
-- 续作顺序为按最新施工书推进南中、河洛、汉沔、荆江。秦函谷关仍在旧河洛包，盛时洛阳标识及水淹七军回归均未做。全图候选地名普查、形制盲辨、完整硬件性能比较与跨图接边均未通过本轮整版验收。
+[门墙原型与材质](samples/README.md) · [都江堰分期施工](dujiangyan/README.md) · [最终水工实录](three/README.md) · [无字辨读](exam.html)。仅 exam.html 用于独立辨读，答案另存。尚未组织外部评审，导出测试使用空白表单。v39 是证据目录名。
 
-回退可用 4133ddc 旧版或 8b958f7 施工起点。禁止把试作目录中的 HTML 覆盖到正式入口。
+## 工序及回退
+
+| 地图 | 开发检查点 | 本次关键核查 |
+|---|---|---|
+| 三道 | b02b965 | [关轴](three/axes.svg)、[通行](three/ground.json)、[水工断面](dujiangyan/final/measure.json)、[桩脚](dujiangyan/final/contact.json)。另有 [顺流](dujiangyan/final/down.mp4)、[逆流](dujiangyan/final/upstream.mp4)、[操作](dujiangyan/final/hands.mp4) |
+| 北疆 | 871c220、9d09090 | [鸡鹿塞](north/defense/north-check.json)原偏右路线及沿路两组六趟均可通行。[三关坡度](north/ground.json)和[接边](north/seam.json)未见平缓绕行或拼缝差异 |
+| 南中 | f8aab8e | [四城整坡](south/ground.json)、[邛都岸栈](south/map/west-bank.jpg)、[滇池湖仓](south/map/lake-gallery.jpg) |
+| 河洛 | 16077eb | [旧道](heluo/map/old-road.jpg)、[新安汉关](heluo/map/汉函谷关-front.jpg)、[盛时提示](heluo/period-card.jpg)、[入城](heluo/period-tour.jpg) |
+| 汉沔 | d33aa6b | [五态同镜](han/HISTORY.md)、[洪峰船位](han/draft.json)、[上庸退岸](han/map/upstream.jpg) |
+| 荆江 | 3c7a478 | [江津港街](jing/map/jetties.jpg)、[公安西门](jing/map/oil-gate.jpg)、[峡路](jing/map/gorge.jpg) |
+
+各包的 joints.json 分列开闭两种生成结果，含门型、净空、相对墙高和上墙位置。101 道城门、11 处关口按分图计，潼关在两图各查一次。比值约 1.18 至 1.79。城门开态另以相机逐门实走。闭态构造对读不等于每扇门在所有行程中的人工验收。鸡鹿塞方障为独立遗址推演，未计入县郭。
+
+## 未关闭项
+
+- 本机 48 轨初测北疆有一次长帧，复跑未复现。三道首载慢于冻结版。未逐台验证其他硬件。北疆和南中旧基准部分采样时段重合。
+- 无字盲辨、建筑年代与地域辨识、门墙高度和材质观感、全部极端缩放中的突变、低堰水工可读性等待独立复核。配有行程、截图和双向实录，开发检查不能证明不存在局部穿模或跳变。
+- 洛阳按四条主要出入路线表现门组，未逐门复建历史十二门。地名清册覆盖当前索引和重点候选的取舍，未宣称穷尽所有文献地名。三道、北疆、南中试游包中仍有被新生成流程取代的旧函数定义，未为清除未执行文本更换被测包。河洛、汉沔和荆江打包时已去掉旧门楼函数。
+
+## 重建
+
+在 jiangshan-v3 目录运行。三道见 [说明](three/README.md)。其余依次运行 node province39.cjs K，K 取 north、south、heluo、han、jing。试游文件位于 evidence/v39/K/地图名整肃试游.html。旧包与默认入口未替换。原版固定在 [4133ddc](https://github.com/ZhangShaozuo/mapview_prompt/tree/4133ddcceabb53a5c17c33fd65496243c2040ad4/jiangshan-v3)，本轮施工起点 8b958f7，接续点 d0bcb2e。
+
+逐图设置 STUDY39 与 FILE 指向同一试游文件、RESULT_DIR 为 evidence/v39/、V37 为 1。运行 node bench.cjs 30 evidence/v39/K/optimized.json K、node offline.cjs K、node terraincheck39.cjs K、node ramparts37.cjs K review、node input39.cjs K、node review38.cjs after K、node walk36.cjs K、node review37.cjs K、node ledger39.cjs K。三道样张另用 node site39.cjs map。地形测试用 node defcheck39.cjs K，北疆南中运行 node seam39.cjs K，河洛运行 node join39.cjs，汉沔荆江运行 node basin-check.cjs K。三道水工和汉沔船位另有 watercheck39.cjs、draft39.cjs。
+
+清除 STUDY39 和 FILE，保留 RESULT_DIR。运行 node joints39.cjs three north south heluo han jing、node album39.cjs three north south heluo han jing、node reviewfile39.cjs、node blind37.cjs、node summary39.cjs。录屏、性能与随机题序随复跑而变化。
