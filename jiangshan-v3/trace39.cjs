@@ -22,6 +22,14 @@ function profile(){
   });
   cuts.push({type,x,z,angle,r,samples})
  }
+ const plots=stages.paddies.map(({x,z,inlet:[u,v]})=>{
+  let draft=2;
+  for(let i=0;i<90;i++){
+   const a=mix(x,u,i/89),b=mix(z,v,i/89);
+   draft=min(draft,head(a,b)-ground(a,b))
+  }
+  return draft
+ });
  const banks=[];
  for(const [id,path] of Object.entries(minSystem39)){
   for(let j=1;j<path.length;j++){
@@ -48,7 +56,7 @@ function profile(){
   const a=minSystem39[seq[j-1]],b=minSystem39[seq[j]];
   if(!a.some(p=>b.some(q=>p[0]===q[0]&&p[1]===q[1])))throw Error(seq.join('/'))
  }
- return {stages,rows,cuts,banks,system:minSystem39,apex,waterPaths}
+ return {plots,stages,rows,cuts,banks,system:minSystem39,apex,waterPaths}
 }
 function diagrams(d){
  const svg=(w,h,c)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" style="background:#f5f0e2">'+c+'</svg>';
@@ -78,7 +86,7 @@ function diagrams(d){
  const b=await chromium.launch({channel:'chrome'});
  try{
  const p=await b.newPage({offline:true,viewport:{width:1280,height:720}});
- const file=folder+(stage==='A'?'水路灰模':'水工素模')+'.html',errors=[];
+ const file=folder+require('./du39.cjs').names[stage]+'.html',errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack.slice(0,288))});
  await p.addInitScript(()=>window.requestAnimationFrame=()=>0);
  await p.goto(pathToFileURL(file).href,{timeout:150000});
@@ -90,15 +98,20 @@ function diagrams(d){
  const shots={...require('./baseline39.cjs').du,plan:[-44.9,56,12.13,0,1.546],flood:[-44.74,56.91,1.74,-.51,.436],tail:[-36.8,66.35,8,.03,1.47]};
  if(stage!=='A'){
   d.works=await p.evaluate(()=>works39);
-  console.log(d.works.tip,d.works.stone,d.works.basket.length);
+  console.log(d.plots,d.works.tip,d.works.stone,d.works.basket.length);
   for(const [name,x,z,r] of [['point',-46.63,54.61,1.23],['foot',-44.73,56.97,1.28],['slot',-43.41,57.45,2.22]])
    for(let k=0;k<4;k++)shots[name+k]=[x,z,r,k*1.570796+.612,name==='slot'?(k===1?1.314:.932):.648];
  }
+ if(stage==='C'||stage==='D')Object.assign(shots,{
+   lattice:[-46.58,54.65,.772,2.798,.39],shallows:[-44.73,56.97,.992,-.684,.414],
+   high:[-44.73,56.97,.992,-.684,.414],intake:[-43.41,57.45,1.4,-2.435,.277],
+   west:[-37.36,66.33,2.76,-.76,1.137],east:[-34.2,66.24,2.65,1.89,.856],channel:[-36.76,66.32,1.58,.92,.467]
+ });
  for(const [id,v] of Object.entries(shots)){ 
   const {jpg,...meta}=await p.evaluate(([v,k])=>{
    changeSeason(k);dusk=0;setView([...v,.142]);now=.375;render();
    return {pose:[...cam,cameraY],season,error:gl.getError(),clear:clearance(eye),jpg:canvas.toDataURL('image/jpeg',.92).split(',')[1]}
-  },[v,id==='flood'?1:2]);
+  },[v,id==='flood'||id==='high'?1:2]);
   assert(!meta.error);fs.writeFileSync(root+id+'.jpg',Buffer.from(jpg,'base64'));d.shots[id]=meta
  }
  fs.writeFileSync(root+'measure.json',JSON.stringify(d,null,1));diagrams(d);
@@ -107,6 +120,7 @@ function diagrams(d){
    assert(r.high>.02&&r.rise<.0001&&r.count>24,r.id);
    if(r.id!=='spill')assert(r.mindepth>.055,r.id)
  }
+ assert(d.plots.every(v=>v>.015));
  assert(d.apex>.008&&d.apex<.04,'spill level');
  }finally{await b.close()}
 })().catch(e=>{console.error(e.stack.slice(0,480));process.exitCode=1})

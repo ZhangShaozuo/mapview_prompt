@@ -1,5 +1,6 @@
 // Local hydraulic design. The two main channels share a node only at
 // the upstream fork. The transverse crest belongs to a separate reach.
+const arc39=new Uint8Array(168*150*4);
 const minSystem39={
  outer:[[-58,42,.37],[-49,52,.48],[-47.8,53.1,.605],[-47.37,54.34,.516],[-46.67,56.13,.534],[-45.29,57.96,.618],[-43.45,60.43,.562],[-41.34,63.2,.611],[-40.38,65.82,.634],[-39.38,69,.624],[-38,73,.77],[-37.9,79,.96],[-38,99,1.12]],
  inner:[[-47.8,53.1,.47],[-46.74,53.89,.435],[-45.71,54.83,.422],[-44.69,55.48,.471],[-44.08,56.43,.458],[-43.41,57.45,.26],[-42.49,58.57,.354],[-41.1,61.55,.332],[-39,64.4,.325],[-37.6,67.8,.322],[-37.12,71,.36],[-37.46,75,.324],[-36.55,77.16,.37],[-34,77.86,.41],[-31,78.13,.49],[-26,79.2,.5],[-18.48,82,.51]],
@@ -8,7 +9,7 @@ const minSystem39={
  south:[[-37.6,67.8,.219],[-35,68.9,.21],[-32.25,70,.21],[-29.35,70,.21]],
  middle:[[-39,64.4,.211],[-36.6,65.2,.191],[-35,67.1,.187],[-35,68.9,.202]],
  drain:[[-32.25,70,.18],[-30.4,72.5,.17],[-30.1,75.6,.18],[-31,78.13,.19]],
- eastField:[[-38,62.5,.171],[-37.25,63.62,.161],[-36.05,64.45,.156],[-34.91,65.49,.157],[-35,67.1,.166]],
+ eastField:[[-38,62.5,.171],[-37.25,63.62,.161],[-36.05,64.45,.156],[-34.91,65.49,.157],[-34.89,66.17,.162],[-35,67.1,.166]],
  westField:[[-36.6,65.2,.156],[-36.76,66.32,.152],[-36.46,67.46,.162],[-35,68.9,.168]]
 };
 // Local gauge has a continuous downstream fall to the old zero datum.
@@ -128,9 +129,40 @@ function carve39(){
   if(id&&f>.45&&d<1){
    const speed=id==='outer'?.98:id==='inner'?.81:id==='spill'?.89:isField?.297:.47;
    hydro[4*i+1]=round(127.5*(1+speed*u));hydro[4*i+2]=round(127.5*(1+speed*v));
-   hydro[4*i+3]=id==='outer'?11:isField?33:17
+   hydro[4*i+3]=id==='outer'?11:isField?33:17;
+   const q=4*(round((x+53)*S)+168*round((z-49)*S));
+   arc39[q]=round(127.5*(1+cos(arc*5.26)));
+   arc39[q+1]=round(127.5*(1+sin(arc*5.26)));
+   arc39[q+2]=round(255*speed);arc39[q+3]=id==='spill'?255:0
   }
   if(abs(height[i]-old)>1e-6){changed++;maxDelta=max(maxDelta,abs(height[i]-old))}
  }
- return {changed,maxDelta,depth}
+ // Cut each small inlet into the same height field as its supply ditch.
+ // Contour bunds keep the flooded plots off the higher dry strips.
+ const paddies=[];
+ for(const [x,z,side,rx,rz,turn] of [[-37.41,66.34,-1,.275,.375,.29],[-34.126,66.295,1,.39,.336,.131]]){
+  const inlet=side<0?[-36.76,66.32]:[-34.89,66.17],cells=[];
+  area(x,z,1.14,1,(i,u,v)=>{
+   const X=x+u,Z=z+v;
+   if(road[i]<.18||pad[i]<.25)return;
+   const am=u+turn*v+.056*fb(X*2,Z*2),bm=v-.15*u;
+   const edge=max(abs(am)-rx,abs(bm)-rz);
+   const throat=max(abs(v-(side>0?.16:-.04)*u)-.128,-side*u-.819,side*u+.16);
+   const m=min(edge,throat);
+   if(m>.3||water[i]<-.035)return;
+   const level=head(X,Z),f=ease(.308,.078,m);
+   const h=level+mix(-.036,.113,ease(-.034,.098,m))+.006*n(X*5,Z*5);
+   height[i]=mix(height[i],h,f);
+   water[i]=min(water[i],m);
+   if(m<0&&edge<=throat)arc39[4*(round((X+53)*S)+168*round((Z-49)*S))+2]=17;
+   const k=i*4;
+   if(m<.14){
+    fields[k+3]=0;
+    hydro[k]=round(255*sat(.5+water[i]/12));hydro[k+1]=127+side*15;hydro[k+2]=132;hydro[k+3]=57
+   }
+   cells.push(i)
+  });
+  paddies.push({x,z,inlet,size:cells.length})
+ }
+ return {changed,maxDelta,depth,paddies}
 }

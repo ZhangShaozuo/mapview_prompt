@@ -13,20 +13,32 @@ function detail(s){
 function contact(s){
  return s.replace('function floorAt(x,z){', 'function floorAt(x,z){if(x>=-49&&x< -41&&z>=52&&z<61)return max(fine39(x,z),head(x,z)+(season===1?.044:0));')
 }
-module.exports={adjust,gauge,detail,contact,root};
+function channel(s){
+ return s.replace('riverTex, leaves,','riverTex, arcTex, leaves,')
+  .replace('  float rut=',read('bar39.glsl')+'\n  float rut=')
+  .replace('canals*.73);','canals*.73);\n'+read('flow39.glsl'))
+  .replace('if(info.x>5.5)base*=', 'if(abs(info.x-5.14)<.01)base*=.657+.332*smoothstep(.0,.069,P.y-datum(P.xz)-(abs(season-1.)<.5?.044:0.));\n  if(info.x>5.5)base*=')
+}
+function arc(s){
+ return s.replace("'shadeTex'];","'shadeTex','arcTex'];")
+  .replace('texture(4,foliage());','texture(4,foliage());texture(7,arc39,168,150);')
+}
+const names={A:'水路灰模',B:'水工素模',C:'水色与渠田',D:'三道水工试游'};
+module.exports={adjust,gauge,detail,contact,root,channel,arc,names};
 if(require.main===module){
 const stage=process.argv[2]||'A';
+const tint=stage==='C'||stage==='D',full=stage==='D';
 const out=read('index.html').replace(/<title>.*?<\/title>/,'<title>江山行 · 岷江渠首地形试作</title>')
 .replace('views/autumn.jpg','data:,')
 .replace(/<script defer src="([a-z]+\.js)"><\/script>/g,(_,name)=>{
  let s=read(name);
  if(name==='motion.js')s=contact(s);
  if(name==='land.js')s=adjust(s);
- if(name==='shaders.js')s=gauge(s).replace('c=illuminate(base,N,P,(.39+.61*m.r)*recess,1.);','c=illuminate(vec3(.714,.702,.667),N,P,1.,1.);').replace('c*=.888+.137*m.r;','').replace('c+=.086*(f.a-.5);','');
- if(name==='detail.js')s+='\nchunks.clear();\n'+(stage==='A'?'':read('weir39.js'));
+ if(name==='shaders.js')s=tint?channel(gauge(s)):gauge(s).replace('c=illuminate(base,N,P,(.39+.61*m.r)*recess,1.);','c=illuminate(vec3(.714,.702,.667),N,P,1.,1.);').replace('c*=.888+.137*m.r;','').replace('c+=.086*(f.a-.5);','');
+ if(name==='detail.js')s+=(full?'\n':'\nchunks.clear();\n')+(stage==='A'?'':read('weir39.js'));
  if(name==='shaders.js'&&stage==='B')s=s.replace('vec3 base=col;', 'vec3 base=vec3(.65,.635,.59);');
- if(name==='render.js')s=detail(s).replace('if(reviewMode!=="forms"&&mirror===1&&span<18){', 'if(false){');
- if(name==='guide.js')s=`
+ if(name==='render.js')s=full?arc(detail(s)):(tint?arc(detail(s)):detail(s)).replace('if(reviewMode!=="forms"&&mirror===1&&span<18){', 'if(false){');
+ if(name==='guide.js'&&!full)s=`
  document.getElementById('ui').hidden=true;
  const points=${JSON.stringify(require('./baseline39.cjs').du)};
  let i=1;
@@ -38,5 +50,5 @@ const out=read('index.html').replace(/<title>.*?<\/title>/,'<title>江山行 · 
  },true)`;
  return '<script>\n'+s+'\n</script>'
 });
-fs.writeFileSync(root+(stage==='A'?'水路灰模':'水工素模')+'.html',out)
+fs.writeFileSync(root+names[stage]+'.html',out)
 }
