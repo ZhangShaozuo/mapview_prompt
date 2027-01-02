@@ -1,0 +1,626 @@
+{
+ "previous": "65ea450664ce2ca809a5fd06230425025531178e39790c271d42d71d81e1aceb",
+ "sha": "179c93ab142cd8e4b56997ee8429197a23f8dd6cec4bdc2b57db39f045eba1f7",
+ "switches": [
+  {
+   "limit": 22,
+   "angle": 0.437,
+   "prior": 7,
+   "next": 7,
+   "priorCount": 227,
+   "nextCount": 227
+  },
+  {
+   "limit": 22,
+   "angle": -2.705,
+   "prior": 13,
+   "next": 13,
+   "priorCount": 297,
+   "nextCount": 297
+  },
+  {
+   "limit": 56,
+   "angle": 0.437,
+   "prior": 20,
+   "next": 8,
+   "priorCount": 450,
+   "nextCount": 394
+  },
+  {
+   "limit": 56,
+   "angle": -2.705,
+   "prior": 13,
+   "next": 12,
+   "priorCount": 490,
+   "nextCount": 445
+  },
+  {
+   "limit": 62,
+   "angle": 0.437,
+   "prior": 17,
+   "next": 17,
+   "priorCount": 463,
+   "nextCount": 463
+  },
+  {
+   "limit": 62,
+   "angle": -2.705,
+   "prior": 8,
+   "next": 8,
+   "priorCount": 548,
+   "nextCount": 546
+  },
+  {
+   "limit": 65,
+   "angle": 0.437,
+   "prior": 6,
+   "next": 6,
+   "priorCount": 369,
+   "nextCount": 370
+  },
+  {
+   "limit": 65,
+   "angle": -2.705,
+   "prior": 14,
+   "next": 14,
+   "priorCount": 605,
+   "nextCount": 608
+  },
+  {
+   "limit": 112,
+   "angle": 0.437,
+   "prior": 15,
+   "next": 6,
+   "priorCount": 1016,
+   "nextCount": 981
+  },
+  {
+   "limit": 112,
+   "angle": -2.705,
+   "prior": 15,
+   "next": 9,
+   "priorCount": 1184,
+   "nextCount": 1160
+  }
+ ],
+ "legacy": [
+  {
+   "id": "hsGate",
+   "range": 1.31,
+   "clear": -0.7913360136016131,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jianFoot",
+   "range": 1.26,
+   "clear": -1.0994900157901064,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  }
+ ],
+ "valid": [
+  {
+   "id": "basin",
+   "range": 27,
+   "clear": 1,
+   "mean": 0.046746961805555556,
+   "peak": 19,
+   "changed": 1
+  },
+  {
+   "id": "plain",
+   "range": 21,
+   "clear": 1,
+   "mean": 0.008126085069444445,
+   "peak": 13,
+   "changed": 0
+  },
+  {
+   "id": "jie",
+   "range": 16,
+   "clear": 0.115,
+   "mean": 0.0008778211805555555,
+   "peak": 6,
+   "changed": 0
+  },
+  {
+   "id": "river",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "zi",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "weir",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "mouth",
+   "range": 4.77,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "farm",
+   "range": 2,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "trial",
+   "range": 11,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "nz",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "nzGate",
+   "range": 2.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "my",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "myGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "cg",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "cgGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hc",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hcGate",
+   "range": 1.38,
+   "clear": 0.10559307074090354,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "lc",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "lcGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sg",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sgGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "cc",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "ccGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jt",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jtGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "hs",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jy",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jyGate",
+   "range": 1.31,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "ca",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "caGate",
+   "range": 2.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "cd",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "cdGate",
+   "range": 1.38,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "qs",
+   "range": 6.65,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "qsGate",
+   "range": 1.31,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "grain",
+   "range": 1.56,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "westPier",
+   "range": 3,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "east",
+   "range": 1.8,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jian",
+   "range": 3.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jianBack",
+   "range": 3.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jianSide",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "jianSky",
+   "range": 13,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "bai",
+   "range": 3.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "baiBack",
+   "range": 3.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "baiSide",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "baiSky",
+   "range": 13,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "baiFoot",
+   "range": 1.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "san",
+   "range": 3.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sanBack",
+   "range": 3.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sanSide",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sanSky",
+   "range": 13,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sanFoot",
+   "range": 1.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tong",
+   "range": 3.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tongBack",
+   "range": 3.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tongSide",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tongSky",
+   "range": 13,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "tongFoot",
+   "range": 1.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yang",
+   "range": 3.6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yangBack",
+   "range": 3.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yangSide",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yangSky",
+   "range": 13,
+   "clear": 1,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "yangFoot",
+   "range": 1.26,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "bao",
+   "range": 9.5,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "deck",
+   "range": 2.15,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "sword",
+   "range": 8.4,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  },
+  {
+   "id": "chengdu",
+   "range": 8.3,
+   "clear": 0.115,
+   "mean": 0,
+   "peak": 0,
+   "changed": 0
+  }
+ ]
+}
