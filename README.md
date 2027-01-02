@@ -1,8 +1,8 @@
 # 江山行 · 离线地图
 
-## V3.7 城邑重构 · 工作分支，未发布
+## V3.7 城邑重构 · 六图试游已合入 main，独立美术评审待测
 
-[最新六图坡面试游、实测与游览](jiangshan-v3/evidence/v39/speed/probe/README.md) · [六图整肃试游与复核入口](jiangshan-v3/evidence/v39/README.md) · [分图数据](jiangshan-v3/evidence/v39/SUMMARY.md) · [同机位](jiangshan-v3/evidence/v39/index.html)。[三道双堡与启动复查](jiangshan-v3/evidence/v39/speed/README.md)。工作分支保留旧包。北疆首轮有一次长帧，150 秒复跑未重现，独立艺术评审待测。以下为前期记录。
+[最新六图坡面试游、实测与游览](jiangshan-v3/evidence/v39/speed/probe/README.md) · [六图整肃试游与复核入口](jiangshan-v3/evidence/v39/README.md) · [分图数据](jiangshan-v3/evidence/v39/SUMMARY.md) · [同机位](jiangshan-v3/evidence/v39/index.html)。[三道双堡与启动复查](jiangshan-v3/evidence/v39/speed/README.md)。原有离线包保留，最新试游请从上方第一项进入。北疆首轮有一次长帧，150 秒复跑未重现，独立艺术评审待测。以下为前期记录。
 
 [上一轮六图、史料与复验](jiangshan-v3/evidence/v38/README.md) · [16 处同机位对比和两段回放](jiangshan-v3/evidence/v38/compare.html)。本轮修订了城防与山口，增加方位针。汉沔从樊北常水开始，按空格涨水，按左方向键退水。下列 V3.7 早期报告保留作基准。
 

@@ -1,6 +1,6 @@
 # 江山行 V3.7 · 整肃试游
 
-工作分支 work/v37-correction-8b958f7。尚未发布或合入 main。最新的[坡面过渡试样、逐图数据及实录](speed/probe/README.md)单列，旧包供回退。建筑手册、同镜相册、无字试题仍对应下列原包。点击[六图试游与检查表](SUMMARY.md)取得独立 HTML、散列、两段键鼠实录、地名和史地依据。下载到本地后用桌面浏览器打开 HTML。保留整个 v39 目录可离线打开[257 组同镜对照](index.html)。
+整肃分支 work/v37-correction-8b958f7 的 146b02c 已合入 main。六图仍为试游版，独立美术评审待测。最新的[坡面过渡试样、逐图数据及实录](speed/probe/README.md)单列，旧包供回退。建筑手册、同镜相册、无字试题仍对应下列原包。点击[六图试游与检查表](SUMMARY.md)取得独立 HTML、散列、两段键鼠实录、地名和史地依据。下载到本地后用桌面浏览器打开 HTML。保留整个 v39 目录可离线打开[257 组同镜对照](index.html)。
 
 [门墙原型与材质](samples/README.md) · [都江堰分期施工](dujiangyan/README.md) · [最终水工实录](three/README.md) · [无字辨读](exam.html)。仅 exam.html 用于独立辨读，答案另存。题本与答案已按本次版本另行乱序，[旧题本存档](https://github.com/ZhangShaozuo/mapview_prompt/tree/d2e7a83/jiangshan-v3/evidence/v39)。尚未组织外部评审，导出测试使用空白表单。v39 是证据目录名。
 
