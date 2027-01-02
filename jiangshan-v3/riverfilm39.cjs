@@ -1,6 +1,6 @@
 // Continuous offline inspection. Only the third take uses user input.
 const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),assert=require('node:assert');
-const {root,names}=require('./du39.cjs'),dir=root+'D/',data=fs.readFileSync(process.argv[2]||root+names.D+'.html');
+const {root,names}=require('./du39.cjs'),dir=root+(process.env.STUDY39?'final/':'D/'),data=fs.readFileSync(process.env.STUDY39||process.argv[2]||root+names.D+'.html');
 const hash=require('crypto').createHash('sha256').update(data).digest('hex');
 const route=[
  [-48.1,52.48,5.31,-2.397,.537,.204],

@@ -1,5 +1,5 @@
 const fs=require('fs'),{root:folder}=require('./du39.cjs'),{chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('assert');
-const stage=process.argv[2]||'A',root=folder+(stage==='A'?'':stage+'/');
+const stage=process.argv[2]||'A',root=folder+(stage==='A'?'':(process.env.STUDY39?'final':stage)+'/');
 fs.mkdirSync(root,{recursive:true});
 function profile(){
  const rows=[],cuts=[],stages=globalThis.terrain39;
@@ -86,7 +86,7 @@ function diagrams(d){
  const b=await chromium.launch({channel:'chrome'});
  try{
  const p=await b.newPage({offline:true,viewport:{width:1280,height:720}});
- const file=folder+require('./du39.cjs').names[stage]+'.html',errors=[];
+ const file=process.env.STUDY39||folder+require('./du39.cjs').names[stage]+'.html',errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack.slice(0,288))});
  await p.addInitScript(()=>window.requestAnimationFrame=()=>0);
  await p.goto(pathToFileURL(file).href,{timeout:150000});
