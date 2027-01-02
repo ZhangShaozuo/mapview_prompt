@@ -1,0 +1,2251 @@
+{
+ "sha": "f5ee04ad9337d61802bcf58e22046278669f82d235ebb8a59728ced7b13f4195",
+ "size": [
+  1280,
+  720
+ ],
+ "items": [
+  {
+   "id": "南郑",
+   "H": 0.451,
+   "g": 0.269,
+   "width": 0.406,
+   "d": 0.464,
+   "style": "hall",
+   "h": 0.392,
+   "clearWidth": 0.41800000000000004,
+   "clearHeight": 0.369,
+   "ridge": 0.779,
+   "ratio": 1.7272727272727273,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 0,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "南郑",
+   "H": 0.451,
+   "g": 0.269,
+   "width": 0.406,
+   "d": 0.464,
+   "style": "hall",
+   "h": 0.392,
+   "clearWidth": 0.41800000000000004,
+   "clearHeight": 0.369,
+   "ridge": 0.779,
+   "ratio": 1.7272727272727273,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 0,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "南郑",
+   "H": 0.451,
+   "g": 0.269,
+   "width": 0.406,
+   "d": 0.464,
+   "style": "hall",
+   "h": 0.392,
+   "clearWidth": 0.41800000000000004,
+   "clearHeight": 0.369,
+   "ridge": 0.779,
+   "ratio": 1.7272727272727273,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 0,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "南郑",
+   "H": 0.451,
+   "g": 0.269,
+   "width": 0.406,
+   "d": 0.464,
+   "style": "hall",
+   "h": 0.392,
+   "clearWidth": 0.41800000000000004,
+   "clearHeight": 0.369,
+   "ridge": 0.779,
+   "ratio": 1.7272727272727273,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 0,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "汉城",
+   "H": 0.407,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.414,
+   "style": "deck",
+   "h": 0.348,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32499999999999996,
+   "ridge": 0.488,
+   "ratio": 1.1990171990171992,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 8,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "汉城",
+   "H": 0.407,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.414,
+   "style": "deck",
+   "h": 0.348,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32499999999999996,
+   "ridge": 0.488,
+   "ratio": 1.1990171990171992,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 8,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "汉城",
+   "H": 0.407,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.414,
+   "style": "deck",
+   "h": 0.348,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32499999999999996,
+   "ridge": 0.488,
+   "ratio": 1.1990171990171992,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 8,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "汉城",
+   "H": 0.407,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.414,
+   "style": "deck",
+   "h": 0.348,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32499999999999996,
+   "ridge": 0.488,
+   "ratio": 1.1990171990171992,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 8,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "滇池县",
+   "H": 0.419,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.426,
+   "style": "gallery",
+   "h": 0.36,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33699999999999997,
+   "ridge": 0.702,
+   "ratio": 1.675417661097852,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 16,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "滇池县",
+   "H": 0.419,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.426,
+   "style": "gallery",
+   "h": 0.36,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33699999999999997,
+   "ridge": 0.702,
+   "ratio": 1.675417661097852,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 16,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "滇池县",
+   "H": 0.419,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.426,
+   "style": "gallery",
+   "h": 0.36,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33699999999999997,
+   "ridge": 0.702,
+   "ratio": 1.675417661097852,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 16,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "滇池县",
+   "H": 0.419,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.426,
+   "style": "gallery",
+   "h": 0.36,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33699999999999997,
+   "ridge": 0.702,
+   "ratio": 1.675417661097852,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 16,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "江陵",
+   "H": 0.453,
+   "g": 0.265,
+   "width": 0.402,
+   "d": 0.481,
+   "style": "port",
+   "h": 0.394,
+   "clearWidth": 0.41000000000000003,
+   "clearHeight": 0.371,
+   "ridge": 0.756,
+   "ratio": 1.6688741721854303,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 24,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "江陵",
+   "H": 0.453,
+   "g": 0.265,
+   "width": 0.402,
+   "d": 0.481,
+   "style": "port",
+   "h": 0.394,
+   "clearWidth": 0.41000000000000003,
+   "clearHeight": 0.371,
+   "ridge": 0.756,
+   "ratio": 1.6688741721854303,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 24,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "江陵",
+   "H": 0.453,
+   "g": 0.265,
+   "width": 0.402,
+   "d": 0.481,
+   "style": "port",
+   "h": 0.394,
+   "clearWidth": 0.41000000000000003,
+   "clearHeight": 0.371,
+   "ridge": 0.756,
+   "ratio": 1.6688741721854303,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 24,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "江陵",
+   "H": 0.453,
+   "g": 0.265,
+   "width": 0.402,
+   "d": 0.481,
+   "style": "port",
+   "h": 0.394,
+   "clearWidth": 0.41000000000000003,
+   "clearHeight": 0.371,
+   "ridge": 0.756,
+   "ratio": 1.6688741721854303,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 24,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "洛阳",
+   "H": 0.501,
+   "g": 0.304,
+   "width": 0.441,
+   "d": 0.521,
+   "style": "imperial",
+   "h": 0.442,
+   "clearWidth": 0.48799999999999993,
+   "clearHeight": 0.419,
+   "ridge": 0.878,
+   "ratio": 1.7524950099800398,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 32,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "洛阳",
+   "H": 0.501,
+   "g": 0.304,
+   "width": 0.441,
+   "d": 0.521,
+   "style": "imperial",
+   "h": 0.442,
+   "clearWidth": 0.48799999999999993,
+   "clearHeight": 0.419,
+   "ridge": 0.878,
+   "ratio": 1.7524950099800398,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 32,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "洛阳",
+   "H": 0.501,
+   "g": 0.304,
+   "width": 0.441,
+   "d": 0.521,
+   "style": "imperial",
+   "h": 0.442,
+   "clearWidth": 0.48799999999999993,
+   "clearHeight": 0.419,
+   "ridge": 0.878,
+   "ratio": 1.7524950099800398,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 32,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "洛阳",
+   "H": 0.501,
+   "g": 0.304,
+   "width": 0.441,
+   "d": 0.521,
+   "style": "imperial",
+   "h": 0.442,
+   "clearWidth": 0.48799999999999993,
+   "clearHeight": 0.419,
+   "ridge": 0.878,
+   "ratio": 1.7524950099800398,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 32,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "剑阁",
+   "H": 0.433,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.466,
+   "style": "stone",
+   "h": 0.374,
+   "clearWidth": 0.402,
+   "clearHeight": 0.351,
+   "ridge": 0.514,
+   "ratio": 1.187066974595843,
+   "stair": 1,
+   "closed": false,
+   "T": 0.417,
+   "x": 40,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "剑阁",
+   "H": 0.433,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.466,
+   "style": "stone",
+   "h": 0.374,
+   "clearWidth": 0.402,
+   "clearHeight": 0.351,
+   "ridge": 0.514,
+   "ratio": 1.187066974595843,
+   "stair": 1,
+   "closed": true,
+   "T": 0.417,
+   "x": 40,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "剑阁",
+   "H": 0.433,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.466,
+   "style": "stone",
+   "h": 0.374,
+   "clearWidth": 0.402,
+   "clearHeight": 0.351,
+   "ridge": 0.514,
+   "ratio": 1.187066974595843,
+   "stair": 1,
+   "closed": false,
+   "T": 0.417,
+   "x": 40,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "剑阁",
+   "H": 0.433,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.466,
+   "style": "stone",
+   "h": 0.374,
+   "clearWidth": 0.402,
+   "clearHeight": 0.351,
+   "ridge": 0.514,
+   "ratio": 1.187066974595843,
+   "stair": 1,
+   "closed": true,
+   "T": 0.417,
+   "x": 40,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "祁山堡",
+   "H": 0.409,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "deck",
+   "h": 0.35,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32699999999999996,
+   "ridge": 0.49,
+   "ratio": 1.1980440097799512,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 48,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "祁山堡",
+   "H": 0.409,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "deck",
+   "h": 0.35,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32699999999999996,
+   "ridge": 0.49,
+   "ratio": 1.1980440097799512,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 48,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "祁山堡",
+   "H": 0.409,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "deck",
+   "h": 0.35,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32699999999999996,
+   "ridge": 0.49,
+   "ratio": 1.1980440097799512,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 48,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "祁山堡",
+   "H": 0.409,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "deck",
+   "h": 0.35,
+   "clearWidth": 0.402,
+   "clearHeight": 0.32699999999999996,
+   "ridge": 0.49,
+   "ratio": 1.1980440097799512,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 48,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "县门",
+   "H": 0.413,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "plain",
+   "h": 0.354,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33099999999999996,
+   "ridge": 0.494,
+   "ratio": 1.1961259079903148,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 56,
+   "z": 0,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "县门",
+   "H": 0.413,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "plain",
+   "h": 0.354,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33099999999999996,
+   "ridge": 0.494,
+   "ratio": 1.1961259079903148,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 56,
+   "z": 8,
+   "y": 0.275,
+   "white": true,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "县门",
+   "H": 0.413,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "plain",
+   "h": 0.354,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33099999999999996,
+   "ridge": 0.494,
+   "ratio": 1.1961259079903148,
+   "stair": 1,
+   "closed": false,
+   "T": 0.351,
+   "x": 56,
+   "z": 16,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  },
+  {
+   "id": "县门",
+   "H": 0.413,
+   "g": 0.261,
+   "width": 0.398,
+   "d": 0.401,
+   "style": "plain",
+   "h": 0.354,
+   "clearWidth": 0.402,
+   "clearHeight": 0.33099999999999996,
+   "ridge": 0.494,
+   "ratio": 1.1961259079903148,
+   "stair": 1,
+   "closed": true,
+   "T": 0.351,
+   "x": 56,
+   "z": 24,
+   "y": 0.275,
+   "white": false,
+   "stepWidth": 0.134,
+   "vehicle": [
+    0.328,
+    0.286
+   ]
+  }
+ ],
+ "shots": {
+  "南郑-clay-outer": {
+   "pose": [
+    0,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-clay-inner": {
+   "pose": [
+    0,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-clay-whole": {
+   "pose": [
+    0,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-clay-shut-outer": {
+   "pose": [
+    0,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-outer": {
+   "pose": [
+    0,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-inner": {
+   "pose": [
+    0,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-whole": {
+   "pose": [
+    0,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-spring": {
+   "pose": [
+    0,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-summer": {
+   "pose": [
+    0,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-winter": {
+   "pose": [
+    0,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-dusk": {
+   "pose": [
+    0,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "南郑-finish-shut-outer": {
+   "pose": [
+    0,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-clay-outer": {
+   "pose": [
+    8,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-clay-inner": {
+   "pose": [
+    8,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-clay-whole": {
+   "pose": [
+    8,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-clay-shut-outer": {
+   "pose": [
+    8,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-outer": {
+   "pose": [
+    8,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-inner": {
+   "pose": [
+    8,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-whole": {
+   "pose": [
+    8,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-spring": {
+   "pose": [
+    8,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-summer": {
+   "pose": [
+    8,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-winter": {
+   "pose": [
+    8,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-dusk": {
+   "pose": [
+    8,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "汉城-finish-shut-outer": {
+   "pose": [
+    8,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-clay-outer": {
+   "pose": [
+    16,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-clay-inner": {
+   "pose": [
+    16,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-clay-whole": {
+   "pose": [
+    16,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-clay-shut-outer": {
+   "pose": [
+    16,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-outer": {
+   "pose": [
+    16,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-inner": {
+   "pose": [
+    16,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-whole": {
+   "pose": [
+    16,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-spring": {
+   "pose": [
+    16,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-summer": {
+   "pose": [
+    16,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-winter": {
+   "pose": [
+    16,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-dusk": {
+   "pose": [
+    16,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "滇池县-finish-shut-outer": {
+   "pose": [
+    16,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-clay-outer": {
+   "pose": [
+    24,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-clay-inner": {
+   "pose": [
+    24,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-clay-whole": {
+   "pose": [
+    24,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-clay-shut-outer": {
+   "pose": [
+    24,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-outer": {
+   "pose": [
+    24,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-inner": {
+   "pose": [
+    24,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-whole": {
+   "pose": [
+    24,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-spring": {
+   "pose": [
+    24,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-summer": {
+   "pose": [
+    24,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-winter": {
+   "pose": [
+    24,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-dusk": {
+   "pose": [
+    24,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "江陵-finish-shut-outer": {
+   "pose": [
+    24,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-clay-outer": {
+   "pose": [
+    32,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-clay-inner": {
+   "pose": [
+    32,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-clay-whole": {
+   "pose": [
+    32,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-clay-shut-outer": {
+   "pose": [
+    32,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-outer": {
+   "pose": [
+    32,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-inner": {
+   "pose": [
+    32,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-whole": {
+   "pose": [
+    32,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-spring": {
+   "pose": [
+    32,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-summer": {
+   "pose": [
+    32,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-winter": {
+   "pose": [
+    32,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-dusk": {
+   "pose": [
+    32,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "洛阳-finish-shut-outer": {
+   "pose": [
+    32,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-clay-outer": {
+   "pose": [
+    40,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-clay-inner": {
+   "pose": [
+    40,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-clay-whole": {
+   "pose": [
+    40,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-clay-shut-outer": {
+   "pose": [
+    40,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-outer": {
+   "pose": [
+    40,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-inner": {
+   "pose": [
+    40,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-whole": {
+   "pose": [
+    40,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-spring": {
+   "pose": [
+    40,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-summer": {
+   "pose": [
+    40,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-winter": {
+   "pose": [
+    40,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-dusk": {
+   "pose": [
+    40,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "剑阁-finish-shut-outer": {
+   "pose": [
+    40,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-clay-outer": {
+   "pose": [
+    48,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-clay-inner": {
+   "pose": [
+    48,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-clay-whole": {
+   "pose": [
+    48,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-clay-shut-outer": {
+   "pose": [
+    48,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-outer": {
+   "pose": [
+    48,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-inner": {
+   "pose": [
+    48,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-whole": {
+   "pose": [
+    48,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-spring": {
+   "pose": [
+    48,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-summer": {
+   "pose": [
+    48,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-winter": {
+   "pose": [
+    48,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-dusk": {
+   "pose": [
+    48,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "祁山堡-finish-shut-outer": {
+   "pose": [
+    48,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-clay-outer": {
+   "pose": [
+    56,
+    0,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-clay-inner": {
+   "pose": [
+    56,
+    0,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-clay-whole": {
+   "pose": [
+    56,
+    0,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-clay-shut-outer": {
+   "pose": [
+    56,
+    8,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-outer": {
+   "pose": [
+    56,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-inner": {
+   "pose": [
+    56,
+    16,
+    2.78,
+    2.73,
+    0.48,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-whole": {
+   "pose": [
+    56,
+    16,
+    4.49,
+    0.69,
+    0.59,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-spring": {
+   "pose": [
+    56,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 0,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-summer": {
+   "pose": [
+    56,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 1,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-winter": {
+   "pose": [
+    56,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 3,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-dusk": {
+   "pose": [
+    56,
+    16,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 1,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  },
+  "县门-finish-shut-outer": {
+   "pose": [
+    56,
+    24,
+    2.18,
+    0.295,
+    0.234,
+    0.595
+   ],
+   "season": 2,
+   "dusk": 0,
+   "time": 0.375,
+   "error": 0,
+   "clear": 0.115
+  }
+ }
+}

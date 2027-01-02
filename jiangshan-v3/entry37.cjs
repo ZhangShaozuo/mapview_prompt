@@ -15,7 +15,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  assert.deepEqual(rows.filter(s=>['','x','c','z'].includes(s.k)).map(s=>s.chapter),[0,1,2,0]);
  assert.equal(rows[0].season,2);
  assert(rows.every(r=>!r.gl&&r.clear>.04));assert.deepEqual(errors,[]);
- fs.writeFileSync('evidence/v37/three/index-check.json',JSON.stringify({rows,errors},null,2));
+ fs.writeFileSync((process.env.RESULT_DIR||'evidence/v37/')+'three/index-check.json',JSON.stringify({rows,errors},null,2));
  console.log('index',rows.length,rows.map(r=>r.chapter+'/'+r.current).join(' '))
  }finally{await b.close()}
 })().catch(e=>{console.error(e.stack.slice(0,500));process.exitCode=1})

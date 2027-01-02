@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "k": "",
+      "chapter": 0,
+      "current": 1,
+      "season": 2,
+      "phase": 0,
+      "anchor": [
+        33,
+        -1.8,
+        9.5,
+        0.29,
+        0.46,
+        0.55
+      ],
+      "clear": 0.115,
+      "gl": 0
+    },
+    {
+      "k": "Space",
+      "chapter": 0,
+      "current": 2,
+      "season": 2,
+      "phase": 0,
+      "anchor": [
+        32.26,
+        -7.37,
+        2.15,
+        -0.51,
+        0.23,
+        1.09
+      ],
+      "clear": 0.115,
+      "gl": 0
+    },
+    {
+      "k": "x",
+      "chapter": 1,
+      "current": 0,
+      "season": 0,
+      "phase": 0,
+      "anchor": [
+        17,
+        -43,
+        61,
+        1.32,
+        0.94,
+        1
+      ],
+      "clear": 1,
+      "gl": 0
+    },
+    {
+      "k": "Space",
+      "chapter": 1,
+      "current": 1,
+      "season": 0,
+      "phase": 0,
+      "anchor": [
+        9,
+        -47.5,
+        16,
+        2.38,
+        0.61,
+        1.32
+      ],
+      "clear": 0.115,
+      "gl": 0
+    },
+    {
+      "k": "c",
+      "chapter": 2,
+      "current": 0,
+      "season": 2,
+      "phase": 0,
+      "anchor": [
+        4,
+        29,
+        64,
+        3.07,
+        0.94,
+        1
+      ],
+      "clear": 1,
+      "gl": 0
+    },
+    {
+      "k": "Space",
+      "chapter": 2,
+      "current": 1,
+      "season": 2,
+      "phase": 0,
+      "anchor": [
+        0.24,
+        28.73,
+        8.4,
+        2.96,
+        0.42,
+        1.91
+      ],
+      "clear": 0.115,
+      "gl": 0
+    },
+    {
+      "k": "z",
+      "chapter": 0,
+      "current": 0,
+      "season": 1,
+      "phase": 0,
+      "anchor": [
+        35,
+        -15,
+        59,
+        0,
+        1.23,
+        1
+      ],
+      "clear": 1,
+      "gl": 0
+    },
+    {
+      "k": "Home",
+      "chapter": 0,
+      "current": 0,
+      "season": 1,
+      "phase": 0,
+      "anchor": [
+        8,
+        10,
+        154,
+        0,
+        1.5707963267948966,
+        1
+      ],
+      "clear": 1,
+      "gl": 0
+    }
+  ],
+  "errors": []
+}
