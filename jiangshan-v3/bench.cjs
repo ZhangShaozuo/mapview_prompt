@@ -43,6 +43,23 @@ const classic=zone==='three';
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
    },{n:ordinal,track});
+   if(process.env.PACING40)await page.evaluate(()=>{
+    const info=window.pacing40={start:performance.now(),visibility:[{at:performance.now(),state:document.visibilityState}],tasks:[],animation:[],gaps:[]};
+    function visibility(){info.visibility.push({at:performance.now(),state:document.visibilityState})}
+    document.addEventListener("visibilitychange",visibility);
+    const monitors=[];
+    for(const [type,key] of [['longtask','tasks'],['long-animation-frame','animation']]){
+      if(!PerformanceObserver.supportedEntryTypes.includes(type))continue;
+      const monitor=new PerformanceObserver(list=>{for(const t of list.getEntries())info[key].push([t.startTime,t.duration,t.blockingDuration,t.renderStart])});
+      monitor.observe({type});monitors.push(monitor)
+    }
+    window.endPacing40=()=>{
+     for(const m of monitors)m.disconnect();
+     document.removeEventListener("visibilitychange",visibility);
+     delete window.pacing40;
+     return {...info,end:performance.now()}
+    }
+   });
    const route=ordinal;
    const button=route===1?'right':'left';
    if(classic&&route<2){await page.mouse.move(960,540);await page.mouse.down({button})}
@@ -63,7 +80,9 @@ const classic=zone==='three';
         let next=8.3*exp(-u*.69);
         canvas.onwheel({clientX:948,clientY:554,deltaY:Math.log(next/goal[2])/.00129,deltaMode:0,preventDefault(){}})
        }
-       let ms=await raf();firstFrame??=ms-last;times.push(ms-last);last=ms;peak=max(peak,mem());
+       let ms=await raf();
+       if(ms-last>33.3&&window.pacing40)window.pacing40.gaps.push({from:last,to:ms,now:performance.now(),eye:[...eye],focus:[...cam],heap:mem(),residency:{...residency},visibility:document.visibilityState});
+       firstFrame??=ms-last;times.push(ms-last);last=ms;peak=max(peak,mem());
        if(movingView){dims=typeof viewWidth==='undefined'?[canvas.width,canvas.height]:[viewWidth,viewHeight];actual++}
        const value=track||route>=3?cam[0]+cam[2]+cam[3]+cam[1]:route===0?cam[0]:route===1?cam[4]*180/PI:cam[2];
        lo=min(lo,value);hi=max(hi,value)
@@ -80,6 +99,7 @@ const classic=zone==='three';
      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
      return {cache:{...detailStats,tiles:detailCache.size},settleMs:performance.now()-ended,restored:[canvas.width,canvas.height],endMiB:performance.memory.usedJSHeapSize/1048576,error:gl.getError()}
    },row.ended);
+   if(process.env.PACING40)row.pacing=await page.evaluate(()=>endPacing40());
    Object.assign(row,end);delete row.ended;if(!district)delete row.samples;console.log(row.name,row.fps,row.p95,row.over100,row.peak);data.runs.push(row);
    fs.writeFileSync(process.argv[3]||'local-bench.json',JSON.stringify(data,null,2));
    assert.deepEqual(row.restored,data.full);assert.equal(row.error,0);assert(row.actual>0)
