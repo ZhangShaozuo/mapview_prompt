@@ -18,6 +18,6 @@ for(const t of rows){
  total+=t.defenses;ports+=t.gates;lookups+=t.lookups;trip+=t.poses;
 }
 out.push('','按各包分别计数，跨图重复的城郭也参与测试。共 '+total+' 处城郭、'+ports+' 道城门、'+trip+' 个行程镜位和 '+lookups+' 项地名查询。外部盲辨题共 '+read('answers').length+' 幅，表单已测试，尚无外部答案。峰值为 JS 堆，未包含全部显存。','',
-'北疆首组末轨曾出现 1024.5 ms 停顿。[末轨复跑](north/repeat.json)与[八轨整组复跑](north/control.json)均未复现。保留原异常，尚不能解释成因。北疆、南中旧基准有部分时段并行采样。三道首载仍慢于 4133ddc。各机位的通行检查、逐帧时间和局部绕行筛查均不能证明全部自由镜头没有遮挡、突跳或可攀绕路径。');
+'北疆首组末轨曾出现 1024.5 ms 停顿。[末轨复跑](north/repeat.json)与[八轨整组复跑](north/control.json)均未复现。保留原异常，尚不能解释成因。北疆、南中旧基准有部分时段并行采样。另有[北疆 150 秒记录](north/extended.json)及[三道两堡与交替冷启动对照](speed/README.md)。三道八轨单次首载仍慢于旧基准。各机位的通行检查、逐帧时间和局部绕行筛查均不能证明全部自由镜头没有遮挡、突跳或可攀绕路径。');
 fs.writeFileSync(base+'SUMMARY.md',out.join('\n')+'\n');
 console.log(total,ports,trip,lookups,read('answers').length);

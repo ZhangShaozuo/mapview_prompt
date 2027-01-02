@@ -36,9 +36,28 @@ for(const k of process.argv.slice(2)){
  const prev=read('baseline/'+k+'/offline');
  for(const [key,v] of Object.entries(offline.shots)){
   if(!prev.shots[key]||v.pose.some((x,i)=>Math.abs(x-prev.shots[key].pose[i])>.0001))continue;
-  pairs.push([key,'baseline/'+k+'/'+key+'.jpg',base+key+'.jpg'])
+  if(Math.min(v.clear,prev.shots[key].clear)<.043){
+   const original=read('speed/old/'+k+'-old'),revised=read('speed/trial/'+k+'-trial');
+   assert.equal(original.sha,prev.sha256);
+   assert.equal(revised.sha,sha);
+   const a=original.shots[key],b=revised.shots[key];
+   assert.deepEqual(a.pose,b.pose);
+   assert(Math.min(a.clear,b.clear)>=.065,key);
+   pairs.push([key+' · 同位补拍','speed/old/'+key+'.jpg','speed/trial/'+key+'.jpg']);
+  }else pairs.push([key,'baseline/'+k+'/'+key+'.jpg',base+key+'.jpg'])
  }
  for(const [id,a,b] of pairs)plates.push([name,id,a,b]);
+ if(k==='three'){
+  const a=read('speed/before/three-before'),b=read('speed/after/three-after');
+  assert.equal(a.sha,read('speed/three-geometry').before);
+  assert.equal(b.sha,sha);
+  for(const [id,old] of Object.entries(a.shots)){
+   const view=b.shots[id];
+   assert.deepEqual(view.pose,old.pose);
+   if(Math.min(view.clear,old.clear)<.043)continue;
+   plates.push([name+' · d2e7a83 对照',id,'speed/before/'+id+'.jpg','speed/after/'+id+'.jpg'])
+  }
+ }
  const builds=new Set(d.map(v=>v.id));
  const passes=new Set(read('after/'+k).passes.map(p=>p.name));
  const names=input.entries.map(t=>[t.name,t.kind,builds.has(t.name)?'城郭':passes.has(t.name)?'关口':t.kind==='event'||/方向$|^(渡仓|北河渡|湖埠|南岸|沙泽|牧地|石漠|沙丘|汉水下游|樊北)$/.test(t.name)?'索引':'图上地望',t.rank,t.x,t.z,t.alias||'',t.description||'']);
@@ -60,14 +79,14 @@ label{position:absolute;top:.9rem;background:#111b;padding:.15rem .7rem;pointer-
 small{color:#bfc6b6}p{margin:6px 0}
 </style>
 <header><h1>江山行　同镜复核</h1><nav><button id="prev">←</button> <select id="list"></select> <button id="next">→</button></nav></header>
-<figure><img id="b"><img id="a"><label style="left:1rem">4133ddc</label><label style="right:1rem">整肃试作</label><input id="divider" type="range" value="50" aria-label="左右分界"></figure>
+<figure><img id="b"><img id="a"><label id="anchor" style="left:1rem">4133ddc</label><label style="right:1rem">整肃试作</label><input id="divider" type="range" value="50" aria-label="左右分界"></figure>
 <footer><small>拖动分界线查看同镜差异，左右方向键换景。开发自检 · 独立评审待测</small><a href="records.json">检查记录与散列</a></footer>
 ${rows.join('')}
 <script>
 const frames=${JSON.stringify(plates)},el=id=>document.getElementById(id),list=el('list'),slide=el('divider');
 const names={up:'岷江出山',split:'堤首俯瞰',outer:'外江',inner:'内江',bend:'弯道',spill:'低堰',inlet:'引水口上游',outlet:'引水口下游',rock:'离堆',fan:'灌区全景',fork:'干支交汇',field:'田渠'};
 frames.forEach(([name,key],i)=>list.add(new Option((i+1)+'　'+name+' · '+(names[key]||key.replace('-outer',' 外侧').replace('-inner',' 内侧').replace('-high',' 俯视')),i)));
-const show=offset=>{list.selectedIndex=(list.selectedIndex+frames.length+offset)%frames.length;const [,key,a,b]=frames[list.selectedIndex];el('a').src=a;el('b').src=b;el('a').alt='原版 '+key;el('b').alt='试作 '+key};
+const show=offset=>{list.selectedIndex=(list.selectedIndex+frames.length+offset)%frames.length;const [name,key,a,b]=frames[list.selectedIndex];el('anchor').textContent=name.includes('d2e7a83')?'d2e7a83':'4133ddc';el('a').src=a;el('b').src=b;el('a').alt='原版 '+key;el('b').alt='试作 '+key};
 slide.oninput=()=>el('a').style.clipPath='inset(0 '+(100-slide.value)+'% 0 0)';
 list.onchange=()=>show(0);el('prev').onclick=()=>show(-1);el('next').onclick=()=>show(1);
 onkeydown=e=>{if(e.target===list)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(e.key==='ArrowLeft'?-1:1)}};

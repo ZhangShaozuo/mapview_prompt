@@ -1,15 +1,15 @@
 # 江山行 V3.7 · 整肃试游
 
-工作分支 work/v37-correction-8b958f7。尚未发布或合入 main。点击[六图试游与检查表](SUMMARY.md)取得独立 HTML、散列、两段键鼠实录、地名和史地依据。下载到本地后用桌面浏览器打开 HTML。保留整个 v39 目录可离线打开[245 组同镜对照](index.html)。
+工作分支 work/v37-correction-8b958f7。尚未发布或合入 main。点击[六图试游与检查表](SUMMARY.md)取得独立 HTML、散列、两段键鼠实录、地名和史地依据。下载到本地后用桌面浏览器打开 HTML。保留整个 v39 目录可离线打开[257 组同镜对照](index.html)。
 
-[门墙原型与材质](samples/README.md) · [都江堰分期施工](dujiangyan/README.md) · [最终水工实录](three/README.md) · [无字辨读](exam.html)。仅 exam.html 用于独立辨读，答案另存。尚未组织外部评审，导出测试使用空白表单。v39 是证据目录名。
+[门墙原型与材质](samples/README.md) · [都江堰分期施工](dujiangyan/README.md) · [最终水工实录](three/README.md) · [无字辨读](exam.html)。仅 exam.html 用于独立辨读，答案另存。题本与答案已按本次版本另行乱序，[旧题本存档](https://github.com/ZhangShaozuo/mapview_prompt/tree/d2e7a83/jiangshan-v3/evidence/v39)。尚未组织外部评审，导出测试使用空白表单。v39 是证据目录名。
 
 ## 工序及回退
 
 | 地图 | 开发检查点 | 本次关键核查 |
 |---|---|---|
-| 三道 | b02b965 | [关轴](three/axes.svg)、[通行](three/ground.json)、[水工断面](dujiangyan/final/measure.json)、[桩脚](dujiangyan/final/contact.json)。另有 [顺流](dujiangyan/final/down.mp4)、[逆流](dujiangyan/final/upstream.mp4)、[操作](dujiangyan/final/hands.mp4) |
-| 北疆 | 871c220、9d09090 | [鸡鹿塞](north/defense/north-check.json)原偏右路线及沿路两组六趟均可通行。[三关坡度](north/ground.json)和[接边](north/seam.json)未见平缓绕行或拼缝差异 |
+| 三道 | b02b965、d2e7a83、f543c15 | [汉城与乐城、首载](speed/README.md)、 [关轴](three/axes.svg)、[通行](three/ground.json)、[水工断面](dujiangyan/final/measure.json)、[桩脚](dujiangyan/final/contact.json)。另有 [顺流](dujiangyan/final/down.mp4)、[逆流](dujiangyan/final/upstream.mp4)、[操作](dujiangyan/final/hands.mp4) |
+| 北疆 | 871c220、9d09090、83ddcd7 | [鸡鹿塞](north/defense/north-check.json)原偏右路线及沿路两组六趟均可通行。[三关坡度](north/ground.json)和[接边](north/seam.json)未见平缓绕行或拼缝差异 |
 | 南中 | f8aab8e | [四城整坡](south/ground.json)、[邛都岸栈](south/map/west-bank.jpg)、[滇池湖仓](south/map/lake-gallery.jpg) |
 | 河洛 | 16077eb | [旧道](heluo/map/old-road.jpg)、[新安汉关](heluo/map/汉函谷关-front.jpg)、[盛时提示](heluo/period-card.jpg)、[入城](heluo/period-tour.jpg) |
 | 汉沔 | d33aa6b | [五态同镜](han/HISTORY.md)、[洪峰船位](han/draft.json)、[上庸退岸](han/map/upstream.jpg) |
@@ -19,9 +19,9 @@
 
 ## 未关闭项
 
-- 本机 48 轨初测北疆有一次长帧，复跑未复现。三道首载慢于冻结版。未逐台验证其他硬件。北疆和南中旧基准部分采样时段重合。
+- [六图缩放采样](speed/README.md)在北疆远山发现局部变化，待复查。本机 48 轨初测北疆有一次长帧，复跑未复现。三道八轨单次首载慢于冻结版，交替三次的中位数接近。另见北疆[长时复查](north/extended.json)。未逐台验证其他硬件。北疆和南中旧基准部分采样时段重合。
 - 无字盲辨、建筑年代与地域辨识、门墙高度和材质观感、全部极端缩放中的突变、低堰水工可读性等待独立复核。配有行程、截图和双向实录，开发检查不能证明不存在局部穿模或跳变。
-- 洛阳按四条主要出入路线表现门组，未逐门复建历史十二门。地名清册覆盖当前索引和重点候选的取舍，未宣称穷尽所有文献地名。三道、北疆、南中试游包中仍有被新生成流程取代的旧函数定义，未为清除未执行文本更换被测包。河洛、汉沔和荆江打包时已去掉旧门楼函数。
+- 洛阳按四条主要出入路线表现门组，未逐门复建历史十二门。地名清册覆盖当前索引和重点候选的取舍，未宣称穷尽所有文献地名。北疆、南中试游包中仍有被新生成流程取代的旧函数定义，未为清除未执行文本更换被测包。河洛、汉沔和荆江打包时已去掉旧门楼函数。
 
 ## 重建
 
