@@ -112,6 +112,7 @@ run(browser=>plate(browser,key,'check',folder,async(p,shot,log)=>{
   const {id,x,z,r,b,rise,flaws,gates,datum}=t;
   console.log(id,gates.length,flaws.length,flaws.slice(0,3));
   if(job==='probe')continue;
+  if(process.env.STUDY39&&key==='three')await p.evaluate(()=>{chapter=0;hideFort=false;invalid=true});
   await shot(id+'-top',[x,z,b*2.67+1.04,0,1.459,datum+.131]);
   for(let j=0;j<4;j++)await shot(id+'-'+'NESW'[j],[x,z,Math.hypot(r,b)+1.63,Math.PI-j*Math.PI/2,t.pitch,datum+.187]);
   for(const g of gates){

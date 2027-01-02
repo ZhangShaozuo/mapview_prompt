@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('assert');
-const before=process.argv.includes('before'),folder='evidence/v38/'+(before?'before':'after');
+const before=process.argv.includes('before'),folder=(process.env.RESULT_DIR||'evidence/v38/')+(before?'before':'after');
 fs.mkdirSync(folder,{recursive:true});
 const views={
  three:{tong:[103,-27.75,6,-1.3,.57,2.85],jian:[0,30,9,3,.47,1.82],jia:[5.47,18.92,3.6,2.11,.57,1.04],fort:[29.2,.7,3.3,-1.4,.58],qi:[-12,-28,5,-.19,.51],du:[-45.52,55.85,7,-.56,.89,.12],fan:[-37,68,13,-2.5,.75,.22],gate:[32.3,2,1.91,-1.24,.29,.58]},
@@ -11,7 +11,7 @@ const views={
   if(process.argv.length>3&&!process.argv.slice(3).includes(k))continue;
   const p=await b.newPage({viewport:{width:1280,height:720},offline:true});
   const errors=[];p.on('pageerror',e=>{console.log(e.stack.slice(0,390));errors.push(e.message)});
-  const file='江山行-'+require('./'+k+'.cjs').name+'.html',dir=fs.mkdtempSync(path.join(require('os').tmpdir(),'review38-')),url=path.join(dir,'map.html');
+  const file=process.env.STUDY39||'江山行-'+require('./'+k+'.cjs').name+'.html',dir=fs.mkdtempSync(path.join(require('os').tmpdir(),'review38-')),url=path.join(dir,'map.html');
   let data=before?require('child_process').execFileSync('git',['-c','safe.directory='+path.dirname(process.cwd()).replaceAll('\\','/'),'show','15df9cb:jiangshan-v3/'+file],{maxBuffer:5000000}):fs.readFileSync(file);
   fs.writeFileSync(url,data);
   try{

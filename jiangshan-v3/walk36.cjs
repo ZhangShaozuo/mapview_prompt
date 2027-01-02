@@ -8,7 +8,7 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir=(process.env.
  const p=await browser.newPage({offline:true,viewport:{width:1280,height:720}});
  const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
- await p.goto(require('node:url').pathToFileURL('江山行-'+book.name+'.html').href);
+ await p.goto(require('node:url').pathToFileURL(process.env.STUDY39||'江山行-'+book.name+'.html').href);
  const wait=()=>p.waitForFunction('!first&&!movingView&&!anchor&&!invalid&&!document.getElementById("poster")');
  await wait();
  const log={navigation:[],queries:[],errors};
@@ -106,7 +106,7 @@ const zone=process.argv[2],book=require('./views36.cjs')(zone),dir=(process.env.
   assert(log.duration>=30&&log.duration<60)
  }
  if(process.env.V37){
-  log.sha256=require('node:crypto').createHash('sha256').update(fs.readFileSync('江山行-'+book.name+'.html')).digest('hex');
+  log.sha256=require('node:crypto').createHash('sha256').update(fs.readFileSync(process.env.STUDY39||'江山行-'+book.name+'.html')).digest('hex');
   log.size=[1280,720];log.season=2;
   const routes={
     three:[[[35.37,2,1.155,-Math.PI/2,.074,.386],['沔阳','成固']],[[-34,76.57,1.172,0,.081,.378],['成都','都江堰']]],

@@ -38,6 +38,7 @@ run(b=>plate(b,'three','after',folder,async(p,shot,log)=>{
   const t=st.s*(st.t+st.run*.5);
   await shot(id+'-steps',[x+st.u+Math.cos(a)*t-Math.sin(a)*st.offset,z+st.v+Math.sin(a)*t+Math.cos(a)*st.offset,1.56,-a-.318,.648,datum+.241])
  }
+ for(const [k,v] of Object.entries({ferry:[20.75,1.49,3.51,-.393,.77,.16],boat:[31.43,-1.48,2.16,-1.434,.417,.12],bridge:[4.24,20.89,3.76,-.945,.584,.26],crop:[-34.4,66.6,4.94,-.379,.826,.225]}))await shot(k,v);
  for(const t of passes){
   for(const [id,d,k,h] of [['outside',1.87,0,.273],['inside',1.87,Math.PI,.29],['sky',5.9,0,1.497]]){
    await shot(t.name+'-'+id,[t.x,t.z,d,-t.a+k,h,t.y+.211])

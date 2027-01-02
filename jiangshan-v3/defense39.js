@@ -5,7 +5,7 @@ const log39={portals:[],stairs:[],passes:[]};
 function postern39(id,site,rise,styles,cuts=[.198,.213,.172,.22]){
  const {x,z,r,b,gates}=site,edges=[],ports=[],fort=['汉城','乐城','祁山堡'].includes(id);
  const timber=id==='成都'||id==='汉寿'||id==='涪',capital=id==='长安'||id==='成都';
- const H=capital?.483:id==='南郑'?.451:fort?.407:max(.401,rise);
+ const H=capital?.483:id==='南郑'?.451:fort?.416:max(.416,rise);
  const clay=fort?0xa5916f:timber?0xb59b76:z<0?0xb5a176:0xb29d7b;
  const datum=id==='祁山堡'?ground(x,z):.275;
  const toe=fort?.146:capital?.158:.125,lip=toe*.52;
@@ -54,9 +54,9 @@ function postern39(id,site,rise,styles,cuts=[.198,.213,.172,.22]){
   const candidates=[];
   for(let k=0;k<4;k++)for(const s of [-1,1]){
    const [u,v]=mid[k],a=k*PI/2,A=cos(a),B=sin(a),L=k%2?b:r;
-   const n=ceil(H/.043),run=.038*n,w=.12;
+   const n=ceil(H/.043),run=(L<1.13?.031:.038)*n,w=.12;
    const offset=toe+.069;
-   for(let t=(ports[k]?.half??-.298)+.103;t+.079+run<L-.109;t+=.052){
+   for(let t=(ports[k]?.half??-.298)+.089;t+.079+run<L-.101;t+=.052){
     const along=t+.079+run*.5;
     const X=x+u+A*along*s-B*offset,Z=z+v+B*along*s+A*offset;
     let gap=1;
@@ -97,7 +97,7 @@ function gorge39(name,x,z,prior){
  const {path,j}=route,p=path[j-1],q=path[j+1];
  let a=atan2(q[1]-p[1],q[0]-p[0])-PI/2;
  if(cos(prior-a)<0)a+=PI;
- const y=ground(x,z),runList=[],reach=1.38,half=.224;
+ const y=ground(x,z),runList=[],reach=1.545,half=.224;
  const spec=gateTypes39['剑阁'].slice();
  if(name==='剑阁')spec[6]=true;
  if(name==='潼关'){spec[3]='guard';spec[4]=0xaa936e}
@@ -106,9 +106,14 @@ function gorge39(name,x,z,prior){
  const step=ascent39(x,z,y,a,gate),ends=[];
  for(const side of [-1,1]){
   const path=[];
+  let end=reach;
+  for(let t=gate.width;t<=reach;t+=.023){
+   const X=x+side*cos(a)*t,Z=z+side*sin(a)*t;
+   if(ground(X,Z)<head(X,Z)-.069){end=t;break}
+  }
   for(let i=0;i<=16;i++){
-   const f=i/16,u=side*mix(gate.width-.004,reach,f),X=x+cos(a)*u,Z=z+sin(a)*u;
-   const top=y+gate.H+.041*floor(max(-2,min(3,(ground(X,Z)-y)*3))*ease(.22,.64,f));
+   const f=i/16,u=side*mix(gate.width-.004,end,f),X=x+cos(a)*u,Z=z+sin(a)*u;
+   const top=y+gate.H+.043*round(max(-14,min(2,(ground(X,Z)-y)*18))*ease(.23,1,f));
    path.push([X,Z,top])
   }
   battered(path,half,0,spec[4],true);
@@ -122,7 +127,7 @@ function gorge39(name,x,z,prior){
    }
   }
   const [U,V,h]=path.at(-1);
-  ends.push([U,V,ground(U,V)-h]);runList.push(path)
+  ends.push([U,V,ground(U,V)-h,sample(water,U,V),end]);runList.push(path)
  }
  const obj={name,x,z,a,y,reach,ends,step,route:route.name,delta:route.dist,points:path.slice(j-10,j+11),gate};
  log39.passes.push(obj);keeps38.push(obj);

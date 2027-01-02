@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('no
  try{
  for(const zone of process.argv.slice(2)){
    const book=require('./'+zone+'.cjs'),folder=fs.mkdtempSync(path.join(os.tmpdir(),'jsxtest-'));
-   const file='江山行-'+book.name+'.html',target=path.join(folder,file);
+   const file=process.env.STUDY39||'江山行-'+book.name+'.html',target=path.join(folder,path.basename(file));
    fs.copyFileSync(file,target);
    const errors=[],p=await b.newPage({viewport:{width:1280,height:720},offline:true});
    p.on('pageerror',e=>errors.push(e.message));
