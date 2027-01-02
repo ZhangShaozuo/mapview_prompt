@@ -1,0 +1,655 @@
+{
+ "initial": {
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "software": false,
+  "pose": [
+   -21,
+   -17.38,
+   8,
+   0.17,
+   0.39,
+   0.52
+  ],
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "start": [
+  0,
+  1,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "高阙",
+    "鸡鹿塞",
+    "朔方故地",
+    "河套",
+    "黄河",
+    "阴山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "河套"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "河套"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "高阙"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "高阙",
+    "河套"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "圜水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "陇东"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "高阙",
+    "阴山"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "鸡鹿塞"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "九原",
+    "五原郡",
+    "稒阳道"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "渡仓",
+  "河套",
+  "北河渡",
+  "阴山",
+  "高阙",
+  "黄河",
+  "鸡鹿塞",
+  "朔方故地",
+  "北地故地",
+  "陇东",
+  "肤施",
+  "美稷",
+  "稒阳道",
+  "圜水",
+  "沙泽",
+  "牧地",
+  "石漠",
+  "沙丘",
+  "陇山北麓",
+  "五原郡",
+  "九原"
+ ],
+ "sha256": "684325637ad15f1240dc6659c30c255792dee70b21443b74efdc3dc8e6fb125d",
+ "version": "159.0.8154.113",
+ "shots": {
+  "camp": {
+   "pose": [
+    -14,
+    -48.7,
+    3.85,
+    0.6,
+    0.5,
+    1.38
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "b322e4be8e7e2ecf3272793a8cc0a6bb7cff8f3686303ee59edbbe4c943ff13c",
+   "unchanged": false
+  },
+  "pebble": {
+   "pose": [
+    -48,
+    -65,
+    5,
+    0.49,
+    0.48,
+    1.4
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "53b6503f41f23ae7dc458bfc5397f7cbb3679e044d416ee71b618377a0c30a19",
+   "unchanged": false
+  },
+  "ripple": {
+   "pose": [
+    56,
+    -64,
+    5.8,
+    0.36,
+    0.55,
+    2.27
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5469eb2923eb867582d786c367600d6df374a6cd85c4ae3a49f9f2943e2ecf1b",
+   "unchanged": false
+  },
+  "whole": {
+   "pose": [
+    0,
+    0,
+    197,
+    0,
+    1.571,
+    0
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "fdc63a663b44d6b21b37bc8606c9189aa9a1eacf386e8596d99143fb262161c0",
+   "unchanged": false
+  },
+  "loess": {
+   "pose": [
+    40,
+    32,
+    18,
+    0.2,
+    0.85,
+    2
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "7458fa18095be9212cf6e7bf31e2ee1ab81c9dc1e1e09dde5018f5adf3fb917d",
+   "unchanged": false
+  },
+  "cut": {
+   "pose": [
+    44,
+    27,
+    7.6,
+    1.1,
+    0.57,
+    0.71
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "59deab9cf5915022ae0a0cdcf8030f8059fa83ecc520db91675762a7f3db2262",
+   "unchanged": false
+  },
+  "sand": {
+   "pose": [
+    52,
+    6,
+    16,
+    0.91,
+    0.69,
+    1.6
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "2d9542c18882c6c7bcee4314def95574046d7119a04fd7dfd7217ace870534ac",
+   "unchanged": false
+  },
+  "inn": {
+   "pose": [
+    53,
+    5,
+    4.6,
+    -0.2,
+    0.48,
+    1
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "4d586d88ef9616ec3afb8009fd25043869e3ff851ea99375ec4c6394c87fd44e",
+   "unchanged": false
+  },
+  "plain": {
+   "pose": [
+    -14,
+    -48.7,
+    5,
+    0.02,
+    0.36,
+    1.6
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "d435b73bdf840b03b4107cda8817bd76a758c25bf2d4270bedd0bf3f9d4ae488",
+   "unchanged": false
+  },
+  "herd": {
+   "pose": [
+    -16,
+    -54,
+    4,
+    -0.4,
+    0.31,
+    1.59
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "71915e902ae55bd463567d0b0f9860327b5b5590b37e9bb9c65124bb1e078b02",
+   "unchanged": false
+  },
+  "sky": {
+   "pose": [
+    24,
+    -56,
+    37,
+    2.3,
+    0.42,
+    1.2
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "126052c60db5ffd297988a29a76d797c62d2dd11e026961d4526a2b6e91d9f18",
+   "unchanged": false
+  },
+  "gobi": {
+   "pose": [
+    -42,
+    -70,
+    16,
+    0.5,
+    0.49,
+    2.1
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "8a2f661014a1376a836cb34dcde3920a81c8a7e56aec42d20980ce5eef870ff8",
+   "unchanged": false
+  },
+  "dune": {
+   "pose": [
+    55,
+    -64,
+    10,
+    0.41,
+    0.58,
+    2.2
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "4b0f1736a145b6aef05431c820373d0504aa1276caddd6c2197d1bb560eecfad",
+   "unchanged": false
+  },
+  "ruin": {
+   "pose": [
+    59,
+    -13,
+    6,
+    0.24,
+    0.48,
+    0.56
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "c6c8d2488dc74d04818187ec9f24af212cc14d98b71071571e344486bf055a28",
+   "unchanged": false
+  },
+  "bend": {
+   "pose": [
+    -39,
+    -17,
+    28,
+    -1.2,
+    0.68,
+    0.49
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "c9562bee66314e062d27ed3ea289b18d4d82d24d14c1d59ab05e46fce6be6dc5",
+   "unchanged": false
+  },
+  "seam": {
+   "pose": [
+    8,
+    84,
+    14,
+    0.05,
+    0.96,
+    0.55
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "fb0dc505ed73d44a0f03a2abe7c068ae783b3707aa9b4b6b152c6c13c4a82634",
+   "unchanged": false
+  },
+  "east": {
+   "pose": [
+    101,
+    65,
+    15,
+    0.25,
+    0.69,
+    0.4
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "2cb513c327f4b7e711d07cfd52586f73900a2c5744e96194fc8fac65b8ced19f",
+   "unchanged": false
+  },
+  "first": {
+   "pose": [
+    -21,
+    -17.38,
+    8,
+    0.17,
+    0.39,
+    0.52
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "76bfede35b934d677f13607bd5313a0169746825f5772c838de91b1b7edbeb1d",
+   "unchanged": false
+  },
+  "ford": {
+   "pose": [
+    -21,
+    -16,
+    4,
+    0.11,
+    0.27,
+    0.32
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "6e4ee1057f25f77bc73a1b13c6f026da20f37b71d8abe2eb78d84e7c1538b7b0",
+   "unchanged": false
+  },
+  "land": {
+   "pose": [
+    -21,
+    -20,
+    24,
+    0.27,
+    0.85,
+    1
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "ac866e58292de64e28a89fba83904e7aa83f4fd11de40c5a18e10cccc8dcb4ab",
+   "unchanged": false
+  },
+  "pass": {
+   "pose": [
+    -20.7,
+    -29,
+    6.2,
+    0.12,
+    0.46,
+    0.81
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "dbd437b4933e7ab01844c083815d74cf129ab1d27d679bedb3c8681d7e2a35c2",
+   "unchanged": false
+  },
+  "back": {
+   "pose": [
+    -21,
+    -30,
+    10,
+    3.06,
+    0.33,
+    1.66
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "6e5993589ea034040797e06fc2090d044292a22c377ccd8a2efc2b78fa4bf0b5",
+   "unchanged": false
+  },
+  "grass": {
+   "pose": [
+    -16,
+    -49,
+    5.5,
+    0.28,
+    0.28,
+    1.43
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ce97c8b71718d7c48b162dcd2d4e204d3f964c7d273b6d0715945e5fb80e95a2",
+   "unchanged": false
+  },
+  "jilu": {
+   "pose": [
+    -55,
+    -30,
+    5,
+    0,
+    0.5,
+    0.7970209670066833
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "66c1fe6b59dbbe2dabfeba877297662a127ba8dccdf44df013e26d7ca4d03cef",
+   "unchanged": false
+  },
+  "highPass": {
+   "pose": [
+    -55,
+    -30,
+    12,
+    0.45,
+    1.1,
+    0.7970209670066833
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "ffe858dc27890483db2834463b5cc6d3d1026000d4fea527dd69bac48d3aa0f8",
+   "unchanged": false
+  },
+  "rear": {
+   "pose": [
+    -55,
+    -30,
+    4,
+    3.14,
+    0.4,
+    0.7970209670066833
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "233b22968650ccebeb704a473c46a00a3080255a4b177f66de21e92710368f6c",
+   "unchanged": false
+  },
+  "jiluFoot": {
+   "pose": [
+    -54.9,
+    -30,
+    1.43,
+    0.07,
+    0.22,
+    0.65
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "4f18f63f85e79f723ba1ceeb9906686cbf51ab67e656bc8706f182dc57102301",
+   "unchanged": true
+  },
+  "jiluSide": {
+   "pose": [
+    -54.9,
+    -30,
+    4.16,
+    1.1,
+    1.22,
+    0.69
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "b79da6929a880422ebd8031849d8bf2c7a3151a77aaa3faa8b3ba7cc9377d6b5",
+   "unchanged": false
+  },
+  "supply": {
+   "pose": [
+    -21.52,
+    -17.59,
+    2.64,
+    0.62,
+    0.64,
+    0.37
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "8b7bb9f1a057593286d19cd56dd949e662ee9b948f0b7b1659560e841b201be8",
+   "unchanged": false
+  },
+  "cargo": {
+   "pose": [
+    59.6,
+    -13.19,
+    3.24,
+    0.28,
+    0.63,
+    0.38
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "35bbf6bb42d228dbcfb57ae2e96ce41c055f6ec8f6861b178e8a6c50134794fc",
+   "unchanged": false
+  }
+ },
+ "search": [
+  {
+   "q": "高阙",
+   "s": "高阙",
+   "after": [
+    0,
+    3
+   ]
+  },
+  {
+   "q": "草原",
+   "s": "牧地",
+   "after": [
+    2,
+    1
+   ]
+  },
+  {
+   "q": "五原郡",
+   "s": "五原郡",
+   "after": [
+    2,
+    1
+   ]
+  },
+  {
+   "q": "沙泽",
+   "s": "沙泽",
+   "after": [
+    1,
+    4
+   ]
+  }
+ ]
+}

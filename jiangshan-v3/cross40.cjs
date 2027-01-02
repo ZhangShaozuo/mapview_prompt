@@ -46,14 +46,16 @@ run(async browser=>{
   const shots=require('./'+base+k+'/map/'+k+'-after.json').shots;
   const [x,z]=Object.values(shots)[0].pose;
   process.env.STUDY39=base+k+'/'+require('./'+k+'.cjs').name+'整肃试游.html';
-  await plate(browser,k,'zoom',base+'speed/'+k,async (p,shot,log)=>{
+  const work=process.env.PROBE40;
+  if(work)process.env.STUDY39=base+'speed/'+work+'/'+k+'.html';
+  await plate(browser,k,'zoom',base+'speed/'+(work?work+'/':'')+k,async (p,shot,log)=>{
    log.rows=[];
    for(const kind of ['detail','land','trees','model','distant']){
     for(const angle of [.437,-2.705]){
      const r=await p.evaluate(pair,{x,z,kind,angle});
      assert(r.before<r.limit&&r.after>r.limit);
      log.rows.push(r);
-     if(angle>0)await shot(kind,r.pose);
+     if(angle>0)await shot(work&&k==='north'&&kind==='land'?'nearTerrain':kind,r.pose);
     }
    }
    console.log(k,log.rows.map(r=>r.kind+' '+r.cross.changed+'/'+r.cross.most).join(', '));

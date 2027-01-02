@@ -1,7 +1,7 @@
 // Exercise the release file in isolation through its own controls.
 const fs=require('node:fs'),{chromium}=require('playwright'),{pathToFileURL}=require('url'),path=require('path'),assert=require('node:assert/strict');
 const k=process.argv[2]||'three',file=process.env.STUDY39||'江山行-'+require('./'+k+'.cjs').name+'.html';
-const home='evidence/v39/'+k+'/',bytes=fs.readFileSync(file);
+const home=(process.env.PROBE40?'evidence/v39/speed/probe/':'evidence/v39/')+k+'/',bytes=fs.readFileSync(file);
 const sha=require('crypto').createHash('sha256').update(bytes).digest('hex');
 (async()=>{
  const browser=await chromium.launch({channel:'chrome'});

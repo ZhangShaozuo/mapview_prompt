@@ -41,7 +41,13 @@ const {pathToFileURL}=require('node:url'),os=require('node:os'),path=require('no
      report.shots={};
      for(const [id,s] of Object.entries(require('./evidence/v36/'+zone+'/shots.json'))){
        let shot=await p.evaluate(v=>{setView(v);now=.375;render();return {pose:[...cam,cameraY],error:gl.getError(),clear:clearance(eye),jpg:canvas.toDataURL('image/jpeg',.9).split(',')[1]}},s.v);
-       fs.writeFileSync(dir+id+'.jpg',Buffer.from(shot.jpg,'base64'));delete shot.jpg;
+       if(process.env.PROBE40){
+         const hash=b=>require('crypto').createHash('sha256').update(b).digest('hex');
+         shot.image=hash(Buffer.from(shot.jpg,'base64'));
+         shot.unchanged=shot.image===hash(fs.readFileSync('evidence/v39/'+zone+'/'+id+'.jpg'));
+         if(!shot.unchanged)fs.writeFileSync(dir+id+'.jpg',Buffer.from(shot.jpg,'base64'));
+       }else fs.writeFileSync(dir+id+'.jpg',Buffer.from(shot.jpg,'base64'));
+       delete shot.jpg;
        assert(!shot.error);report.shots[id]=shot
      }
    }
