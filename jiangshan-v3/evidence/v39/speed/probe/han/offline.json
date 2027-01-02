@@ -1,0 +1,591 @@
+{
+ "initial": {
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "software": false,
+  "pose": [
+   73.2,
+   16.45,
+   13.8,
+   0.194,
+   0.84,
+   0.39
+  ],
+  "size": [
+   1280,
+   720
+  ]
+ },
+ "start": [
+  1,
+  4,
+  2,
+  0
+ ],
+ "trip": [
+  {
+   "chapter": 0,
+   "current": 0,
+   "clear": 0.115,
+   "labels": [
+    "西城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "西城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "汉水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "堵水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "上庸",
+    "堵水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "上庸"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [
+    "房陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 0,
+   "current": 7,
+   "clear": 0.115,
+   "labels": [
+    "房陵"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "襄阳",
+    "樊城",
+    "岘山",
+    "隆中"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "襄阳",
+    "樊城",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "襄阳"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "樊城",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [
+    "樊城",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 5,
+   "clear": 0.115,
+   "labels": [
+    "樊城",
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 6,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  },
+  {
+   "chapter": 1,
+   "current": 7,
+   "clear": 0.115,
+   "labels": [
+    "隆中"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 0,
+   "clear": 1,
+   "labels": [
+    "偃城",
+    "新野",
+    "淯水"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 1,
+   "clear": 0.115,
+   "labels": [
+    "偃城",
+    "新野"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 2,
+   "clear": 0.115,
+   "labels": [
+    "偃城"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 3,
+   "clear": 0.115,
+   "labels": [
+    "樊城",
+    "襄阳",
+    "隆中"
+   ],
+   "error": 0
+  },
+  {
+   "chapter": 2,
+   "current": 4,
+   "clear": 0.115,
+   "labels": [],
+   "error": 0
+  }
+ ],
+ "labels": [
+  "西城",
+  "汉水",
+  "堵水",
+  "上庸",
+  "房陵",
+  "秭归方向",
+  "新野",
+  "淯水",
+  "丹水",
+  "襄阳",
+  "樊城",
+  "水淹七军",
+  "樊北",
+  "岘山",
+  "隆中",
+  "偃城",
+  "宛方向",
+  "汉水下游"
+ ],
+ "sha256": "84d94eb10878ade748fd94716ef04c98c6dda8284400147f2a2918350115b879",
+ "version": "159.0.8154.113",
+ "shots": {
+  "first": {
+   "pose": [
+    72.6,
+    24,
+    11.87,
+    -0.495,
+    0.758,
+    0.41
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "1c64f3f1597b0994b79b15636c7518b7af01d0ac9be806e8a57f8ecc73700adc",
+   "unchanged": false
+  },
+  "upper": {
+   "pose": [
+    -77,
+    -37,
+    13,
+    -1.38,
+    0.58,
+    0.41
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ace818ee4c37f41a35c5fd6b46dd37701d2bd496ebe8630db73b588401888249",
+   "unchanged": false
+  },
+  "xc": {
+   "pose": [
+    -55,
+    -39.51,
+    6,
+    0.16,
+    0.72,
+    0.43
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ea8b860121d2e498d2274ba7fc16fce6600920fe0b05e62a6160b74393b6a7df",
+   "unchanged": false
+  },
+  "fold": {
+   "pose": [
+    -36,
+    -21,
+    10,
+    -1.46,
+    0.61,
+    0.38
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5065dcfb01c15fa5b981589ab10c4291fb4f70a6d3b8b94033006bc1bdd8cf6d",
+   "unchanged": false
+  },
+  "mouth": {
+   "pose": [
+    -4,
+    8,
+    14,
+    -2,
+    0.76,
+    0.36
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "4f804d1bb7a7e155adcaeff237f4fedecab016ee9c8ea5446ba0625ed99aa103",
+   "unchanged": false
+  },
+  "du": {
+   "pose": [
+    -12.8,
+    18.17,
+    7,
+    2.38,
+    0.62,
+    0.68
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "0240147ae7bcca981696e56ec9be3cfc11085a016e10d857c01981a353888054",
+   "unchanged": false
+  },
+  "sy": {
+   "pose": [
+    -16.37,
+    23.29,
+    5.91,
+    2.65,
+    0.64,
+    0.41
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "58548c8606e2b2b5573d57bae4e824efe350b592c3d7cc63e174b9585ed2fc42",
+   "unchanged": false
+  },
+  "bend": {
+   "pose": [
+    -6.42,
+    25.71,
+    6,
+    -1.29,
+    0.62,
+    0.82
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "bd0beef400c389d400fc73308537f098aaec10bb7215f77b161973fe3db97092",
+   "unchanged": false
+  },
+  "fl": {
+   "pose": [
+    6,
+    31.1,
+    7,
+    0.24,
+    0.59,
+    0.46
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "8d6755c3b2b7d1b58dd18f2bcede6e9a4d3edcdbfbd726951fd6bc130cdc1e76",
+   "unchanged": false
+  },
+  "southPass": {
+   "pose": [
+    9,
+    43,
+    11,
+    0.67,
+    0.61,
+    2
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5fea971f58a67cbae913af1351227753909720359f8818d5b356234291ae76c9",
+   "unchanged": false
+  },
+  "xy": {
+   "pose": [
+    71,
+    28,
+    8,
+    0.26,
+    0.77,
+    0.45
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "7958782f22bcef8dc46958e34d195eaa921c4fcb7c2b016791a9fc2a55d05135",
+   "unchanged": false
+  },
+  "xyGate": {
+   "pose": [
+    71,
+    26.04,
+    2.4,
+    3.11,
+    0.35,
+    0.45
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "ec2d1afe9f0f6a38b9e345532f6a7062008ab8f72b0a1a33da9c9a0ca202472b",
+   "unchanged": false
+  },
+  "fan": {
+   "pose": [
+    74,
+    20.44,
+    5.77,
+    -0.39,
+    0.59,
+    0.46
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "71c2fc336064999a775f74db1fa31024d4a055b73d154e2aacbba19da94c1015",
+   "unchanged": false
+  },
+  "flood": {
+   "pose": [
+    74,
+    16,
+    13,
+    3.16,
+    0.71,
+    0.42
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "edceaedaaa102affe43bdf381cce79e36961ac6576a8b70f931b0f76c00abff0",
+   "unchanged": false
+  },
+  "levee": {
+   "pose": [
+    73,
+    15.7,
+    4,
+    0.142,
+    0.4,
+    0.36
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "70addd7ab230d339caf8427046755a625e5605f5bd20109f539296ecbfea6464",
+   "unchanged": false
+  },
+  "ship": {
+   "pose": [
+    72.73,
+    23.76,
+    2.67,
+    1.41,
+    0.223,
+    0.28
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "a31bc9284058e06bbc4102b91db120e24528f7f27bacc5d4eac857a946c1094a",
+   "unchanged": false
+  },
+  "xian": {
+   "pose": [
+    72,
+    33,
+    15,
+    0.05,
+    0.77,
+    1.8
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "ab45d388d435e5db8414c11db1cb797ea03d894299c44f416582afb67d24385e",
+   "unchanged": false
+  },
+  "lz": {
+   "pose": [
+    58,
+    31,
+    7,
+    0.56,
+    0.48,
+    0.46
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "798a37593bb8c3fe235dce4316abed7e470fed401b4448c6dc824b9e021fab36",
+   "unchanged": false
+  },
+  "yan": {
+   "pose": [
+    77,
+    5,
+    6.7,
+    0.35,
+    0.48,
+    0.41
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "5d1e8a7e94fda2d5b38e074c060580834293996929bbde8e2af697bd66c5c2e5",
+   "unchanged": false
+  },
+  "rescue": {
+   "pose": [
+    80.7,
+    12.07,
+    5,
+    -0.24,
+    0.45,
+    0.4
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "f0be51a5b73ba4236c2c7522a9a9f16a5ce5bac2a15c0f18620273dbaeb45cf8",
+   "unchanged": false
+  },
+  "delta": {
+   "pose": [
+    88,
+    27,
+    17,
+    -1.04,
+    0.5,
+    0.56
+   ],
+   "error": 0,
+   "clear": 0.115,
+   "image": "c5d4e78d28d5a96cfd117742ffecb12c159d68460cd659c5e9df161313390f95",
+   "unchanged": false
+  },
+  "whole": {
+   "pose": [
+    0,
+    0,
+    197,
+    0,
+    1.57,
+    0
+   ],
+   "error": 0,
+   "clear": 1,
+   "image": "26dc29103b627494ded7f7002f66cd735037da3c38350db49c64bd3d07696b1e",
+   "unchanged": false
+  }
+ },
+ "search": [
+  {
+   "q": "襄阳",
+   "s": "襄阳",
+   "after": [
+    1,
+    2
+   ]
+  },
+  {
+   "q": "上庸",
+   "s": "上庸",
+   "after": [
+    0,
+    5
+   ]
+  },
+  {
+   "q": "房陵",
+   "s": "房陵",
+   "after": [
+    0,
+    7
+   ]
+  },
+  {
+   "q": "樊北",
+   "s": "樊北",
+   "after": [
+    1,
+    4
+   ]
+  }
+ ]
+}

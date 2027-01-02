@@ -1,0 +1,704 @@
+{
+ "navigation": [
+  {
+   "name": "start",
+   "season": 2,
+   "dusk": 0,
+   "now": 3.8893000000000004,
+   "v": [
+    -16.37,
+    23.29,
+    5.91,
+    2.65,
+    0.64,
+    0.41
+   ],
+   "eye": [
+    -14.132393063965793,
+    3.9394250584517376,
+    19.110960163316868
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "上庸",
+     "x": -16.37,
+     "z": 24.534,
+     "rect": {
+      "x": 554,
+      "y": 177,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 177,
+      "right": 603.671875,
+      "bottom": 201.828125,
+      "left": 554
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 190,
+    "loads": 1102,
+    "evicted": 912,
+    "frame": 28,
+    "sceneLoads": 398,
+    "sceneDrops": 352,
+    "sceneBytes": 11895816,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 46,
+    "collisionPages": 7,
+    "collisionLoads": 7,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "forward",
+   "season": 2,
+   "dusk": 0,
+   "now": 7.2755,
+   "v": [
+    -20.69566495857748,
+    31.368776433397215,
+    5.91,
+    2.65,
+    0.64,
+    0.41
+   ],
+   "eye": [
+    -18.458058022543273,
+    3.9394250584517376,
+    27.189736596714084
+   ],
+   "clear": 0.115,
+   "tags": [],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 131,
+    "loads": 1124,
+    "evicted": 993,
+    "frame": 212,
+    "sceneLoads": 402,
+    "sceneDrops": 382,
+    "sceneBytes": 4217704,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 20,
+    "collisionPages": 9,
+    "collisionLoads": 9,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "reverse",
+   "season": 2,
+   "dusk": 0,
+   "now": 9.2104,
+   "v": [
+    -17.672901721063855,
+    25.723348819189336,
+    5.91,
+    2.65,
+    0.64,
+    0.41
+   ],
+   "eye": [
+    -15.435294785029647,
+    3.9394250584517376,
+    21.54430898250621
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "上庸",
+     "x": -16.37,
+     "z": 24.534,
+     "rect": {
+      "x": 525,
+      "y": 387,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 387,
+      "right": 574.671875,
+      "bottom": 411.828125,
+      "left": 525
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 125,
+    "loads": 1127,
+    "evicted": 1002,
+    "frame": 328,
+    "sceneLoads": 402,
+    "sceneDrops": 386,
+    "sceneBytes": 3982392,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 16,
+    "collisionPages": 9,
+    "collisionLoads": 9,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "back",
+   "season": 2,
+   "dusk": 0,
+   "now": 12.7133,
+   "v": [
+    -18.08035960410404,
+    26.39849640731888,
+    12.505090875270954,
+    3.250100000000003,
+    0.64,
+    0.09642632228121228
+   ],
+   "eye": [
+    -19.16658426969804,
+    7.564409586815472,
+    16.427205631532814
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "上庸",
+     "x": -16.37,
+     "z": 24.534,
+     "rect": {
+      "x": 493,
+      "y": 322,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 322,
+      "right": 542.671875,
+      "bottom": 346.828125,
+      "left": 493
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 173,
+    "loads": 1294,
+    "evicted": 1121,
+    "frame": 534,
+    "sceneLoads": 421,
+    "sceneDrops": 393,
+    "sceneBytes": 4788440,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 28,
+    "collisionPages": 9,
+    "collisionLoads": 9,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "房陵",
+   "season": 2,
+   "dusk": 0,
+   "now": 13.6973,
+   "v": [
+    6,
+    31.1,
+    7,
+    0.24,
+    0.59,
+    0.46
+   ],
+   "eye": [
+    7.382617472790789,
+    4.354527160389487,
+    36.749869655215264
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "房陵",
+     "x": 6,
+     "z": 31.1,
+     "rect": {
+      "x": 737,
+      "y": 362,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 362,
+      "right": 786.671875,
+      "bottom": 386.828125,
+      "left": 737
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 175,
+    "loads": 1325,
+    "evicted": 1150,
+    "frame": 563,
+    "sceneLoads": 425,
+    "sceneDrops": 406,
+    "sceneBytes": 4219960,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 19,
+    "collisionPages": 9,
+    "collisionLoads": 9,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "zoom",
+   "season": 2,
+   "dusk": 0,
+   "now": 21.0368,
+   "v": [
+    7.704830064730335,
+    31.465806737346238,
+    9.154358906301384,
+    -1.0000000000000002,
+    0.3459999999999998,
+    0.4050632318157951
+   ],
+   "eye": [
+    0.4582147526351381,
+    3.5096503892891393,
+    36.118804919759214
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "房陵",
+     "x": 6,
+     "z": 31.1,
+     "rect": {
+      "x": 618,
+      "y": 395,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 395,
+      "right": 667.671875,
+      "bottom": 419.828125,
+      "left": 618
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 193,
+    "loads": 1412,
+    "evicted": 1219,
+    "frame": 863,
+    "sceneLoads": 433,
+    "sceneDrops": 410,
+    "sceneBytes": 4675512,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 23,
+    "collisionPages": 12,
+    "collisionLoads": 12,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "上庸",
+   "season": 2,
+   "dusk": 0,
+   "now": 25.724,
+   "v": [
+    -16.37,
+    24.534,
+    5.91,
+    2.65,
+    0.64,
+    0.41
+   ],
+   "eye": [
+    -14.132393063965793,
+    3.9394250584517376,
+    20.354960163316868
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "上庸",
+     "x": -16.37,
+     "z": 24.534,
+     "rect": {
+      "x": 615,
+      "y": 233,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 233,
+      "right": 664.671875,
+      "bottom": 257.828125,
+      "left": 615
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 160,
+    "loads": 1604,
+    "evicted": 1444,
+    "frame": 1114,
+    "sceneLoads": 450,
+    "sceneDrops": 432,
+    "sceneBytes": 4235112,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 18,
+    "collisionPages": 14,
+    "collisionLoads": 14,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "turn",
+   "season": 2,
+   "dusk": 0,
+   "now": 29.393400000000003,
+   "v": [
+    -16.540831423603716,
+    24.528779055596413,
+    4.19878766074635,
+    4.745000000000002,
+    0.6920000000000001,
+    0.475692255225206
+   ],
+   "eye": [
+    -19.772058900494233,
+    3.1548479683625144,
+    24.634190048321393
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "上庸",
+     "x": -16.37,
+     "z": 24.534,
+     "rect": {
+      "x": 617,
+      "y": 225,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 225,
+      "right": 666.671875,
+      "bottom": 249.828125,
+      "left": 617
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 152,
+    "loads": 1685,
+    "evicted": 1533,
+    "frame": 1256,
+    "sceneLoads": 451,
+    "sceneDrops": 434,
+    "sceneBytes": 3969936,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 16,
+    "collisionLoads": 16,
+    "collisionDrops": 0
+   }
+  },
+  {
+   "name": "finish",
+   "season": 2,
+   "dusk": 0,
+   "now": 37.5003,
+   "v": [
+    -16.54850562892608,
+    24.29353695740652,
+    4.19878766074635,
+    6.079799999999998,
+    0.6920000000000001,
+    0.475692255225206
+   ],
+   "eye": [
+    -17.201515582669742,
+    3.1548479683625144,
+    27.45984718938178
+   ],
+   "clear": 0.115,
+   "tags": [
+    {
+     "name": "上庸",
+     "x": -16.37,
+     "z": 24.534,
+     "rect": {
+      "x": 653,
+      "y": 266,
+      "width": 49.671875,
+      "height": 24.828125,
+      "top": 266,
+      "right": 702.671875,
+      "bottom": 290.828125,
+      "left": 653
+     }
+    },
+    {
+     "name": "堵水",
+     "x": -13,
+     "z": 16.1,
+     "rect": {
+      "x": 713,
+      "y": 13,
+      "width": 42.890625,
+      "height": 20.6875,
+      "top": 13,
+      "right": 755.890625,
+      "bottom": 33.6875,
+      "left": 713
+     }
+    }
+   ],
+   "conflicts": [],
+   "error": 0,
+   "live": {
+    "tiles": 188,
+    "loads": 1893,
+    "evicted": 1705,
+    "frame": 1742,
+    "sceneLoads": 451,
+    "sceneDrops": 434,
+    "sceneBytes": 3969936,
+    "scenePeak": 31321528,
+    "sunUpdates": 1,
+    "scenePages": 17,
+    "collisionPages": 16,
+    "collisionLoads": 17,
+    "collisionDrops": 1
+   }
+  }
+ ],
+ "queries": [
+  {
+   "q": "上庸",
+   "buttons": [
+    "上庸"
+   ],
+   "title": "上庸"
+  },
+  {
+   "q": "房陵",
+   "buttons": [
+    "房陵"
+   ],
+   "title": "房陵"
+  },
+  {
+   "q": "襄阳",
+   "buttons": [
+    "襄阳"
+   ],
+   "title": "襄阳"
+  },
+  {
+   "q": "樊城",
+   "buttons": [
+    "樊城"
+   ],
+   "title": "樊城"
+  },
+  {
+   "q": "偃城",
+   "buttons": [
+    "偃城"
+   ],
+   "title": "偃城"
+  },
+  {
+   "q": "隆中",
+   "buttons": [
+    "隆中"
+   ],
+   "title": "隆中"
+  }
+ ],
+ "errors": [],
+ "sha256": "84d94eb10878ade748fd94716ef04c98c6dda8284400147f2a2918350115b879",
+ "size": [
+  1280,
+  720
+ ],
+ "season": 2,
+ "events": [
+  [
+   "w down",
+   619
+  ],
+  [
+   "w up",
+   3387
+  ],
+  [
+   "s down",
+   3389
+  ],
+  [
+   "s up",
+   5328
+  ],
+  [
+   "wheel 83 × 7",
+   5330
+  ],
+  [
+   "e down",
+   6750
+  ],
+  [
+   "e up",
+   8086
+  ],
+  [
+   "q down",
+   8086
+  ],
+  [
+   "q up",
+   8832
+  ],
+  [
+   "search",
+   8835
+  ],
+  [
+   [
+    "right",
+    248,
+    -61
+   ],
+   9815
+  ],
+  [
+   [
+    "left",
+    -126,
+    43
+   ],
+   11736
+  ],
+  [
+   "wheel -64 × 6",
+   13788
+  ],
+  [
+   "wheel 74 × 8",
+   15544
+  ],
+  [
+   "q down",
+   17146
+  ],
+  [
+   "q up",
+   19679
+  ],
+  [
+   "e down",
+   19679
+  ],
+  [
+   "e up",
+   20857
+  ],
+  [
+   "search",
+   20859
+  ],
+  [
+   [
+    "right",
+    -419,
+    13
+   ],
+   21829
+  ],
+  [
+   "wheel -53 × 5",
+   23730
+  ],
+  [
+   "a down",
+   25511
+  ],
+  [
+   "a up",
+   26255
+  ],
+  [
+   "d down",
+   26255
+  ],
+  [
+   "d up",
+   26909
+  ],
+  [
+   "e down",
+   26909
+  ],
+  [
+   "e up",
+   28244
+  ],
+  [
+   "q down",
+   28244
+  ],
+  [
+   "q up",
+   29140
+  ],
+  [
+   "e down",
+   29140
+  ],
+  [
+   "e up",
+   30480
+  ],
+  [
+   "q down",
+   30480
+  ],
+  [
+   "q up",
+   31383
+  ],
+  [
+   "e down",
+   31383
+  ],
+  [
+   "e up",
+   32720
+  ],
+  [
+   "q down",
+   32720
+  ],
+  [
+   "q up",
+   33615
+  ]
+ ],
+ "frames": 858,
+ "duration": 33.560805797576904
+}

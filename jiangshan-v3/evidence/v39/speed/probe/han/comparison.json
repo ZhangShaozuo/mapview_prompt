@@ -1,0 +1,265 @@
+{
+ "previous": "971edcd6e6420f4ad1c9cc03e7c9c87d96e8a744ef2521e07e0d844699bcc9b9",
+ "sha": "84d94eb10878ade748fd94716ef04c98c6dda8284400147f2a2918350115b879",
+ "switches": [
+  {
+   "limit": 22,
+   "angle": 0.437,
+   "prior": 4,
+   "next": 4,
+   "priorCount": 162,
+   "nextCount": 162
+  },
+  {
+   "limit": 22,
+   "angle": -2.705,
+   "prior": 18,
+   "next": 18,
+   "priorCount": 259,
+   "nextCount": 259
+  },
+  {
+   "limit": 56,
+   "angle": 0.437,
+   "prior": 13,
+   "next": 7,
+   "priorCount": 327,
+   "nextCount": 278
+  },
+  {
+   "limit": 56,
+   "angle": -2.705,
+   "prior": 19,
+   "next": 19,
+   "priorCount": 358,
+   "nextCount": 317
+  },
+  {
+   "limit": 62,
+   "angle": 0.437,
+   "prior": 8,
+   "next": 8,
+   "priorCount": 342,
+   "nextCount": 342
+  },
+  {
+   "limit": 62,
+   "angle": -2.705,
+   "prior": 15,
+   "next": 15,
+   "priorCount": 339,
+   "nextCount": 336
+  },
+  {
+   "limit": 65,
+   "angle": 0.437,
+   "prior": 8,
+   "next": 8,
+   "priorCount": 352,
+   "nextCount": 354
+  },
+  {
+   "limit": 65,
+   "angle": -2.705,
+   "prior": 10,
+   "next": 10,
+   "priorCount": 310,
+   "nextCount": 310
+  },
+  {
+   "limit": 112,
+   "angle": 0.437,
+   "prior": 11,
+   "next": 8,
+   "priorCount": 721,
+   "nextCount": 704
+  },
+  {
+   "limit": 112,
+   "angle": -2.705,
+   "prior": 11,
+   "next": 6,
+   "priorCount": 620,
+   "nextCount": 598
+  }
+ ],
+ "legacy": [],
+ "valid": [
+  {
+   "id": "whole",
+   "range": 197,
+   "clear": 1,
+   "mean": 1.2387196180555555,
+   "peak": 83,
+   "changed": 165
+  },
+  {
+   "id": "fold",
+   "range": 10,
+   "clear": 0.115,
+   "mean": 0.4460948350694444,
+   "peak": 106,
+   "changed": 89
+  },
+  {
+   "id": "bend",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0.35446397569444443,
+   "peak": 116,
+   "changed": 82
+  },
+  {
+   "id": "southPass",
+   "range": 11,
+   "clear": 0.115,
+   "mean": 0.33040581597222224,
+   "peak": 125,
+   "changed": 63
+  },
+  {
+   "id": "mouth",
+   "range": 14,
+   "clear": 0.115,
+   "mean": 0.3107411024305556,
+   "peak": 113,
+   "changed": 58
+  },
+  {
+   "id": "upper",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0.2725835503472222,
+   "peak": 131,
+   "changed": 24
+  },
+  {
+   "id": "fl",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0.2594021267361111,
+   "peak": 157,
+   "changed": 48
+  },
+  {
+   "id": "delta",
+   "range": 17,
+   "clear": 0.115,
+   "mean": 0.2571462673611111,
+   "peak": 119,
+   "changed": 54
+  },
+  {
+   "id": "yan",
+   "range": 6.7,
+   "clear": 0.115,
+   "mean": 0.24088541666666666,
+   "peak": 133,
+   "changed": 68
+  },
+  {
+   "id": "xian",
+   "range": 15,
+   "clear": 1,
+   "mean": 0.22647135416666667,
+   "peak": 159,
+   "changed": 29
+  },
+  {
+   "id": "du",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0.2162380642361111,
+   "peak": 81,
+   "changed": 21
+  },
+  {
+   "id": "flood",
+   "range": 13,
+   "clear": 0.115,
+   "mean": 0.19543619791666667,
+   "peak": 98,
+   "changed": 95
+  },
+  {
+   "id": "sy",
+   "range": 5.91,
+   "clear": 0.115,
+   "mean": 0.19486436631944445,
+   "peak": 109,
+   "changed": 43
+  },
+  {
+   "id": "levee",
+   "range": 4,
+   "clear": 0.115,
+   "mean": 0.18655707465277777,
+   "peak": 94,
+   "changed": 48
+  },
+  {
+   "id": "rescue",
+   "range": 5,
+   "clear": 0.115,
+   "mean": 0.18363172743055556,
+   "peak": 140,
+   "changed": 51
+  },
+  {
+   "id": "fan",
+   "range": 5.77,
+   "clear": 0.115,
+   "mean": 0.1797710503472222,
+   "peak": 142,
+   "changed": 44
+  },
+  {
+   "id": "lz",
+   "range": 7,
+   "clear": 0.115,
+   "mean": 0.1583051215277778,
+   "peak": 92,
+   "changed": 40
+  },
+  {
+   "id": "first",
+   "range": 11.87,
+   "clear": 0.115,
+   "mean": 0.14844075520833333,
+   "peak": 88,
+   "changed": 32
+  },
+  {
+   "id": "xc",
+   "range": 6,
+   "clear": 0.115,
+   "mean": 0.1345041232638889,
+   "peak": 84,
+   "changed": 12
+  },
+  {
+   "id": "xy",
+   "range": 8,
+   "clear": 0.115,
+   "mean": 0.11831705729166667,
+   "peak": 117,
+   "changed": 7
+  },
+  {
+   "id": "ship",
+   "range": 2.67,
+   "clear": 0.115,
+   "mean": 0.10143446180555556,
+   "peak": 137,
+   "changed": 16
+  },
+  {
+   "id": "xyGate",
+   "range": 2.4,
+   "clear": 0.115,
+   "mean": 0.08992838541666667,
+   "peak": 77,
+   "changed": 19
+  }
+ ]
+}
