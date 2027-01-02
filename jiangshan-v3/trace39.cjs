@@ -91,6 +91,7 @@ function diagrams(d){
  await p.addInitScript(()=>window.requestAnimationFrame=()=>0);
  await p.goto(pathToFileURL(file).href,{timeout:150000});
  if(errors.length)throw Error(errors[0]);
+ if(stage==='D')await p.evaluate(()=>atlas.show(false));
  const d=await p.evaluate(profile);
  d.sha=require('crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
  d.shots={};d.size=[1280,720];d.time=.375;
