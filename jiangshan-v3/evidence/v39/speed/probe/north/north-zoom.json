@@ -21,7 +21,7 @@
    ],
    "error": 0
   },
-  "land": {
+  "nearTerrain": {
    "clear": 1,
    "pose": [
     -52,
