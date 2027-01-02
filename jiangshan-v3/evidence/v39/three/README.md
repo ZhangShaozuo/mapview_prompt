@@ -1,6 +1,6 @@
 # 三道 · 整肃工作包
 
-供实景评议。按 8b958f7 施工，未获正式验收。当前 [离线试游](三道整肃试游.html) 的 SHA-256 为 `f3869b3a348e9b8929362ca149dd9e7f8c5c7fb665a61a4297d3d6a5a3ef939b`。原包由 [4133ddc](https://github.com/ZhangShaozuo/mapview_prompt/tree/4133ddcceabb53a5c17c33fd65496243c2040ad4/jiangshan-v3) 固定。
+供实景评议。按 8b958f7 施工，未获正式验收。当前 [离线试游](三道整肃试游.html) 的 SHA-256 为 `65ea450664ce2ca809a5fd06230425025531178e39790c271d42d71d81e1aceb`。原包由 [4133ddc](https://github.com/ZhangShaozuo/mapview_prompt/tree/4133ddcceabb53a5c17c33fd65496243c2040ad4/jiangshan-v3) 固定。
 
 ## 实景
 
@@ -17,13 +17,13 @@
 |---|---:|---:|---:|---:|
 | [4133ddc](baseline4133ddc.json) | 4457 | 16.9 | 0 | 466 |
 | [初测 f3b61b0](candidate.json) | 5945 | 16.9 | 0 | 570 |
-| [当前优化包](optimized.json) | 5454 | 16.9 | 0 | 216 |
+| [当前优化包](optimized.json) | 4819 | 16.9 | 0 | 219 |
 
-每轨至少 30 秒。首载为各一次，受本机并发负载影响。优化后首载仍慢于旧包。JS 堆不包含全部 GPU 内存。短测 buffer-trial.json 仅对应三道缓冲试验.html，不能代替八轨。优化在打包时预分配面缓冲并无损缓存局部高程。打包器比对 346 个场景块的顶点、索引、远景索引、树木与 65,311 个山口高程值。
+每轨至少 30 秒。首载为各一次，受本机并发负载影响。这次单次首载仍慢于旧基准。另做[各三次轮换冷启动和两堡复查](../speed/README.md)，计时终点不同，分组对待。JS 堆不包含全部 GPU 内存。短测 buffer-trial.json 仅对应三道缓冲试验.html，不能代替八轨。优化在打包时预分配面缓冲并无损缓存局部高程。打包器比对 346 个场景块的顶点、索引、远景索引、树木与 65,311 个山口高程值。
 
 ## 复现及回退
 
-在 jiangshan-v3 依次运行 `node town39.cjs map` 和 `node compact39.cjs --apply`。后者在全新打包后只运行一次。再运行 `node defcheck39.cjs`、`node section39.cjs`、`node site39.cjs map`。试作保存在 evidence/v39，仓库根的六个既有包及默认构建不变。原版对照见 ../baseline、../before，工序检查点为 0e3606d、ce9b0d2、c79c010、d1f442a、f9f7e7d、e7982d7、f3b61b0。
+在 jiangshan-v3 运行 `node pack40.cjs`，先分别构建上轮包和双堡改稿。核完地形、逐块模型、街道余量及新旧视图才写入试游目录。再运行 `node defcheck39.cjs`、`node section39.cjs`、`node site39.cjs map`。试作保存在 evidence/v39，仓库根的六个既有包及默认构建不变。原版对照见 ../baseline、../before，工序检查点为 0e3606d、ce9b0d2、c79c010、d1f442a、f9f7e7d、e7982d7、f3b61b0。
 
 审查未关闭的项目包括拐角和门道两侧细部的独立美术检查、外部无字盲辨、草木与阴影的极端推拉、硬件环境差异、全图接边和早期 V3.7 同机复测。仍按试作处理。
 

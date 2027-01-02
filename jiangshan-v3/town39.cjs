@@ -56,7 +56,19 @@ function build(name){
     // saddle. The cut/fill cap still applies to the entire road pass.
     const pitch=name==='金牛'?.344*max(-.222,min(.222,s))*ease(1.518,.275,abs(s))*ease(.377,.164,d):0;
     const target=mix(.275,y+pitch,ease(.475,.83,pad[i]));`).replace('f*=ease(.14,1.12,abs(floor(i/W)/S-Z-30))','f*=mix(1,ease(.14,1.12,abs(floor(i/W)/S-Z-30)),ease(.234,.493,d))');
- if(name==='model.js')s=model(s);
+ if(name==='model.js'){
+  s=model(s);
+  if(process.argv.includes('--garrison'))s=s.replace(/const west=id==='汉城';?[\s\S]*?(?=layer='precinct228';)/,()=>read('garrison40.js')+'\n  ')
+ }
+ if(name==='plains.js'&&process.argv.includes('--garrison'))s=s
+  .replace("['汉城',.32,-.358,1.37,false],","")
+  .replace('figure(43.907,.424,iron,.37);', `{
+    const prior=layer;
+    layer='han229';
+    figure(43.764,.533,iron,.17);
+    figure(29.2,.321,iron,-2.75);
+    layer=prior
+   }`);
  if(name==='stories.js')s=s.replace("function active(tag){","$&\n  if(tag==='precinct228')return chapter===1; if(tag==='han229')return chapter!==1; if(tag==='gate-open')return chapter!==2&&!hideFort; if(tag==='gate-shut')return chapter===2&&!hideFort;")
   .replace(/layer='barrier';base\(0,ground\(0,30\),30\);[\s\S]*?layer='263';/,"layer='263';");
  if(!study&&name==='passes.js')s=s.replace("22,1.13,-1.718","22.42,1.08,-1.718").replace("-7.1,13,.282","-9.55,11.32,.282").replace("28.44,-29.03,-2.463","31.54,-30.81,-2.463").replace("5.47,18.92,.98","6,18.43,.98");
@@ -79,5 +91,9 @@ function build(name){
 if(require.main===module){
  const page=read('index.html').replace('views/autumn.jpg','data:image/jpeg;base64,'+fs.readFileSync('views/autumn.jpg').toString('base64'))
  .replace(/<script defer src="([a-z]+\.js)"><\/script>/g,(_,n)=>'<script>\n'+build(n)+'\n</script>');
- fs.mkdirSync(root,{recursive:true});fs.writeFileSync(file,page)
+ fs.mkdirSync(root,{recursive:true});
+ const variant=process.argv.includes('--garrison')?'garrison':process.argv.includes('--prior')?'prior':null;
+ if(variant&&study)throw Error('Use map with --'+variant);
+ if(variant)fs.mkdirSync(root+'../speed',{recursive:true});
+ fs.writeFileSync(variant?root+'../speed/'+variant+'.html':file,page)
 }
